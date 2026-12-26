@@ -130,8 +130,8 @@ COBOLPDF_TAG = 'v0.6.2'
 SANGRIA_TAG = 'v0.1.1'
 BLOOD_VERSION = '0.0.21'
 BLOOD_SHA256 = '6e9ab48ee402bbec2d22ac5fcf414ab01d2fe5faec5a52c6204df1d299245f5a'  # blood-0.0.21-macos-arm64.tar.gz
-# Etiqueta de sanguina que se compila, commit 4fb334c, y el Blood oficial con el que se compila (ver compilar).
-SANGUINA_TAG = 'v0.1.4'
+# Etiqueta de sanguina que se compila, commit c98790b, y el Blood oficial con el que se compila (ver compilar).
+SANGUINA_TAG = 'v0.1.5'
 SANGUINA_BLOOD = '0.0.23'
 SANGUINA_BLOOD_SHA256 = 'f211878a859e2c230a952092a10b07979783afc18d68ab321f4ea927c3e34355'  # blood-0.0.23-macos-arm64.tar.gz
 
