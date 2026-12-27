@@ -182,7 +182,7 @@ window.ARENA_PARIENTES = {
     "de": "graimitopdf",
     "tipo": "deriva",
     "que": "casi todo el motor, el de la versión 0.1.4",
-    "prueba": "https://github.com/ect2000/tizona/blob/v0.1.2/NOTICE.md"
+    "prueba": "https://github.com/ect2000/tizona/blob/v0.1.3/NOTICE.md"
    }
   ]
  }
