@@ -379,6 +379,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "sanguina",
+   "nombre": "sanguina 0.1.9",
+   "nota": "motor propio en Blood, sin dependencias",
+   "autor": "rafadc",
+   "emoji": null
+  },
+  {
    "id": "tizona",
    "nombre": "Tizona 0.1.2",
    "nota": "motor en Rust, derivado de GraimitoPDF",
@@ -2668,6 +2675,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 1.32,
    "zoom1000": 2.12,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "sanguina": {
+   "inter": 0.9856,
+   "ms": {
+    "pasar": 1.7,
+    "abrir": 3.27,
+    "ampliar": 5.68,
+    "scroll": 1.46,
+    "salto": 1.65,
+    "zoom": 4.19,
+    "gigante": 681.5
+   },
+   "p90": {
+    "pasar": 4.91,
+    "abrir": 8.9,
+    "ampliar": 13.03
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     0,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9976,
+    "abrir": 1.0,
+    "ampliar": 0.9973,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 0.7903
+   },
+   "abrir": 39.36,
+   "zoom1000": 1.65,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
