@@ -290,12 +290,12 @@ window.ARENA = {
   },
   {
    "id": "zigzagpdf",
-   "nombre": "ZigZagPdf 0.1.10",
+   "nombre": "ZigZagPdf 0.1.11",
    "nota": "motor propio en Zig",
    "autor": "Somaliadreams",
    "repo": "https://github.com/Somaliadreams/ZigZagPdf",
    "emoji": null,
-   "semilla": 344430630
+   "semilla": 650386133
   },
   {
    "id": "legio",
@@ -11836,461 +11836,482 @@ window.ARENA = {
   },
   "zigzagpdf:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.060098,
+   "pagina": 0.099152,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001205,
+   "abrir": 0.000569,
    "motivo_abrir": null,
-   "cpu": 0.215,
-   "rss_mb": 40.0,
+   "cpu": 0.499,
+   "rss_mb": 84.0,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.754,
-   "imagen": "img/zigzagpdf_fractal_p1.cd602f37.webp",
-   "mapa_dif": "img/dif/zigzagpdf_fractal_p1_s344430630.ebecb688.webp",
+   "dif": 0.594,
+   "imagen": "img/zigzagpdf_fractal_p1.bdab905f.webp",
+   "referencia": "img/referencia_fractal_p1_650386133.94c5dde5.webp",
+   "mapa_dif": "img/dif/zigzagpdf_fractal_p1_s650386133.ad29ee5f.webp",
+   "version": {
+    "n": 0,
+    "rasgos": [
+     "suelto",
+     "pinta",
+     "al_final",
+     "grande",
+     "gris",
+     "doble_q"
+    ],
+    "semilla": 650386133,
+    "original": 0.099152
+   }
+  },
+  "zigzagpdf:gigapixel:portada": {
+   "clase": "ok",
+   "pagina": 28.527639,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001525,
+   "motivo_abrir": null,
+   "cpu": 25.161,
+   "rss_mb": 2704.0,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.316,
+   "imagen": "img/zigzagpdf_gigapixel_p1.82e0e7fa.webp",
+   "referencia": "img/referencia_gigapixel_p1_650386133.22c5511e.webp",
+   "mapa_dif": "img/dif/zigzagpdf_gigapixel_p1_s650386133.3954bd39.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "fuera",
+     "grande",
+     "doble_q",
+     "octogono",
+     "escala",
+     "ascii85"
+    ],
+    "semilla": 650386133,
+    "original": 27.540114
+   }
+  },
+  "zigzagpdf:abismo:portada": {
+   "clase": "ok",
+   "pagina": 1.036411,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001252,
+   "motivo_abrir": null,
+   "cpu": 2.504,
+   "rss_mb": 453.2,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": "img/zigzagpdf_abismo_p1.edf62ae5.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "pinta",
+     "gris",
+     "estado",
+     "escala",
+     "ascii85"
+    ],
+    "semilla": 650386133,
+    "original": 0.671486
+   }
+  },
+  "zigzagpdf:malla:portada": {
+   "clase": "ok",
+   "pagina": 0.220877,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.00076,
+   "motivo_abrir": null,
+   "cpu": 1.201,
+   "rss_mb": 118.2,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": "img/zigzagpdf_malla_p1.349bd6eb.webp",
    "version": {
     "n": 0,
     "rasgos": [
      "suelto",
      "fuera",
      "pinta",
+     "al_final",
      "gris",
      "doble_q"
     ],
-    "semilla": 344430630,
-    "original": 0.060098
-   }
-  },
-  "zigzagpdf:gigapixel:portada": {
-   "clase": "ok",
-   "pagina": 27.019616,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.001777,
-   "motivo_abrir": null,
-   "cpu": 18.698,
-   "rss_mb": 2644.1,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-27",
-   "dif": 0.23,
-   "imagen": "img/zigzagpdf_gigapixel_p1.760e75e2.webp",
-   "mapa_dif": "img/dif/zigzagpdf_gigapixel_p1_s344430630.73043873.webp",
-   "version": {
-    "n": 3,
-    "rasgos": [
-     "grupo",
-     "al_final",
-     "grande",
-     "gris",
-     "estado",
-     "escala",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 21.179132
-   }
-  },
-  "zigzagpdf:abismo:portada": {
-   "clase": "na",
-   "pagina": 0.638361,
-   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Página en blanco",
-   "clase_abrir": "ok",
-   "abrir": 0.000631,
-   "motivo_abrir": null,
-   "cpu": 2.365,
-   "rss_mb": 194.5,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-27",
-   "dif": null,
-   "imagen": "img/zigzagpdf_abismo_p1.80140c2e.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "form",
-     "fuera",
-     "al_final",
-     "grande",
-     "gris",
-     "octogono",
-     "trozos"
-    ],
-    "semilla": 344430630,
-    "original": 0.638361
-   }
-  },
-  "zigzagpdf:malla:portada": {
-   "clase": "ok",
-   "pagina": 0.220269,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.001115,
-   "motivo_abrir": null,
-   "cpu": 1.146,
-   "rss_mb": 120.2,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-27",
-   "dif": null,
-   "imagen": "img/zigzagpdf_malla_p1.291d67c6.webp",
-   "version": {
-    "n": 2,
-    "rasgos": [
-     "grupo",
-     "pinta",
-     "al_final",
-     "grande",
-     "doble_q",
-     "estado"
-    ],
-    "semilla": 344430630,
-    "original": 0.193598
+    "semilla": 650386133,
+    "original": 0.220877
    }
   },
   "zigzagpdf:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.033132,
+   "pagina": 0.068097,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.021258,
+   "abrir": 0.021675,
    "motivo_abrir": null,
-   "cpu": 0.206,
-   "rss_mb": 46.2,
+   "cpu": 0.382,
+   "rss_mb": 74.5,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.97,
-   "imagen": "img/zigzagpdf_infinito_p1.234d2281.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p1_s344430630.336dd25c.webp",
+   "dif": 0.778,
+   "imagen": "img/zigzagpdf_infinito_p1.6658b3fd.webp",
+   "referencia": "img/referencia_infinito_p1_650386133.a80d5294.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p1_s650386133.a7718559.webp",
    "version": {
-    "n": 3,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "fuera",
+     "form",
      "pinta",
-     "grande",
-     "gris"
+     "al_final",
+     "gris",
+     "octogono",
+     "estado",
+     "trozos"
     ],
-    "semilla": 344430630,
-    "original": 0.029518
+    "semilla": 650386133,
+    "original": 0.061707
    }
   },
   "zigzagpdf:babel:portada": {
    "clase": "ok",
-   "pagina": 0.771748,
+   "pagina": 0.695722,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000471,
+   "abrir": 0.001115,
    "motivo_abrir": null,
-   "cpu": 0.943,
-   "rss_mb": 81.6,
+   "cpu": 0.867,
+   "rss_mb": 83.2,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.281,
-   "imagen": "img/zigzagpdf_babel_p1.1589f5d3.webp",
-   "mapa_dif": "img/dif/zigzagpdf_babel_p1_s344430630.48669f10.webp",
+   "dif": 0.382,
+   "imagen": "img/zigzagpdf_babel_p1.d3549029.webp",
+   "referencia": "img/referencia_babel_p1_650386133.99b1269a.webp",
+   "mapa_dif": "img/dif/zigzagpdf_babel_p1_s650386133.8ccc5d90.webp",
    "version": {
-    "n": 1,
+    "n": 0,
     "rasgos": [
      "suelto",
-     "fuera",
      "pinta",
-     "al_final",
      "grande",
      "gris",
-     "estado",
-     "escala",
-     "trozos"
+     "doble_q"
     ],
-    "semilla": 344430630,
-    "original": 0.756435
+    "semilla": 650386133,
+    "original": 0.695722
    }
   },
   "zigzagpdf:oraculo:portada": {
    "clase": "ok",
-   "pagina": 0.077169,
+   "pagina": 0.073963,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000599,
+   "abrir": 0.001082,
    "motivo_abrir": null,
-   "cpu": 0.612,
-   "rss_mb": 41.6,
+   "cpu": 0.594,
+   "rss_mb": 33.8,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 1.138,
-   "imagen": "img/zigzagpdf_oraculo_p1.b81fe1eb.webp",
-   "mapa_dif": "img/dif/zigzagpdf_oraculo_p1_s344430630.a8892884.webp",
+   "dif": 1.282,
+   "imagen": "img/zigzagpdf_oraculo_p1.26edfa1c.webp",
+   "referencia": "img/referencia_oraculo_p1_650386133.4eeb176d.webp",
+   "mapa_dif": "img/dif/zigzagpdf_oraculo_p1_s650386133.09cd2188.webp",
    "version": {
-    "n": 3,
+    "n": 0,
     "rasgos": [
-     "grupo",
-     "al_final",
+     "suelto",
+     "fuera",
+     "pinta",
      "grande",
      "gris",
-     "estado",
-     "trozos"
+     "doble_q"
     ],
-    "semilla": 344430630,
-    "original": 0.071179
+    "semilla": 650386133,
+    "original": 0.073963
    }
   },
   "zigzagpdf:firmamento:portada": {
    "clase": "ok",
-   "pagina": 0.044437,
+   "pagina": 0.035937,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.00062,
+   "abrir": 0.000457,
    "motivo_abrir": null,
-   "cpu": 0.301,
-   "rss_mb": 42.6,
+   "cpu": 0.261,
+   "rss_mb": 42.9,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.059,
-   "imagen": "img/zigzagpdf_firmamento_p1.44047416.webp",
-   "mapa_dif": "img/dif/zigzagpdf_firmamento_p1_s344430630.c6de8e3e.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "gris",
-     "octogono",
-     "estado",
-     "escala"
-    ],
-    "semilla": 344430630,
-    "original": 0.041188
-   }
-  },
-  "zigzagpdf:enigma:portada": {
-   "clase": "ok",
-   "pagina": 5.216563,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.001073,
-   "motivo_abrir": null,
-   "cpu": 42.005,
-   "rss_mb": 192.3,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-27",
-   "dif": 0.061,
-   "imagen": "img/zigzagpdf_enigma_p1.5c0778da.webp",
-   "mapa_dif": "img/dif/zigzagpdf_enigma_p1_s344430630.5f0afb7f.webp",
+   "dif": 0.072,
+   "imagen": "img/zigzagpdf_firmamento_p1.983d2d09.webp",
+   "referencia": "img/referencia_firmamento_p1_650386133.13bb8f06.webp",
+   "mapa_dif": "img/dif/zigzagpdf_firmamento_p1_s650386133.92c70cc5.webp",
    "version": {
     "n": 3,
     "rasgos": [
      "grupo",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 4.766202
-   }
-  },
-  "zigzagpdf:guiones:portada": {
-   "clase": "ok",
-   "pagina": 0.029919,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.001075,
-   "motivo_abrir": null,
-   "cpu": 0.047,
-   "rss_mb": 18.0,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-27",
-   "dif": 0.43,
-   "imagen": "img/zigzagpdf_guiones_p1.66e04fa9.webp",
-   "mapa_dif": "img/dif/zigzagpdf_guiones_p1_s344430630.a5c737b2.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "suelto",
-     "grande",
-     "doble_q",
-     "trozos",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.028265
-   }
-  },
-  "zigzagpdf:ovillo:portada": {
-   "clase": "ok",
-   "pagina": 0.732563,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.001027,
-   "motivo_abrir": null,
-   "cpu": 5.378,
-   "rss_mb": 375.3,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-27",
-   "dif": 0.625,
-   "imagen": "img/zigzagpdf_ovillo_p1.84aa522a.webp",
-   "mapa_dif": "img/dif/zigzagpdf_ovillo_p1_s344430630.f05b1359.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "form",
-     "gris",
-     "trozos",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.634617
-   }
-  },
-  "zigzagpdf:cebolla:portada": {
-   "clase": "na",
-   "pagina": 0.324711,
-   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. No acaba en 90 segundos",
-   "clase_abrir": "ok",
-   "abrir": 0.000602,
-   "motivo_abrir": null,
-   "cpu": 2.07,
-   "rss_mb": 87.7,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-27",
-   "dif": 0.277,
-   "imagen": "img/zigzagpdf_cebolla_p1.e35f382a.webp",
-   "mapa_dif": "img/dif/zigzagpdf_cebolla_p1_s344430630.3ee18c60.webp",
-   "version": {
-    "n": 2,
-    "rasgos": [
-     "grupo",
      "pinta",
      "al_final",
+     "grande",
      "gris",
      "escala",
      "trozos",
      "ascii85"
     ],
-    "semilla": 344430630,
-    "original": 0.324711
+    "semilla": 650386133,
+    "original": 0.035098
    }
   },
-  "zigzagpdf:helipuerto:portada": {
-   "clase": "na",
-   "pagina": 2.873852,
-   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Dibuja mal 8 de las 11 figuras sueltas (formas, trazos, texto, una imagen, degradados...) que acompañan al monstruo",
-   "clase_abrir": "ok",
-   "abrir": 0.001113,
-   "motivo_abrir": null,
-   "cpu": 8.007,
-   "rss_mb": 118.8,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-27",
-   "dif": 0.324,
-   "imagen": "img/zigzagpdf_helipuerto_p1.52fbbb8d.webp",
-   "mapa_dif": "img/dif/zigzagpdf_helipuerto_p1_s344430630.95e2da0f.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "suelto",
-     "fuera",
-     "al_final",
-     "grande",
-     "gris",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 2.873852
-   }
-  },
-  "zigzagpdf:infinito:aleatoria": {
+  "zigzagpdf:enigma:portada": {
    "clase": "ok",
-   "pagina": 0.411997,
+   "pagina": 4.824508,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.017126,
+   "abrir": 0.000436,
    "motivo_abrir": null,
-   "cpu": 0.979,
-   "rss_mb": 57.1,
+   "cpu": 42.402,
+   "rss_mb": 189.0,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.576,
-   "imagen": "img/zigzagpdf_infinito_p982335.ccf3ff28.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p982335_s344430630.2dfd3bf1.webp",
+   "dif": 0.059,
+   "imagen": "img/zigzagpdf_enigma_p1.efb7068b.webp",
+   "referencia": "img/referencia_enigma_p1_650386133.fdb03659.webp",
+   "mapa_dif": "img/dif/zigzagpdf_enigma_p1_s650386133.843ba359.webp",
    "version": {
     "n": 3,
     "rasgos": [
-     "suelto",
-     "fuera",
+     "grupo",
      "pinta",
+     "al_final",
      "grande",
-     "gris"
+     "escala",
+     "trozos"
     ],
-    "semilla": 344430630,
-    "original": 0.26587
+    "semilla": 650386133,
+    "original": 4.812447
    }
   },
-  "zigzagpdf:infinito:honda": {
+  "zigzagpdf:guiones:portada": {
    "clase": "ok",
-   "pagina": 0.145914,
+   "pagina": 0.026089,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.0147,
+   "abrir": 0.001148,
    "motivo_abrir": null,
-   "cpu": 0.975,
-   "rss_mb": 60.7,
+   "cpu": 0.12,
+   "rss_mb": 18.5,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.924,
-   "imagen": "img/zigzagpdf_infinito_p999999.0de7067d.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p999999_s344430630.5a992027.webp",
+   "dif": 0.082,
+   "imagen": "img/zigzagpdf_guiones_p1.a572bdbf.webp",
+   "referencia": "img/referencia_guiones_p1_650386133.407b7957.webp",
+   "mapa_dif": "img/dif/zigzagpdf_guiones_p1_s650386133.54e50bf7.webp",
    "version": {
     "n": 2,
     "rasgos": [
      "grupo",
+     "fuera",
      "al_final",
+     "gris",
+     "doble_q",
+     "octogono",
+     "escala",
+     "trozos"
+    ],
+    "semilla": 650386133,
+    "original": 0.013181
+   }
+  },
+  "zigzagpdf:ovillo:portada": {
+   "clase": "ok",
+   "pagina": 0.653952,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001222,
+   "motivo_abrir": null,
+   "cpu": 5.423,
+   "rss_mb": 355.2,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.621,
+   "imagen": "img/zigzagpdf_ovillo_p1.bee6080e.webp",
+   "referencia": "img/referencia_ovillo_p1_650386133.3b8be16b.webp",
+   "mapa_dif": "img/dif/zigzagpdf_ovillo_p1_s650386133.0fe3994c.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "suelto",
+     "grande",
+     "doble_q",
+     "octogono",
+     "escala",
+     "ascii85"
+    ],
+    "semilla": 650386133,
+    "original": 0.643477
+   }
+  },
+  "zigzagpdf:cebolla:portada": {
+   "clase": "ok",
+   "pagina": 0.362891,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001113,
+   "motivo_abrir": null,
+   "cpu": 2.103,
+   "rss_mb": 104.5,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.217,
+   "imagen": "img/zigzagpdf_cebolla_p1.8c16c29f.webp",
+   "referencia": "img/referencia_cebolla_p1_650386133.9d41bd3f.webp",
+   "mapa_dif": "img/dif/zigzagpdf_cebolla_p1_s650386133.fe23d574.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "grupo",
      "grande",
      "gris",
+     "doble_q",
      "trozos",
      "ascii85"
     ],
-    "semilla": 344430630,
-    "original": 0.143126
+    "semilla": 650386133,
+    "original": 0.326824
+   }
+  },
+  "zigzagpdf:helipuerto:portada": {
+   "clase": "ok",
+   "pagina": 3.152668,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000557,
+   "motivo_abrir": null,
+   "cpu": 7.722,
+   "rss_mb": 429.2,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.331,
+   "imagen": "img/zigzagpdf_helipuerto_p1.910373d9.webp",
+   "referencia": "img/referencia_helipuerto_p1_650386133.4aed4b32.webp",
+   "mapa_dif": "img/dif/zigzagpdf_helipuerto_p1_s650386133.7b0cad1e.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "form",
+     "al_final",
+     "grande",
+     "gris",
+     "doble_q",
+     "octogono",
+     "estado",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 650386133,
+    "original": 2.780039
+   }
+  },
+  "zigzagpdf:infinito:aleatoria": {
+   "clase": "ok",
+   "pagina": 0.264495,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.016319,
+   "motivo_abrir": null,
+   "cpu": 1.075,
+   "rss_mb": 64.5,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.572,
+   "imagen": "img/zigzagpdf_infinito_p982335.5862652d.webp",
+   "referencia": "img/referencia_infinito_p982335_650386133.882538b9.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p982335_s650386133.53f551cc.webp",
+   "version": {
+    "n": 0,
+    "rasgos": [
+     "suelto",
+     "pinta",
+     "doble_q"
+    ],
+    "semilla": 650386133,
+    "original": 0.264495
+   }
+  },
+  "zigzagpdf:infinito:honda": {
+   "clase": "ok",
+   "pagina": 0.17419,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.01598,
+   "motivo_abrir": null,
+   "cpu": 1.101,
+   "rss_mb": 72.9,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.707,
+   "imagen": "img/zigzagpdf_infinito_p999999.8005bee9.webp",
+   "referencia": "img/referencia_infinito_p999999_650386133.9e753d63.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p999999_s650386133.8fbcd1da.webp",
+   "version": {
+    "n": 0,
+    "rasgos": [
+     "suelto",
+     "pinta",
+     "doble_q"
+    ],
+    "semilla": 650386133,
+    "original": 0.17419
    }
   },
   "zigzagpdf:babel:zoom": {
    "clase": "ok",
-   "pagina": 2.49049,
+   "pagina": 2.347365,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000107,
+   "abrir": 0.000105,
    "motivo_abrir": null,
-   "cpu": 21.96,
-   "rss_mb": 50.5,
+   "cpu": 20.294,
+   "rss_mb": 45.1,
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.198,
-   "imagen": "img/zigzagpdf_babel_p2.2523276e.webp",
-   "mapa_dif": "img/dif/zigzagpdf_babel_p2_s344430630.0bd0580f.webp",
+   "dif": 0.333,
+   "imagen": "img/zigzagpdf_babel_p2.ca4ede2b.webp",
+   "referencia": "img/referencia_babel_p2_650386133.faf89f8c.webp",
+   "mapa_dif": "img/dif/zigzagpdf_babel_p2_s650386133.741aaa12.webp",
    "version": {
-    "n": 3,
+    "n": 1,
     "rasgos": [
-     "grupo",
+     "form",
+     "fuera",
+     "pinta",
      "gris",
-     "doble_q",
      "octogono",
-     "trozos",
-     "ascii85"
+     "estado",
+     "trozos"
     ],
-    "semilla": 344430630,
-    "original": 2.477206
+    "semilla": 650386133,
+    "original": 2.335443
    }
   },
   "legio:fractal:portada": {
