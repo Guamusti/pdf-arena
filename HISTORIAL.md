@@ -624,3 +624,7 @@ Idea nacida del paso a Cloudflare: que al compartir la ficha de un lector o un d
 - **Llevan la fecha** porque X guarda la imagen y no se sabe cuándo la renueva: «puesto 1 de 44 · 26 dic 2026» sigue siendo cierto aunque luego baje (lo preguntó el usuario). La dirección lleva la huella de la imagen (`?v=`), para que un enlace nuevo no enseñe una vieja.
 - **`cuentaDuelo`** salió del cara a cara de `visor.js` para que la web y las imágenes cuenten lo mismo.
 - Tras publicar, `medir/compartir/comprobar.js` pide 30 enlaces como lo haría X y mira que cada uno traiga lo suyo.
+
+## La caché de Metal de macOS (27-12-2026)
+
+Al revisar Cove salió que macOS guarda en disco los programas de la GPU que los lectores compilan en marcha (`$(getconf DARWIN_USER_CACHE_DIR)/com.apple.metal`, una sola carpeta para todos los programas de línea de órdenes), así que algo pasa de una sesión a la siguiente. Medido con el oráculo, el firmamento y el Enigma en Solstice, Teseo, Fiuu-Boom, KriptaPDF y LaminaPDF, dejándoles usarla y prohibiéndosela con `sandbox-exec`: los dibujos salen idénticos y ahorra menos de 10 ms, salvo en el Enigma, donde llega a unos 70 (KriptaPDF, de 0,38 a 0,30 s, contando los 8 ms que tarda el propio encierro). Con una semilla nueva el monstruo original se mide antes que sus versiones, y su programa todavía no está guardado. **No se toca nada**: la carpeta es también de otros programas y no se borra. Si algún día un lector tarda segundos en compilar, encerrarlo así.
