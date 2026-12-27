@@ -124,8 +124,8 @@ H1ST0RY_TAG = 'v0.1.13'
 LINCE_COMMIT = '97afc09811a70a6f3d8a6133c522ba20b1ef1505'
 # Etiqueta de GraimitoPDF que se compila (ver compilar), commit c6a509d; su binario `graimito` ya es el adaptador.
 GRAIMITO_TAG = 'v0.1.5'
-# Etiqueta de Tizona que se compila (ver compilar), commit 9f56a65; su binario `tizona` ya es el adaptador.
-TIZONA_TAG = 'v0.1.2'
+# Etiqueta de Tizona que se compila (ver compilar), commit 80fd121; su binario `tizona` ya es el adaptador.
+TIZONA_TAG = 'v0.1.3'
 # Commit de PelicanoPDF que se compila (ver compilar), la 0.3.0; su binario `pelicanopdf` ya es el adaptador.
 PELICANOPDF_COMMIT = '8aff06d0d3f4c95ef18005fd7d140754d6a6bd3f'
 # Etiqueta de COBOL PDF que se compila (ver compilar); su binario `cobolpdf` ya es el adaptador.
