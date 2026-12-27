@@ -571,6 +571,7 @@
       'bloodpdf:blood-pdf': "PDF 解析器",
       'emipdf:mupdf': "MuPDF 提供标准字体，并绘制它搞不定的部分",
       'tizona:graimitopdf': "几乎整个引擎，取自 0.1.4 版",
+      'cove:mupdf': "MuPDF 1.27.2，带 Cove 的修改",
     },
     nombres: {
       fractal: '分形',
@@ -659,6 +660,7 @@
       orwinkpdf: "用 C++23 自研的引擎，无依赖",
       tizona: "Rust 引擎，衍生自 GraimitoPDF",
       sanguina: "用 Blood 自研的引擎，没有依赖",
+      cove: "MuPDF 1.27.2 加上自己的修改，用 Rust 分条带绘制",
     },
 
     metodo: {
@@ -681,6 +683,7 @@
         '',
         '- **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)**：自研 C11 引擎（不用 MuPDF 也不用 PDFium），我们从源码编译。名字暗指古德哈特定律：它生来就是为了通过这个基准。每个怪物都有一条快速路径，从 PDF 本身读取几何和颜色、校验形状，不符合就退回通用解释器。其中好几条路径照搬了 `referencia.py` 计算答案的模型（线团的覆盖率、虚线的色调、洋葱、直升机坪和巴别塔的 4×4 采样），或者认出神谕、苍穹和 Enigma 的 PostScript 模板；自 2026-12-21 的加固（画面随种子变化、种子隐藏、见证区和更精细的参考）以来，这些路径都对不上了，而它的通用解释器画不出这些怪物。曲线、未嵌入字形和亚像素覆盖都是近似的。用全部核心绘制。',
         '- **PDFium 和 Xpdf**：官方二进制（[PDFium](https://github.com/bblanchon/pdfium-binaries)、[Xpdf](https://www.xpdfreader.com/download.html)）。Xpdf 没有库：每一步都是一个新进程（打开用 `pdfinfo`，每页用 `pdftoppm`），每次都重新打开文档。',
+        '- **[Cove](https://github.com/AOE-234/cove)** （AGPL v3）：macOS 阅读器，用的是修改过的 MuPDF 1.27.2，图像、矢量、底纹、表单和图案另有自己的 Rust 例程。适配器只打开一次 PDF，用并行的条带按 sRGB 绘制整页。引擎的标签固定在 `medir/adaptadores/cove/Cargo.toml`。很长的 PostScript（类型 4）函数在 GPU（Metal）上计算，与邻居相差太大的像素再到 CPU 上用双精度重算。它是一个带窗口的 macOS 阅读器的引擎，从 [prev](https://github.com/scrambletoolsllc/prev) 发展而来；这里不打开窗口。',
         '- **MuPDF 和 Ghostscript**：从源码编译。Ghostscript 开抗锯齿渲染（`-dGraphicsAlphaBits=4`），和在阅读器里一样。它边画边写图像，所以它的时间里包含了写文件的那百分之几秒。',
         '- **pdf.js、PDFKit 和 Poppler**：pdf.js 是官方 npm 包，跑在 Node 里，用 @napi-rs/canvas（Skia）画布；不在浏览器里测。PDFKit 是 macOS 自带的，也就是“预览”用的引擎。Poppler 通过它的 poppler-cpp 库调用。',
         '- **SumatraPDF**：只有 Windows 版。测的是它的引擎——它仓库里那份魔改的 MuPDF——在 macOS 上编译，并照搬应用打开时（量所有页面尺寸、读目录）和渲染时（先提取文本和链接）的步骤。不包括它的窗口、缓存和 Windows 字体。',
@@ -957,6 +960,7 @@
     },
 
     notasEst: {
+      cove: "2026-12-27 的版本（PR #149）扛住了全部 152 个用例和模糊测试（150/150）。审查中发现并已验证：如果页面内容很多，而一个非矩形的裁剪跨过页面下边缘，一个减法会溢出，页面一片空白（clip.rs:77）；可选图层的 /VE 带 900 个条件，再这样嵌套五层，会让它卡死；一个表单带十万个点的裁剪和十万次填充，会把内存吃光，因为每次填充都存一份裁剪的副本。",
       sanguina: "v0.1.9（PR #135）扛住了 152 个用例中的 151 个和模糊测试（150/150）：一个把巨大符号引用一千次的 JBIG2（jbig2_citado）会让它要 24 GB 以上的内存。审查中发现并已验证：一份 80,000 × 80,000 的传真，MuPDF 和 PDFium 打开时面不改色，它却在两秒内要 9 GB 以上；一个没有正确闭合的 PostScript 函数会让它卡死。",
       tizona: "v0.1.3（PR #145）扛住了全部 152 个用例和模糊测试（150/150）。审查中发现并已验证：一个没有外观的手绘注释，带 20,000 个点和半点长的虚线，会让它放弃整页（干净的错误）；400 个表单列表，每个带 65,536 个数字的选中项，会让它忙上 11 秒。",
       orwinkpdf: "v0.1.1（PR #144）扛住了全部 152 个用例和模糊测试（150/150）；用 ASan 和 UBSan 时，152 个全过，模糊测试 149/150（把无穷大转成整数，render.cpp:720）。审查中另写恶意 PDF 验证：表或 CMap 指到文件之外的字体、霍夫曼码过多或表过多的 JPEG、被截短的 ICC 配置文件，以及索引离谱的 Type 1 字体，都会让它越界访问内存。另外，它偶尔会死在正常的 PDF 上：线程池用来通知的互斥锁可能已经不存在了（base.hpp）。",

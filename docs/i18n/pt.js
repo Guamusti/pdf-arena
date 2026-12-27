@@ -571,6 +571,7 @@
       'bloodpdf:blood-pdf': "o analisador do PDF",
       'emipdf:mupdf': "o MuPDF fornece as fontes padrão e desenha o que ele não resolve",
       'tizona:graimitopdf': "quase todo o motor, o da versão 0.1.4",
+      'cove:mupdf': "MuPDF 1.27.2, com alterações do Cove",
     },
     nombres: {
       fractal: 'fractal',
@@ -659,6 +660,7 @@
       orwinkpdf: "motor próprio em C++23, sem dependências",
       tizona: "motor em Rust, derivado do GraimitoPDF",
       sanguina: "motor próprio em Blood, sem dependências",
+      cove: "MuPDF 1.27.2 com alterações próprias e desenho em faixas em Rust",
     },
 
     metodo: {
@@ -673,6 +675,7 @@
         + "**Como se mede cada leitor.** Cada um tem um adaptador em `medir/adaptadores/` que chama a sua biblioteca diretamente. Os leitores vivem em `lectores/`, fora do git.\n\n"
         + "- **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)**: motor próprio em C11 (sem MuPDF nem PDFium), que compilamos a partir do código. O nome alude à lei de Goodhart: nasce com a intenção de passar neste benchmark. Tem um caminho rápido para cada monstro que lê a geometria e as cores do próprio PDF, valida a forma e, se não encaixa, cai num intérprete geral. Vários desses caminhos copiavam o modelo com que o `referencia.py` calcula a resposta (a cobertura do novelo, o tom dos tracejados, a amostragem 4×4 da cebola, do heliporto e de babel) ou reconheciam os modelos de PostScript do oráculo, do firmamento e do Enigma; desde o endurecimento de 21-12-2026 (desenho por semente, semente escondida, testemunhas e referências mais finas) já não encaixam, e o intérprete geral não desenha esses monstros. Aproxima as curvas, os glifos não incorporados e a cobertura subpíxel. Desenha com todos os núcleos.\n"
         + "- **PDFium e Xpdf**: binários oficiais ([PDFium](https://github.com/bblanchon/pdfium-binaries), [Xpdf](https://www.xpdfreader.com/download.html)). O Xpdf não tem biblioteca: cada passo é um processo novo (`pdfinfo` para abrir e `pdftoppm` para cada página), que abre o documento outra vez do zero.\n"
+        + "- **[Cove](https://github.com/AOE-234/cove)** (AGPL v3): leitor para macOS com MuPDF 1.27.2 modificado e rotinas próprias em Rust para imagens, vetores, sombreados, formulários e padrões. O adaptador abre o PDF uma vez e desenha páginas inteiras em faixas paralelas, em sRGB. A etiqueta do motor está fixada em `medir/adaptadores/cove/Cargo.toml`. As funções PostScript (tipo 4) longas calcula-as na GPU (Metal) e repete em dupla precisão, na CPU, os píxeis que se afastam muito dos vizinhos. É o motor de um leitor com janela para macOS, que nasceu do [prev](https://github.com/scrambletoolsllc/prev); aqui a janela não se abre.\n"
         + "- **MuPDF e Ghostscript**: compilados a partir do código-fonte. O Ghostscript desenha com antialiasing (`-dGraphicsAlphaBits=4`), como fazem os visualizadores. Escreve a imagem no mesmo passo em que a desenha, por isso o seu tempo inclui essa escrita, umas centésimas de segundo.\n- **pdf.js, PDFKit e Poppler**: o pdf.js é o pacote oficial do npm em Node, com a tela do @napi-rs/canvas (Skia); não se mede num navegador. O PDFKit é o do macOS, o motor da Pré-visualização. O Poppler usa-se através da sua biblioteca poppler-cpp.\n"
         + "- **SumatraPDF**: só existe para Windows. Medimos o seu motor, a cópia modificada de MuPDF no seu repositório, compilada em macOS e com os mesmos passos que a aplicação dá ao abrir (medir cada página, mais o índice) e ao desenhar (extrair primeiro o texto e os links). A sua janela, a sua cache e os tipos de letra do Windows não estão incluídos.\n"
         + "- **Sioyek**: a sua versão lançada (2.0.0) usa MuPDF 1.20.0. É medido com os passos que a aplicação dá ao abrir (a página central, o índice) e, enquanto desenha, com as suas threads em segundo plano, que reabrem o documento para medir cada página e extrair todo o texto, e calculam o MD5 do ficheiro.\n"
@@ -946,6 +949,7 @@
     },
 
     notasEst: {
+      cove: "A versão de 27-12-2026 (PR n.º 149) aguenta os 152 casos e o fuzzing (150/150). Da revisão, comprovado: se a página tem muito conteúdo e um recorte que não é um retângulo cruza a sua borda inferior, uma subtração transborda e sai em branco (clip.rs:77); camadas opcionais com uma /VE de 900 condições, e assim cinco níveis, penduram-na; e um formulário com um recorte de cem mil pontos e cem mil preenchimentos come a memória, porque guarda uma cópia do recorte com cada preenchimento.",
       sanguina: "A v0.1.9 (PR n.º 135) aguenta 151 dos 152 casos e o fuzzing (150/150): com um JBIG2 que cita mil vezes um símbolo enorme (jbig2_citado) pede mais de 24 GB. Da revisão, comprovado: um fax de 80.000 × 80.000 que o MuPDF e o PDFium abrem sem pestanejar fá-la pedir mais de 9 GB em dois segundos, e uma função PostScript mal fechada deixa-a pendurada.",
       tizona: "A v0.1.3 (PR n.º 145) aguenta os 152 casos e o fuzzing (150/150). Da revisão, comprovado: uma anotação à mão livre sem aparência, com 20.000 pontos e tracejado de meio ponto, fá-la dar a página inteira por perdida (um erro limpo), e 400 listas de formulário com uma seleção de 65.536 números mantêm-na ocupada 11 segundos.",
       orwinkpdf: "A v0.1.1 (PR n.º 144) aguenta os 152 casos e o fuzzing (150/150); com ASan e UBSan, os 152 e 149 de 150 (um infinito convertido em inteiro, render.cpp:720). Da revisão, comprovado com PDFs hostis à parte: fontes com tabelas ou CMaps fora do ficheiro, JPEG com demasiados códigos Huffman ou tabelas a mais, perfis ICC truncados e Type 1 com índices desmedidos fazem-na sair da sua memória. Além disso, de vez em quando morre com um PDF são: a repartição entre threads avisa com um mutex que já pode não existir (base.hpp).",

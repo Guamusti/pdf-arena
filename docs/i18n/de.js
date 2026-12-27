@@ -571,6 +571,7 @@
       'bloodpdf:blood-pdf': "der PDF-Parser",
       'emipdf:mupdf': "MuPDF liefert die Standardschriften und zeichnet, was sie nicht löst",
       'tizona:graimitopdf': "fast die ganze Engine, die der Version 0.1.4",
+      'cove:mupdf': "MuPDF 1.27.2 mit Änderungen von Cove",
     },
     nombres: {
       fractal: 'Fraktal',
@@ -659,6 +660,7 @@
       orwinkpdf: "eigene Engine in C++23, ohne Abhängigkeiten",
       tizona: "Engine in Rust, abgeleitet von GraimitoPDF",
       sanguina: "eigene Engine in Blood, ohne Abhängigkeiten",
+      cove: "MuPDF 1.27.2 mit eigenen Änderungen und Zeichnen in Bändern in Rust",
     },
 
     metodo: {
@@ -673,6 +675,7 @@
         + "**Wie jeder Reader gemessen wird.** Jeder hat einen Adapter in `medir/adaptadores/`, der seine Bibliothek direkt aufruft. Die Reader liegen in `lectores/`, außerhalb von git.\n\n"
         + "- **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)**: eigene Engine in C11 (ohne MuPDF oder PDFium), die wir aus dem Quellcode bauen. Der Name spielt auf Goodharts Gesetz an: Sie ist geboren, um diesen Benchmark zu bestehen. Für jedes Monster hat sie einen schnellen Pfad, der Geometrie und Farben aus dem PDF selbst liest, die Form prüft und, wenn sie nicht passt, auf einen allgemeinen Interpreter zurückfällt. Mehrere dieser Pfade übernahmen das Modell, mit dem `referencia.py` die Antwort berechnet (die Deckung des Knäuels, den Ton der Striche, das 4×4-Sampling von Zwiebel, Hubschrauberlandeplatz und Babel), oder erkannten die PostScript-Vorlagen von Orakel, Firmament und Enigma; seit der Härtung vom 21.12.2026 (vom Seed abhängiges Bild, versteckter Seed, Zeugen und feinere Referenzen) passen sie nicht mehr, und ihr allgemeiner Interpreter zeichnet diese Monster nicht. Sie nähert Kurven, nicht eingebettete Glyphen und Subpixel-Deckung an. Sie zeichnet mit allen Kernen.\n"
         + "- **PDFium und Xpdf**: offizielle Binaries ([PDFium](https://github.com/bblanchon/pdfium-binaries), [Xpdf](https://www.xpdfreader.com/download.html)). Xpdf hat keine Bibliothek: jeder Schritt ist ein frischer Prozess (`pdfinfo` zum Öffnen und `pdftoppm` für jede Seite), der das Dokument jedes Mal neu öffnet.\n"
+        + "- **[Cove](https://github.com/AOE-234/cove)** (AGPL v3): Reader für macOS mit modifiziertem MuPDF 1.27.2 und eigenen Rust-Routinen für Bilder, Vektoren, Verläufe, Formulare und Muster. Der Adapter öffnet das PDF einmal und zeichnet ganze Seiten in parallelen Bändern, in sRGB. Das Tag der Engine ist in `medir/adaptadores/cove/Cargo.toml` festgelegt. Lange PostScript-Funktionen (Typ 4) berechnet sie auf der GPU (Metal), und Pixel, die stark von ihren Nachbarn abweichen, rechnet sie auf der CPU in doppelter Genauigkeit nach. Sie ist die Engine eines Readers mit Fenster für macOS, der aus [prev](https://github.com/scrambletoolsllc/prev) entstanden ist; das Fenster bleibt hier zu.\n"
         + "- **MuPDF und Ghostscript**: aus dem Quellcode gebaut. Ghostscript zeichnet mit Antialiasing (`-dGraphicsAlphaBits=4`), wie es Viewer tun. Es schreibt das Bild im selben Schritt, in dem es zeichnet, daher enthält seine Zeit auch das Schreiben, ein paar Hundertstelsekunden.\n- **pdf.js, PDFKit und Poppler**: pdf.js ist das offizielle npm-Paket in Node, mit dem Canvas von @napi-rs/canvas (Skia); im Browser wird es nicht gemessen. PDFKit ist das von macOS, die Engine der Vorschau-App. Poppler läuft über seine Bibliothek poppler-cpp.\n"
         + "- **SumatraPDF**: existiert nur für Windows. Wir messen seine Engine, die modifizierte MuPDF-Kopie in seinem Repository, unter macOS gebaut und mit denselben Schritten, die die App beim Öffnen macht (jede Seite messen, plus die Gliederung) und beim Zeichnen (zuerst Text und Links extrahieren). Sein Fenster, sein Cache und die Windows-Schriften sind nicht enthalten.\n"
         + "- **Sioyek**: seine veröffentlichte Version (2.0.0) nutzt MuPDF 1.20.0. Gemessen wird mit den Schritten, die die App beim Öffnen macht (die mittlere Seite, die Gliederung) und, während es zeichnet, mit seinen Hintergrund-Threads, die das Dokument neu öffnen, um jede Seite zu messen und den gesamten Text zu extrahieren, und die den MD5 der Datei berechnen.\n"
@@ -946,6 +949,7 @@
     },
 
     notasEst: {
+      cove: "Die Version vom 27.12.2026 (PR Nr. 149) übersteht alle 152 Fälle und das Fuzzing (150/150). Aus der Durchsicht, nachgeprüft: Hat die Seite viel Inhalt und kreuzt eine nicht rechteckige Beschneidung ihren unteren Rand, läuft eine Subtraktion über und die Seite bleibt weiß (clip.rs:77); optionale Ebenen mit einem /VE aus 900 Bedingungen, fünf Stufen tief, hängen sie auf; und ein Formular mit einer Beschneidung aus hunderttausend Punkten und hunderttausend Füllungen frisst den Speicher auf, weil sie zu jeder Füllung eine Kopie der Beschneidung aufhebt.",
       sanguina: "Die v0.1.9 (PR Nr. 135) übersteht 151 der 152 Fälle und das Fuzzing (150/150): Bei einem JBIG2, das ein riesiges Symbol tausendmal zitiert (jbig2_citado), verlangt sie über 24 GB. Aus der Durchsicht, nachgeprüft: Ein Fax mit 80.000 × 80.000, das MuPDF und PDFium ohne Wimpernzucken öffnen, lässt sie in zwei Sekunden über 9 GB anfordern, und an einer schlecht geschlossenen PostScript-Funktion hängt sie sich auf.",
       tizona: "Die v0.1.3 (PR Nr. 145) übersteht alle 152 Fälle und das Fuzzing (150/150). Aus der Durchsicht, nachgeprüft: Eine Freihand-Anmerkung ohne Erscheinungsbild, mit 20.000 Punkten und Strichen von einem halben Punkt, lässt sie die ganze Seite aufgeben (ein sauberer Fehler), und 400 Formularlisten mit einer Auswahl aus 65.536 Zahlen halten sie 11 Sekunden lang beschäftigt.",
       orwinkpdf: "Die v0.1.1 (PR Nr. 144) übersteht alle 152 Fälle und das Fuzzing (150/150); mit ASan und UBSan alle 152 und 149 von 150 (ein Unendlich, das in eine Ganzzahl umgewandelt wird, render.cpp:720). Aus der Durchsicht, mit eigenen feindlichen PDFs nachgeprüft: Schriften mit Tabellen oder CMaps außerhalb der Datei, JPEGs mit zu vielen Huffman-Codes oder überzähligen Tabellen, abgeschnittene ICC-Profile und Type-1-Schriften mit maßlosen Indizes lassen sie aus ihrem Speicher laufen. Außerdem stirbt sie ab und zu an einem gesunden PDF: Die Thread-Verteilung meldet sich über einen Mutex, den es vielleicht schon nicht mehr gibt (base.hpp).",
