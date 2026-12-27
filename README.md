@@ -272,7 +272,7 @@ python3 medir/internet.py tabla               # resumen en texto
 <!-- arena:inicio -->
 **Los resultados, prueba a prueba y con filtro de lectores, están en [la web de la arena](https://pdf-arena.com/).**
 
-Última ronda: 49 lectores en un Apple M1 Pro, 32 GB, con la semilla `344430630` (medidos aparte: Solstice 0.6.2, 784017759, GraimitoPDF 0.1.5, 784017759, H1st0ry 0.1.12, 784017759, sanguina 0.1.9, 784017759, Tizona 0.1.2, 784017759). Cada prueba arranca el lector en un proceso nuevo, abre el PDF y dibuja una página con el lado mayor a 1008 px (según la semilla); se corta a los 90 s o si pasa de 24 GB de memoria.
+Última ronda: 49 lectores en un Apple M1 Pro, 32 GB, con la semilla `344430630` (medidos aparte: Solstice 0.6.2, 784017759, GraimitoPDF 0.1.5, 784017759, H1st0ry 0.1.12, 784017759, sanguina 0.1.9, 784017759, Tizona 0.1.3, 650386133). Cada prueba arranca el lector en un proceso nuevo, abre el PDF y dibuja una página con el lado mayor a 1008 px (según la semilla); se corta a los 90 s o si pasa de 24 GB de memoria.
 
 Terminar sin error no es dibujar bien. Lo que devolvió cada lector, prueba a prueba y junto a la respuesta correcta calculada sin ningún lector (`medir/referencia.py`), está en [Lo que dibuja cada uno](https://pdf-arena.com/#dibujos).
 
