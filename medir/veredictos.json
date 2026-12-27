@@ -47,11 +47,11 @@
  "thorpedf:infinito:1": "Falta el rótulo de la página («Pagina k de 1000000») y las rosetas salen borrosas",
  "thorpedf:infinito:982335": "Falta el rótulo de la página («Pagina k de 1000000») y las rosetas salen borrosas",
  "thorpedf:infinito:999999": "Falta el rótulo de la página («Pagina k de 1000000») y las rosetas salen borrosas",
- "zigzagpdf:ovillo:1": "Sale una mancha maciza en un lado de la figura, que es simétrica: con unas semillas pasa y con otras no",
  "pdfinitivo:ovillo:1": "Sale una mancha maciza en un lado de la figura, que es simétrica: con unas semillas pasa y con otras no",
  "cotapdf:ovillo:1": "Sale una mancha maciza en un lado de la figura, que es simétrica",
  "legio:guiones:1": "Pinta las líneas continuas y se pierde el dibujo: con guiones más gruesos sí respeta la proporción de guion y hueco",
  "pdfjs:malla:1": "Mezcla mal las dos mallas cuando el diccionario lleva /SMask antes que /BM: sale una translúcida encima de la otra. El orden de las claves no significa nada en un PDF",
  "corchete:guiones:1": "Pinta las líneas continuas y se pierde el dibujo: con guiones más gruesos sí respeta la proporción de guion y hueco",
- "corchete:malla:1": "Solo dibuja una franja de las mallas, abajo: el resto de la página sale en blanco"
+ "corchete:malla:1": "Solo dibuja una franja de las mallas, abajo: el resto de la página sale en blanco",
+ "orwinkpdf:malla:1": "La malla de encima, en modo Hue, sale en grises: se pierden los colores en casi toda la página"
 }

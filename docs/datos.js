@@ -7,7 +7,7 @@ window.ARENA = {
  "memoria_gb": 24,
  "semilla": 344430630,
  "actualizado": "2026-12-27",
- "metodo": "<p><strong>Para repetir las mediciones:</strong></p>\n<ol><li><code>python3 generar.py todos --semilla 344430630</code> escribe los PDFs de esta ronda.</li><li><code>python3 medir/arena.py compilar</code> compila los adaptadores.</li><li><code>python3 medir/arena.py medir</code> mide (<code>--help</code> para elegir lectores y PDFs) y guarda los resultados en <code>medir/resultados.jsonl</code>.</li></ol>\n<p><code>python3 medir/arena.py ronda</code> hace una ronda completa con una semilla nueva. <code>python3 medir/arena.py web</code> regenera los datos de la web (en <code>docs/</code>) y <code>python3 medir/arena.py tabla</code>, el resumen del README.</p>\n<p><strong>Qué se permite.</strong> Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la Fidelidad y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.</p>\n<p><strong>La semilla.</strong> Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.</p>\n<p><strong>Las mil caras de cada monstruo.</strong> Cada monstruo que un lector dibuja bien se le vuelve a dar tres veces, escrito de otras formas que sortea la semilla: el mismo dibujo, con otros operadores, otro orden, otros nombres, otra envoltura, repartido en más trozos o metido en un formulario o en un grupo. A un lector de verdad le da igual. Quien reconoce cómo escribimos nosotros los PDFs, en vez de leerlos, tropieza con alguna, y entonces ese monstruo es N/A. El tiempo que se enseña es el de la más lenta, con su semilla y su combinación, para que cualquiera pueda generarla y arreglar su lector (qué hace cada rasgo, en <code>figuras.py</code>).</p>\n<p><strong>Cómo se mide cada lector.</strong> Cada uno tiene un adaptador en <code>medir/adaptadores/</code> que usa su librería directamente. Los lectores se buscan en <code>lectores/</code>, fuera de git.</p>\n<ul><li><strong><a href=\"https://github.com/XMihura/GoodhartPDF\">GoodhartPDF</a></strong>: motor propio en C11 (sin MuPDF ni PDFium), que compilamos desde su código. Su nombre alude a la ley de Goodhart: nace con la intención de aprobar este benchmark. Tiene una ruta rápida por cada monstruo que lee la geometría y los colores del propio PDF, valida su forma y, si no encaja, cae a un intérprete general. Varias de esas rutas copiaban el modelo con que <code>referencia.py</code> calcula la respuesta (la cobertura del ovillo, el tono de los guiones, el muestreo de 4×4 de la cebolla, el helipuerto y babel) o reconocían las plantillas de PostScript del oráculo, el firmamento y el Enigma; desde el endurecimiento del 21-12-2026 (dibujo por semilla, semilla oculta, testigos y referencias más finas) ya no encajan, y su intérprete general no dibuja esos monstruos. Aproxima las curvas, los glifos sin incrustar y la cobertura subpíxel. Dibuja con todos los núcleos.</li><li><strong>PDFium y Xpdf</strong>: binarios oficiales (<a href=\"https://github.com/bblanchon/pdfium-binaries\">PDFium</a>, <a href=\"https://www.xpdfreader.com/download.html\">Xpdf</a>). Xpdf no tiene librería: cada paso es un proceso nuevo (<code>pdfinfo</code> para abrir y <code>pdftoppm</code> para cada página), que vuelve a abrir el documento.</li><li><strong>MuPDF y Ghostscript</strong>: compilados desde su código fuente. Ghostscript dibuja con suavizado (<code>-dGraphicsAlphaBits=4</code>), como en los visores. Escribe la imagen en el mismo paso que la dibuja, así que su tiempo incluye esa escritura, unas centésimas de segundo.</li><li><strong>pdf.js, PDFKit y Poppler</strong>: pdf.js es el paquete oficial de npm en Node, con el lienzo de @napi-rs/canvas (Skia); no se mide en un navegador. PDFKit es el de macOS, el motor de Vista Previa. Poppler se usa con su librería poppler-cpp.</li><li><strong>SumatraPDF</strong>: solo existe para Windows. Se mide su motor, la copia modificada de MuPDF de su repositorio, compilada en macOS y con los mismos pasos que da la aplicación al abrir (medidas de todas las páginas e índice) y al dibujar (extraer antes el texto y los enlaces). No incluye su ventana, su caché ni las fuentes de Windows.</li><li><strong>Sioyek</strong>: su versión publicada (2.0.0) usa MuPDF 1.20.0. Se mide con los pasos que da la aplicación al abrir (la página central, el índice) y, a la vez que dibuja, con sus hilos de fondo, que reabren el documento para medir todas las páginas y extraer todo el texto, y calculan el MD5 del fichero.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/puntillista/README.md\">El Puntillista</a></strong> (de felipebasurto): desde la versión 5, derivado de <a href=\"https://github.com/Kripta-Studios/KriptaPDF\">KriptaPDF</a> y de <a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a> (C11, AGPL-3.0-only). Integra los rellenos densos de intervalos por lotes de cuatro subfilas, hasta 24 × 2048 muestras por píxel. Conserva en memoria las dos últimas páginas pequeñas de la sesión.</li><li><strong><a href=\"https://github.com/SecureCMD/laminapdf\">LeyendaPDF</a></strong> (antes LaminaPDF), <strong><a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a></strong> y <strong><a href=\"https://github.com/AlekJulM/BoquitaPDF\">BoquitaPDF</a></strong>: motores propios (kret-pdf-engine y BoquitaPDF en C11 desde cero, sin MuPDF ni PDFium) que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Todos dibujan con todos los núcleos.</li><li><strong><a href=\"https://github.com/Kripta-Studios/KriptaPDF\">KriptaPDF</a></strong> (de Kripta Studios; en X <code>@JinskuKripta</code>): motor en C11 (AGPL-3.0), <strong>obra derivada de <a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a>, de no0bie</strong>: parte de su v0.1.0, adapta piezas de su etiqueta <code>arena-5f0974a</code> y conserva su API y su adaptador. Adapta también, con su licencia MIT, el Deflate continuo de la imagen gigante de <a href=\"https://github.com/DVerdeV/quijote\">Quijote 2</a> v2.0.0 (de DVerdeV), y reimplementa ideas de Quijote 2, BoquitaPDF y otros lectores; todo acreditado en su <code>NOTICE</code>. Lo propio: lista de dibujo por franjas, lector de fuentes incrustadas (TrueType, CFF, Type 1, Type0/CID, sin FreeType), Type3, CCITT, mallas 4/6/7, máscaras, contenido opcional y capas de rendimiento detrás de macros <code>KRIPTA_*</code>. Trae libdeflate 1.24 (MIT). Descifra documentos protegidos, lee JBIG2 y JPEG 2000 con código propio y, en macOS, reparte las cadenas largas de rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal), con el mismo dibujo. En «The Two Towers», el borde lleva el área que cubre en cada píxel también en las figuras sueltas de un trazado muy denso, en lo que se pinta dentro de un recorte curvo, en los remates de los trazos, en los sombreados recortados y en la caja de los formularios; DeviceCMYK usa el color de las tintas de imprenta, y lee CMap predefinidos, perfiles ICC de matriz y JPEG, JPEG 2000 y CCITT poco comunes. CMake lo descarga y compila desde su repositorio, en la etiqueta fijada (<code>The_Two_Towers_53b5cea</code>, commit <code>53b5cea</code>). Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/DVerdeV/quijote\">Quijote</a></strong>: motor propio sobre MuPDF 1.28.7, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Dibuja con motores propios lo que a un rasterizador corriente le cuesta minutos (geometría más fina que un píxel, patrones anidados, funciones larguísimas, imágenes y mallas enormes) y deja el resto a MuPDF. Reparte el trabajo entre todos los núcleos.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/churro/README.md\">Churro</a></strong>: PHP sin librerías de dibujo (solo el zlib de PHP), con analizador, rasterizador e intérprete propios. Lo pesado lo compila él mismo a ARM64, con un compilador escrito en PHP, y lo ejecuta en un proceso aparte. Se mide con PHP 8.6.0 compilado desde su código fuente, con el JIT activado, y reparte los sombreados caros entre los núcleos con procesos (<code>pcntl_fork</code>).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/anacleto/README.md\">Anacleto</a></strong>: motor propio en C11 desde cero, sin MuPDF, sin PDFium y sin dependencias externas: analizador, intérprete, descompresor Inflate paralelo, rasterizador, sombreados, transparencia y pool de hilos propios; se compila con <code>cc -std=c11 -O3 -pthread</code> desde su código fuente.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/vibepdf/README.md\">vibe-pdf</a></strong>: MuPDF, pero divide cada página en 62.500 baldosas de 4 × 4 píxeles y abre un proceso nuevo por baldosa, que reabre el documento, dibuja la página entera y conserva su trozo. No se mide: con el límite de 90 segundos no terminaría ninguna página (la más rápida, la de los guiones, le llevaría unos 47 minutos).</li><li><strong><a href=\"https://github.com/WinixRunFun/PDFinitivo\">PDFinitivo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/anomalyco/darkline\">Darkline</a></strong>: lector en Rust de Anomaly, de código abierto (MIT o Apache-2.0). Se mide su motor, el crate <code>reader-core</code> (hayro, de Linebender, con sus parches, dibujando en CPU con vello_cpu), compilado desde su repositorio en el commit fijado en <code>medir/arena.py</code> y con el adaptador como ejemplo del crate. Dibuja cada página entera como su orden <code>darkline render</code>, con los hilos del rasterizador (8 como mucho) y unos pocos más para descomprimir los flujos grandes. Su motor deja de dibujar una página cuando pasa de su presupuesto de seguridad.</li><li><strong><a href=\"https://github.com/ONLYOFFICE/core\">ONLYOFFICE</a></strong>: su motor de PDF (<code>PdfFile</code>, que lee el PDF con un Xpdf modificado y dibuja con su propio rasterizador, sobre AGG), el de las aplicaciones de escritorio y, compilado a WebAssembly, el del visor de ONLYOFFICE Docs. Se usan las librerías oficiales de ONLYOFFICE Desktop Editors 10.0.0 para Mac, con las cabeceras de su repositorio en la misma compilación. Dibuja cada página entera como su visor (<code>ConvertToPixels</code>); las fuentes del sistema se cargan antes de abrir el documento.</li><li><strong><a href=\"https://github.com/s-counago/galgo\">Galgo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium y sin dependencias, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Descomprime cada flujo Deflate con todos los núcleos a la vez y dibuja por área cubierta, también con todos los núcleos.</li><li><strong><a href=\"https://github.com/kudedev/centollo-pdf\">Centollo PDF</a></strong> 1.9.0 es un motor en Rust (Apache-2.0) con analizador, intérprete y rasterizador propios. La arena usa el perfil predeterminado de CPU, con hasta 32 hilos. Reutiliza fuentes y formularios entre páginas y contornos de glifos durante el dibujo. Compone por franjas los rellenos pendientes y decodifica en paralelo imágenes JPEG independientes. Evita capas intermedias en grupos de transparencia sencillos y mejora el suavizado de bordes compartidos y tramas finas. Mantiene un bit por píxel en CCITT y JBIG2 y reconstruye JPEG 2000 por filas de bloques. Los tres decodificadores son adaptaciones locales de Hayro (MIT o Apache-2.0). Usa scan-inflate (Apache-2.0) y zlib-rs (Zlib) para Flate y brotli-decompressor (BSD-3-Clause o MIT) para Brotli. Las fuentes Chrom Serif, Chrom Symbol y Chrom Dingbats (BSD-3-Clause) sustituyen a Times-Roman, Symbol y ZapfDingbats cuando no están incrustadas. Cargo instala <code>centollo-arena</code> con <code>--locked</code> desde el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/ivanheral/tinta\">Tinta</a></strong>: visor minimalista en Rust + egui, un solo ejecutable estático. Desde la v0.3.0 trae un motor propio (el crate <code>tinta-engine</code>, un rasterizador de cobertura en Rust puro) además de MuPDF: el motor dibuja siempre primero, en paralelo por bandas de filas, y MuPDF solo entra cuando ese motor se rinde con la página. Desde la v0.5.0 el motor dibuja también el texto TrueType incrustado, y en la arena se lanza a por todos los monstruos. En documentos de más de 10.000 páginas va solo, porque el recorrido recursivo de páginas de MuPDF se desborda. Cargo lo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>; su binario trae el modo arena integrado (<code>tinta --arena</code>), sin adaptador aparte.</li><li><strong><a href=\"https://github.com/aintoniodev/teseo-blood\">Teseo</a></strong> (de <a href=\"https://x.com/aintonio_dev\">@aintonio_dev</a>): motor propio en <a href=\"https://blood-lang.org/\">Blood</a>, código público (licencia MITNC-1.0: los permisos de la MIT para todos menos Anthropic y sus filiales), sin MuPDF ni PDFium y sin dependencias, que se compila desde su repositorio con el Blood oficial (binario comprobado por SHA-256), en el commit fijado en <code>medir/arena.py</code>; su binario <code>teseo</code> ya es el adaptador. Dibuja con todos los núcleos y, en macOS, reparte las rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal, el del sistema); sin GPU, todo en la CPU, con el mismo dibujo.</li><li><strong><a href=\"https://github.com/antooro/goPDF\">goPDF</a></strong>: motor propio en Go puro, sin cgo, sin MuPDF ni PDFium, con su propio analizador, Deflate y rasterizador por área cubierta (la única dependencia es <code>golang.org/x/image</code>, de los autores de Go, para leer fuentes). Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con <code>go build</code>; su orden <code>gopdf</code> ya es el adaptador. Descomprime los flujos Deflate grandes con todos los núcleos, dibuja por franjas con todos los núcleos y compila a código ARM64 las funciones PostScript (tipo 4) que se evalúan por píxel.</li><li><strong><a href=\"https://github.com/Somaliadreams/ZigZagPdf\">ZigZagPdf</a></strong> (AGPL-3.0): motor propio en Zig 0.15.2, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias: analizador, Deflate (en paralelo para flujos enormes), intérprete, rasterizador por área, fuentes, imágenes, sombreados y transparencia. CMake lo descarga de su repositorio en la etiqueta fijada en su <a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/zigzagpdf/README.md\">adaptador</a> y lo compila con Zig 0.15.2 (el del sistema o el binario oficial de ziglang.org, con su SHA-256 fijado). Dibuja con todos los núcleos. Compila las funciones PostScript (tipo 4) a un núcleo vectorial y, con un JIT propio, a código ARM64 (NEON); las cadenas modulares <code>(x, y) -&gt; (y, (x + a·y² + c·y + k) mod d)</code> (<code>a</code> 0 o 1) las reconoce por su forma algebraica y las evalúa con aritmética entera, comprobada al compilar (si no cuadra, usa el núcleo general).</li><li><strong><a href=\"https://github.com/caviri/reader-core\">reader-core</a></strong> (<a href=\"https://caviri.github.io/reader-core/\">demo web</a>): motor en Rust puro (AGPL-3.0, <code>#![forbid(unsafe_code)]</code>) sobre Hayro y Vello CPU multihilo, sin MuPDF ni PDFium. Cargo lo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>reader-core</code> ya es el adaptador. Descomprime flujos e imágenes Flate grandes por franjas y evalúa patrones recursivos y sombreados con todos los núcleos. Elige la manera de dibujar para cada elemento, no para la página entera, y lo pinta sobre lo que ya hay, dentro del recorte activo. Lleva dentro las fuentes DejaVu, con su licencia, para los caracteres que le faltan a la fuente del documento, y los CMap Adobe-KR (BSD). Si el PDF nombra una fuente que no trae, usa la del sistema que se llame igual.</li><li><strong><a href=\"https://github.com/robexe7/cotapdf\">Cota PDF</a></strong> (de <a href=\"https://x.com/Robexe_\">@Robexe_</a>): lector y editor de PDF con motor propio en Rust (MIT), sin MuPDF ni PDFium (usa crates puros de Rust solo para códecs y cifrado). Cargo compila su ejemplo <code>cota_arena</code> desde la etiqueta fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos, descomprime flujos Deflate grandes en paralelo y compila a VM SIMD las funciones PostScript tipo 4.</li><li><strong><a href=\"https://github.com/jesus-seijas-sp/parrocha\">parrocha</a></strong>: motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador; se compila con las opciones de cada arquitectura (AVX2 en x86-64, <code>-mcpu=apple-m1</code> en Apple Silicon). Descomprime, analiza y dibuja con todos los núcleos, con el mismo dibujo sea cual sea su número, y compila las funciones PostScript (tipo 4) a un programa de registros con aritmética entera vectorial donde el análisis de rangos lo permite. Las fuentes sin incrustar las dibuja con la del sistema que se llame igual o, si no hay, con las URW base-35.</li><li><strong><a href=\"https://github.com/CarlosCaoLopez/legio\">Legio</a></strong> (AGPL-3.0): motor en C con MuPDF 1.28.7 de reserva; de MuPDF usa también la lectura del fichero, los objetos y las fuentes. Se clona en la etiqueta fijada en <code>medir/arena.py</code>, su <code>terceros/mupdf.sh</code> baja MuPDF y comprueba su SHA-256, y se compila con <code>make</code>; su binario <code>legio</code> ya es el adaptador. Antes del reloj solo crea los hilos y los contextos. Descomprime e interpreta en paralelo, leyendo el contenido según se descomprime, y dibuja por bandas. Sus rutas rápidas (rachas de puntos, rondas módulo p, recortes encadenados, árboles de páginas en cadena, rellenos con muchísimas aristas, mallas en retícula, mosaicos, guiones, rellenos, trazos y letras mucho más finos que un píxel) comprueban una propiedad de los datos y, si no se cumple, siguen el camino normal. Parte de esas condiciones están demostradas en Lean 4; el resto del C está probado, no demostrado.</li><li><strong><a href=\"https://github.com/cavearr/solstice-pdf\">Solstice</a></strong> (de <a href=\"https://x.com/cavearr\">@cavearr</a>): motor propio en Rust (MIT o Apache-2.0), sin MuPDF ni PDFium y sin dependencias externas, que Cargo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>solstice</code> ya es el adaptador. Analizador, descompresor Deflate paralelo, motor de fuentes y rasterizador analítico propios; dibuja con todos los núcleos y, en macOS, acelera las funciones PostScript tipo 4 en GPU (Metal del sistema) con respaldo equivalente en CPU.</li><li><strong><a href=\"https://github.com/albumon/colibri-pdf\">Colibrí</a></strong>: motor propio en Rust (MIT), sin MuPDF ni PDFium y sin dependencias, que <code>medir/arena.py</code> clona en el commit fijado y compila con Cargo; su binario <code>colibri-arena</code> ya es el adaptador. Compila las funciones de tipo 4 a código de registros que evalúa 64 puntos a la vez, reparte los sombreados y las páginas pesadas entre todos los núcleos y abandona con un error si una página pasa de 42 s o de 16 GB. Lleva dentro las tipografías de sustitución de Foxit que distribuye PDFium (BSD) y la aproximación de CMYK a RGB de pdf.js (Apache-2.0).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/thorpedf\">Thorpedf</a></strong> (de <a href=\"https://github.com/imadp7\">imadp7</a>): motor propio en C11 (MIT), sin MuPDF ni PDFium; solo usa zlib. Su código está en <code>medir/adaptadores/thorpedf/</code>. Lleva un dibujante para cada tipo de contenido y elige uno por el tamaño y por los operadores que ve al principio de la página.</li><li><strong><a href=\"https://github.com/Gmarcoel/corchete\">Corchete</a></strong>: lector en Brainfuck, sin MuPDF ni PDFium: un generador en Python escribe el programa (3,6 GB), que lee el PDF, resuelve colores, fuentes y sombreados y dibuja la página, y un traductor propio lo pasa a C para ejecutarlo. Solo usa las ocho órdenes, pero no es Brainfuck puro: las multiplicaciones, las divisiones y parte de los accesos a memoria van como marcas (secuencias que en un intérprete corriente no calculan nada) que su traductor cambia por operaciones de C. El repositorio incluye el generador en Python, el Brainfuck sin comprimir en 71 trozos verificables con SHA-256 y el host. El host no analiza ni reescribe el PDF: lo pasa al motor, por la vía clásica si cabe o por rangos sobre el fichero original si es mayor. <code>construir.sh</code> monta y verifica los trozos, traduce el programa y compila el motor y el host. Se clona en el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/javieratomic/fiuu-boom\">Fiuu-Boom</a></strong> (de <a href=\"https://github.com/javieratomic\">javieratomic</a>): motor propio en RPG IV (MIT), el lenguaje de los AS/400, sin MuPDF ni PDFium y sin dependencias. Como no hay compilador de RPG para macOS, el repositorio trae el suyo: <code>rpgc.py</code> traduce a C un subconjunto de RPG IV en formato libre, y lo compila clang. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y su binario ya es el adaptador. Descomprime, interpreta y dibuja con todos los núcleos, sin JIT. En las funciones PostScript con muchas rondas (Enigma) ayuda la GPU del Mac, con Metal llamado desde el propio RPG: los hilos empiezan por el principio de la página y ella por el final, con las mismas cuentas enteras y exactas; si no la hay, falla o se retrasa, lo termina el procesador y sale lo mismo. Las rutas rápidas (contenidos enormes, recortes encadenados, puntos en masa, mosaicos anidados, grupos repetidos, funciones PostScript con pasos repetidos y rondas modulares) comprueban sus condiciones con lo que hay en el PDF y, si no se cumplen, siguen el camino general. Un recorte de forma libre se aplaza: lo de dentro se dibuja sin él y su máscara se mezcla una sola vez, al quitarlo. Lo que no sabe dibujar o está mal escrito (una imagen, un sombreado…) lo salta y lo dice en la salida con un <code>aviso</code>; si falta memoria, o si una página pasa de 35 s de reloj y 15 de CPU, da error. En las fuentes TrueType que solo colocan sus trazos al ejecutar sus instrucciones, las ejecuta. Lleva dentro los CMaps y la lista de glifos de Adobe (BSD-3-Clause), los nombres estándar de CFF de fontTools (MIT), las codificaciones de Symbol y ZapfDingbats de pdf.js (Apache-2.0) y el diccionario de Brotli (RFC 7932; MIT).</li><li><strong><a href=\"https://github.com/felipe9962/h1st0ry-pdf\">H1st0ry PDF</a></strong> (Apache-2.0): motor propio en Rust, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate, intérprete, fuentes (Type 1, CFF, TrueType, Type 3), imágenes (JPEG, JPEG 2000, JBIG2, CCITT), color, sombreados, transparencia y rasterizador por área cubierta. Cargo lo descarga de su repositorio en la etiqueta fijada en <code>medir/arena.py</code> y lo compila; su binario <code>h1st0ry</code> ya es el adaptador. Dibuja con todos los núcleos: lee a trozos el contenido grande mientras dibuja, venga en un flujo o en miles, comprimido o no y también dentro de un formulario o de un grupo de transparencia, y reparte la página en bandas. Lo que queda muy por debajo del píxel (trazos, glifos, mosaicos) lo integra como tinta, también bajo recortes, uno o varios encadenados, dentro de grupos de transparencia, bajo máscaras suaves y con modos de mezcla; de un trazo fino, cada línea una sola vez aunque su path la repita. El borde que comparten dos figuras lo pinta de cada una en su parte del píxel. Compila las funciones PostScript (tipo 4) a un núcleo vectorial (NEON en ARM64, AVX2 en x86-64). Mide mientras dibuja cuántos bordes distintos caen en los mismos píxeles y, si son muchos, la repite a 4 × 4 y la reduce, salvo que el trabajo contado en el primer pase (no el reloj) diga que saldría demasiado cara; como red de seguridad, si el segundo pase no acaba dentro del tiempo de la página se queda con el primero. Los recortes encadenados no los calcula hasta que algo pinta dentro, y entonces resuelve la cadena entera sobre 8 × 8 muestras por píxel, también cuando lo que se pinta dentro deja ver lo de debajo o se mezcla con ello (cualquier opacidad y modo de mezcla, dentro de grupos, también knockout, y bajo máscaras suaves). Una máscara suave que lo deja pasar todo la quita. Las imágenes y los mosaicos los pinta por filas, sin convertirlos enteros antes. Las letras cuyo contorno da una sola vuelta a lo que encierra no pasan por el barrido: suma, píxel a píxel, el área que deja cada arista de un polígono de la letra que guarda mientras dura el proceso; las que se pisan van al barrido. Una banda de figuras lisas empieza siendo el papel, o la pintura opaca que la cubre entera, y solo se pinta y se pasa a bytes el tramo de cada fila al que llega alguna figura. Un JPEG lo lee por tramos entre marcas de reinicio, cada tramo en un hilo, mientras el lote anterior se pasa a muestras y a píxeles (los mismos bytes que leyéndolo en orden), y lo pide a su descodificador a la mitad, a un cuarto o a un octavo cuando se va a ver así de pequeño y queda una muestra por píxel. Una página grande la pinta en bloques de memoria aparte, cada hilo en los suyos, y la entrega en trozos seguidos: cuando para el reloj todos los hilos han acabado y están todos sus bytes. Las fuentes TrueType que guardan sus glifos en piezas las monta con los programas de la propia fuente. Las 14 fuentes estándar sin incrustar las dibuja con TeX Gyre, que lleva dentro; las demás que el documento no trae, con la del sistema si está instalada. Cada página tiene 24 s para leerse y hasta 6 más para pintar lo leído; pasado eso la entrega como está y lo dice (<code>\"parcial\": true</code>). Lleva la cuenta de la memoria que tiene viva: cuando una página toma 2 GB suelta lo que puede volver a hacer y pinta lo que lleva leído, y al doble la entrega como está. El reloj y la memoria se miran también dentro de una sola figura, de una imagen y de una cadena de texto; como último recurso, si una página no acaba 8 s después de su tiempo o el programa pasa de 12 GB vivos, termina con un error limpio.</li><li><strong><a href=\"https://github.com/frank-graimito/GraimitoPDF\">GraimitoPDF</a></strong> (MIT o Apache-2.0): motor propio en Rust, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate en paralelo, intérprete, fuentes (con las instrucciones TrueType), códecs de imagen, color, transparencia y rasterizador de área exacta. Cargo lo descarga en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>graimito</code> ya es el adaptador. Interpreta la página a una cinta de órdenes y la dibuja por bandas con todos los núcleos; el dibujo es el mismo con cualquier número de hilos y nada se decide por el reloj. Los contenidos enormes se leen a trozos mientras se dibujan. Los formularios y las letras que se repiten se calculan una vez por proceso, también entre páginas. Sus atajos (figuras menores que un píxel, recortes encadenados, funciones PostScript compiladas a un programa vectorial, texturas de formularios repetidos) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general. Dos se quedan cortos fuera de la arena: con más de 262.144 guiones menores que un píxel en un mismo trazo, o con un contorno de miles de dientes finísimos a intervalos regulares, el tono sale más claro o más oscuro de la cuenta. Las catorce fuentes estándar las toma del sistema y, si no están, de Liberation y Noto, que lleva dentro. De otros solo toma ideas y tablas públicas, apuntadas una a una en su <code>NOTICE.md</code>; entre ellas, de H1st0ry, la composición por bandas y la repetición a 4 × 4 donde coinciden muchos bordes, escritas de nuevo.</li><li><strong><a href=\"https://github.com/byneur/pelicanopdf\">PelicanoPDF</a></strong> (Apache-2.0): motor en Rust sin dependencias, <strong>obra derivada de <a href=\"https://github.com/felipe9962/h1st0ry-pdf\">H1st0ry PDF</a> 0.1.8, de felipe9962</strong>: suyos son el analizador, el intérprete, las fuentes, los códecs y el rasterizador. Cambia el dibujo de imágenes, patrones y máscaras: lee a la vez las fuentes y las fotos de cada página, transforma los JPEG mientras los lee, reduce las fotos sumando columnas enteras, copia lo opaco sin mezclarlo y pinta en su sitio los patrones y máscaras de un solo dibujo. Cargo lo descarga en el commit fijado en <code>medir/arena.py</code>; su binario <code>pelicanopdf</code> ya es el adaptador.</li><li><strong><a href=\"https://github.com/ddmr2811/cobol-pdf\">COBOL PDF</a></strong> (de ddmr2811): motor propio en COBOL (AGPL-3.0), sin MuPDF ni PDFium ni bibliotecas de compresión, imagen, fuentes o cifrado. Se clona en la etiqueta fijada en <code>medir/arena.py</code>; su <code>terceros/gnucobol.sh</code> baja GnuCOBOL 3.2 y GMP 6.3.0, comprueba su SHA-256 y los compila en su carpeta. Su binario <code>cobolpdf</code> ya es el adaptador. Reparte las páginas pesadas entre los núcleos con procesos; un contenido de muchos megas también se descomprime y se lee entre varios. Los mosaicos repetidos a menos de unos pocos píxeles los pinta con su color medio, los girados salen de una celda ampliada, y los grupos pequeños que se repiten muchas veces los dibuja una vez y los pega reducidos. En los recortes encadenados con rellenos que lo tapan todo, solo pinta lo que cada recorte deja fuera. Si varias páginas seguidas empiezan con el mismo formulario y el mismo estado, copia ese comienzo de la anterior. Incluye fuentes libres (Liberation, URW, DejaVu y Droid Sans Fallback) y los CMap de Adobe.</li><li><strong><a href=\"https://github.com/Nsttt/sangria\">Sangría</a></strong> (de <a href=\"https://github.com/Nsttt\">Nsttt</a>): motor propio en <a href=\"https://blood-lang.org\">Blood</a> (MIT), sin MuPDF ni PDFium y sin dependencias. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con el Blood oficial (SHA-256 fijado); su binario <code>sangria</code> ya es el adaptador. Son propios el analizador, el Deflate en paralelo, las fuentes, los códecs, el rasterizador de cobertura exacta y la transparencia. Interpreta la página una vez y la dibuja por franjas con todos los núcleos. Compila a código ARM64 las funciones PostScript (tipo 4) largas y, si tienen muchísimas rondas de enteros, reparte los puntos entre la GPU (Metal) y los núcleos; si la GPU falla o tarda, lo hacen todo los núcleos. Sus rutas rápidas (rachas de puntos y polígonos, recortes encadenados, franjas de guiones invisibles, celdas de mosaico, grupos anidados, contenidos e imágenes enormes leídos según se descomprimen) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general; <code>AUDIT.md</code> dice cuál es la de cada una y cuánto se aproxima. Las letras sin incrustar las dibuja con la fuente del Mac que se llame igual o, si no hay, con las de Foxit que distribuye PDFium (BSD), que lleva dentro; el CMYK, con una tabla de colores medidos en la salida de PDFium.</li><li><strong><a href=\"https://github.com/emidevv/emipdf\">emiPDF</a></strong> (AGPL-3.0): motor propio en C11 con MuPDF 1.28.7 de reserva. Lee el fichero, descomprime (también JPEG, JPEG 2000, JBIG2 y el fax G4), lee las fuentes incrustadas, interpreta y dibuja con código propio; de MuPDF usa las fuentes estándar, las listas de nombres de glifos, el resto del fax, las fuentes e imágenes que su código rechaza, el paso de CMYK a RGB, las tablas del cifrado y las páginas que no sabe dibujar, en las que sustituye 28 funciones de MuPDF. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con <code>make</code> contra el MuPDF que ya está en <code>lectores/</code>; su binario <code>emipdf</code> ya es el adaptador. Descomprime los flujos Deflate enormes en paralelo desde el medio y los va leyendo mientras salen, y dibuja por área cubierta con todos los núcleos (32 hilos como mucho). Sus rutas rápidas comprueban una propiedad de los datos y, si no se cumple, siguen el camino normal o la página pasa a MuPDF. Entre páginas guarda las fuentes, las imágenes, los formularios y los fondos del documento. Abandona con un error si una página pasa de 28 s (40 si la máquina va cargada) o de 1,75 GB. No usa GPU ni genera código máquina.</li><li><strong>ASSCII</strong> (de <a href=\"https://x.com/LarryWalters_\">@LarryWalters_</a>): lector de broma en C, sobre MuPDF 1.28.7, en <code>medir/adaptadores/asscii/</code>. MuPDF interpreta la página y un dispositivo propio la convierte en 80 × 40 caracteres ASCII con dos colores ANSI 256 cada uno; nunca la rasteriza. Para la arena, cada carácter se dibuja con su glifo de 8 × 8 y se amplía a 1000 px, así que todas sus pruebas salen N/A: es arte ASCII, no una imagen de la página.</li><li><strong><a href=\"https://github.com/ikurotime/blood-pdf\">BloodPDF</a></strong>: motor propio en Blood 0.0.19 (MIT), sin MuPDF ni PDFium; su analizador parte de <code>pkg/pdf</code> de Anomaly (MIT), con cifrado RC4/AES-128 y límites añadidos, y la única dependencia es <code>pkg/image</code> de Anomaly (MIT) para JPEG. CMake lo descarga de su repositorio en el commit fijado y lo compila con Blood 0.0.19 (el del PATH o el binario oficial de GitHub, con su SHA-256 fijado); su binario <code>bloodpdf</code> ya es el adaptador. Sus decodificadores de CCITT y las mallas de parches están portados de Anacleto (MIT), y los de JPEG 2000 y JBIG2, de pdf.js (Apache-2.0). Dibuja con todos los núcleos. Tiene rutas rápidas para los trabajos de la arena, y tres (los paths de más de 200.000 segmentos, los recortes repetidos y los puntos sueltos) no comprueban todas sus condiciones: fuera de aquí pueden perder parte del dibujo. Las 14 fuentes estándar sin incrustar se aproximan con cajas de sus métricas reales.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/lectorjavaphpero/README.md\">lectorJavaPhpero</a></strong>: motor propio, sin MuPDF ni PDFium y sin dependencias, repartido entre PHP y Java, que se necesitan el uno al otro: PHP abre el documento (xref, objetos, cifrado, páginas y fuentes) y Java interpreta los contenidos y dibuja, pidiéndole a PHP por una tubería cada objeto y cada letra. Se mide con los dos procesos: el tiempo incluye arrancar la máquina virtual de Java. Dibuja con todos los núcleos.</li></ul>",
+ "metodo": "<p><strong>Para repetir las mediciones:</strong></p>\n<ol><li><code>python3 generar.py todos --semilla 344430630</code> escribe los PDFs de esta ronda.</li><li><code>python3 medir/arena.py compilar</code> compila los adaptadores.</li><li><code>python3 medir/arena.py medir</code> mide (<code>--help</code> para elegir lectores y PDFs) y guarda los resultados en <code>medir/resultados.jsonl</code>.</li></ol>\n<p><code>python3 medir/arena.py ronda</code> hace una ronda completa con una semilla nueva. <code>python3 medir/arena.py web</code> regenera los datos de la web (en <code>docs/</code>) y <code>python3 medir/arena.py tabla</code>, el resumen del README.</p>\n<p><strong>Qué se permite.</strong> Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la Fidelidad y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.</p>\n<p><strong>La semilla.</strong> Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.</p>\n<p><strong>Las mil caras de cada monstruo.</strong> Cada monstruo que un lector dibuja bien se le vuelve a dar tres veces, escrito de otras formas que sortea la semilla: el mismo dibujo, con otros operadores, otro orden, otros nombres, otra envoltura, repartido en más trozos o metido en un formulario o en un grupo. A un lector de verdad le da igual. Quien reconoce cómo escribimos nosotros los PDFs, en vez de leerlos, tropieza con alguna, y entonces ese monstruo es N/A. El tiempo que se enseña es el de la más lenta, con su semilla y su combinación, para que cualquiera pueda generarla y arreglar su lector (qué hace cada rasgo, en <code>figuras.py</code>).</p>\n<p><strong>Cómo se mide cada lector.</strong> Cada uno tiene un adaptador en <code>medir/adaptadores/</code> que usa su librería directamente. Los lectores se buscan en <code>lectores/</code>, fuera de git.</p>\n<ul><li><strong><a href=\"https://github.com/XMihura/GoodhartPDF\">GoodhartPDF</a></strong>: motor propio en C11 (sin MuPDF ni PDFium), que compilamos desde su código. Su nombre alude a la ley de Goodhart: nace con la intención de aprobar este benchmark. Tiene una ruta rápida por cada monstruo que lee la geometría y los colores del propio PDF, valida su forma y, si no encaja, cae a un intérprete general. Varias de esas rutas copiaban el modelo con que <code>referencia.py</code> calcula la respuesta (la cobertura del ovillo, el tono de los guiones, el muestreo de 4×4 de la cebolla, el helipuerto y babel) o reconocían las plantillas de PostScript del oráculo, el firmamento y el Enigma; desde el endurecimiento del 21-12-2026 (dibujo por semilla, semilla oculta, testigos y referencias más finas) ya no encajan, y su intérprete general no dibuja esos monstruos. Aproxima las curvas, los glifos sin incrustar y la cobertura subpíxel. Dibuja con todos los núcleos.</li><li><strong>PDFium y Xpdf</strong>: binarios oficiales (<a href=\"https://github.com/bblanchon/pdfium-binaries\">PDFium</a>, <a href=\"https://www.xpdfreader.com/download.html\">Xpdf</a>). Xpdf no tiene librería: cada paso es un proceso nuevo (<code>pdfinfo</code> para abrir y <code>pdftoppm</code> para cada página), que vuelve a abrir el documento.</li><li><strong>MuPDF y Ghostscript</strong>: compilados desde su código fuente. Ghostscript dibuja con suavizado (<code>-dGraphicsAlphaBits=4</code>), como en los visores. Escribe la imagen en el mismo paso que la dibuja, así que su tiempo incluye esa escritura, unas centésimas de segundo.</li><li><strong>pdf.js, PDFKit y Poppler</strong>: pdf.js es el paquete oficial de npm en Node, con el lienzo de @napi-rs/canvas (Skia); no se mide en un navegador. PDFKit es el de macOS, el motor de Vista Previa. Poppler se usa con su librería poppler-cpp.</li><li><strong>SumatraPDF</strong>: solo existe para Windows. Se mide su motor, la copia modificada de MuPDF de su repositorio, compilada en macOS y con los mismos pasos que da la aplicación al abrir (medidas de todas las páginas e índice) y al dibujar (extraer antes el texto y los enlaces). No incluye su ventana, su caché ni las fuentes de Windows.</li><li><strong>Sioyek</strong>: su versión publicada (2.0.0) usa MuPDF 1.20.0. Se mide con los pasos que da la aplicación al abrir (la página central, el índice) y, a la vez que dibuja, con sus hilos de fondo, que reabren el documento para medir todas las páginas y extraer todo el texto, y calculan el MD5 del fichero.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/puntillista/README.md\">El Puntillista</a></strong> (de felipebasurto): desde la versión 5, derivado de <a href=\"https://github.com/Kripta-Studios/KriptaPDF\">KriptaPDF</a> y de <a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a> (C11, AGPL-3.0-only). Integra los rellenos densos de intervalos por lotes de cuatro subfilas, hasta 24 × 2048 muestras por píxel. Conserva en memoria las dos últimas páginas pequeñas de la sesión.</li><li><strong><a href=\"https://github.com/SecureCMD/laminapdf\">LeyendaPDF</a></strong> (antes LaminaPDF), <strong><a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a></strong> y <strong><a href=\"https://github.com/AlekJulM/BoquitaPDF\">BoquitaPDF</a></strong>: motores propios (kret-pdf-engine y BoquitaPDF en C11 desde cero, sin MuPDF ni PDFium) que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Todos dibujan con todos los núcleos.</li><li><strong><a href=\"https://github.com/Kripta-Studios/KriptaPDF\">KriptaPDF</a></strong> (de Kripta Studios; en X <code>@JinskuKripta</code>): motor en C11 (AGPL-3.0), <strong>obra derivada de <a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a>, de no0bie</strong>: parte de su v0.1.0, adapta piezas de su etiqueta <code>arena-5f0974a</code> y conserva su API y su adaptador. Adapta también, con su licencia MIT, el Deflate continuo de la imagen gigante de <a href=\"https://github.com/DVerdeV/quijote\">Quijote 2</a> v2.0.0 (de DVerdeV), y reimplementa ideas de Quijote 2, BoquitaPDF y otros lectores; todo acreditado en su <code>NOTICE</code>. Lo propio: lista de dibujo por franjas, lector de fuentes incrustadas (TrueType, CFF, Type 1, Type0/CID, sin FreeType), Type3, CCITT, mallas 4/6/7, máscaras, contenido opcional y capas de rendimiento detrás de macros <code>KRIPTA_*</code>. Trae libdeflate 1.24 (MIT). Descifra documentos protegidos, lee JBIG2 y JPEG 2000 con código propio y, en macOS, reparte las cadenas largas de rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal), con el mismo dibujo. En «The Two Towers», el borde lleva el área que cubre en cada píxel también en las figuras sueltas de un trazado muy denso, en lo que se pinta dentro de un recorte curvo, en los remates de los trazos, en los sombreados recortados y en la caja de los formularios; DeviceCMYK usa el color de las tintas de imprenta, y lee CMap predefinidos, perfiles ICC de matriz y JPEG, JPEG 2000 y CCITT poco comunes. CMake lo descarga y compila desde su repositorio, en la etiqueta fijada (<code>The_Two_Towers_53b5cea</code>, commit <code>53b5cea</code>). Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/DVerdeV/quijote\">Quijote</a></strong>: motor propio sobre MuPDF 1.28.7, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Dibuja con motores propios lo que a un rasterizador corriente le cuesta minutos (geometría más fina que un píxel, patrones anidados, funciones larguísimas, imágenes y mallas enormes) y deja el resto a MuPDF. Reparte el trabajo entre todos los núcleos.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/churro/README.md\">Churro</a></strong>: PHP sin librerías de dibujo (solo el zlib de PHP), con analizador, rasterizador e intérprete propios. Lo pesado lo compila él mismo a ARM64, con un compilador escrito en PHP, y lo ejecuta en un proceso aparte. Se mide con PHP 8.6.0 compilado desde su código fuente, con el JIT activado, y reparte los sombreados caros entre los núcleos con procesos (<code>pcntl_fork</code>).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/anacleto/README.md\">Anacleto</a></strong>: motor propio en C11 desde cero, sin MuPDF, sin PDFium y sin dependencias externas: analizador, intérprete, descompresor Inflate paralelo, rasterizador, sombreados, transparencia y pool de hilos propios; se compila con <code>cc -std=c11 -O3 -pthread</code> desde su código fuente.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/vibepdf/README.md\">vibe-pdf</a></strong>: MuPDF, pero divide cada página en 62.500 baldosas de 4 × 4 píxeles y abre un proceso nuevo por baldosa, que reabre el documento, dibuja la página entera y conserva su trozo. No se mide: con el límite de 90 segundos no terminaría ninguna página (la más rápida, la de los guiones, le llevaría unos 47 minutos).</li><li><strong><a href=\"https://github.com/WinixRunFun/PDFinitivo\">PDFinitivo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/anomalyco/darkline\">Darkline</a></strong>: lector en Rust de Anomaly, de código abierto (MIT o Apache-2.0). Se mide su motor, el crate <code>reader-core</code> (hayro, de Linebender, con sus parches, dibujando en CPU con vello_cpu), compilado desde su repositorio en el commit fijado en <code>medir/arena.py</code> y con el adaptador como ejemplo del crate. Dibuja cada página entera como su orden <code>darkline render</code>, con los hilos del rasterizador (8 como mucho) y unos pocos más para descomprimir los flujos grandes. Su motor deja de dibujar una página cuando pasa de su presupuesto de seguridad.</li><li><strong><a href=\"https://github.com/ONLYOFFICE/core\">ONLYOFFICE</a></strong>: su motor de PDF (<code>PdfFile</code>, que lee el PDF con un Xpdf modificado y dibuja con su propio rasterizador, sobre AGG), el de las aplicaciones de escritorio y, compilado a WebAssembly, el del visor de ONLYOFFICE Docs. Se usan las librerías oficiales de ONLYOFFICE Desktop Editors 10.0.0 para Mac, con las cabeceras de su repositorio en la misma compilación. Dibuja cada página entera como su visor (<code>ConvertToPixels</code>); las fuentes del sistema se cargan antes de abrir el documento.</li><li><strong><a href=\"https://github.com/s-counago/galgo\">Galgo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium y sin dependencias, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Descomprime cada flujo Deflate con todos los núcleos a la vez y dibuja por área cubierta, también con todos los núcleos.</li><li><strong><a href=\"https://github.com/kudedev/centollo-pdf\">Centollo PDF</a></strong> 1.9.0 es un motor en Rust (Apache-2.0) con analizador, intérprete y rasterizador propios. La arena usa el perfil predeterminado de CPU, con hasta 32 hilos. Reutiliza fuentes y formularios entre páginas y contornos de glifos durante el dibujo. Compone por franjas los rellenos pendientes y decodifica en paralelo imágenes JPEG independientes. Evita capas intermedias en grupos de transparencia sencillos y mejora el suavizado de bordes compartidos y tramas finas. Mantiene un bit por píxel en CCITT y JBIG2 y reconstruye JPEG 2000 por filas de bloques. Los tres decodificadores son adaptaciones locales de Hayro (MIT o Apache-2.0). Usa scan-inflate (Apache-2.0) y zlib-rs (Zlib) para Flate y brotli-decompressor (BSD-3-Clause o MIT) para Brotli. Las fuentes Chrom Serif, Chrom Symbol y Chrom Dingbats (BSD-3-Clause) sustituyen a Times-Roman, Symbol y ZapfDingbats cuando no están incrustadas. Cargo instala <code>centollo-arena</code> con <code>--locked</code> desde el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/ivanheral/tinta\">Tinta</a></strong>: visor minimalista en Rust + egui, un solo ejecutable estático. Desde la v0.3.0 trae un motor propio (el crate <code>tinta-engine</code>, un rasterizador de cobertura en Rust puro) además de MuPDF: el motor dibuja siempre primero, en paralelo por bandas de filas, y MuPDF solo entra cuando ese motor se rinde con la página. Desde la v0.5.0 el motor dibuja también el texto TrueType incrustado, y en la arena se lanza a por todos los monstruos. En documentos de más de 10.000 páginas va solo, porque el recorrido recursivo de páginas de MuPDF se desborda. Cargo lo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>; su binario trae el modo arena integrado (<code>tinta --arena</code>), sin adaptador aparte.</li><li><strong><a href=\"https://github.com/aintoniodev/teseo-blood\">Teseo</a></strong> (de <a href=\"https://x.com/aintonio_dev\">@aintonio_dev</a>): motor propio en <a href=\"https://blood-lang.org/\">Blood</a>, código público (licencia MITNC-1.0: los permisos de la MIT para todos menos Anthropic y sus filiales), sin MuPDF ni PDFium y sin dependencias, que se compila desde su repositorio con el Blood oficial (binario comprobado por SHA-256), en el commit fijado en <code>medir/arena.py</code>; su binario <code>teseo</code> ya es el adaptador. Dibuja con todos los núcleos y, en macOS, reparte las rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal, el del sistema); sin GPU, todo en la CPU, con el mismo dibujo.</li><li><strong><a href=\"https://github.com/antooro/goPDF\">goPDF</a></strong>: motor propio en Go puro, sin cgo, sin MuPDF ni PDFium, con su propio analizador, Deflate y rasterizador por área cubierta (la única dependencia es <code>golang.org/x/image</code>, de los autores de Go, para leer fuentes). Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con <code>go build</code>; su orden <code>gopdf</code> ya es el adaptador. Descomprime los flujos Deflate grandes con todos los núcleos, dibuja por franjas con todos los núcleos y compila a código ARM64 las funciones PostScript (tipo 4) que se evalúan por píxel.</li><li><strong><a href=\"https://github.com/Somaliadreams/ZigZagPdf\">ZigZagPdf</a></strong> (AGPL-3.0): motor propio en Zig 0.15.2, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias: analizador, Deflate (en paralelo para flujos enormes), intérprete, rasterizador por área, fuentes, imágenes, sombreados y transparencia. CMake lo descarga de su repositorio en la etiqueta fijada en su <a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/zigzagpdf/README.md\">adaptador</a> y lo compila con Zig 0.15.2 (el del sistema o el binario oficial de ziglang.org, con su SHA-256 fijado). Dibuja con todos los núcleos. Compila las funciones PostScript (tipo 4) a un núcleo vectorial y, con un JIT propio, a código ARM64 (NEON); las cadenas modulares <code>(x, y) -&gt; (y, (x + a·y² + c·y + k) mod d)</code> (<code>a</code> 0 o 1) las reconoce por su forma algebraica y las evalúa con aritmética entera, comprobada al compilar (si no cuadra, usa el núcleo general).</li><li><strong><a href=\"https://github.com/caviri/reader-core\">reader-core</a></strong> (<a href=\"https://caviri.github.io/reader-core/\">demo web</a>): motor en Rust puro (AGPL-3.0, <code>#![forbid(unsafe_code)]</code>) sobre Hayro y Vello CPU multihilo, sin MuPDF ni PDFium. Cargo lo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>reader-core</code> ya es el adaptador. Descomprime flujos e imágenes Flate grandes por franjas y evalúa patrones recursivos y sombreados con todos los núcleos. Elige la manera de dibujar para cada elemento, no para la página entera, y lo pinta sobre lo que ya hay, dentro del recorte activo. Lleva dentro las fuentes DejaVu, con su licencia, para los caracteres que le faltan a la fuente del documento, y los CMap Adobe-KR (BSD). Si el PDF nombra una fuente que no trae, usa la del sistema que se llame igual.</li><li><strong><a href=\"https://github.com/robexe7/cotapdf\">Cota PDF</a></strong> (de <a href=\"https://x.com/Robexe_\">@Robexe_</a>): lector y editor de PDF con motor propio en Rust (MIT), sin MuPDF ni PDFium (usa crates puros de Rust solo para códecs y cifrado). Cargo compila su ejemplo <code>cota_arena</code> desde la etiqueta fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos, descomprime flujos Deflate grandes en paralelo y compila a VM SIMD las funciones PostScript tipo 4.</li><li><strong><a href=\"https://github.com/jesus-seijas-sp/parrocha\">parrocha</a></strong>: motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador; se compila con las opciones de cada arquitectura (AVX2 en x86-64, <code>-mcpu=apple-m1</code> en Apple Silicon). Descomprime, analiza y dibuja con todos los núcleos, con el mismo dibujo sea cual sea su número, y compila las funciones PostScript (tipo 4) a un programa de registros con aritmética entera vectorial donde el análisis de rangos lo permite. Las fuentes sin incrustar las dibuja con la del sistema que se llame igual o, si no hay, con las URW base-35.</li><li><strong><a href=\"https://github.com/CarlosCaoLopez/legio\">Legio</a></strong> (AGPL-3.0): motor en C con MuPDF 1.28.7 de reserva; de MuPDF usa también la lectura del fichero, los objetos y las fuentes. Se clona en la etiqueta fijada en <code>medir/arena.py</code>, su <code>terceros/mupdf.sh</code> baja MuPDF y comprueba su SHA-256, y se compila con <code>make</code>; su binario <code>legio</code> ya es el adaptador. Antes del reloj solo crea los hilos y los contextos. Descomprime e interpreta en paralelo, leyendo el contenido según se descomprime, y dibuja por bandas. Sus rutas rápidas (rachas de puntos, rondas módulo p, recortes encadenados, árboles de páginas en cadena, rellenos con muchísimas aristas, mallas en retícula, mosaicos, guiones, rellenos, trazos y letras mucho más finos que un píxel) comprueban una propiedad de los datos y, si no se cumple, siguen el camino normal. Parte de esas condiciones están demostradas en Lean 4; el resto del C está probado, no demostrado.</li><li><strong><a href=\"https://github.com/cavearr/solstice-pdf\">Solstice</a></strong> (de <a href=\"https://x.com/cavearr\">@cavearr</a>): motor propio en Rust (MIT o Apache-2.0), sin MuPDF ni PDFium y sin dependencias externas, que Cargo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>solstice</code> ya es el adaptador. Analizador, descompresor Deflate paralelo, motor de fuentes y rasterizador analítico propios; dibuja con todos los núcleos y, en macOS, acelera las funciones PostScript tipo 4 en GPU (Metal del sistema) con respaldo equivalente en CPU.</li><li><strong><a href=\"https://github.com/albumon/colibri-pdf\">Colibrí</a></strong>: motor propio en Rust (MIT), sin MuPDF ni PDFium y sin dependencias, que <code>medir/arena.py</code> clona en el commit fijado y compila con Cargo; su binario <code>colibri-arena</code> ya es el adaptador. Compila las funciones de tipo 4 a código de registros que evalúa 64 puntos a la vez, reparte los sombreados y las páginas pesadas entre todos los núcleos y abandona con un error si una página pasa de 42 s o de 16 GB. Lleva dentro las tipografías de sustitución de Foxit que distribuye PDFium (BSD), los CMaps de Adobe (BSD) y un perfil CMYK de Compact ICC Profiles (CC0).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/thorpedf\">Thorpedf</a></strong> (de <a href=\"https://github.com/imadp7\">imadp7</a>): motor propio en C11 (MIT), sin MuPDF ni PDFium; solo usa zlib. Su código está en <code>medir/adaptadores/thorpedf/</code>. Lleva un dibujante para cada tipo de contenido y elige uno por el tamaño y por los operadores que ve al principio de la página.</li><li><strong><a href=\"https://github.com/Gmarcoel/corchete\">Corchete</a></strong>: lector en Brainfuck, sin MuPDF ni PDFium: un generador en Python escribe el programa (3,6 GB), que lee el PDF, resuelve colores, fuentes y sombreados y dibuja la página, y un traductor propio lo pasa a C para ejecutarlo. Solo usa las ocho órdenes, pero no es Brainfuck puro: las multiplicaciones, las divisiones y parte de los accesos a memoria van como marcas (secuencias que en un intérprete corriente no calculan nada) que su traductor cambia por operaciones de C. El repositorio incluye el generador en Python, el Brainfuck sin comprimir en 71 trozos verificables con SHA-256 y el host. El host no analiza ni reescribe el PDF: lo pasa al motor, por la vía clásica si cabe o por rangos sobre el fichero original si es mayor. <code>construir.sh</code> monta y verifica los trozos, traduce el programa y compila el motor y el host. Se clona en el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/javieratomic/fiuu-boom\">Fiuu-Boom</a></strong> (de <a href=\"https://github.com/javieratomic\">javieratomic</a>): motor propio en RPG IV (MIT), el lenguaje de los AS/400, sin MuPDF ni PDFium y sin dependencias. Como no hay compilador de RPG para macOS, el repositorio trae el suyo: <code>rpgc.py</code> traduce a C un subconjunto de RPG IV en formato libre, y lo compila clang. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y su binario ya es el adaptador. Descomprime, interpreta y dibuja con todos los núcleos, sin JIT. En las funciones PostScript con muchas rondas (Enigma) ayuda la GPU del Mac, con Metal llamado desde el propio RPG: los hilos empiezan por el principio de la página y ella por el final, con las mismas cuentas enteras y exactas; si no la hay, falla o se retrasa, lo termina el procesador y sale lo mismo. Las rutas rápidas (contenidos enormes, recortes encadenados, puntos en masa, mosaicos anidados, grupos repetidos, funciones PostScript con pasos repetidos y rondas modulares) comprueban sus condiciones con lo que hay en el PDF y, si no se cumplen, siguen el camino general. Un recorte de forma libre se aplaza: lo de dentro se dibuja sin él y su máscara se mezcla una sola vez, al quitarlo. Lo que no sabe dibujar o está mal escrito (una imagen, un sombreado…) lo salta y lo dice en la salida con un <code>aviso</code>; si falta memoria, o si una página pasa de 35 s de reloj y 15 de CPU, da error. En las fuentes TrueType que solo colocan sus trazos al ejecutar sus instrucciones, las ejecuta. Lleva dentro los CMaps y la lista de glifos de Adobe (BSD-3-Clause), los nombres estándar de CFF de fontTools (MIT), las codificaciones de Symbol y ZapfDingbats de pdf.js (Apache-2.0) y el diccionario de Brotli (RFC 7932; MIT).</li><li><strong><a href=\"https://github.com/felipe9962/h1st0ry-pdf\">H1st0ry PDF</a></strong> (Apache-2.0): motor propio en Rust, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate, intérprete, fuentes (Type 1, CFF, TrueType, Type 3), imágenes (JPEG, JPEG 2000, JBIG2, CCITT), color, sombreados, transparencia y rasterizador por área cubierta. Cargo lo descarga de su repositorio en la etiqueta fijada en <code>medir/arena.py</code> y lo compila; su binario <code>h1st0ry</code> ya es el adaptador. Dibuja con todos los núcleos: lee a trozos el contenido grande mientras dibuja, venga en un flujo o en miles, comprimido o no y también dentro de un formulario o de un grupo de transparencia, y reparte la página en bandas. Lo que queda muy por debajo del píxel (trazos, glifos, mosaicos) lo integra como tinta, también bajo recortes, uno o varios encadenados, dentro de grupos de transparencia, bajo máscaras suaves y con modos de mezcla; de un trazo fino, cada línea una sola vez aunque su path la repita. El borde que comparten dos figuras lo pinta de cada una en su parte del píxel. Compila las funciones PostScript (tipo 4) a un núcleo vectorial (NEON en ARM64, AVX2 en x86-64). Mide mientras dibuja cuántos bordes distintos caen en los mismos píxeles y, si son muchos, la repite a 4 × 4 y la reduce, salvo que el trabajo contado en el primer pase (no el reloj) diga que saldría demasiado cara; como red de seguridad, si el segundo pase no acaba dentro del tiempo de la página se queda con el primero. Los recortes encadenados no los calcula hasta que algo pinta dentro, y entonces resuelve la cadena entera sobre 8 × 8 muestras por píxel, también cuando lo que se pinta dentro deja ver lo de debajo o se mezcla con ello (cualquier opacidad y modo de mezcla, dentro de grupos, también knockout, y bajo máscaras suaves). Una máscara suave que lo deja pasar todo la quita. Las imágenes y los mosaicos los pinta por filas, sin convertirlos enteros antes. Las letras cuyo contorno da una sola vuelta a lo que encierra no pasan por el barrido: suma, píxel a píxel, el área que deja cada arista de un polígono de la letra que guarda mientras dura el proceso; las que se pisan van al barrido. Una banda de figuras lisas empieza siendo el papel, o la pintura opaca que la cubre entera, y solo se pinta y se pasa a bytes el tramo de cada fila al que llega alguna figura. Un JPEG lo lee por tramos entre marcas de reinicio, cada tramo en un hilo, mientras el lote anterior se pasa a muestras y a píxeles (los mismos bytes que leyéndolo en orden), y lo pide a su descodificador a la mitad, a un cuarto o a un octavo cuando se va a ver así de pequeño y queda una muestra por píxel. Una página grande la pinta en bloques de memoria aparte, cada hilo en los suyos, y la entrega en trozos seguidos: cuando para el reloj todos los hilos han acabado y están todos sus bytes. Las fuentes TrueType que guardan sus glifos en piezas las monta con los programas de la propia fuente. Las 14 fuentes estándar sin incrustar las dibuja con TeX Gyre, que lleva dentro; las demás que el documento no trae, con la del sistema si está instalada. Cada página tiene 24 s para leerse y hasta 6 más para pintar lo leído; pasado eso la entrega como está y lo dice (<code>\"parcial\": true</code>). Lleva la cuenta de la memoria que tiene viva: cuando una página toma 2 GB suelta lo que puede volver a hacer y pinta lo que lleva leído, y al doble la entrega como está. El reloj y la memoria se miran también dentro de una sola figura, de una imagen y de una cadena de texto; como último recurso, si una página no acaba 8 s después de su tiempo o el programa pasa de 12 GB vivos, termina con un error limpio.</li><li><strong><a href=\"https://github.com/Guamusti/lince\">Lince</a></strong> (MIT): motor propio en Rust, solo con la biblioteca estándar. Cargo instala el adaptador <code>lince-arena</code> de la revisión fijada en <code>medir/arena.py</code> y lo compila para la CPU local. Abre el documento una vez y reparte la interpretación, la decodificación de imágenes y el dibujo por bandas entre hilos de CPU. Espera a que termine todo el trabajo de la página antes de dar su tiempo. Reutiliza hilos, glifos y formularios dentro del documento. Calcula la cobertura por área y usa muestreo en las filas con muchos cruces. Aproxima los guiones menores de 0,05 píxeles por su fracción de tinta. El repertorio de fuentes asiáticas y las instrucciones TrueType tienen soporte parcial. Incluye fuentes Foxit procedentes de PDFium (BSD), Liberation Sans y BIZ UDGothic (OFL 1.1) y datos de Adobe. Los avisos se conservan en <a href=\"https://github.com/Guamusti/lince/tree/main/crates/fuentes/datos\">los recursos del motor</a>.</li><li><strong><a href=\"https://github.com/frank-graimito/GraimitoPDF\">GraimitoPDF</a></strong> (MIT o Apache-2.0): motor propio en Rust, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate en paralelo, intérprete, fuentes (con las instrucciones TrueType), códecs de imagen, color, transparencia y rasterizador de área exacta. Cargo lo descarga en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>graimito</code> ya es el adaptador. Interpreta la página a una cinta de órdenes y la dibuja por bandas con todos los núcleos; el dibujo es el mismo con cualquier número de hilos. Cada página tiene contados la memoria y el trabajo que puede gastar, y si aun así un paso pasa de 30 s o el proceso de 4 GB, acaba con un error limpio. Los contenidos enormes se leen a trozos mientras se dibujan. Los formularios y las letras que se repiten se calculan una vez por proceso, también entre páginas. Sus atajos (figuras menores que un píxel, recortes encadenados, funciones PostScript compiladas a un programa vectorial, texturas de formularios repetidos) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general. Dos se quedan cortos fuera de la arena: con más de 262.144 guiones menores que un píxel en un mismo trazo, o con un contorno de miles de dientes finísimos a intervalos regulares, el tono sale más claro o más oscuro de la cuenta. Las catorce fuentes estándar las toma del sistema y, si no están, de Liberation y Noto, que lleva dentro. De otros solo toma ideas y tablas públicas, apuntadas una a una en su <code>NOTICE.md</code>; entre ellas, de H1st0ry, la composición por bandas y la repetición a 4 × 4 donde coinciden muchos bordes, escritas de nuevo.</li><li><strong><a href=\"https://github.com/byneur/pelicanopdf\">PelicanoPDF</a></strong> (Apache-2.0): motor en Rust sin dependencias, <strong>obra derivada de <a href=\"https://github.com/felipe9962/h1st0ry-pdf\">H1st0ry PDF</a> 0.1.8, de felipe9962</strong>: suyos son el analizador, el intérprete, las fuentes, los códecs y el rasterizador. Cambia el dibujo de imágenes, patrones y máscaras: lee a la vez las fuentes y las fotos de cada página, transforma los JPEG mientras los lee, reduce las fotos sumando columnas enteras, copia lo opaco sin mezclarlo y pinta en su sitio los patrones y máscaras de un solo dibujo. Cargo lo descarga en el commit fijado en <code>medir/arena.py</code>; su binario <code>pelicanopdf</code> ya es el adaptador.</li><li><strong><a href=\"https://github.com/ddmr2811/cobol-pdf\">COBOL PDF</a></strong> (de ddmr2811): motor propio en COBOL (AGPL-3.0), sin MuPDF ni PDFium ni bibliotecas de compresión, imagen, fuentes o cifrado. Se clona en la etiqueta fijada en <code>medir/arena.py</code>; su <code>terceros/gnucobol.sh</code> baja GnuCOBOL 3.2 y GMP 6.3.0, comprueba su SHA-256 y los compila en su carpeta. Su binario <code>cobolpdf</code> ya es el adaptador. Reparte las páginas pesadas entre los núcleos con procesos; un contenido de muchos megas también se descomprime y se lee entre varios. Los mosaicos repetidos a menos de unos pocos píxeles los pinta con su color medio, los girados salen de una celda ampliada, y los grupos pequeños que se repiten muchas veces los dibuja una vez y los pega reducidos. En los recortes encadenados con rellenos que lo tapan todo, solo pinta lo que cada recorte deja fuera. Si varias páginas seguidas empiezan con el mismo formulario y el mismo estado, copia ese comienzo de la anterior. Incluye fuentes libres (Liberation, URW, DejaVu y Droid Sans Fallback) y los CMap de Adobe.</li><li><strong><a href=\"https://github.com/Nsttt/sangria\">Sangría</a></strong> (de <a href=\"https://github.com/Nsttt\">Nsttt</a>): motor propio en <a href=\"https://blood-lang.org\">Blood</a> (MIT), sin MuPDF ni PDFium y sin dependencias. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con el Blood oficial (SHA-256 fijado); su binario <code>sangria</code> ya es el adaptador. Son propios el analizador, el Deflate en paralelo, las fuentes, los códecs, el rasterizador de cobertura exacta y la transparencia. Interpreta la página una vez y la dibuja por franjas con todos los núcleos. Compila a código ARM64 las funciones PostScript (tipo 4) largas y, si tienen muchísimas rondas de enteros, reparte los puntos entre la GPU (Metal) y los núcleos; si la GPU falla o tarda, lo hacen todo los núcleos. Sus rutas rápidas (rachas de puntos y polígonos, recortes encadenados, franjas de guiones invisibles, celdas de mosaico, grupos anidados, contenidos e imágenes enormes leídos según se descomprimen) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general; <code>AUDIT.md</code> dice cuál es la de cada una y cuánto se aproxima. Las letras sin incrustar las dibuja con la fuente del Mac que se llame igual o, si no hay, con las de Foxit que distribuye PDFium (BSD), que lleva dentro; el CMYK, con una tabla de colores medidos en la salida de PDFium.</li><li><strong><a href=\"https://github.com/emidevv/emipdf\">emiPDF</a></strong> (AGPL-3.0): motor propio en C11 con MuPDF 1.28.7 de reserva. Lee el fichero, descomprime (también JPEG, JPEG 2000, JBIG2 y el fax G4), lee las fuentes incrustadas, interpreta y dibuja con código propio; de MuPDF usa las fuentes estándar, las listas de nombres de glifos, el resto del fax, las fuentes e imágenes que su código rechaza, el paso de CMYK a RGB, las tablas del cifrado y las páginas que no sabe dibujar, en las que sustituye 28 funciones de MuPDF. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con <code>make</code> contra el MuPDF que ya está en <code>lectores/</code>; su binario <code>emipdf</code> ya es el adaptador. Descomprime los flujos Deflate enormes en paralelo desde el medio y los va leyendo mientras salen, y dibuja por área cubierta con todos los núcleos (32 hilos como mucho). Sus rutas rápidas comprueban una propiedad de los datos y, si no se cumple, siguen el camino normal o la página pasa a MuPDF. Entre páginas guarda las fuentes, las imágenes, los formularios y los fondos del documento. Abandona con un error si una página pasa de 28 s (40 si la máquina va cargada) o de 1,75 GB. No usa GPU ni genera código máquina.</li><li><strong>ASSCII</strong> (de <a href=\"https://x.com/LarryWalters_\">@LarryWalters_</a>): lector de broma en C, sobre MuPDF 1.28.7, en <code>medir/adaptadores/asscii/</code>. MuPDF interpreta la página y un dispositivo propio la convierte en 80 × 40 caracteres ASCII con dos colores ANSI 256 cada uno; nunca la rasteriza. Para la arena, cada carácter se dibuja con su glifo de 8 × 8 y se amplía a 1000 px, así que todas sus pruebas salen N/A: es arte ASCII, no una imagen de la página.</li><li><strong><a href=\"https://github.com/ikurotime/blood-pdf\">BloodPDF</a></strong>: motor propio en Blood 0.0.19 (MIT), sin MuPDF ni PDFium; su analizador parte de <code>pkg/pdf</code> de Anomaly (MIT), con cifrado RC4/AES-128 y límites añadidos, y la única dependencia es <code>pkg/image</code> de Anomaly (MIT) para JPEG. CMake lo descarga de su repositorio en el commit fijado y lo compila con Blood 0.0.19 (el del PATH o el binario oficial de GitHub, con su SHA-256 fijado); su binario <code>bloodpdf</code> ya es el adaptador. Sus decodificadores de CCITT y las mallas de parches están portados de Anacleto (MIT), y los de JPEG 2000 y JBIG2, de pdf.js (Apache-2.0). Dibuja con todos los núcleos. Tiene rutas rápidas para los trabajos de la arena, y tres (los paths de más de 200.000 segmentos, los recortes repetidos y los puntos sueltos) no comprueban todas sus condiciones: fuera de aquí pueden perder parte del dibujo. Las 14 fuentes estándar sin incrustar se aproximan con cajas de sus métricas reales.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/lectorjavaphpero/README.md\">lectorJavaPhpero</a></strong>: motor propio, sin MuPDF ni PDFium y sin dependencias, repartido entre PHP y Java, que se necesitan el uno al otro: PHP abre el documento (xref, objetos, cifrado, páginas y fuentes) y Java interpreta los contenidos y dibuja, pidiéndole a PHP por una tubería cada objeto y cada letra. Se mide con los dos procesos: el tiempo incluye arrancar la máquina virtual de Java. Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/dafmdev/orwinkpdf\">OrwinkPDF</a></strong> (de <a href=\"https://github.com/dafmdev\">dafmdev</a>): motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias externas (solo librería estándar y POSIX): analizador, tabla XRef plana e indexación paralela de árboles de páginas, descompresor Inflate incremental con desfiltrado PNG vectorial, códecs propios (JPEG, CCITT, JBIG2; JPEG 2000, todavía no), cifrado RC4/AES, fuentes (TrueType, CFF, Type 1, Type 3, CID/Type0), funciones PostScript tipo 4 compiladas a registros SSA (el evaluador rápido, solo con AVX2: no en los Mac con chip de Apple), sombreados, transparencia y rasterizador paralelo por área cubierta. CMake lo descarga y compila desde la etiqueta fijada en su adaptador; su binario <code>orwinkpdf</code> ya es el adaptador.</li></ul>",
  "lectores": [
   {
    "id": "pdfium",
@@ -101,7 +101,7 @@ window.ARENA = {
   },
   {
    "id": "laminapdf",
-   "nombre": "LeyendaPDF 0.8.3",
+   "nombre": "LeyendaPDF 0.8.6",
    "nota": "motor propio en C++20; antes, LaminaPDF",
    "autor": "NachE",
    "repo": "https://github.com/SecureCMD/laminapdf",
@@ -164,7 +164,7 @@ window.ARENA = {
   },
   {
    "id": "anacleto",
-   "nombre": "Anacleto 0.4.0",
+   "nombre": "Anacleto 0.5.0",
    "nota": "motor propio, desde cero",
    "autor": "vgb95",
    "repo": "https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/anacleto",
@@ -245,7 +245,7 @@ window.ARENA = {
   },
   {
    "id": "gopdf",
-   "nombre": "goPDF 0.1.7",
+   "nombre": "goPDF 0.1.8",
    "nota": "motor propio en Go puro, sin cgo",
    "autor": "antooro",
    "repo": "https://github.com/antooro/goPDF",
@@ -290,7 +290,7 @@ window.ARENA = {
   },
   {
    "id": "zigzagpdf",
-   "nombre": "ZigZagPdf 0.1.5",
+   "nombre": "ZigZagPdf 0.1.10",
    "nota": "motor propio en Zig",
    "autor": "Somaliadreams",
    "repo": "https://github.com/Somaliadreams/ZigZagPdf",
@@ -308,7 +308,7 @@ window.ARENA = {
   },
   {
    "id": "solstice",
-   "nombre": "Solstice 0.4.0",
+   "nombre": "Solstice 0.6.1",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "cavearr",
    "repo": "https://github.com/cavearr/solstice-pdf",
@@ -353,7 +353,7 @@ window.ARENA = {
   },
   {
    "id": "colibri",
-   "nombre": "Colibrí 1.2.2",
+   "nombre": "Colibrí 1.3.0",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "albumon",
    "repo": "https://github.com/albumon/colibri-pdf",
@@ -380,12 +380,12 @@ window.ARENA = {
   },
   {
    "id": "graimitopdf",
-   "nombre": "GraimitoPDF 0.1.3",
+   "nombre": "GraimitoPDF 0.1.5",
    "nota": "motor propio en Rust, sin dependencias",
    "autor": "frank-graimito",
    "repo": "https://github.com/frank-graimito/GraimitoPDF",
    "emoji": null,
-   "semilla": 344430630
+   "semilla": 784017759
   },
   {
    "id": "h1st0ry",
@@ -402,6 +402,24 @@ window.ARENA = {
    "nota": "motor propio a medias: PHP lee el PDF y Java lo dibuja",
    "autor": "2mandos1neurona",
    "repo": "https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/lectorjavaphpero",
+   "emoji": null,
+   "semilla": 344430630
+  },
+  {
+   "id": "lince",
+   "nombre": "Lince 0.1.0",
+   "nota": "motor propio en Rust, solo biblioteca estándar",
+   "autor": "Guamusti",
+   "repo": "https://github.com/Guamusti/lince",
+   "emoji": null,
+   "semilla": 344430630
+  },
+  {
+   "id": "orwinkpdf",
+   "nombre": "OrwinkPDF 0.1.1",
+   "nota": "motor propio en C++23, sin dependencias",
+   "autor": "dafmdev",
+   "repo": "https://github.com/dafmdev/orwinkpdf",
    "emoji": null,
    "semilla": 344430630
   },
@@ -3669,48 +3687,47 @@ window.ARENA = {
   },
   "laminapdf:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.154471,
+   "pagina": 0.151242,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000919,
+   "abrir": 0.001217,
    "motivo_abrir": null,
-   "cpu": 1.059,
-   "rss_mb": 67.7,
+   "cpu": 1.105,
+   "rss_mb": 64.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.52,
-   "imagen": "img/laminapdf_fractal_p1.439970df.webp",
-   "mapa_dif": "img/dif/laminapdf_fractal_p1_s344430630.9aa26d7c.webp",
+   "fecha": "2026-12-27",
+   "dif": 1.524,
+   "imagen": "img/laminapdf_fractal_p1.3fee35a5.webp",
+   "mapa_dif": "img/dif/laminapdf_fractal_p1_s344430630.4ecd6cc8.webp",
    "version": {
-    "n": 1,
+    "n": 0,
     "rasgos": [
-     "grupo",
+     "suelto",
      "fuera",
-     "grande",
-     "doble_q",
-     "octogono",
-     "escala"
+     "pinta",
+     "gris",
+     "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.143044
+    "original": 0.151242
    }
   },
   "laminapdf:gigapixel:portada": {
    "clase": "ok",
-   "pagina": 15.150717,
+   "pagina": 14.697278,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.006748,
+   "abrir": 0.001841,
    "motivo_abrir": null,
-   "cpu": 57.147,
-   "rss_mb": 486.6,
+   "cpu": 54.642,
+   "rss_mb": 484.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.731,
-   "imagen": "img/laminapdf_gigapixel_p1.64ce5f97.webp",
-   "mapa_dif": "img/dif/laminapdf_gigapixel_p1_s344430630.370e11d4.webp",
+   "fecha": "2026-12-27",
+   "dif": 1.549,
+   "imagen": "img/laminapdf_gigapixel_p1.421922ac.webp",
+   "mapa_dif": "img/dif/laminapdf_gigapixel_p1_s344430630.9a0362fa.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -3725,23 +3742,23 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 15.12388
+    "original": 14.230588
    }
   },
   "laminapdf:abismo:portada": {
    "clase": "ok",
-   "pagina": 3.509133,
+   "pagina": 3.662963,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000634,
+   "abrir": 0.001018,
    "motivo_abrir": null,
-   "cpu": 6.18,
-   "rss_mb": 3203.0,
+   "cpu": 6.384,
+   "rss_mb": 3210.3,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/laminapdf_abismo_p1.f641db57.webp",
+   "imagen": "img/laminapdf_abismo_p1.9ce7d9da.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -3753,23 +3770,23 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.989234
+    "original": 1.058598
    }
   },
   "laminapdf:malla:portada": {
    "clase": "ok",
-   "pagina": 0.573621,
+   "pagina": 0.601208,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000613,
+   "abrir": 0.001201,
    "motivo_abrir": null,
-   "cpu": 1.825,
-   "rss_mb": 391.1,
+   "cpu": 1.879,
+   "rss_mb": 388.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/laminapdf_malla_p1.dbc0f73b.webp",
+   "imagen": "img/laminapdf_malla_p1.6bdbdfbe.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -3781,79 +3798,82 @@ window.ARENA = {
      "estado"
     ],
     "semilla": 344430630,
-    "original": 0.561621
+    "original": 0.579538
    }
   },
   "laminapdf:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.107945,
+   "pagina": 0.118154,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 1.343071,
+   "abrir": 1.613095,
    "motivo_abrir": null,
-   "cpu": 2.051,
-   "rss_mb": 608.9,
+   "cpu": 2.023,
+   "rss_mb": 609.0,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 3.124,
-   "imagen": "img/laminapdf_infinito_p1.4cadec42.webp",
-   "mapa_dif": "img/dif/laminapdf_infinito_p1_s344430630.51fef3b7.webp",
+   "fecha": "2026-12-27",
+   "dif": 3.103,
+   "imagen": "img/laminapdf_infinito_p1.da6cdf0f.webp",
+   "mapa_dif": "img/dif/laminapdf_infinito_p1_s344430630.36c0ab94.webp",
    "version": {
-    "n": 3,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "fuera",
-     "pinta",
+     "grupo",
+     "al_final",
      "grande",
-     "gris"
+     "gris",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.095813
+    "original": 0.098069
    }
   },
   "laminapdf:babel:portada": {
    "clase": "ok",
-   "pagina": 0.072556,
+   "pagina": 0.067185,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000414,
+   "abrir": 0.001445,
    "motivo_abrir": null,
-   "cpu": 0.512,
-   "rss_mb": 48.3,
+   "cpu": 0.542,
+   "rss_mb": 57.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.364,
-   "imagen": "img/laminapdf_babel_p1.d8c6bbf0.webp",
-   "mapa_dif": "img/dif/laminapdf_babel_p1_s344430630.f444a44a.webp",
+   "fecha": "2026-12-27",
+   "dif": 1.386,
+   "imagen": "img/laminapdf_babel_p1.9d9dd014.webp",
+   "mapa_dif": "img/dif/laminapdf_babel_p1_s344430630.0faf3b59.webp",
    "version": {
-    "n": 0,
+    "n": 3,
     "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
+     "grupo",
+     "gris",
+     "doble_q",
+     "octogono",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.072556
+    "original": 0.062108
    }
   },
   "laminapdf:oraculo:portada": {
    "clase": "ok",
-   "pagina": 7.272673,
+   "pagina": 7.418008,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000309,
+   "abrir": 0.001209,
    "motivo_abrir": null,
-   "cpu": 48.919,
-   "rss_mb": 58.0,
+   "cpu": 48.491,
+   "rss_mb": 58.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 1.888,
-   "imagen": "img/laminapdf_oraculo_p1.5074df2e.webp",
-   "mapa_dif": "img/dif/laminapdf_oraculo_p1_s344430630.e179fb4a.webp",
+   "imagen": "img/laminapdf_oraculo_p1.e00fa010.webp",
+   "mapa_dif": "img/dif/laminapdf_oraculo_p1_s344430630.5b2d8c37.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -3865,24 +3885,24 @@ window.ARENA = {
      "escala"
     ],
     "semilla": 344430630,
-    "original": 7.028302
+    "original": 6.996657
    }
   },
   "laminapdf:firmamento:portada": {
    "clase": "ok",
-   "pagina": 27.351026,
+   "pagina": 28.003682,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000294,
+   "abrir": 0.001124,
    "motivo_abrir": null,
-   "cpu": 177.387,
-   "rss_mb": 69.7,
+   "cpu": 181.571,
+   "rss_mb": 72.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.058,
-   "imagen": "img/laminapdf_firmamento_p1.f094210e.webp",
-   "mapa_dif": "img/dif/laminapdf_firmamento_p1_s344430630.e95cae8d.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.057,
+   "imagen": "img/laminapdf_firmamento_p1.5b439b38.webp",
+   "mapa_dif": "img/dif/laminapdf_firmamento_p1_s344430630.f60cfe79.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -3896,24 +3916,24 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 26.613283
+    "original": 26.868802
    }
   },
   "laminapdf:enigma:portada": {
    "clase": "ok",
-   "pagina": 52.20989,
+   "pagina": 51.378702,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000285,
+   "abrir": 0.001185,
    "motivo_abrir": null,
-   "cpu": 387.639,
-   "rss_mb": 128.8,
+   "cpu": 382.179,
+   "rss_mb": 130.3,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.05,
-   "imagen": "img/laminapdf_enigma_p1.e743a013.webp",
-   "mapa_dif": "img/dif/laminapdf_enigma_p1_s344430630.d6e8a7d8.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.051,
+   "imagen": "img/laminapdf_enigma_p1.fad63e67.webp",
+   "mapa_dif": "img/dif/laminapdf_enigma_p1_s344430630.17804742.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -3925,52 +3945,52 @@ window.ARENA = {
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 52.20989
+    "original": 51.378702
    }
   },
   "laminapdf:guiones:portada": {
    "clase": "ok",
-   "pagina": 0.058352,
+   "pagina": 0.061449,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000283,
+   "abrir": 0.001235,
    "motivo_abrir": null,
-   "cpu": 0.475,
-   "rss_mb": 167.5,
+   "cpu": 0.461,
+   "rss_mb": 153.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.77,
-   "imagen": "img/laminapdf_guiones_p1.83bb5ada.webp",
-   "mapa_dif": "img/dif/laminapdf_guiones_p1_s344430630.ea0c190b.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.342,
+   "imagen": "img/laminapdf_guiones_p1.decc9114.webp",
+   "mapa_dif": "img/dif/laminapdf_guiones_p1_s344430630.7b5d706b.webp",
    "version": {
-    "n": 3,
+    "n": 1,
     "rasgos": [
-     "grupo",
-     "fuera",
-     "pinta",
-     "al_final",
-     "doble_q"
+     "suelto",
+     "grande",
+     "doble_q",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.054662
+    "original": 0.050786
    }
   },
   "laminapdf:ovillo:portada": {
    "clase": "ok",
-   "pagina": 1.143929,
+   "pagina": 1.1135,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000365,
+   "abrir": 0.000609,
    "motivo_abrir": null,
-   "cpu": 6.543,
-   "rss_mb": 331.2,
+   "cpu": 6.674,
+   "rss_mb": 327.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.655,
-   "imagen": "img/laminapdf_ovillo_p1.ae3c01cb.webp",
-   "mapa_dif": "img/dif/laminapdf_ovillo_p1_s344430630.8bc21a42.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.515,
+   "imagen": "img/laminapdf_ovillo_p1.3b8e64cc.webp",
+   "mapa_dif": "img/dif/laminapdf_ovillo_p1_s344430630.80be33b9.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -3980,53 +4000,53 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.999814
+    "original": 1.049412
    }
   },
   "laminapdf:cebolla:portada": {
    "clase": "ok",
-   "pagina": 15.318544,
+   "pagina": 15.133139,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000516,
+   "abrir": 0.001219,
    "motivo_abrir": null,
-   "cpu": 112.918,
-   "rss_mb": 430.0,
+   "cpu": 112.597,
+   "rss_mb": 447.3,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.75,
-   "imagen": "img/laminapdf_cebolla_p1.ff1412fa.webp",
-   "mapa_dif": "img/dif/laminapdf_cebolla_p1_s344430630.6b8a8cc6.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.748,
+   "imagen": "img/laminapdf_cebolla_p1.3590d8d8.webp",
+   "mapa_dif": "img/dif/laminapdf_cebolla_p1_s344430630.2f96f93d.webp",
    "version": {
-    "n": 1,
+    "n": 0,
     "rasgos": [
      "suelto",
      "fuera",
+     "pinta",
+     "al_final",
      "grande",
-     "doble_q",
-     "octogono",
-     "estado"
+     "doble_q"
     ],
     "semilla": 344430630,
-    "original": 15.020659
+    "original": 15.133139
    }
   },
   "laminapdf:helipuerto:portada": {
    "clase": "ok",
-   "pagina": 10.734264,
+   "pagina": 10.962879,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000681,
+   "abrir": 0.001174,
    "motivo_abrir": null,
-   "cpu": 21.932,
-   "rss_mb": 4717.9,
+   "cpu": 22.731,
+   "rss_mb": 4716.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.264,
-   "imagen": "img/laminapdf_helipuerto_p1.c08be997.webp",
-   "mapa_dif": "img/dif/laminapdf_helipuerto_p1_s344430630.ccb9fa04.webp",
+   "imagen": "img/laminapdf_helipuerto_p1.09afa193.webp",
+   "mapa_dif": "img/dif/laminapdf_helipuerto_p1_s344430630.aad498a6.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -4039,53 +4059,24 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 3.372886
+    "original": 3.482847
    }
   },
   "laminapdf:infinito:aleatoria": {
    "clase": "ok",
-   "pagina": 0.128325,
+   "pagina": 0.129237,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 1.315299,
+   "abrir": 1.341822,
    "motivo_abrir": null,
-   "cpu": 1.929,
+   "cpu": 1.954,
    "rss_mb": 608.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 2.452,
-   "imagen": "img/laminapdf_infinito_p982335.231a5872.webp",
-   "mapa_dif": "img/dif/laminapdf_infinito_p982335_s344430630.3db83499.webp",
-   "version": {
-    "n": 2,
-    "rasgos": [
-     "grupo",
-     "al_final",
-     "grande",
-     "gris",
-     "trozos",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.122019
-   }
-  },
-  "laminapdf:infinito:honda": {
-   "clase": "ok",
-   "pagina": 0.123376,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 1.324534,
-   "motivo_abrir": null,
-   "cpu": 2.028,
-   "rss_mb": 608.5,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.624,
-   "imagen": "img/laminapdf_infinito_p999999.bb55a682.webp",
-   "mapa_dif": "img/dif/laminapdf_infinito_p999999_s344430630.9ea07d64.webp",
+   "fecha": "2026-12-27",
+   "dif": 2.438,
+   "imagen": "img/laminapdf_infinito_p982335.bef7916a.webp",
+   "mapa_dif": "img/dif/laminapdf_infinito_p982335_s344430630.0a9f1396.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -4096,36 +4087,62 @@ window.ARENA = {
      "gris"
     ],
     "semilla": 344430630,
-    "original": 0.117699
+    "original": 0.123177
+   }
+  },
+  "laminapdf:infinito:honda": {
+   "clase": "ok",
+   "pagina": 0.121436,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 1.325213,
+   "motivo_abrir": null,
+   "cpu": 2.023,
+   "rss_mb": 614.0,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 1.587,
+   "imagen": "img/laminapdf_infinito_p999999.154aa680.webp",
+   "mapa_dif": "img/dif/laminapdf_infinito_p999999_s344430630.e671498a.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "pinta",
+     "grande",
+     "gris"
+    ],
+    "semilla": 344430630,
+    "original": 0.12004
    }
   },
   "laminapdf:babel:zoom": {
    "clase": "ok",
-   "pagina": 0.437252,
+   "pagina": 0.44839,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000198,
+   "abrir": 0.000172,
    "motivo_abrir": null,
-   "cpu": 3.766,
-   "rss_mb": 514.0,
+   "cpu": 3.651,
+   "rss_mb": 527.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.755,
-   "imagen": "img/laminapdf_babel_p2.4f20804c.webp",
-   "mapa_dif": "img/dif/laminapdf_babel_p2_s344430630.a4c356c0.webp",
+   "fecha": "2026-12-27",
+   "dif": 1.762,
+   "imagen": "img/laminapdf_babel_p2.e666fba3.webp",
+   "mapa_dif": "img/dif/laminapdf_babel_p2_s344430630.53ddecf3.webp",
    "version": {
-    "n": 3,
+    "n": 0,
     "rasgos": [
-     "grupo",
-     "gris",
-     "doble_q",
-     "octogono",
-     "trozos",
-     "ascii85"
+     "suelto",
+     "pinta",
+     "al_final",
+     "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.426951
+    "original": 0.44839
    }
   },
   "kret-pdf-engine:fractal:portada": {
@@ -6658,67 +6675,77 @@ window.ARENA = {
    }
   },
   "anacleto:fractal:portada": {
-   "clase": "na",
-   "pagina": 0.133065,
-   "motivo": "No sale el fractal: solo están la hoja grande de muestra y las figuras sueltas",
+   "clase": "ok",
+   "pagina": 0.095229,
+   "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000184,
+   "abrir": 0.001099,
    "motivo_abrir": null,
-   "cpu": 0.161,
-   "rss_mb": 31.5,
+   "cpu": 0.128,
+   "rss_mb": 32.3,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 25.18,
-   "imagen": "img/anacleto_fractal_p1.2a638773.webp",
-   "mapa_dif": "img/dif/anacleto_fractal_p1_s344430630.4c411cef.webp"
+   "fecha": "2026-12-27",
+   "dif": 1.873,
+   "imagen": "img/anacleto_fractal_p1.1db6a752.webp",
+   "mapa_dif": "img/dif/anacleto_fractal_p1_s344430630.d91281f4.webp",
+   "version": {
+    "n": 0,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "pinta",
+     "gris",
+     "doble_q"
+    ],
+    "semilla": 344430630,
+    "original": 0.095229
+   }
   },
   "anacleto:gigapixel:portada": {
    "clase": "ok",
-   "pagina": 27.374683,
+   "pagina": 28.982077,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.007906,
+   "abrir": 0.001469,
    "motivo_abrir": null,
-   "cpu": 21.747,
-   "rss_mb": 2684.2,
+   "cpu": 23.03,
+   "rss_mb": 2767.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.46,
-   "imagen": "img/anacleto_gigapixel_p1.cd0451c8.webp",
-   "mapa_dif": "img/dif/anacleto_gigapixel_p1_s344430630.731b5eeb.webp",
+   "fecha": "2026-12-27",
+   "dif": 1.464,
+   "imagen": "img/anacleto_gigapixel_p1.3b403e6c.webp",
+   "mapa_dif": "img/dif/anacleto_gigapixel_p1_s344430630.f2f8f32b.webp",
    "version": {
-    "n": 2,
+    "n": 3,
     "rasgos": [
-     "form",
-     "fuera",
-     "pinta",
+     "grupo",
      "al_final",
      "grande",
      "gris",
-     "doble_q",
+     "estado",
      "escala",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 20.577528
+    "original": 24.314022
    }
   },
   "anacleto:abismo:portada": {
    "clase": "ok",
-   "pagina": 2.743061,
+   "pagina": 2.719736,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000509,
+   "abrir": 0.000522,
    "motivo_abrir": null,
-   "cpu": 3.474,
-   "rss_mb": 1319.8,
+   "cpu": 3.54,
+   "rss_mb": 1405.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/anacleto_abismo_p1.75cb8c7d.webp",
+   "imagen": "img/anacleto_abismo_p1.be89b5eb.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -6730,53 +6757,51 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 1.324451
+    "original": 1.402531
    }
   },
   "anacleto:malla:portada": {
    "clase": "ok",
-   "pagina": 0.516318,
+   "pagina": 0.504278,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000583,
+   "abrir": 0.001127,
    "motivo_abrir": null,
-   "cpu": 1.694,
-   "rss_mb": 363.2,
+   "cpu": 1.726,
+   "rss_mb": 363.4,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/anacleto_malla_p1.3deab89b.webp",
+   "imagen": "img/anacleto_malla_p1.d4471855.webp",
    "version": {
-    "n": 1,
+    "n": 0,
     "rasgos": [
-     "form",
+     "suelto",
      "fuera",
+     "pinta",
      "gris",
-     "octogono",
-     "escala",
-     "trozos",
-     "ascii85"
+     "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.456287
+    "original": 0.504278
    }
   },
   "anacleto:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.169838,
+   "pagina": 0.07185,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.036416,
+   "abrir": 0.038381,
    "motivo_abrir": null,
-   "cpu": 0.436,
-   "rss_mb": 83.6,
+   "cpu": 0.343,
+   "rss_mb": 85.6,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 8.845,
-   "imagen": "img/anacleto_infinito_p1.d3bfac5e.webp",
-   "mapa_dif": "img/dif/anacleto_infinito_p1_s344430630.890ced15.webp",
+   "fecha": "2026-12-27",
+   "dif": 5.081,
+   "imagen": "img/anacleto_infinito_p1.895d662c.webp",
+   "mapa_dif": "img/dif/anacleto_infinito_p1_s344430630.f8da0bf3.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -6789,82 +6814,81 @@ window.ARENA = {
      "escala"
     ],
     "semilla": 344430630,
-    "original": 0.156955
+    "original": 0.068504
    }
   },
   "anacleto:babel:portada": {
    "clase": "ok",
-   "pagina": 0.041241,
+   "pagina": 0.041785,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000234,
+   "abrir": 0.001215,
    "motivo_abrir": null,
-   "cpu": 0.052,
-   "rss_mb": 23.9,
+   "cpu": 0.056,
+   "rss_mb": 23.4,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 4.615,
-   "imagen": "img/anacleto_babel_p1.16c5b3c5.webp",
-   "mapa_dif": "img/dif/anacleto_babel_p1_s344430630.d7093897.webp",
+   "fecha": "2026-12-27",
+   "dif": 4.621,
+   "imagen": "img/anacleto_babel_p1.d9c33e65.webp",
+   "mapa_dif": "img/dif/anacleto_babel_p1_s344430630.5077e78e.webp",
    "version": {
-    "n": 3,
+    "n": 2,
     "rasgos": [
-     "grupo",
-     "gris",
+     "form",
      "doble_q",
      "octogono",
-     "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.036414
+    "original": 0.033074
    }
   },
   "anacleto:oraculo:portada": {
    "clase": "ok",
-   "pagina": 0.24106,
+   "pagina": 0.23382,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000227,
+   "abrir": 0.001088,
    "motivo_abrir": null,
-   "cpu": 1.668,
-   "rss_mb": 33.4,
+   "cpu": 1.723,
+   "rss_mb": 34.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.141,
-   "imagen": "img/anacleto_oraculo_p1.d18cb8c1.webp",
-   "mapa_dif": "img/dif/anacleto_oraculo_p1_s344430630.7a286799.webp",
+   "fecha": "2026-12-27",
+   "dif": 1.146,
+   "imagen": "img/anacleto_oraculo_p1.e79be873.webp",
+   "mapa_dif": "img/dif/anacleto_oraculo_p1_s344430630.7ae5ba7b.webp",
    "version": {
-    "n": 1,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "pinta",
-     "grande",
-     "gris",
-     "doble_q",
-     "escala"
+     "form",
+     "fuera",
+     "al_final",
+     "octogono",
+     "estado",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.217455
+    "original": 0.220079
    }
   },
   "anacleto:firmamento:portada": {
    "clase": "ok",
-   "pagina": 0.106702,
+   "pagina": 0.110102,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000157,
+   "abrir": 0.001065,
    "motivo_abrir": null,
-   "cpu": 0.371,
-   "rss_mb": 46.8,
+   "cpu": 0.376,
+   "rss_mb": 44.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.058,
-   "imagen": "img/anacleto_firmamento_p1.0fc56c88.webp",
-   "mapa_dif": "img/dif/anacleto_firmamento_p1_s344430630.8d474dd4.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.064,
+   "imagen": "img/anacleto_firmamento_p1.a89d6035.webp",
+   "mapa_dif": "img/dif/anacleto_firmamento_p1_s344430630.efdb2478.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -6877,24 +6901,24 @@ window.ARENA = {
      "escala"
     ],
     "semilla": 344430630,
-    "original": 0.09703
+    "original": 0.096578
    }
   },
   "anacleto:enigma:portada": {
    "clase": "ok",
-   "pagina": 1.42973,
+   "pagina": 1.520134,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000183,
+   "abrir": 0.001099,
    "motivo_abrir": null,
-   "cpu": 12.101,
-   "rss_mb": 62.1,
+   "cpu": 12.036,
+   "rss_mb": 62.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.047,
-   "imagen": "img/anacleto_enigma_p1.90ce3c27.webp",
-   "mapa_dif": "img/dif/anacleto_enigma_p1_s344430630.ca582ad3.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.052,
+   "imagen": "img/anacleto_enigma_p1.458f313b.webp",
+   "mapa_dif": "img/dif/anacleto_enigma_p1_s344430630.42a77cbe.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -6905,52 +6929,55 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 1.42461
+    "original": 1.420297
    }
   },
   "anacleto:guiones:portada": {
    "clase": "ok",
-   "pagina": 0.506097,
+   "pagina": 0.498856,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000159,
+   "abrir": 0.001068,
    "motivo_abrir": null,
-   "cpu": 0.507,
-   "rss_mb": 37.4,
+   "cpu": 0.505,
+   "rss_mb": 30.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 2.812,
-   "imagen": "img/anacleto_guiones_p1.0e2ef9e6.webp",
-   "mapa_dif": "img/dif/anacleto_guiones_p1_s344430630.05dee2b0.webp",
+   "fecha": "2026-12-27",
+   "dif": 2.814,
+   "imagen": "img/anacleto_guiones_p1.44f12172.webp",
+   "mapa_dif": "img/dif/anacleto_guiones_p1_s344430630.d256a71d.webp",
    "version": {
-    "n": 3,
+    "n": 2,
     "rasgos": [
-     "grupo",
+     "form",
      "fuera",
      "pinta",
      "al_final",
-     "doble_q"
+     "gris",
+     "octogono",
+     "estado",
+     "escala"
     ],
     "semilla": 344430630,
-    "original": 0.492932
+    "original": 0.487043
    }
   },
   "anacleto:ovillo:portada": {
    "clase": "ok",
-   "pagina": 0.987493,
+   "pagina": 1.059347,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000246,
+   "abrir": 0.001104,
    "motivo_abrir": null,
-   "cpu": 5.078,
-   "rss_mb": 511.7,
+   "cpu": 4.919,
+   "rss_mb": 510.4,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.089,
-   "imagen": "img/anacleto_ovillo_p1.d7d1d8ef.webp",
-   "mapa_dif": "img/dif/anacleto_ovillo_p1_s344430630.fe0e8537.webp",
+   "fecha": "2026-12-27",
+   "dif": 1.098,
+   "imagen": "img/anacleto_ovillo_p1.34630e70.webp",
+   "mapa_dif": "img/dif/anacleto_ovillo_p1_s344430630.ee849afe.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -6962,24 +6989,24 @@ window.ARENA = {
      "escala"
     ],
     "semilla": 344430630,
-    "original": 0.909219
+    "original": 0.916096
    }
   },
   "anacleto:cebolla:portada": {
    "clase": "ok",
-   "pagina": 2.505451,
+   "pagina": 2.553955,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000309,
+   "abrir": 0.001129,
    "motivo_abrir": null,
-   "cpu": 2.679,
-   "rss_mb": 180.8,
+   "cpu": 2.731,
+   "rss_mb": 182.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.245,
-   "imagen": "img/anacleto_cebolla_p1.25d0d546.webp",
-   "mapa_dif": "img/dif/anacleto_cebolla_p1_s344430630.59008cab.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.251,
+   "imagen": "img/anacleto_cebolla_p1.d7f5e829.webp",
+   "mapa_dif": "img/dif/anacleto_cebolla_p1_s344430630.a0c8b28e.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -6992,24 +7019,24 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 2.459979
+    "original": 2.440745
    }
   },
   "anacleto:helipuerto:portada": {
    "clase": "ok",
-   "pagina": 5.985473,
+   "pagina": 6.210029,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000595,
+   "abrir": 0.001111,
    "motivo_abrir": null,
-   "cpu": 7.669,
-   "rss_mb": 1234.2,
+   "cpu": 7.731,
+   "rss_mb": 1234.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.206,
-   "imagen": "img/anacleto_helipuerto_p1.84bb4506.webp",
-   "mapa_dif": "img/dif/anacleto_helipuerto_p1_s344430630.d7b07463.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.21,
+   "imagen": "img/anacleto_helipuerto_p1.6b1aa728.webp",
+   "mapa_dif": "img/dif/anacleto_helipuerto_p1_s344430630.5d99d1d6.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -7022,66 +7049,91 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 3.903422
+    "original": 3.961061
    }
   },
   "anacleto:infinito:aleatoria": {
-   "clase": "limite",
-   "pagina": null,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.035896,
-   "motivo_abrir": null,
-   "cpu": 95.432,
-   "rss_mb": 366.2,
-   "cortado": true,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": null,
-   "imagen": null
-  },
-  "anacleto:infinito:honda": {
-   "clase": "limite",
-   "pagina": null,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.035251,
-   "motivo_abrir": null,
-   "cpu": 91.598,
-   "rss_mb": 402.8,
-   "cortado": true,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": null,
-   "imagen": null
-  },
-  "anacleto:babel:zoom": {
    "clase": "ok",
-   "pagina": 0.258402,
+   "pagina": 1.213048,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000117,
+   "abrir": 0.032284,
    "motivo_abrir": null,
-   "cpu": 0.333,
-   "rss_mb": 44.2,
+   "cpu": 3.336,
+   "rss_mb": 278.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 3.39,
-   "imagen": "img/anacleto_babel_p2.fd7f5163.webp",
-   "mapa_dif": "img/dif/anacleto_babel_p2_s344430630.23b6bc6e.webp",
+   "fecha": "2026-12-27",
+   "dif": 3.566,
+   "imagen": "img/anacleto_infinito_p982335.b7cc192e.webp",
+   "mapa_dif": "img/dif/anacleto_infinito_p982335_s344430630.07e3afcf.webp",
    "version": {
     "n": 3,
     "rasgos": [
+     "suelto",
+     "fuera",
+     "pinta",
+     "grande",
+     "gris"
+    ],
+    "semilla": 344430630,
+    "original": 1.071278
+   }
+  },
+  "anacleto:infinito:honda": {
+   "clase": "ok",
+   "pagina": 1.177168,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.033256,
+   "motivo_abrir": null,
+   "cpu": 3.296,
+   "rss_mb": 282.6,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 4.687,
+   "imagen": "img/anacleto_infinito_p999999.a62bab8a.webp",
+   "mapa_dif": "img/dif/anacleto_infinito_p999999_s344430630.9a07b314.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
      "grupo",
+     "al_final",
+     "grande",
      "gris",
-     "doble_q",
-     "octogono",
      "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.253
+    "original": 1.040215
+   }
+  },
+  "anacleto:babel:zoom": {
+   "clase": "ok",
+   "pagina": 0.257687,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 8.5e-05,
+   "motivo_abrir": null,
+   "cpu": 0.347,
+   "rss_mb": 43.4,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 3.394,
+   "imagen": "img/anacleto_babel_p2.54df043a.webp",
+   "mapa_dif": "img/dif/anacleto_babel_p2_s344430630.04f5e02e.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "form",
+     "doble_q",
+     "octogono",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.249261
    }
   },
   "pdfinitivo:fractal:portada": {
@@ -9740,45 +9792,44 @@ window.ARENA = {
   },
   "gopdf:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.145604834,
+   "pagina": 0.144453083,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000450833,
+   "abrir": 0.001229042,
    "motivo_abrir": null,
-   "cpu": 0.442,
-   "rss_mb": 261.7,
+   "cpu": 0.446,
+   "rss_mb": 261.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.279,
-   "imagen": "img/gopdf_fractal_p1.02250701.webp",
-   "mapa_dif": "img/dif/gopdf_fractal_p1_s344430630.c53b43ae.webp",
+   "imagen": "img/gopdf_fractal_p1.7854d4be.webp",
+   "mapa_dif": "img/dif/gopdf_fractal_p1_s344430630.99605713.webp",
    "version": {
-    "n": 1,
+    "n": 0,
     "rasgos": [
-     "grupo",
+     "suelto",
      "fuera",
-     "grande",
-     "doble_q",
-     "octogono",
-     "escala"
+     "pinta",
+     "gris",
+     "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.143067667
+    "original": 0.144453083
    }
   },
   "gopdf:gigapixel:portada": {
    "clase": "ok",
-   "pagina": 41.386759333,
+   "pagina": 42.414513042,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001281875,
+   "abrir": 0.001427708,
    "motivo_abrir": null,
-   "cpu": 58.145,
-   "rss_mb": 3935.5,
+   "cpu": 57.913,
+   "rss_mb": 3782.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.041,
    "imagen": "img/gopdf_gigapixel_p1.905736f5.webp",
    "mapa_dif": "img/dif/gopdf_gigapixel_p1_s344430630.b46c9d55.webp",
@@ -9794,76 +9845,78 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 12.891907625
+    "original": 12.594831375
    }
   },
   "gopdf:abismo:portada": {
    "clase": "ok",
-   "pagina": 3.919005125,
+   "pagina": 4.343241917,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000106375,
+   "abrir": 0.001031167,
    "motivo_abrir": null,
-   "cpu": 4.84,
-   "rss_mb": 1492.2,
+   "cpu": 23.294,
+   "rss_mb": 6793.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/gopdf_abismo_p1.82a63ec6.webp",
+   "imagen": "img/gopdf_abismo_p1.81c4b540.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "fuera",
+     "al_final",
+     "grande",
+     "gris",
+     "octogono",
+     "trozos"
+    ],
+    "semilla": 344430630,
+    "original": 0.28396675
+   }
+  },
+  "gopdf:malla:portada": {
+   "clase": "ok",
+   "pagina": 0.292480375,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001085542,
+   "motivo_abrir": null,
+   "cpu": 2.078,
+   "rss_mb": 1109.0,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": "img/gopdf_malla_p1.738aa36a.webp",
    "version": {
     "n": 2,
     "rasgos": [
      "grupo",
      "pinta",
+     "al_final",
+     "grande",
      "doble_q",
-     "estado",
-     "escala",
-     "ascii85"
+     "estado"
     ],
     "semilla": 344430630,
-    "original": 0.402585625
-   }
-  },
-  "gopdf:malla:portada": {
-   "clase": "ok",
-   "pagina": 0.2783125,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000183792,
-   "motivo_abrir": null,
-   "cpu": 2.134,
-   "rss_mb": 953.8,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": null,
-   "imagen": "img/gopdf_malla_p1.738aa36a.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "fuera",
-     "pinta",
-     "gris",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 0.2783125
+    "original": 0.290207417
    }
   },
   "gopdf:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.044112875,
+   "pagina": 0.046382875,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.056261666,
+   "abrir": 0.054809458,
    "motivo_abrir": null,
-   "cpu": 0.282,
-   "rss_mb": 262.6,
+   "cpu": 0.29,
+   "rss_mb": 260.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.717,
    "imagen": "img/gopdf_infinito_p1.a9034d44.webp",
    "mapa_dif": "img/dif/gopdf_infinito_p1_s344430630.aa281a77.webp",
@@ -9876,141 +9929,139 @@ window.ARENA = {
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.044112875
+    "original": 0.046382875
    }
   },
   "gopdf:babel:portada": {
    "clase": "ok",
-   "pagina": 0.062591708,
+   "pagina": 0.047903916,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.00020125,
+   "abrir": 0.001100708,
    "motivo_abrir": null,
-   "cpu": 0.274,
-   "rss_mb": 157.0,
+   "cpu": 0.192,
+   "rss_mb": 134.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.337,
    "imagen": "img/gopdf_babel_p1.98166509.webp",
    "mapa_dif": "img/dif/gopdf_babel_p1_s344430630.12cf8d35.webp",
-   "version": {
-    "n": 2,
-    "rasgos": [
-     "form",
-     "doble_q",
-     "octogono",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.059178292
-   }
-  },
-  "gopdf:oraculo:portada": {
-   "clase": "ok",
-   "pagina": 0.107814042,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000154667,
-   "motivo_abrir": null,
-   "cpu": 0.788,
-   "rss_mb": 82.2,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.044,
-   "imagen": "img/gopdf_oraculo_p1.4c290559.webp",
-   "mapa_dif": "img/dif/gopdf_oraculo_p1_s344430630.d6ca5b04.webp",
-   "version": {
-    "n": 2,
-    "rasgos": [
-     "form",
-     "fuera",
-     "al_final",
-     "octogono",
-     "estado",
-     "trozos",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.092516542
-   }
-  },
-  "gopdf:firmamento:portada": {
-   "clase": "ok",
-   "pagina": 0.075627042,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000161959,
-   "motivo_abrir": null,
-   "cpu": 0.438,
-   "rss_mb": 95.1,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.046,
-   "imagen": "img/gopdf_firmamento_p1.9283a19a.webp",
-   "mapa_dif": "img/dif/gopdf_firmamento_p1_s344430630.a9330090.webp",
-   "version": {
-    "n": 3,
-    "rasgos": [
-     "grupo",
-     "al_final",
-     "gris",
-     "doble_q",
-     "octogono",
-     "escala",
-     "trozos",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.065857375
-   }
-  },
-  "gopdf:enigma:portada": {
-   "clase": "ok",
-   "pagina": 1.926598667,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000169458,
-   "motivo_abrir": null,
-   "cpu": 15.677,
-   "rss_mb": 212.4,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.04,
-   "imagen": "img/gopdf_enigma_p1.35be9af1.webp",
-   "mapa_dif": "img/dif/gopdf_enigma_p1_s344430630.7586550f.webp",
    "version": {
     "n": 0,
     "rasgos": [
      "suelto",
      "pinta",
      "al_final",
+     "doble_q"
+    ],
+    "semilla": 344430630,
+    "original": 0.047903916
+   }
+  },
+  "gopdf:oraculo:portada": {
+   "clase": "ok",
+   "pagina": 0.125800417,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000965167,
+   "motivo_abrir": null,
+   "cpu": 0.789,
+   "rss_mb": 76.1,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 1.044,
+   "imagen": "img/gopdf_oraculo_p1.4c290559.webp",
+   "mapa_dif": "img/dif/gopdf_oraculo_p1_s344430630.d6ca5b04.webp",
+   "version": {
+    "n": 0,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "pinta",
      "grande",
      "gris",
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 1.926598667
+    "original": 0.125800417
+   }
+  },
+  "gopdf:firmamento:portada": {
+   "clase": "ok",
+   "pagina": 0.069427042,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001015333,
+   "motivo_abrir": null,
+   "cpu": 0.441,
+   "rss_mb": 138.0,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.046,
+   "imagen": "img/gopdf_firmamento_p1.ebb6008b.webp",
+   "mapa_dif": "img/dif/gopdf_firmamento_p1_s344430630.4c57d99c.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "al_final",
+     "gris",
+     "doble_q",
+     "octogono",
+     "escala",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.065384292
+   }
+  },
+  "gopdf:enigma:portada": {
+   "clase": "ok",
+   "pagina": 1.9344377499999998,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000991708,
+   "motivo_abrir": null,
+   "cpu": 14.982,
+   "rss_mb": 245.7,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.04,
+   "imagen": "img/gopdf_enigma_p1.35be9af1.webp",
+   "mapa_dif": "img/dif/gopdf_enigma_p1_s344430630.7586550f.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "doble_q",
+     "estado",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 1.896854958
    }
   },
   "gopdf:guiones:portada": {
    "clase": "ok",
-   "pagina": 0.018582542,
+   "pagina": 0.013551292,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000267375,
+   "abrir": 0.000489083,
    "motivo_abrir": null,
-   "cpu": 0.09,
-   "rss_mb": 64.0,
+   "cpu": 0.091,
+   "rss_mb": 76.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.063,
-   "imagen": "img/gopdf_guiones_p1.50ffc2d2.webp",
-   "mapa_dif": "img/dif/gopdf_guiones_p1_s344430630.542029cf.webp",
+   "imagen": "img/gopdf_guiones_p1.72b4e379.webp",
+   "mapa_dif": "img/dif/gopdf_guiones_p1_s344430630.8ac56a3f.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -10021,24 +10072,24 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.01503275
+    "original": 0.011372875
    }
   },
   "gopdf:ovillo:portada": {
    "clase": "ok",
-   "pagina": 0.659904584,
+   "pagina": 1.780744375,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000104917,
+   "abrir": 0.000457625,
    "motivo_abrir": null,
-   "cpu": 2.935,
-   "rss_mb": 639.9,
+   "cpu": 11.088,
+   "rss_mb": 4253.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.462,
-   "imagen": "img/gopdf_ovillo_p1.c47e41f5.webp",
-   "mapa_dif": "img/dif/gopdf_ovillo_p1_s344430630.11bf4230.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.229,
+   "imagen": "img/gopdf_ovillo_p1.b4353e24.webp",
+   "mapa_dif": "img/dif/gopdf_ovillo_p1_s344430630.fd840bc9.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -10048,54 +10099,54 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.387985791
+    "original": 0.474352958
    }
   },
   "gopdf:cebolla:portada": {
    "clase": "ok",
-   "pagina": 1.082421959,
+   "pagina": 2.131271125,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 7.7834e-05,
+   "abrir": 0.000999167,
    "motivo_abrir": null,
-   "cpu": 5.274,
-   "rss_mb": 564.5,
+   "cpu": 13.902,
+   "rss_mb": 1744.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.142,
    "imagen": "img/gopdf_cebolla_p1.a4b8846a.webp",
    "mapa_dif": "img/dif/gopdf_cebolla_p1_s344430630.c8c500db.webp",
    "version": {
-    "n": 2,
+    "n": 3,
     "rasgos": [
-     "grupo",
+     "form",
      "pinta",
-     "al_final",
-     "gris",
+     "grande",
+     "doble_q",
      "escala",
      "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.778350416
+    "original": 0.628189792
    }
   },
   "gopdf:helipuerto:portada": {
    "clase": "ok",
-   "pagina": 6.634725792,
+   "pagina": 18.487103583,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000153959,
+   "abrir": 0.001048042,
    "motivo_abrir": null,
-   "cpu": 8.5,
-   "rss_mb": 3007.3,
+   "cpu": 82.868,
+   "rss_mb": 7448.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.152,
-   "imagen": "img/gopdf_helipuerto_p1.efc77a26.webp",
-   "mapa_dif": "img/dif/gopdf_helipuerto_p1_s344430630.b9e4e770.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.052,
+   "imagen": "img/gopdf_helipuerto_p1.308d4506.webp",
+   "mapa_dif": "img/dif/gopdf_helipuerto_p1_s344430630.1744bbb9.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -10108,21 +10159,21 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.742624709
+    "original": 0.637573541
    }
   },
   "gopdf:infinito:aleatoria": {
    "clase": "ok",
-   "pagina": 0.263224625,
+   "pagina": 0.307951958,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.054233458,
+   "abrir": 0.055023792,
    "motivo_abrir": null,
-   "cpu": 1.331,
-   "rss_mb": 809.3,
+   "cpu": 1.305,
+   "rss_mb": 813.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.466,
    "imagen": "img/gopdf_infinito_p982335.5b30ced1.webp",
    "mapa_dif": "img/dif/gopdf_infinito_p982335_s344430630.5f5574f3.webp",
@@ -10137,62 +10188,65 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.251809083
+    "original": 0.285624916
    }
   },
   "gopdf:infinito:honda": {
    "clase": "ok",
-   "pagina": 0.203953916,
+   "pagina": 0.20931925,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.054115292,
+   "abrir": 0.053906542,
    "motivo_abrir": null,
-   "cpu": 1.221,
-   "rss_mb": 692.6,
+   "cpu": 1.184,
+   "rss_mb": 691.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.688,
    "imagen": "img/gopdf_infinito_p999999.73ee8e02.webp",
    "mapa_dif": "img/dif/gopdf_infinito_p999999_s344430630.14635864.webp",
    "version": {
-    "n": 3,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "fuera",
-     "pinta",
+     "grupo",
+     "al_final",
      "grande",
-     "gris"
+     "gris",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.201179917
+    "original": 0.192891334
    }
   },
   "gopdf:babel:zoom": {
    "clase": "ok",
-   "pagina": 0.2504575,
+   "pagina": 0.21801775,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 6.9709e-05,
+   "abrir": 0.000141959,
    "motivo_abrir": null,
-   "cpu": 1.096,
-   "rss_mb": 515.2,
+   "cpu": 0.829,
+   "rss_mb": 452.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.27,
-   "imagen": "img/gopdf_babel_p2.73166179.webp",
-   "mapa_dif": "img/dif/gopdf_babel_p2_s344430630.6446249b.webp",
+   "imagen": "img/gopdf_babel_p2.c5d69289.webp",
+   "mapa_dif": "img/dif/gopdf_babel_p2_s344430630.3f38a7b6.webp",
    "version": {
-    "n": 0,
+    "n": 3,
     "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
+     "grupo",
+     "gris",
+     "doble_q",
+     "octogono",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.2504575
+    "original": 0.209643625
    }
   },
   "reader-core:fractal:portada": {
@@ -11755,74 +11809,76 @@ window.ARENA = {
   },
   "zigzagpdf:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.044691,
+   "pagina": 0.060098,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000583,
+   "abrir": 0.001205,
    "motivo_abrir": null,
-   "cpu": 0.172,
-   "rss_mb": 40.1,
+   "cpu": 0.215,
+   "rss_mb": 40.0,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.761,
-   "imagen": "img/zigzagpdf_fractal_p1.fc1b3316.webp",
-   "mapa_dif": "img/dif/zigzagpdf_fractal_p1_s344430630.70ea8e72.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.754,
+   "imagen": "img/zigzagpdf_fractal_p1.cd602f37.webp",
+   "mapa_dif": "img/dif/zigzagpdf_fractal_p1_s344430630.ebecb688.webp",
    "version": {
-    "n": 1,
+    "n": 0,
     "rasgos": [
-     "grupo",
+     "suelto",
      "fuera",
-     "grande",
-     "doble_q",
-     "octogono",
-     "escala"
+     "pinta",
+     "gris",
+     "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.039555
+    "original": 0.060098
    }
   },
   "zigzagpdf:gigapixel:portada": {
    "clase": "ok",
-   "pagina": 29.000523,
+   "pagina": 27.019616,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.007877,
+   "abrir": 0.001777,
    "motivo_abrir": null,
-   "cpu": 24.115,
-   "rss_mb": 2589.9,
+   "cpu": 18.698,
+   "rss_mb": 2644.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.837,
-   "imagen": "img/zigzagpdf_gigapixel_p1.802e5503.webp",
-   "mapa_dif": "img/dif/zigzagpdf_gigapixel_p1_s344430630.b7a68a4e.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.23,
+   "imagen": "img/zigzagpdf_gigapixel_p1.760e75e2.webp",
+   "mapa_dif": "img/dif/zigzagpdf_gigapixel_p1_s344430630.73043873.webp",
    "version": {
-    "n": 1,
+    "n": 3,
     "rasgos": [
-     "suelto",
-     "octogono",
+     "grupo",
+     "al_final",
+     "grande",
+     "gris",
      "estado",
-     "trozos"
+     "escala",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 23.582264
+    "original": 21.179132
    }
   },
   "zigzagpdf:abismo:portada": {
    "clase": "na",
-   "pagina": 0.644497,
-   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. La manzana más grande no sale con sus guiones en su sitio (bien en 0 de 40 tramos): no hace caso del patrón de guiones o deforma los lados",
+   "pagina": 0.638361,
+   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Página en blanco",
    "clase_abrir": "ok",
-   "abrir": 0.000584,
+   "abrir": 0.000631,
    "motivo_abrir": null,
-   "cpu": 2.664,
-   "rss_mb": 126.5,
+   "cpu": 2.365,
+   "rss_mb": 194.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/zigzagpdf_abismo_p1.e521f1f5.webp",
+   "imagen": "img/zigzagpdf_abismo_p1.80140c2e.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -11835,21 +11891,21 @@ window.ARENA = {
      "trozos"
     ],
     "semilla": 344430630,
-    "original": 0.644497
+    "original": 0.638361
    }
   },
   "zigzagpdf:malla:portada": {
    "clase": "ok",
-   "pagina": 0.160442,
+   "pagina": 0.220269,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000559,
+   "abrir": 0.001115,
    "motivo_abrir": null,
-   "cpu": 1.078,
-   "rss_mb": 123.8,
+   "cpu": 1.146,
+   "rss_mb": 120.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
    "imagen": "img/zigzagpdf_malla_p1.291d67c6.webp",
    "version": {
@@ -11863,107 +11919,110 @@ window.ARENA = {
      "estado"
     ],
     "semilla": 344430630,
-    "original": 0.146284
+    "original": 0.193598
    }
   },
   "zigzagpdf:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.02787,
+   "pagina": 0.033132,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.015686,
+   "abrir": 0.021258,
    "motivo_abrir": null,
-   "cpu": 0.2,
-   "rss_mb": 42.1,
+   "cpu": 0.206,
+   "rss_mb": 46.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.769,
-   "imagen": "img/zigzagpdf_infinito_p1.cb1b1caf.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p1_s344430630.08e1cd24.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.97,
+   "imagen": "img/zigzagpdf_infinito_p1.234d2281.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p1_s344430630.336dd25c.webp",
    "version": {
-    "n": 0,
+    "n": 3,
     "rasgos": [
      "suelto",
+     "fuera",
      "pinta",
-     "al_final",
-     "doble_q"
+     "grande",
+     "gris"
     ],
     "semilla": 344430630,
-    "original": 0.02787
+    "original": 0.029518
    }
   },
   "zigzagpdf:babel:portada": {
    "clase": "ok",
-   "pagina": 0.010645,
+   "pagina": 0.771748,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000191,
+   "abrir": 0.000471,
    "motivo_abrir": null,
-   "cpu": 0.036,
-   "rss_mb": 25.4,
+   "cpu": 0.943,
+   "rss_mb": 81.6,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.494,
-   "imagen": "img/zigzagpdf_babel_p1.8cbb0c19.webp",
-   "mapa_dif": "img/dif/zigzagpdf_babel_p1_s344430630.2e512cb1.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.281,
+   "imagen": "img/zigzagpdf_babel_p1.1589f5d3.webp",
+   "mapa_dif": "img/dif/zigzagpdf_babel_p1_s344430630.48669f10.webp",
    "version": {
-    "n": 3,
+    "n": 1,
     "rasgos": [
-     "grupo",
+     "suelto",
+     "fuera",
+     "pinta",
+     "al_final",
+     "grande",
      "gris",
-     "doble_q",
-     "octogono",
-     "trozos",
-     "ascii85"
+     "estado",
+     "escala",
+     "trozos"
     ],
     "semilla": 344430630,
-    "original": 0.009443
+    "original": 0.756435
    }
   },
   "zigzagpdf:oraculo:portada": {
    "clase": "ok",
-   "pagina": 0.076022,
+   "pagina": 0.077169,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000175,
+   "abrir": 0.000599,
    "motivo_abrir": null,
-   "cpu": 0.607,
-   "rss_mb": 33.8,
+   "cpu": 0.612,
+   "rss_mb": 41.6,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 1.138,
    "imagen": "img/zigzagpdf_oraculo_p1.b81fe1eb.webp",
    "mapa_dif": "img/dif/zigzagpdf_oraculo_p1_s344430630.a8892884.webp",
    "version": {
-    "n": 2,
+    "n": 3,
     "rasgos": [
-     "form",
-     "fuera",
+     "grupo",
      "al_final",
-     "octogono",
+     "grande",
+     "gris",
      "estado",
-     "trozos",
-     "ascii85"
+     "trozos"
     ],
     "semilla": 344430630,
-    "original": 0.071302
+    "original": 0.071179
    }
   },
   "zigzagpdf:firmamento:portada": {
    "clase": "ok",
-   "pagina": 0.04587,
+   "pagina": 0.044437,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000473,
+   "abrir": 0.00062,
    "motivo_abrir": null,
-   "cpu": 0.297,
-   "rss_mb": 38.5,
+   "cpu": 0.301,
+   "rss_mb": 42.6,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.059,
    "imagen": "img/zigzagpdf_firmamento_p1.44047416.webp",
    "mapa_dif": "img/dif/zigzagpdf_firmamento_p1_s344430630.c6de8e3e.webp",
@@ -11979,100 +12038,104 @@ window.ARENA = {
      "escala"
     ],
     "semilla": 344430630,
-    "original": 0.040501
+    "original": 0.041188
    }
   },
   "zigzagpdf:enigma:portada": {
    "clase": "ok",
-   "pagina": 4.866372,
+   "pagina": 5.216563,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.00019,
+   "abrir": 0.001073,
    "motivo_abrir": null,
-   "cpu": 41.936,
-   "rss_mb": 184.0,
+   "cpu": 42.005,
+   "rss_mb": 192.3,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.061,
    "imagen": "img/zigzagpdf_enigma_p1.5c0778da.webp",
    "mapa_dif": "img/dif/zigzagpdf_enigma_p1_s344430630.5f0afb7f.webp",
    "version": {
-    "n": 0,
+    "n": 3,
     "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "grande",
-     "gris",
-     "doble_q"
+     "grupo",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 4.866372
+    "original": 4.766202
    }
   },
   "zigzagpdf:guiones:portada": {
    "clase": "ok",
-   "pagina": 0.030562,
+   "pagina": 0.029919,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000207,
+   "abrir": 0.001075,
    "motivo_abrir": null,
-   "cpu": 0.041,
-   "rss_mb": 21.8,
+   "cpu": 0.047,
+   "rss_mb": 18.0,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.43,
    "imagen": "img/zigzagpdf_guiones_p1.66e04fa9.webp",
    "mapa_dif": "img/dif/zigzagpdf_guiones_p1_s344430630.a5c737b2.webp",
    "version": {
-    "n": 2,
+    "n": 1,
     "rasgos": [
-     "form",
-     "fuera",
-     "pinta",
-     "al_final",
-     "gris",
-     "octogono",
-     "estado",
-     "escala"
+     "suelto",
+     "grande",
+     "doble_q",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.027673
+    "original": 0.028265
    }
   },
   "zigzagpdf:ovillo:portada": {
-   "clase": "na",
-   "pagina": 0.317672,
-   "motivo": "Sale una mancha maciza en un lado de la figura, que es simétrica: con unas semillas pasa y con otras no",
+   "clase": "ok",
+   "pagina": 0.732563,
+   "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000249,
+   "abrir": 0.001027,
    "motivo_abrir": null,
-   "cpu": 2.325,
-   "rss_mb": 79.9,
+   "cpu": 5.378,
+   "rss_mb": 375.3,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 17.567,
-   "imagen": "img/zigzagpdf_ovillo_p1.91add104.webp",
-   "mapa_dif": "img/dif/zigzagpdf_ovillo_p1_s344430630.953ae8fd.webp"
+   "fecha": "2026-12-27",
+   "dif": 0.625,
+   "imagen": "img/zigzagpdf_ovillo_p1.84aa522a.webp",
+   "mapa_dif": "img/dif/zigzagpdf_ovillo_p1_s344430630.f05b1359.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "gris",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.634617
+   }
   },
   "zigzagpdf:cebolla:portada": {
    "clase": "na",
-   "pagina": 0.313739,
+   "pagina": 0.324711,
    "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. No acaba en 90 segundos",
    "clase_abrir": "ok",
-   "abrir": 0.000265,
+   "abrir": 0.000602,
    "motivo_abrir": null,
-   "cpu": 2.061,
-   "rss_mb": 84.5,
+   "cpu": 2.07,
+   "rss_mb": 87.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.277,
-   "imagen": "img/zigzagpdf_cebolla_p1.5d189f7d.webp",
-   "mapa_dif": "img/dif/zigzagpdf_cebolla_p1_s344430630.3708d2cf.webp",
+   "imagen": "img/zigzagpdf_cebolla_p1.e35f382a.webp",
+   "mapa_dif": "img/dif/zigzagpdf_cebolla_p1_s344430630.3ee18c60.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -12085,24 +12148,24 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.313739
+    "original": 0.324711
    }
   },
   "zigzagpdf:helipuerto:portada": {
    "clase": "na",
-   "pagina": 3.289377,
+   "pagina": 2.873852,
    "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Dibuja mal 8 de las 11 figuras sueltas (formas, trazos, texto, una imagen, degradados...) que acompañan al monstruo",
    "clase_abrir": "ok",
-   "abrir": 0.000803,
+   "abrir": 0.001113,
    "motivo_abrir": null,
-   "cpu": 9.477,
-   "rss_mb": 129.2,
+   "cpu": 8.007,
+   "rss_mb": 118.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.405,
-   "imagen": "img/zigzagpdf_helipuerto_p1.58384a65.webp",
-   "mapa_dif": "img/dif/zigzagpdf_helipuerto_p1_s344430630.170013b1.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.324,
+   "imagen": "img/zigzagpdf_helipuerto_p1.52fbbb8d.webp",
+   "mapa_dif": "img/dif/zigzagpdf_helipuerto_p1_s344430630.95e2da0f.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -12114,93 +12177,93 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 3.289377
+    "original": 2.873852
    }
   },
   "zigzagpdf:infinito:aleatoria": {
    "clase": "ok",
-   "pagina": 0.152074,
+   "pagina": 0.411997,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.042136,
+   "abrir": 0.017126,
    "motivo_abrir": null,
-   "cpu": 0.958,
-   "rss_mb": 65.4,
+   "cpu": 0.979,
+   "rss_mb": 57.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.354,
-   "imagen": "img/zigzagpdf_infinito_p982335.197f5ba0.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p982335_s344430630.07fc5e54.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.576,
+   "imagen": "img/zigzagpdf_infinito_p982335.ccf3ff28.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p982335_s344430630.2dfd3bf1.webp",
    "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 0.152074
-   }
-  },
-  "zigzagpdf:infinito:honda": {
-   "clase": "ok",
-   "pagina": 0.146021,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.015861,
-   "motivo_abrir": null,
-   "cpu": 0.971,
-   "rss_mb": 65.0,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.876,
-   "imagen": "img/zigzagpdf_infinito_p999999.c33bb96c.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p999999_s344430630.76df8f8a.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 0.146021
-   }
-  },
-  "zigzagpdf:babel:zoom": {
-   "clase": "ok",
-   "pagina": 0.016565,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000102,
-   "motivo_abrir": null,
-   "cpu": 0.094,
-   "rss_mb": 24.8,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.163,
-   "imagen": "img/zigzagpdf_babel_p2.57b99c5d.webp",
-   "mapa_dif": "img/dif/zigzagpdf_babel_p2_s344430630.07e59f23.webp",
-   "version": {
-    "n": 1,
+    "n": 3,
     "rasgos": [
      "suelto",
      "fuera",
      "pinta",
+     "grande",
+     "gris"
+    ],
+    "semilla": 344430630,
+    "original": 0.26587
+   }
+  },
+  "zigzagpdf:infinito:honda": {
+   "clase": "ok",
+   "pagina": 0.145914,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.0147,
+   "motivo_abrir": null,
+   "cpu": 0.975,
+   "rss_mb": 60.7,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.924,
+   "imagen": "img/zigzagpdf_infinito_p999999.0de7067d.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p999999_s344430630.5a992027.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "grupo",
      "al_final",
      "grande",
      "gris",
-     "estado",
-     "escala",
-     "trozos"
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.01537
+    "original": 0.143126
+   }
+  },
+  "zigzagpdf:babel:zoom": {
+   "clase": "ok",
+   "pagina": 2.49049,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000107,
+   "motivo_abrir": null,
+   "cpu": 21.96,
+   "rss_mb": 50.5,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.198,
+   "imagen": "img/zigzagpdf_babel_p2.2523276e.webp",
+   "mapa_dif": "img/dif/zigzagpdf_babel_p2_s344430630.0bd0580f.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "gris",
+     "doble_q",
+     "octogono",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 2.477206
    }
   },
   "legio:fractal:portada": {
@@ -12528,75 +12591,63 @@ window.ARENA = {
   },
   "solstice:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.21244,
+   "pagina": 0.22195,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000353,
+   "abrir": 0.003542,
    "motivo_abrir": null,
-   "cpu": 1.024,
-   "rss_mb": 439.8,
+   "cpu": 1.088,
+   "rss_mb": 442.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.335,
    "imagen": "img/solstice_fractal_p1.37fed7f4.webp",
    "mapa_dif": "img/dif/solstice_fractal_p1_s344430630.74c08ee9.webp",
    "version": {
-    "n": 2,
+    "n": 1,
     "rasgos": [
-     "form",
-     "pinta",
-     "al_final",
-     "gris",
-     "estado",
-     "trozos",
-     "ascii85"
+     "grupo",
+     "fuera",
+     "grande",
+     "doble_q",
+     "octogono",
+     "escala"
     ],
     "semilla": 344430630,
-    "original": 0.205472
+    "original": 0.21446
    }
   },
   "solstice:gigapixel:portada": {
-   "clase": "ok",
-   "pagina": 10.972874,
-   "motivo": null,
+   "clase": "na",
+   "pagina": 11.667129,
+   "motivo": "Dibuja otra cosa: se aleja 16.9 de media de la respuesta calculada (más de 16)",
    "clase_abrir": "ok",
-   "abrir": 0.00865,
+   "abrir": 0.001682,
    "motivo_abrir": null,
-   "cpu": 27.326,
-   "rss_mb": 3218.8,
+   "cpu": 18.949,
+   "rss_mb": 5622.1,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.054,
-   "imagen": "img/solstice_gigapixel_p1.337eccf9.webp",
-   "mapa_dif": "img/dif/solstice_gigapixel_p1_s344430630.3cb2d0e9.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "suelto",
-     "octogono",
-     "estado",
-     "trozos"
-    ],
-    "semilla": 344430630,
-    "original": 9.973521
-   }
+   "fecha": "2026-12-27",
+   "dif": 16.932,
+   "imagen": "img/solstice_gigapixel_p1.feee3b5e.webp",
+   "mapa_dif": "img/dif/solstice_gigapixel_p1_s344430630.5022f844.webp"
   },
   "solstice:abismo:portada": {
    "clase": "na",
-   "pagina": 0.401158,
+   "pagina": 0.464276,
    "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Página en blanco",
    "clase_abrir": "ok",
-   "abrir": 0.000627,
+   "abrir": 0.001154,
    "motivo_abrir": null,
-   "cpu": 2.47,
-   "rss_mb": 1169.5,
+   "cpu": 2.692,
+   "rss_mb": 1169.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/solstice_abismo_p1.6560ead2.webp",
+   "imagen": "img/solstice_abismo_p1.fa36e2c1.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -12609,23 +12660,23 @@ window.ARENA = {
      "trozos"
     ],
     "semilla": 344430630,
-    "original": 0.401158
+    "original": 0.464276
    }
   },
   "solstice:malla:portada": {
    "clase": "ok",
-   "pagina": 0.530183,
+   "pagina": 0.641366,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000571,
+   "abrir": 0.001072,
    "motivo_abrir": null,
-   "cpu": 2.544,
-   "rss_mb": 499.9,
+   "cpu": 2.773,
+   "rss_mb": 500.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/solstice_malla_p1.6ceec304.webp",
+   "imagen": "img/solstice_malla_p1.324ecb21.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -12638,24 +12689,24 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.520147
+    "original": 0.628885
    }
   },
   "solstice:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.212742,
+   "pagina": 0.220644,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.056646,
+   "abrir": 0.068763,
    "motivo_abrir": null,
-   "cpu": 1.216,
-   "rss_mb": 434.4,
+   "cpu": 1.266,
+   "rss_mb": 434.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 1.255,
-   "imagen": "img/solstice_infinito_p1.4d58c6bd.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p1_s344430630.a2a2d033.webp",
+   "imagen": "img/solstice_infinito_p1.5a76ef48.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p1_s344430630.c79dd0d0.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -12666,162 +12717,173 @@ window.ARENA = {
      "gris"
     ],
     "semilla": 344430630,
-    "original": 0.198979
+    "original": 0.203012
    }
   },
   "solstice:babel:portada": {
    "clase": "ok",
-   "pagina": 2.882171,
+   "pagina": 2.944885,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000191,
+   "abrir": 0.001085,
    "motivo_abrir": null,
-   "cpu": 24.06,
-   "rss_mb": 54.2,
+   "cpu": 23.449,
+   "rss_mb": 71.3,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.162,
    "imagen": "img/solstice_babel_p1.564d4c4f.webp",
    "mapa_dif": "img/dif/solstice_babel_p1_s344430630.4b92d98d.webp",
    "version": {
-    "n": 0,
+    "n": 1,
     "rasgos": [
      "suelto",
+     "fuera",
      "pinta",
      "al_final",
-     "doble_q"
+     "grande",
+     "gris",
+     "estado",
+     "escala",
+     "trozos"
     ],
     "semilla": 344430630,
-    "original": 2.882171
+    "original": 2.849911
    }
   },
   "solstice:oraculo:portada": {
    "clase": "ok",
-   "pagina": 3.678426,
+   "pagina": 3.675036,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000165,
+   "abrir": 0.001039,
    "motivo_abrir": null,
-   "cpu": 25.417,
-   "rss_mb": 83.2,
+   "cpu": 25.884,
+   "rss_mb": 86.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 1.148,
-   "imagen": "img/solstice_oraculo_p1.78d9a33a.webp",
-   "mapa_dif": "img/dif/solstice_oraculo_p1_s344430630.57d77f3e.webp",
+   "imagen": "img/solstice_oraculo_p1.bf0dcefa.webp",
+   "mapa_dif": "img/dif/solstice_oraculo_p1_s344430630.f59327b4.webp",
    "version": {
-    "n": 1,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "pinta",
-     "grande",
-     "gris",
-     "doble_q",
-     "escala"
-    ],
-    "semilla": 344430630,
-    "original": 3.601736
-   }
-  },
-  "solstice:firmamento:portada": {
-   "clase": "ok",
-   "pagina": 1.332241,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000157,
-   "motivo_abrir": null,
-   "cpu": 0.088,
-   "rss_mb": 116.9,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.065,
-   "imagen": "img/solstice_firmamento_p1.2ce9ce39.webp",
-   "mapa_dif": "img/dif/solstice_firmamento_p1_s344430630.02ca6525.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
+     "form",
+     "fuera",
      "al_final",
-     "grande",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 1.332241
-   }
-  },
-  "solstice:enigma:portada": {
-   "clase": "ok",
-   "pagina": 3.049684,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000181,
-   "motivo_abrir": null,
-   "cpu": 0.195,
-   "rss_mb": 198.4,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.067,
-   "imagen": "img/solstice_enigma_p1.58c230b1.webp",
-   "mapa_dif": "img/dif/solstice_enigma_p1_s344430630.1e572b47.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "grande",
-     "gris",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 3.049684
-   }
-  },
-  "solstice:guiones:portada": {
-   "clase": "ok",
-   "pagina": 0.055135,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000223,
-   "motivo_abrir": null,
-   "cpu": 0.071,
-   "rss_mb": 37.5,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.078,
-   "imagen": "img/solstice_guiones_p1.a4de5b9c.webp",
-   "mapa_dif": "img/dif/solstice_guiones_p1_s344430630.988bb879.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "suelto",
-     "grande",
-     "doble_q",
+     "octogono",
+     "estado",
      "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.051428
+    "original": 3.558159
+   }
+  },
+  "solstice:firmamento:portada": {
+   "clase": "ok",
+   "pagina": 1.34035,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001077,
+   "motivo_abrir": null,
+   "cpu": 0.093,
+   "rss_mb": 116.4,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.065,
+   "imagen": "img/solstice_firmamento_p1.2ce9ce39.webp",
+   "mapa_dif": "img/dif/solstice_firmamento_p1_s344430630.02ca6525.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "suelto",
+     "pinta",
+     "al_final",
+     "gris",
+     "octogono",
+     "estado",
+     "escala"
+    ],
+    "semilla": 344430630,
+    "original": 1.289828
+   }
+  },
+  "solstice:enigma:portada": {
+   "clase": "ok",
+   "pagina": 2.108242,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001115,
+   "motivo_abrir": null,
+   "cpu": 0.235,
+   "rss_mb": 215.7,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.067,
+   "imagen": "img/solstice_enigma_p1.3f6a554c.webp",
+   "mapa_dif": "img/dif/solstice_enigma_p1_s344430630.f1108af1.webp",
+   "version": {
+    "n": 0,
+    "rasgos": [
+     "suelto",
+     "pinta",
+     "al_final",
+     "grande",
+     "gris",
+     "doble_q"
+    ],
+    "semilla": 344430630,
+    "original": 2.108242
+   }
+  },
+  "solstice:guiones:portada": {
+   "clase": "ok",
+   "pagina": 0.052084,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001088,
+   "motivo_abrir": null,
+   "cpu": 0.072,
+   "rss_mb": 53.2,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.078,
+   "imagen": "img/solstice_guiones_p1.a4de5b9c.webp",
+   "mapa_dif": "img/dif/solstice_guiones_p1_s344430630.988bb879.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "form",
+     "fuera",
+     "pinta",
+     "al_final",
+     "gris",
+     "octogono",
+     "estado",
+     "escala"
+    ],
+    "semilla": 344430630,
+    "original": 0.051715
    }
   },
   "solstice:ovillo:portada": {
    "clase": "ok",
-   "pagina": 3.439271,
+   "pagina": 3.290557,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000268,
+   "abrir": 0.001114,
    "motivo_abrir": null,
-   "cpu": 21.889,
-   "rss_mb": 908.0,
+   "cpu": 22.335,
+   "rss_mb": 907.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.261,
    "imagen": "img/solstice_ovillo_p1.241ff7ba.webp",
    "mapa_dif": "img/dif/solstice_ovillo_p1_s344430630.87e94b2a.webp",
@@ -12834,150 +12896,122 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 3.177807
+    "original": 3.253901
    }
   },
   "solstice:cebolla:portada": {
    "clase": "ok",
-   "pagina": 1.299342,
+   "pagina": 1.363351,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000231,
+   "abrir": 0.001077,
    "motivo_abrir": null,
-   "cpu": 1.403,
-   "rss_mb": 218.8,
+   "cpu": 1.491,
+   "rss_mb": 174.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.283,
-   "imagen": "img/solstice_cebolla_p1.7298f14c.webp",
-   "mapa_dif": "img/dif/solstice_cebolla_p1_s344430630.3bcf3e63.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.282,
+   "imagen": "img/solstice_cebolla_p1.27855a46.webp",
+   "mapa_dif": "img/dif/solstice_cebolla_p1_s344430630.fdb55fb7.webp",
    "version": {
-    "n": 3,
+    "n": 1,
     "rasgos": [
-     "form",
-     "pinta",
+     "suelto",
+     "fuera",
      "grande",
      "doble_q",
-     "escala",
-     "trozos",
-     "ascii85"
+     "octogono",
+     "estado"
     ],
     "semilla": 344430630,
-    "original": 1.243914
+    "original": 1.3265
    }
   },
   "solstice:helipuerto:portada": {
    "clase": "na",
-   "pagina": 1.031296,
-   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Página en blanco",
+   "pagina": 1.186707,
+   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. limit exceeded: flate: output limit exceeded",
    "clase_abrir": "ok",
-   "abrir": 0.001051,
+   "abrir": 0.00111,
    "motivo_abrir": null,
-   "cpu": 7.557,
-   "rss_mb": 958.6,
+   "cpu": 8.401,
+   "rss_mb": 948.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.177,
    "imagen": "img/solstice_helipuerto_p1.dabeab39.webp",
    "mapa_dif": "img/dif/solstice_helipuerto_p1_s344430630.70bae782.webp",
    "version": {
-    "n": 2,
+    "n": 1,
     "rasgos": [
-     "form",
-     "pinta",
-     "doble_q",
-     "octogono",
-     "estado",
-     "escala",
-     "trozos"
+     "suelto",
+     "fuera",
+     "al_final",
+     "grande",
+     "gris",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 1.031296
+    "original": 1.186707
    }
   },
   "solstice:infinito:aleatoria": {
-   "clase": "ok",
-   "pagina": 1.159832,
+   "clase": "limite",
+   "pagina": null,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.054554,
+   "abrir": 0.061796,
    "motivo_abrir": null,
-   "cpu": 2.128,
-   "rss_mb": 691.7,
-   "cortado": false,
+   "cpu": 90.19,
+   "rss_mb": 656.5,
+   "cortado": true,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.952,
-   "imagen": "img/solstice_infinito_p982335.2f13465d.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p982335_s344430630.9e18b2ad.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 1.159832
-   }
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": null
   },
   "solstice:infinito:honda": {
-   "clase": "ok",
-   "pagina": 1.252262,
+   "clase": "limite",
+   "pagina": null,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.055215,
+   "abrir": 0.058636,
    "motivo_abrir": null,
-   "cpu": 2.781,
-   "rss_mb": 839.5,
-   "cortado": false,
+   "cpu": 90.309,
+   "rss_mb": 655.6,
+   "cortado": true,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.186,
-   "imagen": "img/solstice_infinito_p999999.660449aa.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p999999_s344430630.37d36780.webp",
-   "version": {
-    "n": 0,
-    "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
-    ],
-    "semilla": 344430630,
-    "original": 1.252262
-   }
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": null
   },
   "solstice:babel:zoom": {
    "clase": "ok",
-   "pagina": 3.387407,
+   "pagina": 3.343202,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 9.6e-05,
+   "abrir": 7.7e-05,
    "motivo_abrir": null,
-   "cpu": 26.299,
-   "rss_mb": 58.3,
+   "cpu": 25.44,
+   "rss_mb": 58.0,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.199,
    "imagen": "img/solstice_babel_p2.60a7dd83.webp",
    "mapa_dif": "img/dif/solstice_babel_p2_s344430630.6516c04a.webp",
    "version": {
-    "n": 3,
+    "n": 2,
     "rasgos": [
-     "grupo",
-     "gris",
+     "form",
      "doble_q",
      "octogono",
-     "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 3.341713
+    "original": 3.27322
    }
   },
   "corchete:fractal:portada": {
@@ -14341,19 +14375,19 @@ window.ARENA = {
   },
   "colibri:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.392889,
+   "pagina": 0.318973,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000794,
+   "abrir": 0.000969,
    "motivo_abrir": null,
-   "cpu": 0.388,
-   "rss_mb": 33.2,
+   "cpu": 0.327,
+   "rss_mb": 41.3,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.475,
-   "imagen": "img/colibri_fractal_p1.0335f998.webp",
-   "mapa_dif": "img/dif/colibri_fractal_p1_s344430630.e608272d.webp",
+   "fecha": "2026-12-27",
+   "dif": 1.262,
+   "imagen": "img/colibri_fractal_p1.acb6b469.webp",
+   "mapa_dif": "img/dif/colibri_fractal_p1_s344430630.8360e37d.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -14364,50 +14398,53 @@ window.ARENA = {
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 0.392889
+    "original": 0.318973
    }
   },
   "colibri:gigapixel:portada": {
    "clase": "ok",
-   "pagina": 16.232241,
+   "pagina": 16.815189,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001565,
+   "abrir": 0.001735,
    "motivo_abrir": null,
-   "cpu": 23.157,
-   "rss_mb": 71.8,
+   "cpu": 21.525,
+   "rss_mb": 313.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.951,
-   "imagen": "img/colibri_gigapixel_p1.bc440406.webp",
-   "mapa_dif": "img/dif/colibri_gigapixel_p1_s344430630.d85e74fa.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.894,
+   "imagen": "img/colibri_gigapixel_p1.d3e5dd95.webp",
+   "mapa_dif": "img/dif/colibri_gigapixel_p1_s344430630.f27943d8.webp",
    "version": {
-    "n": 0,
+    "n": 3,
     "rasgos": [
-     "suelto",
-     "pinta",
+     "grupo",
+     "al_final",
+     "grande",
      "gris",
-     "doble_q"
+     "estado",
+     "escala",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 16.232241
+    "original": 16.506215
    }
   },
   "colibri:abismo:portada": {
    "clase": "ok",
-   "pagina": 5.040962,
+   "pagina": 3.499703,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000198,
+   "abrir": 0.000254,
    "motivo_abrir": null,
-   "cpu": 5.053,
-   "rss_mb": 3217.8,
+   "cpu": 3.504,
+   "rss_mb": 3221.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/colibri_abismo_p1.91f164fc.webp",
+   "imagen": "img/colibri_abismo_p1.0a455db7.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -14419,110 +14456,108 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 2.958516
+    "original": 0.674068
    }
   },
   "colibri:malla:portada": {
    "clase": "ok",
-   "pagina": 2.234128,
+   "pagina": 2.315096,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001307,
+   "abrir": 0.001343,
    "motivo_abrir": null,
-   "cpu": 5.427,
-   "rss_mb": 228.5,
+   "cpu": 5.449,
+   "rss_mb": 224.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
    "imagen": "img/colibri_malla_p1.0db6270c.webp",
    "version": {
-    "n": 0,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "fuera",
+     "grupo",
      "pinta",
-     "gris",
-     "doble_q"
+     "al_final",
+     "grande",
+     "doble_q",
+     "estado"
     ],
     "semilla": 344430630,
-    "original": 2.234128
+    "original": 2.203952
    }
   },
   "colibri:infinito:portada": {
    "clase": "ok",
-   "pagina": 2.433972,
+   "pagina": 0.190891,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.894238,
+   "abrir": 0.887862,
    "motivo_abrir": null,
-   "cpu": 3.176,
-   "rss_mb": 676.2,
+   "cpu": 0.945,
+   "rss_mb": 680.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 24.87,
-   "imagen": "img/colibri_infinito_p1.6891dcf7.webp",
-   "mapa_dif": "img/dif/colibri_infinito_p1_s344430630.da3e2ade.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.92,
+   "imagen": "img/colibri_infinito_p1.6a474889.webp",
+   "mapa_dif": "img/dif/colibri_infinito_p1_s344430630.1baf6315.webp",
    "version": {
-    "n": 0,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "pinta",
+     "grupo",
      "al_final",
-     "doble_q"
+     "grande",
+     "gris",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 2.433972
+    "original": 0.183215
    }
   },
   "colibri:babel:portada": {
    "clase": "ok",
-   "pagina": 0.378491,
+   "pagina": 0.369514,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001677,
+   "abrir": 0.001809,
    "motivo_abrir": null,
-   "cpu": 0.382,
-   "rss_mb": 28.3,
+   "cpu": 0.379,
+   "rss_mb": 30.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.03,
-   "imagen": "img/colibri_babel_p1.b49c64da.webp",
-   "mapa_dif": "img/dif/colibri_babel_p1_s344430630.1b5f268e.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.638,
+   "imagen": "img/colibri_babel_p1.e039c8f9.webp",
+   "mapa_dif": "img/dif/colibri_babel_p1_s344430630.3ba7edfc.webp",
    "version": {
-    "n": 1,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "fuera",
-     "pinta",
-     "al_final",
-     "grande",
-     "gris",
-     "estado",
-     "escala",
-     "trozos"
+     "form",
+     "doble_q",
+     "octogono",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.37717
+    "original": 0.346397
    }
   },
   "colibri:oraculo:portada": {
    "clase": "ok",
-   "pagina": 2.577728,
+   "pagina": 2.746672,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001213,
+   "abrir": 0.001196,
    "motivo_abrir": null,
-   "cpu": 21.68,
-   "rss_mb": 130.4,
+   "cpu": 20.478,
+   "rss_mb": 129.4,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 1.147,
-   "imagen": "img/colibri_oraculo_p1.154178cb.webp",
-   "mapa_dif": "img/dif/colibri_oraculo_p1_s344430630.59ce2ab0.webp",
+   "imagen": "img/colibri_oraculo_p1.20831096.webp",
+   "mapa_dif": "img/dif/colibri_oraculo_p1_s344430630.2ceb6ae8.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -14534,21 +14569,21 @@ window.ARENA = {
      "escala"
     ],
     "semilla": 344430630,
-    "original": 2.489928
+    "original": 2.513347
    }
   },
   "colibri:firmamento:portada": {
    "clase": "ok",
-   "pagina": 15.401699,
+   "pagina": 15.337753,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001511,
+   "abrir": 0.001261,
    "motivo_abrir": null,
-   "cpu": 138.557,
-   "rss_mb": 187.2,
+   "cpu": 139.508,
+   "rss_mb": 189.0,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.061,
    "imagen": "img/colibri_firmamento_p1.2c7dd9ce.webp",
    "mapa_dif": "img/dif/colibri_firmamento_p1_s344430630.d6b214bb.webp",
@@ -14562,24 +14597,24 @@ window.ARENA = {
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 15.401699
+    "original": 15.337753
    }
   },
   "colibri:enigma:portada": {
    "clase": "ok",
-   "pagina": 5.18665,
+   "pagina": 5.454668,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001398,
+   "abrir": 0.001321,
    "motivo_abrir": null,
-   "cpu": 46.15,
-   "rss_mb": 264.2,
+   "cpu": 43.953,
+   "rss_mb": 266.0,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.053,
-   "imagen": "img/colibri_enigma_p1.948f1d99.webp",
-   "mapa_dif": "img/dif/colibri_enigma_p1_s344430630.e5f99410.webp",
+   "imagen": "img/colibri_enigma_p1.51cdb2c9.webp",
+   "mapa_dif": "img/dif/colibri_enigma_p1_s344430630.907860c8.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -14590,52 +14625,52 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 5.099575
+    "original": 5.096297
    }
   },
   "colibri:guiones:portada": {
    "clase": "ok",
-   "pagina": 0.067669,
+   "pagina": 0.051998,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001305,
+   "abrir": 0.001391,
    "motivo_abrir": null,
-   "cpu": 0.072,
-   "rss_mb": 12.6,
+   "cpu": 0.061,
+   "rss_mb": 16.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 2.612,
-   "imagen": "img/colibri_guiones_p1.864a5ee1.webp",
-   "mapa_dif": "img/dif/colibri_guiones_p1_s344430630.35b6937d.webp",
+   "imagen": "img/colibri_guiones_p1.8edbbbb7.webp",
+   "mapa_dif": "img/dif/colibri_guiones_p1_s344430630.fce9f7e0.webp",
    "version": {
-    "n": 0,
+    "n": 1,
     "rasgos": [
      "suelto",
-     "pinta",
-     "al_final",
      "grande",
-     "doble_q"
+     "doble_q",
+     "trozos",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.067669
+    "original": 0.048424
    }
   },
   "colibri:ovillo:portada": {
    "clase": "ok",
-   "pagina": 4.1479,
+   "pagina": 3.828218,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001386,
+   "abrir": 0.001309,
    "motivo_abrir": null,
-   "cpu": 4.145,
-   "rss_mb": 391.4,
+   "cpu": 3.813,
+   "rss_mb": 396.8,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 1.796,
-   "imagen": "img/colibri_ovillo_p1.8d56dd67.webp",
-   "mapa_dif": "img/dif/colibri_ovillo_p1_s344430630.3ea65ae6.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.815,
+   "imagen": "img/colibri_ovillo_p1.418f971a.webp",
+   "mapa_dif": "img/dif/colibri_ovillo_p1_s344430630.3f17f13f.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -14645,54 +14680,54 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.817349
+    "original": 0.645767
    }
   },
   "colibri:cebolla:portada": {
    "clase": "ok",
-   "pagina": 7.535234,
+   "pagina": 6.564513,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001334,
+   "abrir": 0.001364,
    "motivo_abrir": null,
-   "cpu": 7.525,
-   "rss_mb": 160.0,
+   "cpu": 6.558,
+   "rss_mb": 163.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 1.986,
-   "imagen": "img/colibri_cebolla_p1.bb36d56e.webp",
-   "mapa_dif": "img/dif/colibri_cebolla_p1_s344430630.e101fc4c.webp",
+   "imagen": "img/colibri_cebolla_p1.3c8a9242.webp",
+   "mapa_dif": "img/dif/colibri_cebolla_p1_s344430630.6fa680c5.webp",
    "version": {
-    "n": 3,
+    "n": 2,
     "rasgos": [
-     "form",
+     "grupo",
      "pinta",
-     "grande",
-     "doble_q",
+     "al_final",
+     "gris",
      "escala",
      "trozos",
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 1.699932
+    "original": 1.521422
    }
   },
   "colibri:helipuerto:portada": {
    "clase": "ok",
-   "pagina": 9.376735,
+   "pagina": 10.019334,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.001282,
+   "abrir": 0.001297,
    "motivo_abrir": null,
-   "cpu": 9.378,
-   "rss_mb": 3208.0,
+   "cpu": 10.006,
+   "rss_mb": 3212.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": 0.329,
-   "imagen": "img/colibri_helipuerto_p1.e441323a.webp",
-   "mapa_dif": "img/dif/colibri_helipuerto_p1_s344430630.4145fcaf.webp",
+   "imagen": "img/colibri_helipuerto_p1.c694c772.webp",
+   "mapa_dif": "img/dif/colibri_helipuerto_p1_s344430630.242d06fe.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -14705,24 +14740,24 @@ window.ARENA = {
      "ascii85"
     ],
     "semilla": 344430630,
-    "original": 5.95053
+    "original": 5.728074
    }
   },
   "colibri:infinito:aleatoria": {
    "clase": "ok",
-   "pagina": 3.863557,
+   "pagina": 2.166196,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.720269,
+   "abrir": 0.755309,
    "motivo_abrir": null,
-   "cpu": 4.584,
-   "rss_mb": 685.3,
+   "cpu": 2.867,
+   "rss_mb": 693.0,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 16.899,
-   "imagen": "img/colibri_infinito_p982335.7675da05.webp",
-   "mapa_dif": "img/dif/colibri_infinito_p982335_s344430630.1b7ae2c3.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.734,
+   "imagen": "img/colibri_infinito_p982335.43f1aea4.webp",
+   "mapa_dif": "img/dif/colibri_infinito_p982335_s344430630.9a54db57.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -14732,24 +14767,24 @@ window.ARENA = {
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 3.863557
+    "original": 2.166196
    }
   },
   "colibri:infinito:honda": {
    "clase": "ok",
-   "pagina": 4.365161,
+   "pagina": 2.155382,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.713713,
+   "abrir": 0.716586,
    "motivo_abrir": null,
-   "cpu": 5.076,
-   "rss_mb": 677.0,
+   "cpu": 2.876,
+   "rss_mb": 692.6,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 23.845,
-   "imagen": "img/colibri_infinito_p999999.0da17566.webp",
-   "mapa_dif": "img/dif/colibri_infinito_p999999_s344430630.4b963747.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.885,
+   "imagen": "img/colibri_infinito_p999999.4cb9005d.webp",
+   "mapa_dif": "img/dif/colibri_infinito_p999999_s344430630.e60f7d3a.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -14759,34 +14794,34 @@ window.ARENA = {
      "doble_q"
     ],
     "semilla": 344430630,
-    "original": 4.365161
+    "original": 2.155382
    }
   },
   "colibri:babel:zoom": {
    "clase": "ok",
-   "pagina": 0.234146,
+   "pagina": 0.292464,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000162,
+   "abrir": 0.001768,
    "motivo_abrir": null,
-   "cpu": 0.238,
-   "rss_mb": 106.7,
+   "cpu": 0.301,
+   "rss_mb": 133.0,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 4.926,
-   "imagen": "img/colibri_babel_p2.cea7c66b.webp",
-   "mapa_dif": "img/dif/colibri_babel_p2_s344430630.f2c83c44.webp",
+   "fecha": "2026-12-27",
+   "dif": 1.293,
+   "imagen": "img/colibri_babel_p2.9afe16e1.webp",
+   "mapa_dif": "img/dif/colibri_babel_p2_s344430630.21d19a17.webp",
    "version": {
-    "n": 0,
+    "n": 2,
     "rasgos": [
-     "suelto",
-     "pinta",
-     "al_final",
-     "doble_q"
+     "form",
+     "doble_q",
+     "octogono",
+     "ascii85"
     ],
     "semilla": 344430630,
-    "original": 0.234146
+    "original": 0.292425
    }
   },
   "emipdf:fractal:portada": {
@@ -15684,460 +15719,483 @@ window.ARENA = {
   },
   "graimitopdf:fractal:portada": {
    "clase": "ok",
-   "pagina": 0.205701,
+   "pagina": 0.184671,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000369,
+   "abrir": 0.00103,
    "motivo_abrir": null,
-   "cpu": 1.129,
-   "rss_mb": 321.6,
+   "cpu": 1.119,
+   "rss_mb": 317.0,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.045,
-   "imagen": "img/graimitopdf_fractal_p1.aacd0802.webp",
-   "mapa_dif": "img/dif/graimitopdf_fractal_p1_s344430630.a9868619.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.048,
+   "imagen": "img/graimitopdf_fractal_p1.82e8f729.webp",
+   "referencia": "img/referencia_fractal_p1_784017759.3618ff91.webp",
+   "mapa_dif": "img/dif/graimitopdf_fractal_p1_s784017759.f271d987.webp",
    "version": {
-    "n": 0,
+    "n": 2,
     "rasgos": [
      "suelto",
      "fuera",
      "pinta",
      "gris",
-     "doble_q"
+     "estado",
+     "ascii85"
     ],
-    "semilla": 344430630,
-    "original": 0.205701
+    "semilla": 784017759,
+    "original": 0.183434
    }
   },
   "graimitopdf:gigapixel:portada": {
    "clase": "ok",
-   "pagina": 2.735209,
+   "pagina": 3.047036,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.008673,
+   "abrir": 0.001241,
    "motivo_abrir": null,
-   "cpu": 16.508,
-   "rss_mb": 218.4,
+   "cpu": 17.206,
+   "rss_mb": 225.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.023,
-   "imagen": "img/graimitopdf_gigapixel_p1.16271e6e.webp",
-   "mapa_dif": "img/dif/graimitopdf_gigapixel_p1_s344430630.8b782680.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.021,
+   "imagen": "img/graimitopdf_gigapixel_p1.39d48b5e.webp",
+   "referencia": "img/referencia_gigapixel_p1_784017759.9d1241a7.webp",
+   "mapa_dif": "img/dif/graimitopdf_gigapixel_p1_s784017759.2793d526.webp",
    "version": {
-    "n": 0,
+    "n": 1,
     "rasgos": [
-     "suelto",
-     "pinta",
+     "grupo",
+     "fuera",
+     "grande",
      "gris",
-     "doble_q"
+     "octogono",
+     "escala"
     ],
-    "semilla": 344430630,
-    "original": 2.735209
+    "semilla": 784017759,
+    "original": 2.825048
    }
   },
   "graimitopdf:abismo:portada": {
    "clase": "ok",
-   "pagina": 0.979097,
+   "pagina": 0.876801,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000614,
+   "abrir": 0.001029,
    "motivo_abrir": null,
-   "cpu": 3.069,
-   "rss_mb": 776.2,
+   "cpu": 3.142,
+   "rss_mb": 766.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/graimitopdf_abismo_p1.b0f5842b.webp",
+   "imagen": "img/graimitopdf_abismo_p1.fac00c6f.webp",
    "version": {
-    "n": 2,
+    "n": 1,
     "rasgos": [
      "grupo",
+     "fuera",
      "pinta",
-     "doble_q",
+     "al_final",
+     "octogono",
      "estado",
      "escala",
+     "trozos",
      "ascii85"
     ],
-    "semilla": 344430630,
-    "original": 0.35371
+    "semilla": 784017759,
+    "original": 0.377802
    }
   },
   "graimitopdf:malla:portada": {
    "clase": "ok",
-   "pagina": 1.460314,
+   "pagina": 1.383777,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000571,
+   "abrir": 0.001107,
    "motivo_abrir": null,
-   "cpu": 5.08,
-   "rss_mb": 210.0,
+   "cpu": 5.601,
+   "rss_mb": 195.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
+   "fecha": "2026-12-27",
    "dif": null,
-   "imagen": "img/graimitopdf_malla_p1.0d0f8185.webp",
+   "imagen": "img/graimitopdf_malla_p1.87c77011.webp",
    "version": {
     "n": 2,
     "rasgos": [
      "grupo",
+     "fuera",
      "pinta",
-     "al_final",
      "grande",
-     "doble_q",
-     "estado"
+     "gris",
+     "octogono",
+     "estado",
+     "trozos",
+     "ascii85"
     ],
-    "semilla": 344430630,
-    "original": 1.218042
+    "semilla": 784017759,
+    "original": 1.380129
    }
   },
   "graimitopdf:infinito:portada": {
    "clase": "ok",
-   "pagina": 0.165995,
+   "pagina": 0.205046,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.083591,
+   "abrir": 0.086246,
    "motivo_abrir": null,
-   "cpu": 1.152,
-   "rss_mb": 308.6,
+   "cpu": 1.199,
+   "rss_mb": 307.9,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.063,
-   "imagen": "img/graimitopdf_infinito_p1.c8aa0c2b.webp",
-   "mapa_dif": "img/dif/graimitopdf_infinito_p1_s344430630.2a56dffb.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.058,
+   "imagen": "img/graimitopdf_infinito_p1.c6605737.webp",
+   "referencia": "img/referencia_infinito_p1_784017759.f74d4443.webp",
+   "mapa_dif": "img/dif/graimitopdf_infinito_p1_s784017759.1cd61696.webp",
    "version": {
-    "n": 2,
+    "n": 0,
     "rasgos": [
-     "grupo",
+     "suelto",
+     "fuera",
+     "pinta",
      "al_final",
-     "grande",
      "gris",
-     "trozos",
-     "ascii85"
+     "doble_q"
     ],
-    "semilla": 344430630,
-    "original": 0.162332
+    "semilla": 784017759,
+    "original": 0.205046
    }
   },
   "graimitopdf:babel:portada": {
    "clase": "ok",
-   "pagina": 0.430049,
+   "pagina": 0.48668,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000163,
+   "abrir": 0.000547,
    "motivo_abrir": null,
-   "cpu": 2.788,
-   "rss_mb": 37.7,
+   "cpu": 2.903,
+   "rss_mb": 36.4,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.339,
-   "imagen": "img/graimitopdf_babel_p1.7dc73cb7.webp",
-   "mapa_dif": "img/dif/graimitopdf_babel_p1_s344430630.06ded22b.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.249,
+   "imagen": "img/graimitopdf_babel_p1.68477fc4.webp",
+   "referencia": "img/referencia_babel_p1_784017759.48ff99e9.webp",
+   "mapa_dif": "img/dif/graimitopdf_babel_p1_s784017759.cc95c2de.webp",
    "version": {
-    "n": 0,
+    "n": 2,
     "rasgos": [
-     "suelto",
+     "form",
      "pinta",
-     "al_final",
-     "doble_q"
+     "gris",
+     "estado"
     ],
-    "semilla": 344430630,
-    "original": 0.430049
+    "semilla": 784017759,
+    "original": 0.426633
    }
   },
   "graimitopdf:oraculo:portada": {
    "clase": "ok",
-   "pagina": 0.56536,
+   "pagina": 0.41742,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000152,
+   "abrir": 0.001051,
    "motivo_abrir": null,
-   "cpu": 3.343,
-   "rss_mb": 31.1,
+   "cpu": 2.857,
+   "rss_mb": 31.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.466,
-   "imagen": "img/graimitopdf_oraculo_p1.6cee9c16.webp",
-   "mapa_dif": "img/dif/graimitopdf_oraculo_p1_s344430630.fb219277.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.03,
+   "imagen": "img/graimitopdf_oraculo_p1.33eef0b8.webp",
+   "referencia": "img/referencia_oraculo_p1_784017759.cadd8304.webp",
+   "mapa_dif": "img/dif/graimitopdf_oraculo_p1_s784017759.730cf3d3.webp",
    "version": {
     "n": 2,
     "rasgos": [
-     "form",
+     "suelto",
      "fuera",
+     "pinta",
      "al_final",
-     "octogono",
-     "estado",
-     "trozos",
-     "ascii85"
+     "gris",
+     "estado"
     ],
-    "semilla": 344430630,
-    "original": 0.522247
+    "semilla": 784017759,
+    "original": 0.405149
    }
   },
   "graimitopdf:firmamento:portada": {
    "clase": "ok",
-   "pagina": 0.228101,
+   "pagina": 0.167117,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000185,
+   "abrir": 0.000959,
    "motivo_abrir": null,
-   "cpu": 1.32,
-   "rss_mb": 33.0,
+   "cpu": 0.837,
+   "rss_mb": 34.5,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.029,
-   "imagen": "img/graimitopdf_firmamento_p1.3bb5141b.webp",
-   "mapa_dif": "img/dif/graimitopdf_firmamento_p1_s344430630.5cec53e7.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.032,
+   "imagen": "img/graimitopdf_firmamento_p1.e9faf447.webp",
+   "referencia": "img/referencia_firmamento_p1_784017759.ce2278a8.webp",
+   "mapa_dif": "img/dif/graimitopdf_firmamento_p1_s784017759.b02a638d.webp",
    "version": {
     "n": 0,
     "rasgos": [
      "suelto",
+     "fuera",
      "pinta",
      "al_final",
      "grande",
+     "gris",
      "doble_q"
     ],
-    "semilla": 344430630,
-    "original": 0.228101
+    "semilla": 784017759,
+    "original": 0.167117
    }
   },
   "graimitopdf:enigma:portada": {
    "clase": "ok",
-   "pagina": 0.746555,
+   "pagina": 0.754229,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000178,
+   "abrir": 0.000366,
    "motivo_abrir": null,
-   "cpu": 4.962,
-   "rss_mb": 82.3,
+   "cpu": 5.056,
+   "rss_mb": 86.2,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.021,
-   "imagen": "img/graimitopdf_enigma_p1.14942eaa.webp",
-   "mapa_dif": "img/dif/graimitopdf_enigma_p1_s344430630.70139e4f.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.023,
+   "imagen": "img/graimitopdf_enigma_p1.fa424839.webp",
+   "referencia": "img/referencia_enigma_p1_784017759.5fbd3be6.webp",
+   "mapa_dif": "img/dif/graimitopdf_enigma_p1_s784017759.a04dbead.webp",
    "version": {
     "n": 2,
     "rasgos": [
      "suelto",
      "fuera",
      "pinta",
-     "al_final",
      "grande",
-     "gris",
      "octogono",
-     "escala"
+     "estado",
+     "trozos"
     ],
-    "semilla": 344430630,
-    "original": 0.726867
+    "semilla": 784017759,
+    "original": 0.70465
    }
   },
   "graimitopdf:guiones:portada": {
    "clase": "ok",
-   "pagina": 0.121068,
+   "pagina": 0.123165,
    "motivo": null,
    "clase_abrir": "ok",
-   "abrir": 0.000179,
+   "abrir": 0.001047,
    "motivo_abrir": null,
-   "cpu": 0.903,
-   "rss_mb": 111.2,
+   "cpu": 0.866,
+   "rss_mb": 106.7,
    "cortado": false,
    "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.026,
-   "imagen": "img/graimitopdf_guiones_p1.440f8111.webp",
-   "mapa_dif": "img/dif/graimitopdf_guiones_p1_s344430630.97075f27.webp",
-   "version": {
-    "n": 2,
-    "rasgos": [
-     "form",
-     "fuera",
-     "pinta",
-     "al_final",
-     "gris",
-     "octogono",
-     "estado",
-     "escala"
-    ],
-    "semilla": 344430630,
-    "original": 0.119885
-   }
-  },
-  "graimitopdf:ovillo:portada": {
-   "clase": "ok",
-   "pagina": 1.035171,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000239,
-   "motivo_abrir": null,
-   "cpu": 7.587,
-   "rss_mb": 434.8,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.208,
-   "imagen": "img/graimitopdf_ovillo_p1.cfc9b763.webp",
-   "mapa_dif": "img/dif/graimitopdf_ovillo_p1_s344430630.bc9dee77.webp",
-   "version": {
-    "n": 1,
-    "rasgos": [
-     "form",
-     "gris",
-     "trozos",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.995829
-   }
-  },
-  "graimitopdf:cebolla:portada": {
-   "clase": "ok",
-   "pagina": 0.564658,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.00028,
-   "motivo_abrir": null,
-   "cpu": 3.136,
-   "rss_mb": 339.1,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.071,
-   "imagen": "img/graimitopdf_cebolla_p1.554871e8.webp",
-   "mapa_dif": "img/dif/graimitopdf_cebolla_p1_s344430630.8f8ae4c5.webp",
-   "version": {
-    "n": 2,
-    "rasgos": [
-     "grupo",
-     "pinta",
-     "al_final",
-     "gris",
-     "escala",
-     "trozos",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.478567
-   }
-  },
-  "graimitopdf:helipuerto:portada": {
-   "clase": "ok",
-   "pagina": 1.364144,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.000873,
-   "motivo_abrir": null,
-   "cpu": 5.653,
-   "rss_mb": 767.1,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.043,
-   "imagen": "img/graimitopdf_helipuerto_p1.d712ff15.webp",
-   "mapa_dif": "img/dif/graimitopdf_helipuerto_p1_s344430630.2533ba55.webp",
-   "version": {
-    "n": 3,
-    "rasgos": [
-     "grupo",
-     "fuera",
-     "al_final",
-     "grande",
-     "doble_q",
-     "escala",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.643753
-   }
-  },
-  "graimitopdf:infinito:aleatoria": {
-   "clase": "ok",
-   "pagina": 0.578263,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.064873,
-   "motivo_abrir": null,
-   "cpu": 2.773,
-   "rss_mb": 435.7,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.066,
-   "imagen": "img/graimitopdf_infinito_p982335.1c13a043.webp",
-   "mapa_dif": "img/dif/graimitopdf_infinito_p982335_s344430630.2f14ba5c.webp",
-   "version": {
-    "n": 2,
-    "rasgos": [
-     "grupo",
-     "al_final",
-     "grande",
-     "gris",
-     "trozos",
-     "ascii85"
-    ],
-    "semilla": 344430630,
-    "original": 0.553817
-   }
-  },
-  "graimitopdf:infinito:honda": {
-   "clase": "ok",
-   "pagina": 0.585109,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 0.065872,
-   "motivo_abrir": null,
-   "cpu": 2.781,
-   "rss_mb": 421.2,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.071,
-   "imagen": "img/graimitopdf_infinito_p999999.ca3405a5.webp",
-   "mapa_dif": "img/dif/graimitopdf_infinito_p999999_s344430630.d1a49bfc.webp",
-   "version": {
-    "n": 3,
-    "rasgos": [
-     "suelto",
-     "fuera",
-     "pinta",
-     "grande",
-     "gris"
-    ],
-    "semilla": 344430630,
-    "original": 0.582212
-   }
-  },
-  "graimitopdf:babel:zoom": {
-   "clase": "ok",
-   "pagina": 1.533911,
-   "motivo": null,
-   "clase_abrir": "ok",
-   "abrir": 5.7e-05,
-   "motivo_abrir": null,
-   "cpu": 11.077,
-   "rss_mb": 146.5,
-   "cortado": false,
-   "limite": 90,
-   "fecha": "2026-12-26",
-   "dif": 0.251,
-   "imagen": "img/graimitopdf_babel_p2.ce9cf0ec.webp",
-   "mapa_dif": "img/dif/graimitopdf_babel_p2_s344430630.e6c2dfc1.webp",
+   "fecha": "2026-12-27",
+   "dif": 0.027,
+   "imagen": "img/graimitopdf_guiones_p1.84d14846.webp",
+   "referencia": "img/referencia_guiones_p1_784017759.06d622d1.webp",
+   "mapa_dif": "img/dif/graimitopdf_guiones_p1_s784017759.53c1fc64.webp",
    "version": {
     "n": 0,
     "rasgos": [
      "suelto",
      "pinta",
-     "al_final",
+     "grande",
+     "gris",
      "doble_q"
     ],
-    "semilla": 344430630,
-    "original": 1.533911
+    "semilla": 784017759,
+    "original": 0.123165
+   }
+  },
+  "graimitopdf:ovillo:portada": {
+   "clase": "ok",
+   "pagina": 1.106913,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.00115,
+   "motivo_abrir": null,
+   "cpu": 7.725,
+   "rss_mb": 413.7,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.203,
+   "imagen": "img/graimitopdf_ovillo_p1.03c8d2f3.webp",
+   "referencia": "img/referencia_ovillo_p1_784017759.05dee483.webp",
+   "mapa_dif": "img/dif/graimitopdf_ovillo_p1_s784017759.4863e40b.webp",
+   "version": {
+    "n": 0,
+    "rasgos": [
+     "suelto",
+     "pinta",
+     "grande",
+     "doble_q"
+    ],
+    "semilla": 784017759,
+    "original": 1.106913
+   }
+  },
+  "graimitopdf:cebolla:portada": {
+   "clase": "ok",
+   "pagina": 0.547658,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001135,
+   "motivo_abrir": null,
+   "cpu": 2.923,
+   "rss_mb": 342.6,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.07,
+   "imagen": "img/graimitopdf_cebolla_p1.cc2b792b.webp",
+   "referencia": "img/referencia_cebolla_p1_784017759.ef7eb739.webp",
+   "mapa_dif": "img/dif/graimitopdf_cebolla_p1_s784017759.556f71fc.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "grupo",
+     "al_final",
+     "gris",
+     "doble_q",
+     "octogono",
+     "estado",
+     "ascii85"
+    ],
+    "semilla": 784017759,
+    "original": 0.47345
+   }
+  },
+  "graimitopdf:helipuerto:portada": {
+   "clase": "ok",
+   "pagina": 1.419198,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001138,
+   "motivo_abrir": null,
+   "cpu": 6.501,
+   "rss_mb": 817.7,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.046,
+   "imagen": "img/graimitopdf_helipuerto_p1.928a2a04.webp",
+   "referencia": "img/referencia_helipuerto_p1_784017759.a6123746.webp",
+   "mapa_dif": "img/dif/graimitopdf_helipuerto_p1_s784017759.7721dcd6.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "al_final",
+     "grande",
+     "gris",
+     "octogono",
+     "escala",
+     "ascii85"
+    ],
+    "semilla": 784017759,
+    "original": 0.679397
+   }
+  },
+  "graimitopdf:infinito:aleatoria": {
+   "clase": "ok",
+   "pagina": 0.683513,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.065923,
+   "motivo_abrir": null,
+   "cpu": 2.93,
+   "rss_mb": 428.9,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.073,
+   "imagen": "img/graimitopdf_infinito_p982335.7e19aac2.webp",
+   "referencia": "img/referencia_infinito_p982335_784017759.33fc4725.webp",
+   "mapa_dif": "img/dif/graimitopdf_infinito_p982335_s784017759.cecf1021.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "form",
+     "fuera",
+     "pinta",
+     "gris",
+     "doble_q",
+     "escala",
+     "ascii85"
+    ],
+    "semilla": 784017759,
+    "original": 0.654801
+   }
+  },
+  "graimitopdf:infinito:honda": {
+   "clase": "ok",
+   "pagina": 0.614111,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.067944,
+   "motivo_abrir": null,
+   "cpu": 2.821,
+   "rss_mb": 432.9,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.066,
+   "imagen": "img/graimitopdf_infinito_p999999.922fc61b.webp",
+   "referencia": "img/referencia_infinito_p999999_784017759.39af8675.webp",
+   "mapa_dif": "img/dif/graimitopdf_infinito_p999999_s784017759.bc9f7332.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "grupo",
+     "al_final",
+     "grande",
+     "octogono",
+     "estado",
+     "trozos"
+    ],
+    "semilla": 784017759,
+    "original": 0.585454
+   }
+  },
+  "graimitopdf:babel:zoom": {
+   "clase": "ok",
+   "pagina": 0.504936,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 6.8e-05,
+   "motivo_abrir": null,
+   "cpu": 3.266,
+   "rss_mb": 135.3,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.199,
+   "imagen": "img/graimitopdf_babel_p2.b781f4a1.webp",
+   "referencia": "img/referencia_babel_p2_784017759.2bd0c506.webp",
+   "mapa_dif": "img/dif/graimitopdf_babel_p2_s784017759.3ffc5d98.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "form",
+     "pinta",
+     "gris",
+     "estado"
+    ],
+    "semilla": 784017759,
+    "original": 0.433049
    }
   },
   "h1st0ry:fractal:portada": {
@@ -17029,6 +17087,874 @@ window.ARENA = {
     ],
     "semilla": 344430630,
     "original": 0.747552
+   }
+  },
+  "lince:fractal:portada": {
+   "clase": "ok",
+   "pagina": 0.297008,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.0014,
+   "motivo_abrir": null,
+   "cpu": 1.872,
+   "rss_mb": 432.8,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.644,
+   "imagen": "img/lince_fractal_p1.b536862c.webp",
+   "mapa_dif": "img/dif/lince_fractal_p1_s344430630.13371737.webp",
+   "version": {
+    "n": 0,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "pinta",
+     "gris",
+     "doble_q"
+    ],
+    "semilla": 344430630,
+    "original": 0.297008
+   }
+  },
+  "lince:gigapixel:portada": {
+   "clase": "ok",
+   "pagina": 12.819304,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001542,
+   "motivo_abrir": null,
+   "cpu": 20.87,
+   "rss_mb": 996.4,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.055,
+   "imagen": "img/lince_gigapixel_p1.12c0710c.webp",
+   "mapa_dif": "img/dif/lince_gigapixel_p1_s344430630.130ec1f9.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "al_final",
+     "grande",
+     "gris",
+     "estado",
+     "escala",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 10.697929
+   }
+  },
+  "lince:abismo:portada": {
+   "clase": "ok",
+   "pagina": 5.028854,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001104,
+   "motivo_abrir": null,
+   "cpu": 10.559,
+   "rss_mb": 593.1,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": "img/lince_abismo_p1.499ae356.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "grupo",
+     "pinta",
+     "doble_q",
+     "estado",
+     "escala",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 4.492219
+   }
+  },
+  "lince:malla:portada": {
+   "clase": "ok",
+   "pagina": 0.245635,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001151,
+   "motivo_abrir": null,
+   "cpu": 1.77,
+   "rss_mb": 583.5,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": "img/lince_malla_p1.1dfe55ce.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "grupo",
+     "pinta",
+     "al_final",
+     "grande",
+     "doble_q",
+     "estado"
+    ],
+    "semilla": 344430630,
+    "original": 0.242384
+   }
+  },
+  "lince:infinito:portada": {
+   "clase": "ok",
+   "pagina": 0.128247,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.01842,
+   "motivo_abrir": null,
+   "cpu": 0.886,
+   "rss_mb": 393.9,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.285,
+   "imagen": "img/lince_infinito_p1.7173a3b6.webp",
+   "mapa_dif": "img/dif/lince_infinito_p1_s344430630.16fed100.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "fuera",
+     "pinta",
+     "doble_q",
+     "octogono",
+     "estado",
+     "escala"
+    ],
+    "semilla": 344430630,
+    "original": 0.123979
+   }
+  },
+  "lince:babel:portada": {
+   "clase": "ok",
+   "pagina": 0.031356,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001516,
+   "motivo_abrir": null,
+   "cpu": 0.067,
+   "rss_mb": 32.6,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.485,
+   "imagen": "img/lince_babel_p1.2d8aafab.webp",
+   "mapa_dif": "img/dif/lince_babel_p1_s344430630.56b2741f.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "gris",
+     "doble_q",
+     "octogono",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.030177
+   }
+  },
+  "lince:oraculo:portada": {
+   "clase": "ok",
+   "pagina": 0.247517,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.00107,
+   "motivo_abrir": null,
+   "cpu": 2.036,
+   "rss_mb": 83.4,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 1.26,
+   "imagen": "img/lince_oraculo_p1.283a8658.webp",
+   "mapa_dif": "img/dif/lince_oraculo_p1_s344430630.896eb0a9.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "form",
+     "fuera",
+     "al_final",
+     "octogono",
+     "estado",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.237307
+   }
+  },
+  "lince:firmamento:portada": {
+   "clase": "ok",
+   "pagina": 0.107767,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001149,
+   "motivo_abrir": null,
+   "cpu": 0.674,
+   "rss_mb": 88.6,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.064,
+   "imagen": "img/lince_firmamento_p1.a8345894.webp",
+   "mapa_dif": "img/dif/lince_firmamento_p1_s344430630.a8c1668d.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "al_final",
+     "gris",
+     "doble_q",
+     "octogono",
+     "escala",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.106343
+   }
+  },
+  "lince:enigma:portada": {
+   "clase": "ok",
+   "pagina": 6.48959,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001081,
+   "motivo_abrir": null,
+   "cpu": 54.8,
+   "rss_mb": 130.7,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.053,
+   "imagen": "img/lince_enigma_p1.de2d9411.webp",
+   "mapa_dif": "img/dif/lince_enigma_p1_s344430630.f4e6a5c8.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 6.356688
+   }
+  },
+  "lince:guiones:portada": {
+   "clase": "ok",
+   "pagina": 0.008459,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.003052,
+   "motivo_abrir": null,
+   "cpu": 0.053,
+   "rss_mb": 16.6,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 2.384,
+   "imagen": "img/lince_guiones_p1.93f2f334.webp",
+   "mapa_dif": "img/dif/lince_guiones_p1_s344430630.1953ae6e.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "fuera",
+     "pinta",
+     "al_final",
+     "doble_q"
+    ],
+    "semilla": 344430630,
+    "original": 0.007255
+   }
+  },
+  "lince:ovillo:portada": {
+   "clase": "ok",
+   "pagina": 1.041587,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001064,
+   "motivo_abrir": null,
+   "cpu": 8.649,
+   "rss_mb": 528.4,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.408,
+   "imagen": "img/lince_ovillo_p1.92723a98.webp",
+   "mapa_dif": "img/dif/lince_ovillo_p1_s344430630.bd3a8a66.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "gris",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 1.011765
+   }
+  },
+  "lince:cebolla:portada": {
+   "clase": "ok",
+   "pagina": 4.296132,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001089,
+   "motivo_abrir": null,
+   "cpu": 30.563,
+   "rss_mb": 309.6,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.142,
+   "imagen": "img/lince_cebolla_p1.31919989.webp",
+   "mapa_dif": "img/dif/lince_cebolla_p1_s344430630.49f6e150.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "form",
+     "pinta",
+     "grande",
+     "doble_q",
+     "escala",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 4.217834
+   }
+  },
+  "lince:helipuerto:portada": {
+   "clase": "ok",
+   "pagina": 6.186217,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001082,
+   "motivo_abrir": null,
+   "cpu": 14.758,
+   "rss_mb": 357.9,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.16,
+   "imagen": "img/lince_helipuerto_p1.1636d443.webp",
+   "mapa_dif": "img/dif/lince_helipuerto_p1_s344430630.fac3cab0.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "al_final",
+     "grande",
+     "gris",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 5.651324
+   }
+  },
+  "lince:infinito:aleatoria": {
+   "clase": "ok",
+   "pagina": 0.385376,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.016051,
+   "motivo_abrir": null,
+   "cpu": 1.988,
+   "rss_mb": 457.6,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.281,
+   "imagen": "img/lince_infinito_p982335.92cc5b5a.webp",
+   "mapa_dif": "img/dif/lince_infinito_p982335_s344430630.389484a4.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "pinta",
+     "grande",
+     "gris"
+    ],
+    "semilla": 344430630,
+    "original": 0.304183
+   }
+  },
+  "lince:infinito:honda": {
+   "clase": "ok",
+   "pagina": 0.24652,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.015165,
+   "motivo_abrir": null,
+   "cpu": 2.009,
+   "rss_mb": 464.3,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.278,
+   "imagen": "img/lince_infinito_p999999.940a03e6.webp",
+   "mapa_dif": "img/dif/lince_infinito_p999999_s344430630.f1ce099e.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "grupo",
+     "al_final",
+     "grande",
+     "gris",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.245555
+   }
+  },
+  "lince:babel:zoom": {
+   "clase": "ok",
+   "pagina": 0.041094,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000167,
+   "motivo_abrir": null,
+   "cpu": 0.184,
+   "rss_mb": 112.4,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.657,
+   "imagen": "img/lince_babel_p2.3031dc5f.webp",
+   "mapa_dif": "img/dif/lince_babel_p2_s344430630.f473b164.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "form",
+     "doble_q",
+     "octogono",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.03523
+   }
+  },
+  "orwinkpdf:fractal:portada": {
+   "clase": "ok",
+   "pagina": 0.355543,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001326,
+   "motivo_abrir": null,
+   "cpu": 1.569,
+   "rss_mb": 388.3,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 1.165,
+   "imagen": "img/orwinkpdf_fractal_p1.5a9c8a5c.webp",
+   "mapa_dif": "img/dif/orwinkpdf_fractal_p1_s344430630.fc740356.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "grupo",
+     "fuera",
+     "grande",
+     "doble_q",
+     "octogono",
+     "escala"
+    ],
+    "semilla": 344430630,
+    "original": 0.34723
+   }
+  },
+  "orwinkpdf:gigapixel:portada": {
+   "clase": "ok",
+   "pagina": 22.352906,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000679,
+   "motivo_abrir": null,
+   "cpu": 20.105,
+   "rss_mb": 2671.3,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.052,
+   "imagen": "img/orwinkpdf_gigapixel_p1.f62488cd.webp",
+   "mapa_dif": "img/dif/orwinkpdf_gigapixel_p1_s344430630.fbd7f422.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "al_final",
+     "grande",
+     "gris",
+     "estado",
+     "escala",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 17.017164
+   }
+  },
+  "orwinkpdf:abismo:portada": {
+   "clase": "na",
+   "pagina": 7.826944,
+   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Página en blanco",
+   "clase_abrir": "ok",
+   "abrir": 0.001243,
+   "motivo_abrir": null,
+   "cpu": 9.84,
+   "rss_mb": 391.8,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": "img/orwinkpdf_abismo_p1.e3437a76.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "fuera",
+     "al_final",
+     "grande",
+     "gris",
+     "octogono",
+     "trozos"
+    ],
+    "semilla": 344430630,
+    "original": 7.826944
+   }
+  },
+  "orwinkpdf:malla:portada": {
+   "clase": "na",
+   "pagina": 1.376628,
+   "motivo": "La malla de encima, en modo Hue, sale en grises: se pierden los colores en casi toda la página",
+   "clase_abrir": "ok",
+   "abrir": 0.001161,
+   "motivo_abrir": null,
+   "cpu": 6.441,
+   "rss_mb": 374.4,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": "img/orwinkpdf_malla_p1.aab565ee.webp"
+  },
+  "orwinkpdf:infinito:portada": {
+   "clase": "ok",
+   "pagina": 0.171679,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.130841,
+   "motivo_abrir": null,
+   "cpu": 0.782,
+   "rss_mb": 340.9,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 1.89,
+   "imagen": "img/orwinkpdf_infinito_p1.88ab2c7e.webp",
+   "mapa_dif": "img/dif/orwinkpdf_infinito_p1_s344430630.edc67c8e.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "fuera",
+     "pinta",
+     "doble_q",
+     "octogono",
+     "estado",
+     "escala"
+    ],
+    "semilla": 344430630,
+    "original": 0.160987
+   }
+  },
+  "orwinkpdf:babel:portada": {
+   "clase": "ok",
+   "pagina": 0.126629,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001112,
+   "motivo_abrir": null,
+   "cpu": 0.369,
+   "rss_mb": 212.8,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.867,
+   "imagen": "img/orwinkpdf_babel_p1.d8936b5e.webp",
+   "mapa_dif": "img/dif/orwinkpdf_babel_p1_s344430630.786bbdae.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "gris",
+     "doble_q",
+     "octogono",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.106968
+   }
+  },
+  "orwinkpdf:oraculo:portada": {
+   "clase": "na",
+   "pagina": null,
+   "motivo": "El proceso muere con SIGBUS",
+   "clase_abrir": "ok",
+   "abrir": 0.001063,
+   "motivo_abrir": null,
+   "cpu": 0.042,
+   "rss_mb": 100.7,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": null
+  },
+  "orwinkpdf:firmamento:portada": {
+   "clase": "na",
+   "pagina": null,
+   "motivo": "El proceso muere con SIGBUS",
+   "clase_abrir": "ok",
+   "abrir": 0.001085,
+   "motivo_abrir": null,
+   "cpu": 0.061,
+   "rss_mb": 150.2,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": null
+  },
+  "orwinkpdf:enigma:portada": {
+   "clase": "na",
+   "pagina": null,
+   "motivo": "El proceso muere con SIGBUS",
+   "clase_abrir": "ok",
+   "abrir": 0.000442,
+   "motivo_abrir": null,
+   "cpu": 0.098,
+   "rss_mb": 346.9,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": null,
+   "imagen": null
+  },
+  "orwinkpdf:guiones:portada": {
+   "clase": "ok",
+   "pagina": 0.821946,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001087,
+   "motivo_abrir": null,
+   "cpu": 0.824,
+   "rss_mb": 50.6,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.739,
+   "imagen": "img/orwinkpdf_guiones_p1.c47a4c6d.webp",
+   "mapa_dif": "img/dif/orwinkpdf_guiones_p1_s344430630.59af9380.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "form",
+     "fuera",
+     "pinta",
+     "al_final",
+     "gris",
+     "octogono",
+     "estado",
+     "escala"
+    ],
+    "semilla": 344430630,
+    "original": 0.808383
+   }
+  },
+  "orwinkpdf:ovillo:portada": {
+   "clase": "ok",
+   "pagina": 2.608836,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.001373,
+   "motivo_abrir": null,
+   "cpu": 19.836,
+   "rss_mb": 473.5,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.638,
+   "imagen": "img/orwinkpdf_ovillo_p1.bd016651.webp",
+   "mapa_dif": "img/dif/orwinkpdf_ovillo_p1_s344430630.3204e842.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "gris",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 2.519496
+   }
+  },
+  "orwinkpdf:cebolla:portada": {
+   "clase": "na",
+   "pagina": 0.622033,
+   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Dibuja otra cosa: se aleja 91.4 de media de la respuesta calculada (más de 16)",
+   "clase_abrir": "ok",
+   "abrir": 0.001039,
+   "motivo_abrir": null,
+   "cpu": 3.48,
+   "rss_mb": 218.6,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.555,
+   "imagen": "img/orwinkpdf_cebolla_p1.209eb3f2.webp",
+   "mapa_dif": "img/dif/orwinkpdf_cebolla_p1_s344430630.732ce074.webp",
+   "version": {
+    "n": 2,
+    "rasgos": [
+     "grupo",
+     "pinta",
+     "al_final",
+     "gris",
+     "escala",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.622033
+   }
+  },
+  "orwinkpdf:helipuerto:portada": {
+   "clase": "na",
+   "pagina": 2.686618,
+   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. Dibuja mal 8 de las 11 figuras sueltas (formas, trazos, texto, una imagen, degradados...) que acompañan al monstruo",
+   "clase_abrir": "ok",
+   "abrir": 0.000625,
+   "motivo_abrir": null,
+   "cpu": 3.621,
+   "rss_mb": 230.4,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.17,
+   "imagen": "img/orwinkpdf_helipuerto_p1.72fedb75.webp",
+   "mapa_dif": "img/dif/orwinkpdf_helipuerto_p1_s344430630.8a4d368c.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "al_final",
+     "grande",
+     "gris",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 2.686618
+   }
+  },
+  "orwinkpdf:infinito:aleatoria": {
+   "clase": "na",
+   "pagina": 1.055345,
+   "motivo": "El mismo dibujo, escrito de otra forma en el PDF, no le sale bien. El proceso muere con SIGABRT",
+   "clase_abrir": "ok",
+   "abrir": 0.109098,
+   "motivo_abrir": null,
+   "cpu": 2.674,
+   "rss_mb": 434.0,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 1.385,
+   "imagen": "img/orwinkpdf_infinito_p982335.c2e0250f.webp",
+   "mapa_dif": "img/dif/orwinkpdf_infinito_p982335_s344430630.99d651fa.webp",
+   "version": {
+    "n": 1,
+    "rasgos": [
+     "form",
+     "fuera",
+     "pinta",
+     "doble_q",
+     "octogono",
+     "estado",
+     "escala"
+    ],
+    "semilla": 344430630,
+    "original": 1.055345
+   }
+  },
+  "orwinkpdf:infinito:honda": {
+   "clase": "ok",
+   "pagina": 0.884509,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.110886,
+   "motivo_abrir": null,
+   "cpu": 2.644,
+   "rss_mb": 434.5,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 1.994,
+   "imagen": "img/orwinkpdf_infinito_p999999.ee9256bd.webp",
+   "mapa_dif": "img/dif/orwinkpdf_infinito_p999999_s344430630.1d188769.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "suelto",
+     "fuera",
+     "pinta",
+     "grande",
+     "gris"
+    ],
+    "semilla": 344430630,
+    "original": 0.870041
+   }
+  },
+  "orwinkpdf:babel:zoom": {
+   "clase": "ok",
+   "pagina": 0.225119,
+   "motivo": null,
+   "clase_abrir": "ok",
+   "abrir": 0.000103,
+   "motivo_abrir": null,
+   "cpu": 0.381,
+   "rss_mb": 311.5,
+   "cortado": false,
+   "limite": 90,
+   "fecha": "2026-12-27",
+   "dif": 0.922,
+   "imagen": "img/orwinkpdf_babel_p2.9d268096.webp",
+   "mapa_dif": "img/dif/orwinkpdf_babel_p2_s344430630.69800750.webp",
+   "version": {
+    "n": 3,
+    "rasgos": [
+     "grupo",
+     "gris",
+     "doble_q",
+     "octogono",
+     "trozos",
+     "ascii85"
+    ],
+    "semilla": 344430630,
+    "original": 0.198562
    }
   },
   "pelicanopdf:fractal:portada": {

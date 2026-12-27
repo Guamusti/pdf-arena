@@ -1,0 +1,8 @@
+{
+  "id": "orwinkpdf",
+  "orden": 99,
+  "nota": "motor propio en C++23, sin dependencias",
+  "autor": "dafmdev",
+  "repo": "https://github.com/dafmdev/orwinkpdf",
+  "comando": "estandar"
+}

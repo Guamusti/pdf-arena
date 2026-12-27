@@ -1,0 +1,8 @@
+{
+  "id": "lince",
+  "orden": 99,
+  "nota": "motor propio en Rust, solo biblioteca estándar",
+  "autor": "Guamusti",
+  "repo": "https://github.com/Guamusti/lince",
+  "comando": "estandar"
+}

@@ -271,7 +271,16 @@ def main():
             pruebas.append(("%s a 390 px" % (idioma or "es"), "file://" + marco, 30000))
         with ThreadPoolExecutor(a_la_vez) as ex:
             hechas = [(nombre, ex.submit(chrome, tmp, *resto)) for nombre, *resto in pruebas]
-            mal = sum(contar(nombre, h.result()) for nombre, h in hechas)
+            hechas = [(nombre, h.result()) for nombre, h in hechas]
+        # Con el Mac cargado, a algún Chrome se le acaba el tiempo antes de pintar: esa página se repite una vez, sola y con
+        # el doble de margen. Si es la página la que no pinta, volverá a fallar.
+        resto = {p[0]: p[1:] for p in pruebas}
+        for k, (nombre, inf) in enumerate(hechas):
+            if inf is None:
+                print("%s: sin informe, la repito sola" % nombre)
+                url, presupuesto = (*resto[nombre], 15000)[:2]
+                hechas[k] = nombre, chrome(tmp, url, 2 * presupuesto)
+        mal = sum(contar(nombre, inf) for nombre, inf in hechas)
     sys.exit(1 if mal else 0)
 
 
