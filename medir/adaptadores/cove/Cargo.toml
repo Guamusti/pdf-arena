@@ -1,0 +1,23 @@
+[workspace]
+
+[package]
+name = "cove"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+publish = false
+
+[dependencies]
+memmap2 = "=0.9.12"
+mupdf = "0.8"
+prev-pdf = { git = "https://github.com/AOE-234/cove", tag = "pdf-arena-2026-12-27" }
+
+[patch.crates-io]
+mupdf = { git = "https://github.com/AOE-234/cove", tag = "pdf-arena-2026-12-27" }
+mupdf-sys = { git = "https://github.com/AOE-234/cove", tag = "pdf-arena-2026-12-27" }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true

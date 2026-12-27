@@ -1,0 +1,11 @@
+{
+  "id": "cove",
+  "orden": 99,
+  "nota": "MuPDF 1.27.2 con cambios propios y dibujo en bandas en Rust",
+  "autor": "AOE-234",
+  "repo": "https://github.com/AOE-234/cove",
+  "comando": "estandar",
+  "parientes": [
+    {"de": "mupdf", "tipo": "motor", "que": "MuPDF 1.27.2 con cambios de Cove", "prueba": "https://github.com/AOE-234/cove/blob/pdf-arena-2026-12-27/vendor/PATCHES.md"}
+  ]
+}

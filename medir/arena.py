@@ -412,6 +412,14 @@ def compilar(_args):
     # Su caché (CARGO_HOME) va dentro de lectores/rust, no en ~/.cargo.
     cargo = cargo_bin()
     if cargo:
+        if sys.platform == 'darwin':
+            dir_cove = os.path.join(LECT, 'cove')
+            trabajos.append(('cove', ['sh', '-c', shlex.join([
+                'env', f'CARGO_HOME={os.path.join(LECT, "rust", "cargo")}',
+                f'RUSTC={os.path.join(os.path.dirname(cargo), "rustc")}', 'MACOSX_DEPLOYMENT_TARGET=12.0',
+                cargo, 'install', '--path', os.path.join(ADAPT, 'cove'), '--locked', '--force', '--root', dir_cove,
+                '--target-dir', os.path.join(dir_cove, 'target'), '--bin', 'cove']) + ' && ' +
+                shlex.join(['cp', os.path.join(dir_cove, 'bin', 'cove'), os.path.join(BIN, 'cove')])]))
         dir_pdfinitivo = os.path.join(LECT, 'pdfinitivo')
         trabajos.append(('pdfinitivo', ['sh', '-c', ' '.join(shlex.quote(x) for x in [
             'env', f'CARGO_HOME={os.path.join(LECT, "rust", "cargo")}',
@@ -1190,6 +1198,7 @@ TEXTO_LECTORES = """\
 
 - **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)**: motor propio en C11 (sin MuPDF ni PDFium), que compilamos desde su código. Su nombre alude a la ley de Goodhart: nace con la intención de aprobar este benchmark. Tiene una ruta rápida por cada monstruo que lee la geometría y los colores del propio PDF, valida su forma y, si no encaja, cae a un intérprete general. Varias de esas rutas copiaban el modelo con que `referencia.py` calcula la respuesta (la cobertura del ovillo, el tono de los guiones, el muestreo de 4×4 de la cebolla, el helipuerto y babel) o reconocían las plantillas de PostScript del oráculo, el firmamento y el Enigma; desde el endurecimiento del 21-12-2026 (dibujo por semilla, semilla oculta, testigos y referencias más finas) ya no encajan, y su intérprete general no dibuja esos monstruos. Aproxima las curvas, los glifos sin incrustar y la cobertura subpíxel. Dibuja con todos los núcleos.
 - **PDFium y Xpdf**: binarios oficiales ([PDFium](https://github.com/bblanchon/pdfium-binaries), [Xpdf](https://www.xpdfreader.com/download.html)). Xpdf no tiene librería: cada paso es un proceso nuevo (`pdfinfo` para abrir y `pdftoppm` para cada página), que vuelve a abrir el documento.
+- **[Cove](https://github.com/AOE-234/cove)** (AGPL v3): lector para macOS con MuPDF 1.27.2 modificado y rutinas propias en Rust para imágenes, vectores, sombreados, formularios y patrones. El adaptador abre el PDF una vez y dibuja páginas enteras en bandas paralelas en sRGB. La etiqueta del motor se fija en `medir/adaptadores/cove/Cargo.toml`.
 - **MuPDF y Ghostscript**: compilados desde su código fuente. Ghostscript dibuja con suavizado (`-dGraphicsAlphaBits=4`), como en los visores. Escribe la imagen en el mismo paso que la dibuja, así que su tiempo incluye esa escritura, unas centésimas de segundo.
 - **pdf.js, PDFKit y Poppler**: pdf.js es el paquete oficial de npm en Node, con el lienzo de @napi-rs/canvas (Skia); no se mide en un navegador. PDFKit es el de macOS, el motor de Vista Previa. Poppler se usa con su librería poppler-cpp.
 - **SumatraPDF**: solo existe para Windows. Se mide su motor, la copia modificada de MuPDF de su repositorio, compilada en macOS y con los mismos pasos que da la aplicación al abrir (medidas de todas las páginas e índice) y al dibujar (extraer antes el texto y los enlaces). No incluye su ventana, su caché ni las fuentes de Windows.
