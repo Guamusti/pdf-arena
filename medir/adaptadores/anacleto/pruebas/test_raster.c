@@ -1979,6 +1979,34 @@ static void prueba_roseta_trazo_sin_franjas(void) {
     ruta_libre(r);
 }
 
+static void prueba_puentes_subfilas(void) {
+    // Camino con >= PUENTES_MIN_CMD comandos y puentes opuestos que se cancelan,
+    // dejando una franja horizontal de media fila [4, 28] x [10.0, 10.5].
+    // Con SY=4 subfilas por píxel la fila 10 debe cubrirse al 50% (alfa ~128),
+    // en vez de desaparecer como ocurría al muestrear solo y=10.5.
+    Ruta *r = ruta_nueva();
+    ruta_mover(r, 4.0, 10.0);
+    ruta_linea(r, 28.0, 10.0);
+    ruta_linea(r, 28.0, 10.5);
+    ruta_linea(r, 16.0, 10.5);
+    for (int i = 0; i < 25000; i++) {
+        ruta_linea(r, 16.0, 14.0);
+        ruta_linea(r, 16.0, 10.5);
+    }
+    ruta_linea(r, 4.0, 10.5);
+    ruta_cerrar(r);
+
+    Escena e = escena_u8(32, 24);
+    pintor_color_relleno(e.p, (Color){1.0f, 0.0f, 0.0f, 1.0f});
+    pintor_rellenar(e.p, r, REGLA_NO_NULA);
+    espera_alfa(e.l, 10, 10, 128, 1, "puentes SY=4: media fila superior cubierta al 50%");
+    espera_alfa(e.l, 10, 9, 0, 0, "puentes SY=4: fila superior vacía");
+    espera_alfa(e.l, 10, 11, 0, 0, "puentes SY=4: fila inferior vacía");
+    espera_alfa(e.l, 16, 12, 0, 0, "puentes SY=4: puentes cancelados sin residuo");
+    escena_libre(e);
+    ruta_libre(r);
+}
+
 int main(void) {
     prueba_diag();
     prueba_nulos();
@@ -2028,6 +2056,7 @@ int main(void) {
     prueba_guion_lejano();
     prueba_deforme();
     prueba_roseta_trazo_sin_franjas();
+    prueba_puentes_subfilas();
     if (fallos == 0) {
         printf("raster: %d comprobaciones, todo correcto\n", comprobaciones);
         return 0;

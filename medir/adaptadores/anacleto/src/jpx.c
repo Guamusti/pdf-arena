@@ -14,6 +14,7 @@
 //   submuestreo XRsiz/YRsiz y escalado a 8 bits (1..16 bpc).
 
 #include "jpx.h"
+#include "hilos.h"
 
 #include <limits.h>
 
@@ -198,7 +199,7 @@ static void mq_reset_contexts(MqDec *mq) {
     mq->state[18] = 46;  // UNI
 }
 
-static void mq_bytein(MqDec *mq) {
+static inline void mq_bytein(MqDec *mq) {
     if (mq->b == 0xFF) {
         uint8_t next = (mq->pos < mq->len) ? mq->buf[mq->pos] : 0xFF;
         if (next > 0x8F) {
@@ -230,7 +231,7 @@ static void mq_init(MqDec *mq, const uint8_t *buf, size_t len) {
     mq->a = 0x8000u;
 }
 
-static void mq_renormd(MqDec *mq) {
+static inline void mq_renormd(MqDec *mq) {
     do {
         if (mq->ct == 0) mq_bytein(mq);
         mq->a <<= 1;
@@ -239,41 +240,46 @@ static void mq_renormd(MqDec *mq) {
     } while (mq->a < 0x8000u);
 }
 
-static int mq_decode(MqDec *mq, int ctx) {
+static inline int mq_decode(MqDec *mq, int ctx) {
     uint8_t idx = mq->state[ctx];
     const MqEnt *e = &MQ_TAB[idx];
     uint32_t qe = e->qe;
+    uint32_t a = mq->a - qe;
+
+    if ((mq->c >> 16) >= qe) {
+        mq->c -= qe << 16;
+        if (a >= 0x8000u) {
+            mq->a = a;
+            return mq->mps[ctx];
+        }
+        // MPS exchange
+        int mps = mq->mps[ctx];
+        int d;
+        if (a < qe) {
+            d = mps ^ 1;
+            if (e->sw) mq->mps[ctx] = (uint8_t)d;
+            mq->state[ctx] = e->nlps;
+        } else {
+            d = mps;
+            mq->state[ctx] = e->nmps;
+        }
+        mq->a = a;
+        mq_renormd(mq);
+        return d;
+    }
+    // LPS exchange
     int mps = mq->mps[ctx];
     int d;
-
-    mq->a -= qe;
-    if ((mq->c >> 16) < qe) {
-        // LPS exchange
-        if (mq->a < qe) {
-            mq->a = qe;
-            d = mps;
-            mq->state[ctx] = e->nmps;
-        } else {
-            mq->a = qe;
-            d = mps ^ 1;
-            if (e->sw) mq->mps[ctx] = (uint8_t)(mps ^ 1);
-            mq->state[ctx] = e->nlps;
-        }
-        mq_renormd(mq);
+    if (a < qe) {
+        d = mps;
+        mq->state[ctx] = e->nmps;
     } else {
-        mq->c -= qe << 16;
-        if (mq->a & 0x8000u) return mps;
-        // MPS exchange
-        if (mq->a < qe) {
-            d = mps ^ 1;
-            if (e->sw) mq->mps[ctx] = (uint8_t)(mps ^ 1);
-            mq->state[ctx] = e->nlps;
-        } else {
-            d = mps;
-            mq->state[ctx] = e->nmps;
-        }
-        mq_renormd(mq);
+        d = mps ^ 1;
+        if (e->sw) mq->mps[ctx] = (uint8_t)d;
+        mq->state[ctx] = e->nlps;
     }
+    mq->a = qe;
+    mq_renormd(mq);
     return d;
 }
 
@@ -1707,7 +1713,7 @@ enum {
     F_REF = 0x08,
 };
 
-static int zc_ctx(const uint8_t *f, int stride, int orient, int vc_last_row) {
+static inline int zc_ctx(const uint8_t *f, int stride, int orient, int vc_last_row) {
     uint8_t n_w = f[-1];
     uint8_t n_e = f[1];
     uint8_t n_n = f[-stride];
@@ -1760,7 +1766,7 @@ static inline int sc_contrib(uint8_t fl) {
 }
 
 // ISO Tabla D.2 & D.3: devuelve contexto SC (9..13) y bit XOR de signo.
-static int sc_ctx(const uint8_t *f, int stride, int vc_last_row, int *out_xor) {
+static inline int sc_ctx(const uint8_t *f, int stride, int vc_last_row, int *out_xor) {
     int h = sc_contrib(f[-1]) + sc_contrib(f[1]);
     int v = sc_contrib(f[-stride]) + (vc_last_row ? 0 : sc_contrib(f[stride]));
     if (h > 1) h = 1;
@@ -1785,14 +1791,30 @@ static int sc_ctx(const uint8_t *f, int stride, int vc_last_row, int *out_xor) {
 static void t1_sigprop(uint32_t *mag, uint8_t *flags, int w, int h, int stride,
                        int orient, uint32_t one, uint32_t half, uint8_t cbsty,
                        MqDec *mq, RawBits *rb, int is_raw) {
+    const int vert_causal = (cbsty & JPX_CBSTY_VERT_CAUSAL) != 0;
     for (int y0 = 0; y0 < h; y0 += 4) {
-        int y1 = (y0 + 4 <= h) ? (y0 + 4) : h;
+        int full = (y0 + 4 <= h);
+        int y1 = full ? (y0 + 4) : h;
+        uint8_t *frow = flags + (y0 + 1) * stride + 1;
+        uint32_t *mrow = mag + y0 * w;
         for (int x = 0; x < w; x++) {
-            for (int y = y0; y < y1; y++) {
-                int idx = (y + 1) * stride + (x + 1);
-                uint8_t *f = &flags[idx];
+            uint8_t *f = frow + x;
+            if (full) {
+                uint8_t *f1 = f + stride;
+                uint8_t *f2 = f1 + stride;
+                uint8_t *f3 = f2 + stride;
+                uint8_t any = f[-stride - 1] | f[-stride] | f[-stride + 1] |
+                              f[-1] | f[0] | f[1] |
+                              f1[-1] | f1[0] | f1[1] |
+                              f2[-1] | f2[0] | f2[1] |
+                              f3[-1] | f3[0] | f3[1];
+                if (!vert_causal) any |= f3[stride - 1] | f3[stride] | f3[stride + 1];
+                if (!(any & F_SIG)) continue;
+            }
+            uint32_t *mp = mrow + x;
+            for (int y = y0; y < y1; y++, f += stride, mp += w) {
                 if (*f & F_SIG) continue;
-                int vc = (cbsty & JPX_CBSTY_VERT_CAUSAL) && (y == y0 + 3);
+                int vc = vert_causal && (y == y0 + 3);
                 if (!has_sig_neighbor(f, stride, vc)) continue;
                 int bit = is_raw ? raw_bit(rb) : mq_decode(mq, zc_ctx(f, stride, orient, vc));
                 *f |= F_VISIT;
@@ -1806,7 +1828,7 @@ static void t1_sigprop(uint32_t *mag, uint8_t *flags, int w, int h, int stride,
                         sbit = mq_decode(mq, ctx) ^ xorb;
                     }
                     *f |= (uint8_t)(F_SIG | (sbit ? F_SIGN : 0));
-                    mag[y * w + x] = one | half;
+                    *mp = one | half;
                 }
             }
         }
@@ -1816,27 +1838,32 @@ static void t1_sigprop(uint32_t *mag, uint8_t *flags, int w, int h, int stride,
 static void t1_magref(uint32_t *mag, uint8_t *flags, int w, int h, int stride,
                       uint32_t one, uint32_t half, uint8_t cbsty,
                       MqDec *mq, RawBits *rb, int is_raw) {
+    const int vert_causal = (cbsty & JPX_CBSTY_VERT_CAUSAL) != 0;
     for (int y0 = 0; y0 < h; y0 += 4) {
-        int y1 = (y0 + 4 <= h) ? (y0 + 4) : h;
+        int full = (y0 + 4 <= h);
+        int y1 = full ? (y0 + 4) : h;
+        uint8_t *frow = flags + (y0 + 1) * stride + 1;
+        uint32_t *mrow = mag + y0 * w;
         for (int x = 0; x < w; x++) {
-            for (int y = y0; y < y1; y++) {
-                int idx = (y + 1) * stride + (x + 1);
-                uint8_t *f = &flags[idx];
+            uint8_t *f = frow + x;
+            if (full && !((f[0] | f[stride] | f[2 * stride] | f[3 * stride]) & F_SIG))
+                continue;
+            uint32_t *mp = mrow + x;
+            for (int y = y0; y < y1; y++, f += stride, mp += w) {
                 if (!(*f & F_SIG) || (*f & F_VISIT)) continue;
                 int bit;
                 if (is_raw) {
                     bit = raw_bit(rb);
                 } else {
-                    int vc = (cbsty & JPX_CBSTY_VERT_CAUSAL) && (y == y0 + 3);
+                    int vc = vert_causal && (y == y0 + 3);
                     int ctx;
                     if (*f & F_REF) ctx = 16;
                     else ctx = has_sig_neighbor(f, stride, vc) ? 15 : 14;
                     bit = mq_decode(mq, ctx);
                 }
                 *f |= F_REF;
-                uint32_t m = mag[y * w + x];
-                m = (m & ~one) | (bit ? one : 0u) | half;
-                mag[y * w + x] = m;
+                uint32_t m = *mp;
+                *mp = (m & ~one) | (bit ? one : 0u) | half;
             }
         }
     }
@@ -1845,21 +1872,29 @@ static void t1_magref(uint32_t *mag, uint8_t *flags, int w, int h, int stride,
 static void t1_cleanup(uint32_t *mag, uint8_t *flags, int w, int h, int stride,
                        int orient, uint32_t one, uint32_t half, uint8_t cbsty,
                        MqDec *mq) {
+    const int vert_causal = (cbsty & JPX_CBSTY_VERT_CAUSAL) != 0;
     for (int y0 = 0; y0 < h; y0 += 4) {
         int full = (y0 + 4 <= h);
         int y1 = full ? (y0 + 4) : h;
+        uint8_t *frow = flags + (y0 + 1) * stride + 1;
+        uint32_t *mrow = mag + y0 * w;
         for (int x = 0; x < w; x++) {
             int y = y0;
-            int can_rlc = full;
-            if (can_rlc) {
-                for (int k = 0; k < 4; k++) {
-                    int idx = (y0 + k + 1) * stride + (x + 1);
-                    uint8_t *f = &flags[idx];
-                    int vc = (cbsty & JPX_CBSTY_VERT_CAUSAL) && (k == 3);
-                    if ((*f & (F_SIG | F_VISIT)) || has_sig_neighbor(f, stride, vc)) {
-                        can_rlc = 0;
-                        break;
-                    }
+            uint8_t *f0 = frow + x;
+            int can_rlc = 0;
+            if (full) {
+                uint8_t *f1 = f0 + stride;
+                uint8_t *f2 = f1 + stride;
+                uint8_t *f3 = f2 + stride;
+                uint8_t center = f0[0] | f1[0] | f2[0] | f3[0];
+                if ((center & (F_SIG | F_VISIT)) == 0) {
+                    uint8_t sides = f0[-stride - 1] | f0[-stride] | f0[-stride + 1] |
+                                    f0[-1] | f0[1] |
+                                    f1[-1] | f1[1] |
+                                    f2[-1] | f2[1] |
+                                    f3[-1] | f3[1];
+                    if (!vert_causal) sides |= f3[stride - 1] | f3[stride] | f3[stride + 1];
+                    can_rlc = (sides & F_SIG) == 0;
                 }
             }
             if (can_rlc) {
@@ -1867,35 +1902,30 @@ static void t1_cleanup(uint32_t *mag, uint8_t *flags, int w, int h, int stride,
                 if (!rlc) continue;
                 int pos = (mq_decode(mq, 18) << 1) | mq_decode(mq, 18);
                 y = y0 + pos;
-                int idx = (y + 1) * stride + (x + 1);
-                uint8_t *f = &flags[idx];
-                int vc = (cbsty & JPX_CBSTY_VERT_CAUSAL) && (pos == 3);
+                uint8_t *f = f0 + pos * stride;
+                int vc = vert_causal && (pos == 3);
                 int xorb = 0;
                 int sctx = sc_ctx(f, stride, vc, &xorb);
                 int sbit = mq_decode(mq, sctx) ^ xorb;
                 *f |= (uint8_t)(F_SIG | (sbit ? F_SIGN : 0));
-                mag[y * w + x] = one | half;
+                mrow[pos * w + x] = one | half;
                 y++;
             }
-            for (; y < y1; y++) {
-                int idx = (y + 1) * stride + (x + 1);
-                uint8_t *f = &flags[idx];
-                if (*f & F_SIG) {
+            uint8_t *f = f0 + (y - y0) * stride;
+            uint32_t *mp = mrow + (y - y0) * w + x;
+            for (; y < y1; y++, f += stride, mp += w) {
+                if (*f & (F_SIG | F_VISIT)) {
                     *f &= (uint8_t)~F_VISIT;
                     continue;
                 }
-                if (*f & F_VISIT) {
-                    *f &= (uint8_t)~F_VISIT;
-                    continue;
-                }
-                int vc = (cbsty & JPX_CBSTY_VERT_CAUSAL) && (y == y0 + 3);
+                int vc = vert_causal && (y == y0 + 3);
                 int bit = mq_decode(mq, zc_ctx(f, stride, orient, vc));
                 if (bit) {
                     int xorb = 0;
                     int sctx = sc_ctx(f, stride, vc, &xorb);
                     int sbit = mq_decode(mq, sctx) ^ xorb;
                     *f |= (uint8_t)(F_SIG | (sbit ? F_SIGN : 0));
-                    mag[y * w + x] = one | half;
+                    *mp = one | half;
                 }
             }
         }
@@ -2075,6 +2105,22 @@ static void idwt_1d_53(int32_t *line, int n, int cas, int32_t *tmp) {
     memcpy(line, tmp, (size_t)n * sizeof(int32_t));
 }
 
+static inline void lift_step_97(float *tmp, int n, int par, float coeff) {
+    int i;
+    if (par == 0) {
+        tmp[0] -= coeff * (tmp[1] + tmp[1]);
+        i = 2;
+    } else {
+        i = 1;
+    }
+    for (; i + 1 < n; i += 2) {
+        tmp[i] -= coeff * (tmp[i - 1] + tmp[i + 1]);
+    }
+    if (i == n - 1) {
+        tmp[i] -= coeff * (tmp[i - 1] + tmp[i - 1]);
+    }
+}
+
 static void idwt_1d_97(float *line, int n, int cas, float *tmp) {
     if (n <= 0) return;
     if (n == 1) {
@@ -2094,26 +2140,10 @@ static void idwt_1d_97(float *line, int n, int cas, float *tmp) {
     for (int i = 0; i < sn; i++) tmp[2 * i + cas] = line[i] * K;
     for (int i = 0; i < dn; i++) tmp[2 * i + (1 - cas)] = line[sn + i] * invK;
 
-    for (int i = cas; i < n; i += 2) {
-        float hm = (i - 1 >= 0) ? tmp[i - 1] : tmp[i + 1];
-        float hp = (i + 1 < n) ? tmp[i + 1] : tmp[i - 1];
-        tmp[i] -= delta * (hm + hp);
-    }
-    for (int i = 1 - cas; i < n; i += 2) {
-        float lm = (i - 1 >= 0) ? tmp[i - 1] : tmp[i + 1];
-        float lp = (i + 1 < n) ? tmp[i + 1] : tmp[i - 1];
-        tmp[i] -= gamma * (lm + lp);
-    }
-    for (int i = cas; i < n; i += 2) {
-        float hm = (i - 1 >= 0) ? tmp[i - 1] : tmp[i + 1];
-        float hp = (i + 1 < n) ? tmp[i + 1] : tmp[i - 1];
-        tmp[i] -= beta * (hm + hp);
-    }
-    for (int i = 1 - cas; i < n; i += 2) {
-        float lm = (i - 1 >= 0) ? tmp[i - 1] : tmp[i + 1];
-        float lp = (i + 1 < n) ? tmp[i + 1] : tmp[i - 1];
-        tmp[i] -= alpha * (lm + lp);
-    }
+    lift_step_97(tmp, n, cas, delta);
+    lift_step_97(tmp, n, 1 - cas, gamma);
+    lift_step_97(tmp, n, cas, beta);
+    lift_step_97(tmp, n, 1 - cas, alpha);
     memcpy(line, tmp, (size_t)n * sizeof(float));
 }
 
@@ -2121,7 +2151,7 @@ static AEstado idwt_2d_53(int32_t *buf, int stride, const TileComp *tc, int max_
     int max_dim = (int)i64_max(tc->res[max_r].x1 - tc->res[max_r].x0,
                                tc->res[max_r].y1 - tc->res[max_r].y0);
     if (max_dim <= 0) return A_OK;
-    int32_t *line = a_malloc((size_t)max_dim * sizeof(int32_t));
+    int32_t *line = a_malloc((size_t)max_dim * 8u * sizeof(int32_t));
     int32_t *tmp = a_malloc((size_t)max_dim * sizeof(int32_t));
     if (!line || !tmp) {
         free(line);
@@ -2135,11 +2165,19 @@ static AEstado idwt_2d_53(int32_t *buf, int stride, const TileComp *tc, int max_
         if (rw <= 0 || rh <= 0) continue;
         int cash = (int)(res->x0 & 1);
         int casv = (int)(res->y0 & 1);
-        for (int y = 0; y < rh; y++) idwt_1d_53(buf + y * stride, rw, cash, tmp);
-        for (int x = 0; x < rw; x++) {
-            for (int y = 0; y < rh; y++) line[y] = buf[y * stride + x];
-            idwt_1d_53(line, rh, casv, tmp);
-            for (int y = 0; y < rh; y++) buf[y * stride + x] = line[y];
+        for (int y = 0; y < rh; y++) idwt_1d_53(buf + (size_t)y * (size_t)stride, rw, cash, tmp);
+        for (int x0 = 0; x0 < rw; x0 += 8) {
+            int nx = (rw - x0 < 8) ? (rw - x0) : 8;
+            for (int y = 0; y < rh; y++) {
+                const int32_t *src = buf + (size_t)y * (size_t)stride + x0;
+                for (int k = 0; k < nx; k++) line[(size_t)k * (size_t)rh + (size_t)y] = src[k];
+            }
+            for (int k = 0; k < nx; k++)
+                idwt_1d_53(line + (size_t)k * (size_t)rh, rh, casv, tmp);
+            for (int y = 0; y < rh; y++) {
+                int32_t *dst = buf + (size_t)y * (size_t)stride + x0;
+                for (int k = 0; k < nx; k++) dst[k] = line[(size_t)k * (size_t)rh + (size_t)y];
+            }
         }
     }
     free(line);
@@ -2151,7 +2189,7 @@ static AEstado idwt_2d_97(float *buf, int stride, const TileComp *tc, int max_r)
     int max_dim = (int)i64_max(tc->res[max_r].x1 - tc->res[max_r].x0,
                                tc->res[max_r].y1 - tc->res[max_r].y0);
     if (max_dim <= 0) return A_OK;
-    float *line = a_malloc((size_t)max_dim * sizeof(float));
+    float *line = a_malloc((size_t)max_dim * 8u * sizeof(float));
     float *tmp = a_malloc((size_t)max_dim * sizeof(float));
     if (!line || !tmp) {
         free(line);
@@ -2165,11 +2203,19 @@ static AEstado idwt_2d_97(float *buf, int stride, const TileComp *tc, int max_r)
         if (rw <= 0 || rh <= 0) continue;
         int cash = (int)(res->x0 & 1);
         int casv = (int)(res->y0 & 1);
-        for (int y = 0; y < rh; y++) idwt_1d_97(buf + y * stride, rw, cash, tmp);
-        for (int x = 0; x < rw; x++) {
-            for (int y = 0; y < rh; y++) line[y] = buf[y * stride + x];
-            idwt_1d_97(line, rh, casv, tmp);
-            for (int y = 0; y < rh; y++) buf[y * stride + x] = line[y];
+        for (int y = 0; y < rh; y++) idwt_1d_97(buf + (size_t)y * (size_t)stride, rw, cash, tmp);
+        for (int x0 = 0; x0 < rw; x0 += 8) {
+            int nx = (rw - x0 < 8) ? (rw - x0) : 8;
+            for (int y = 0; y < rh; y++) {
+                const float *src = buf + (size_t)y * (size_t)stride + x0;
+                for (int k = 0; k < nx; k++) line[(size_t)k * (size_t)rh + (size_t)y] = src[k];
+            }
+            for (int k = 0; k < nx; k++)
+                idwt_1d_97(line + (size_t)k * (size_t)rh, rh, casv, tmp);
+            for (int y = 0; y < rh; y++) {
+                float *dst = buf + (size_t)y * (size_t)stride + x0;
+                for (int k = 0; k < nx; k++) dst[k] = line[(size_t)k * (size_t)rh + (size_t)y];
+            }
         }
     }
     free(line);
@@ -2178,13 +2224,81 @@ static AEstado idwt_2d_97(float *buf, int stride, const TileComp *tc, int max_r)
 }
 
 // ================================================================
-// Reconstrucción de componente y salida de color
+// Reconstrucción de componente (Tier-1 + IDWT en paralelo) y salida de color
 // ================================================================
 
-static AEstado decode_tile_comp(const TileComp *tc, int bpc, int max_r,
-                                int32_t **out_i, float **out_f, int *out_is53,
-                                uint32_t **mag_buf, uint8_t **flg_buf, size_t *cap_cb,
-                                uint8_t **seg_buf, size_t *cap_seg) {
+typedef struct {
+    const Cblk *cb;
+    const Subband *sb;
+    uint8_t cbsty;
+    int is_53;
+    int bpc;
+    int64_t comp_w;
+    int32_t *dst_i;
+    float *dst_f;
+} CblkJob;
+
+typedef struct {
+    uint32_t *mag_buf;
+    uint8_t *flg_buf;
+    size_t cap_cb;
+    uint8_t *seg_buf;
+    size_t cap_seg;
+} CblkScratch;
+
+typedef struct {
+    const CblkJob *jobs;
+    CblkScratch *scratches;
+    int n_scratch;
+    _Atomic int err;
+} CblkPoolCtx;
+
+static void cblk_pool_worker(void *vctx, int i, int n) {
+    (void)n;
+    CblkPoolCtx *ctx = vctx;
+    if (atomic_load_explicit(&ctx->err, memory_order_relaxed) != (int)A_OK) return;
+    int tid = pool_hilo();
+    if (tid < 0 || tid >= ctx->n_scratch) tid = 0;
+    CblkScratch *sc = &ctx->scratches[tid];
+    const CblkJob *j = &ctx->jobs[i];
+    AEstado st = decode_cblk(j->cb, j->sb, j->cbsty, j->is_53, j->bpc, j->comp_w,
+                             j->dst_i, j->dst_f,
+                             &sc->mag_buf, &sc->flg_buf, &sc->cap_cb,
+                             &sc->seg_buf, &sc->cap_seg);
+    if (st != A_OK) {
+        int exp = (int)A_OK;
+        atomic_compare_exchange_strong(&ctx->err, &exp, (int)st);
+    }
+}
+
+typedef struct {
+    const TileComp *tcs;
+    const int *tc_max_r;
+    int32_t **ci;
+    float **cf;
+    const int *c53;
+    _Atomic int err;
+} IdwtPoolCtx;
+
+static void idwt_pool_worker(void *vctx, int c, int n) {
+    (void)n;
+    IdwtPoolCtx *ctx = vctx;
+    if (atomic_load_explicit(&ctx->err, memory_order_relaxed) != (int)A_OK) return;
+    int mr = ctx->tc_max_r[c];
+    if (!ctx->tcs[c].res || mr < 0) return;
+    if (ctx->c53[c] ? !ctx->ci[c] : !ctx->cf[c]) return;
+    int64_t cw = ctx->tcs[c].res[mr].x1 - ctx->tcs[c].res[mr].x0;
+    if (cw <= 0) return;
+    AEstado st = ctx->c53[c] ? idwt_2d_53(ctx->ci[c], (int)cw, &ctx->tcs[c], mr)
+                             : idwt_2d_97(ctx->cf[c], (int)cw, &ctx->tcs[c], mr);
+    if (st != A_OK) {
+        int exp = (int)A_OK;
+        atomic_compare_exchange_strong(&ctx->err, &exp, (int)st);
+    }
+}
+
+static AEstado alloc_tile_comp_buf(const TileComp *tc, int max_r,
+                                   int32_t **out_i, float **out_f, int *out_is53) {
     if (!tc->res || tc->nlevels < 0 || max_r < 0 || max_r > tc->nlevels) return A_OK;
     int64_t cw = tc->res[max_r].x1 - tc->res[max_r].x0;
     int64_t ch = tc->res[max_r].y1 - tc->res[max_r].y0;
@@ -2197,53 +2311,13 @@ static AEstado decode_tile_comp(const TileComp *tc, int bpc, int max_r,
         mul_overflow_size(n_pix, 4u, &bytes) || bytes > JPX_MAX_BYTES)
         return A_ERR_LIMITE;
 
-    int32_t *bi = NULL;
-    float *bf = NULL;
     if (is_53) {
-        bi = a_calloc(n_pix, sizeof(int32_t));
-        if (!bi) return A_ERR_MEMORIA;
+        *out_i = a_calloc(n_pix, sizeof(int32_t));
+        if (!*out_i) return A_ERR_MEMORIA;
     } else {
-        bf = a_calloc(n_pix, sizeof(float));
-        if (!bf) return A_ERR_MEMORIA;
+        *out_f = a_calloc(n_pix, sizeof(float));
+        if (!*out_f) return A_ERR_MEMORIA;
     }
-
-    for (int r = 0; r <= max_r; r++) {
-        Resolution *res = &tc->res[r];
-        int64_t prev_w = 0, prev_h = 0;
-        if (r > 0) {
-            prev_w = tc->res[r - 1].x1 - tc->res[r - 1].x0;
-            prev_h = tc->res[r - 1].y1 - tc->res[r - 1].y0;
-        }
-        for (int b = 0; b < res->n_bands; b++) {
-            Subband *sb = &res->bands[b];
-            if (!sb->cblks) continue;
-            int64_t bx = (sb->orient == 1 || sb->orient == 3) ? prev_w : 0;
-            int64_t by = (sb->orient == 2 || sb->orient == 3) ? prev_h : 0;
-            int total = sb->num_cbx * sb->num_cby;
-            for (int i = 0; i < total; i++) {
-                AEstado st = decode_cblk(&sb->cblks[i], sb, tc->cod.cbsty,
-                                         is_53, bpc, cw,
-                                         bi ? (bi + by * cw + bx) : NULL,
-                                         bf ? (bf + by * cw + bx) : NULL,
-                                         mag_buf, flg_buf, cap_cb, seg_buf, cap_seg);
-                if (st != A_OK) {
-                    free(bi);
-                    free(bf);
-                    return st;
-                }
-            }
-        }
-    }
-
-    AEstado st = is_53 ? idwt_2d_53(bi, (int)cw, tc, max_r)
-                       : idwt_2d_97(bf, (int)cw, tc, max_r);
-    if (st != A_OK) {
-        free(bi);
-        free(bf);
-        return st;
-    }
-    *out_i = bi;
-    *out_f = bf;
     return A_OK;
 }
 
@@ -2570,6 +2644,8 @@ AEstado jpx_decodificar(const uint8_t *datos, size_t n,
     size_t cap_cb = 0;
     uint8_t *seg_buf = NULL;
     size_t cap_seg = 0;
+    Pool *pool = NULL;
+    int n_nucleos = hilos_nucleos_entorno(0);
     uint64_t total_cblks = 0;
 
     for (uint32_t ti = 0; ti < info.num_tiles; ti++) {
@@ -2695,14 +2771,171 @@ AEstado jpx_decodificar(const uint8_t *datos, size_t n,
         if (jp2.pclr.present && jp2.n_cmap > 0) n_dec = info.csiz;
         for (int c = 0; c < n_dec; c++) {
             if (!tcs[c].res || tc_max_r[c] < 0) continue;
-            st = decode_tile_comp(&tcs[c], info.comp[c].bpc, tc_max_r[c],
-                                  &ci[c], &cf[c], &c53[c],
-                                  &mag_buf, &flg_buf, &cap_cb, &seg_buf, &cap_seg);
+            st = alloc_tile_comp_buf(&tcs[c], tc_max_r[c], &ci[c], &cf[c], &c53[c]);
             if (st != A_OK) {
                 for (int k = 0; k < JPX_MAX_COMP; k++) { free(ci[k]); free(cf[k]); }
                 for (int k = 0; k < info.csiz; k++) tc_free(&tcs[k]);
                 free(joined);
                 goto fail_out;
+            }
+        }
+
+        // Contar bloques de código no vacíos de la tesela para decidir reparto paralelo.
+        int n_jobs = 0;
+        for (int c = 0; c < n_dec; c++) {
+            int mr = tc_max_r[c];
+            if (!tcs[c].res || mr < 0 || (c53[c] ? !ci[c] : !cf[c])) continue;
+            for (int r = 0; r <= mr; r++) {
+                Resolution *res = &tcs[c].res[r];
+                for (int b = 0; b < res->n_bands; b++) {
+                    Subband *sb = &res->bands[b];
+                    if (!sb->cblks) continue;
+                    int total = sb->num_cbx * sb->num_cby;
+                    for (int i = 0; i < total; i++) {
+                        const Cblk *cb = &sb->cblks[i];
+                        if (cb->total_passes > 0 && cb->n_segs > 0 &&
+                            cb->x1 > cb->x0 && cb->y1 > cb->y0)
+                            n_jobs++;
+                    }
+                }
+            }
+        }
+
+        int dec_par = 0;
+        if (n_jobs >= 16 && n_nucleos >= 2) {
+            if (!pool) pool = pool_nuevo(n_nucleos);
+            if (pool && pool_nucleos(pool) >= 2) {
+                CblkJob *jobs = a_malloc((size_t)n_jobs * sizeof *jobs);
+                int n_slots = pool_nucleos(pool);
+                CblkScratch *scratches = a_calloc((size_t)n_slots, sizeof *scratches);
+                if (jobs && scratches) {
+                    int ji = 0;
+                    for (int c = 0; c < n_dec; c++) {
+                        int mr = tc_max_r[c];
+                        if (!tcs[c].res || mr < 0 || (c53[c] ? !ci[c] : !cf[c])) continue;
+                        int64_t cw = tcs[c].res[mr].x1 - tcs[c].res[mr].x0;
+                        for (int r = 0; r <= mr; r++) {
+                            Resolution *res = &tcs[c].res[r];
+                            int64_t prev_w = 0, prev_h = 0;
+                            if (r > 0) {
+                                prev_w = tcs[c].res[r - 1].x1 - tcs[c].res[r - 1].x0;
+                                prev_h = tcs[c].res[r - 1].y1 - tcs[c].res[r - 1].y0;
+                            }
+                            for (int b = 0; b < res->n_bands; b++) {
+                                Subband *sb = &res->bands[b];
+                                if (!sb->cblks) continue;
+                                int64_t bx = (sb->orient == 1 || sb->orient == 3) ? prev_w : 0;
+                                int64_t by = (sb->orient == 2 || sb->orient == 3) ? prev_h : 0;
+                                int total = sb->num_cbx * sb->num_cby;
+                                for (int i = 0; i < total; i++) {
+                                    const Cblk *cb = &sb->cblks[i];
+                                    if (cb->total_passes <= 0 || cb->n_segs <= 0 ||
+                                        cb->x1 <= cb->x0 || cb->y1 <= cb->y0)
+                                        continue;
+                                    CblkJob *j = &jobs[ji++];
+                                    j->cb = cb;
+                                    j->sb = sb;
+                                    j->cbsty = tcs[c].cod.cbsty;
+                                    j->is_53 = c53[c];
+                                    j->bpc = info.comp[c].bpc;
+                                    j->comp_w = cw;
+                                    j->dst_i = ci[c] ? (ci[c] + by * cw + bx) : NULL;
+                                    j->dst_f = cf[c] ? (cf[c] + by * cw + bx) : NULL;
+                                }
+                            }
+                        }
+                    }
+                    CblkPoolCtx cctx;
+                    cctx.jobs = jobs;
+                    cctx.scratches = scratches;
+                    cctx.n_scratch = n_slots;
+                    atomic_init(&cctx.err, (int)A_OK);
+                    pool_paralelo(pool, cblk_pool_worker, &cctx, ji);
+                    st = (AEstado)atomic_load_explicit(&cctx.err, memory_order_relaxed);
+                    for (int s = 0; s < n_slots; s++) {
+                        free(scratches[s].mag_buf);
+                        free(scratches[s].flg_buf);
+                        free(scratches[s].seg_buf);
+                    }
+                    dec_par = 1;
+                }
+                free(scratches);
+                free(jobs);
+                if (dec_par && st != A_OK) {
+                    for (int k = 0; k < JPX_MAX_COMP; k++) { free(ci[k]); free(cf[k]); }
+                    for (int k = 0; k < info.csiz; k++) tc_free(&tcs[k]);
+                    free(joined);
+                    goto fail_out;
+                }
+            }
+        }
+
+        if (!dec_par) {
+            for (int c = 0; c < n_dec; c++) {
+                int mr = tc_max_r[c];
+                if (!tcs[c].res || mr < 0 || (c53[c] ? !ci[c] : !cf[c])) continue;
+                int64_t cw = tcs[c].res[mr].x1 - tcs[c].res[mr].x0;
+                for (int r = 0; r <= mr; r++) {
+                    Resolution *res = &tcs[c].res[r];
+                    int64_t prev_w = 0, prev_h = 0;
+                    if (r > 0) {
+                        prev_w = tcs[c].res[r - 1].x1 - tcs[c].res[r - 1].x0;
+                        prev_h = tcs[c].res[r - 1].y1 - tcs[c].res[r - 1].y0;
+                    }
+                    for (int b = 0; b < res->n_bands; b++) {
+                        Subband *sb = &res->bands[b];
+                        if (!sb->cblks) continue;
+                        int64_t bx = (sb->orient == 1 || sb->orient == 3) ? prev_w : 0;
+                        int64_t by = (sb->orient == 2 || sb->orient == 3) ? prev_h : 0;
+                        int total = sb->num_cbx * sb->num_cby;
+                        for (int i = 0; i < total; i++) {
+                            st = decode_cblk(&sb->cblks[i], sb, tcs[c].cod.cbsty,
+                                             c53[c], info.comp[c].bpc, cw,
+                                             ci[c] ? (ci[c] + by * cw + bx) : NULL,
+                                             cf[c] ? (cf[c] + by * cw + bx) : NULL,
+                                             &mag_buf, &flg_buf, &cap_cb, &seg_buf, &cap_seg);
+                            if (st != A_OK) {
+                                for (int k = 0; k < JPX_MAX_COMP; k++) { free(ci[k]); free(cf[k]); }
+                                for (int k = 0; k < info.csiz; k++) tc_free(&tcs[k]);
+                                free(joined);
+                                goto fail_out;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // IDWT 2D por componente (en paralelo entre componentes si el pool ya existe).
+        if (pool && pool_nucleos(pool) >= 2 && n_dec >= 2) {
+            IdwtPoolCtx ictx;
+            ictx.tcs = tcs;
+            ictx.tc_max_r = tc_max_r;
+            ictx.ci = ci;
+            ictx.cf = cf;
+            ictx.c53 = c53;
+            atomic_init(&ictx.err, (int)A_OK);
+            pool_paralelo(pool, idwt_pool_worker, &ictx, n_dec);
+            st = (AEstado)atomic_load_explicit(&ictx.err, memory_order_relaxed);
+            if (st != A_OK) {
+                for (int k = 0; k < JPX_MAX_COMP; k++) { free(ci[k]); free(cf[k]); }
+                for (int k = 0; k < info.csiz; k++) tc_free(&tcs[k]);
+                free(joined);
+                goto fail_out;
+            }
+        } else {
+            for (int c = 0; c < n_dec; c++) {
+                int mr = tc_max_r[c];
+                if (!tcs[c].res || mr < 0 || (c53[c] ? !ci[c] : !cf[c])) continue;
+                int64_t cw = tcs[c].res[mr].x1 - tcs[c].res[mr].x0;
+                st = c53[c] ? idwt_2d_53(ci[c], (int)cw, &tcs[c], mr)
+                            : idwt_2d_97(cf[c], (int)cw, &tcs[c], mr);
+                if (st != A_OK) {
+                    for (int k = 0; k < JPX_MAX_COMP; k++) { free(ci[k]); free(cf[k]); }
+                    for (int k = 0; k < info.csiz; k++) tc_free(&tcs[k]);
+                    free(joined);
+                    goto fail_out;
+                }
             }
         }
 
@@ -2800,6 +3033,7 @@ AEstado jpx_decodificar(const uint8_t *datos, size_t n,
         continue;
 
     fail_out:
+        pool_libre(pool);
         free(out);
         free(mag_buf);
         free(flg_buf);
@@ -2807,6 +3041,7 @@ AEstado jpx_decodificar(const uint8_t *datos, size_t n,
         goto fail;
     }
 
+    pool_libre(pool);
     free(mag_buf);
     free(flg_buf);
     free(seg_buf);

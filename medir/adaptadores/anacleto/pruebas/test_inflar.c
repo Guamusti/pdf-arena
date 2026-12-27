@@ -731,6 +731,75 @@ fin:
     free(img);
 }
 
+// Stream >= 8 MiB con bloques almacenados (sin cabeceras dinámicas) para
+// ejercitar inflar_rgb8_ondas / inflar_rgb8_pred_ondas y su avance nc=1.
+static void prueba_rgb8_ondas_almacenado(void) {
+    const int w = 1920, h = 1600, dw = 32, dh = 25;
+    size_t row_b = (size_t)w * 3u;
+    size_t raw_png_n = (row_b + 1u) * (size_t)h;  // > 8 MiB -> entra en ondas
+    size_t comp_cap = raw_png_n + (raw_png_n / 65535u + 4u) * 5u + 16u;
+    uint8_t *raw = malloc(raw_png_n);
+    uint8_t *comp = malloc(comp_cap);
+    uint8_t *ref = malloc((size_t)dw * (size_t)dh * 3u);
+    uint8_t *got = malloc((size_t)dw * (size_t)dh * 3u);
+    uint64_t *acc = calloc((size_t)dw * (size_t)dh * 3u, sizeof *acc);
+    uint64_t *cnt_x = calloc((size_t)dw, sizeof *cnt_x);
+    uint64_t *cnt_y = calloc((size_t)dh, sizeof *cnt_y);
+    if (!raw || !comp || !ref || !got || !acc || !cnt_x || !cnt_y) {
+        COMPROBAR(0, "sin memoria (rgb8_ondas_almacenado)");
+        goto fin;
+    }
+    for (int x = 0; x < w; x++) cnt_x[(size_t)((uint64_t)x * (uint64_t)dw / (uint64_t)w)]++;
+    for (int y = 0; y < h; y++) cnt_y[(size_t)((uint64_t)y * (uint64_t)dh / (uint64_t)h)]++;
+
+    // Filtro PNG 0 (None) sobre un patrón determinista rápido por fila.
+    for (int y = 0; y < h; y++) {
+        size_t dy = (size_t)((uint64_t)y * (uint64_t)dh / (uint64_t)h);
+        uint8_t *dst_row = raw + (size_t)y * (row_b + 1u);
+        dst_row[0] = 0;
+        uint8_t *px = dst_row + 1;
+        for (int x = 0; x < w; x++) {
+            size_t dx = (size_t)((uint64_t)x * (uint64_t)dw / (uint64_t)w);
+            uint8_t r = (uint8_t)((x + y * 3) & 0xFF);
+            uint8_t g = (uint8_t)((x * 5 + y) & 0xFF);
+            uint8_t b = (uint8_t)((x ^ y) & 0xFF);
+            px[x * 3 + 0] = r;
+            px[x * 3 + 1] = g;
+            px[x * 3 + 2] = b;
+            size_t idx = (dy * (size_t)dw + dx) * 3u;
+            acc[idx + 0] += r;
+            acc[idx + 1] += g;
+            acc[idx + 2] += b;
+        }
+    }
+    for (int dy = 0; dy < dh; dy++) {
+        for (int dx = 0; dx < dw; dx++) {
+            uint64_t cnt = cnt_x[dx] * cnt_y[dy];
+            size_t idx = ((size_t)dy * (size_t)dw + (size_t)dx) * 3u;
+            ref[idx + 0] = (uint8_t)((acc[idx + 0] + cnt / 2u) / cnt);
+            ref[idx + 1] = (uint8_t)((acc[idx + 1] + cnt / 2u) / cnt);
+            ref[idx + 2] = (uint8_t)((acc[idx + 2] + cnt / 2u) / cnt);
+        }
+    }
+    {
+        size_t nc = comprimir_almacenado(raw, raw_png_n, comp, comp_cap);
+        COMPROBAR(nc > (8u << 20), "rgb8_ondas_almacenado compress > 8 MiB (%zu)", nc);
+        memset(got, 0x55, (size_t)dw * (size_t)dh * 3u);
+        COMPROBAR(inflar_paralelo_rgb8_pred_reducir(comp, nc, 1, 4, w, h, 15, dw, dh, got) == 0 &&
+                      memcmp(got, ref, (size_t)dw * (size_t)dh * 3u) == 0,
+                  "rgb8_ondas_almacenado pred=15 mismatch");
+    }
+
+fin:
+    free(cnt_y);
+    free(cnt_x);
+    free(acc);
+    free(got);
+    free(ref);
+    free(comp);
+    free(raw);
+}
+
 int main(void) {
     prueba_vectores();
     prueba_errores();
@@ -740,6 +809,7 @@ int main(void) {
     prueba_almacenado_entre_bloques();
     prueba_periodos();
     prueba_rgb8_pred();
+    prueba_rgb8_ondas_almacenado();
     if (fallos) {
         printf("%d fallos\n", fallos);
         return 1;
