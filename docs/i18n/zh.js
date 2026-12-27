@@ -658,6 +658,7 @@
       lince: "用 Rust 自研的引擎，只用标准库",
       orwinkpdf: "用 C++23 自研的引擎，无依赖",
       tizona: "Rust 引擎，衍生自 GraimitoPDF",
+      sanguina: "用 Blood 自研的引擎，没有依赖",
     },
 
     metodo: {
@@ -713,6 +714,7 @@
         '- **[PelicanoPDF](https://github.com/byneur/pelicanopdf)**（Apache-2.0）：Rust 引擎，没有依赖，**衍生自 felipe9962 的 [H1st0ry PDF](https://github.com/felipe9962/h1st0ry-pdf) 0.1.8**：解析器、解释器、字体、编解码器和光栅化器都是人家的。改动在图像、图案和蒙版的绘制：同时读取每页的字体和照片，边读 JPEG 边做变换，按整列求和来缩小照片，不透明的部分不经混合直接复制，只含一个图形的图案和蒙版就地绘制。Cargo 按 `medir/arena.py` 固定的提交下载；它的 `pelicanopdf` 二进制本身就是适配器。',
         "- **[COBOL PDF](https://github.com/ddmr2811/cobol-pdf)** （作者 ddmr2811）：COBOL 自研引擎（AGPL-3.0），不用 MuPDF、PDFium，也不用任何压缩、图像、字体或加密库。按 `medir/arena.py` 里固定的标签克隆；它的 `terceros/gnucobol.sh` 下载 GnuCOBOL 3.2 和 GMP 6.3.0，核对 SHA-256，并在自己的文件夹里编译。它的二进制 `cobolpdf` 本身就是适配器。重的页面用多个进程分给各个核心；很多兆字节的内容流也由几个进程一起解压和读取。重复间隔只有几个像素以下的图案用平均颜色填充，旋转过的图案取自放大的单元，重复很多次的小组只画一次，再缩小粘贴。连续裁剪而填充又盖满一切时，只画每次裁剪留在外面的部分。如果连续几页以同一个 Form 和同样的状态开头，就从上一页复制这个开头。自带自由字体（Liberation、URW、DejaVu 和 Droid Sans Fallback）以及 Adobe 的 CMap。\n",
         "- **[Sangría](https://github.com/Nsttt/sangria)**（作者 [Nsttt](https://github.com/Nsttt)）：用 [Blood](https://blood-lang.org) 写的自研引擎（MIT），不用 MuPDF 也不用 PDFium，零依赖。按 `medir/arena.py` 里锁定的标签克隆，用官方 Blood（SHA-256 锁定）编译；它的程序 `sangria` 本身就是适配器。解析器、并行 Deflate、字体、编解码器、精确覆盖率光栅化器和透明度都是自己写的。页面只解释一遍，再用所有核心分条绘制。较长的 PostScript（4 型）函数会编译成 ARM64 代码；如果整数轮数特别多，就把各点分给 GPU（Metal）和 CPU 核心；GPU 失败或太慢时，全由核心完成。它的快速路径（连续的点和多边形、连环裁剪、看不见的虚线带、平铺单元、嵌套的组、边解压边读取的巨大内容和图像）会检查数据的某个性质，不满足就走通用路径；`AUDIT.md` 说明了每条路径检查什么、近似到什么程度。没有嵌入字体的文字用 Mac 上同名的字体绘制，没有的话就用 PDFium 附带的 Foxit 字体（BSD），这些字体就内置在程序里；CMYK 则用一张从 PDFium 输出测得的颜色表。\n",
+        "- **[sanguina](https://github.com/rafadc/sanguina)** （作者 [rafadc](https://github.com/rafadc), [@rafadc](https://x.com/rafadc)，Twitter）：用 [Blood](https://blood-lang.org) 自研的引擎（MIT），不含 MuPDF 或 PDFium，没有依赖，与 Claude 一起完成。按 `medir/arena.py` 中固定的标签克隆，用官方 Blood 编译（固定 SHA-256）；它的可执行文件 `sanguina` 本身就是适配器。解析器、Deflate、字体、图像编解码器、颜色、透明度和按覆盖面积计算的光栅化器都是自己写的。一个线程解释页面并记进一张列表，再用所有核心分带绘制；4 MB 以上的内容切成约 1 MB 的小块，由所有核心解释，再按顺序拼回。在这些小块里，连续超过 1,024 个、边长不超过 2 像素的纯色图形不进列表：每个线程边读边逐像素累加。大的 Deflate 流、JPEG 2000 的瓦片、顺序式 JPEG 和一页里的多张图像都由多个线程解压。不用 GPU，也不用 JIT：PostScript（类型 4）函数一次算 256 个点。它的快速路径会检查数据的某个性质，不满足就走通用路径。其中几条是近似：大量重复的孤立组，副本由一张更大的图缩小后贴上；格子很多的平铺图案用一个画好的格子拼成，小于一像素的用平均色；远小于一像素的虚线和字母按墨水比例绘制；渐变是一张 1,024 色的表。边缘堆积很多的地方，整条带在细 4 倍的网格上画再取平均。超过 20,000 页的文档，它相信 `/Count`。80 秒一到就按现状交出页面并注明（`parcial`）；需要超过 1 GB 或缺少字体时也一样。它带着别人的数据，但不带代码：PDFium 附带的 Foxit 替代字体、Adobe Glyph List 和 Adobe 的亚洲编码，全部是 BSD。它从 macOS 读取 Arial Unicode；文档点名却没有嵌入时，还会读取 Arial、Times New Roman 和另外八个字族。\n",
         "- **[emiPDF](https://github.com/emidevv/emipdf)**（AGPL-3.0）：C11 自研引擎，MuPDF 1.28.7 作后备。读取文件、解压（包括 JPEG、JPEG 2000、JBIG2 和 G4 传真）、读取嵌入字体、解释和绘制都用自己的代码；从 MuPDF 借用标准字体、字形名称表、其余的传真格式、自己的代码拒收的字体和图像、CMYK 到 RGB 的转换、加密用的表，以及自己画不了的页面，在这些页面上它替换了 MuPDF 的 28 个函数。按 `medir/arena.py` 里固定的标签克隆，用 `make` 链接 `lectores/` 里已有的 MuPDF 编译；它的程序 `emipdf` 本身就是适配器。巨大的 Deflate 流从中间开始并行解压，边出边读；用全部核心（最多 32 个线程）按覆盖面积绘制。快速路径会检查数据的某个性质，不满足就回到普通路径，或者把页面交给 MuPDF。页面之间保留文档的字体、图像、表单和背景。一页超过 28 秒（机器繁忙时 40 秒）或 1.75 GB 就报错放弃。不用 GPU，也不生成机器码。\n",
         '- **[Thorpedf](https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/thorpedf)**（[imadp7](https://github.com/imadp7)）：自研 C11 引擎（MIT），不用 MuPDF 也不用 PDFium，只用 zlib。代码在 `medir/adaptadores/thorpedf/`。每类内容各有一个绘制器，按内容大小和页面开头出现的操作符来挑选。',
         '- **[Solstice](https://github.com/cavearr/solstice-pdf)** （作者 [@cavearr](https://x.com/cavearr)）：自研 Rust 引擎（MIT 或 Apache-2.0），不用 MuPDF 也不用 PDFium，没有外部依赖；Cargo 按 `medir/arena.py` 里锁定的标签从它的仓库下载并编译，它的 `solstice` 二进制本身就是适配器。解析器、并行 Deflate 解压、字体引擎和解析式光栅化器都是自己写的；绘制时用上所有核心，在 macOS 上用 GPU（系统自带的 Metal）加速 Type 4 PostScript 函数，没有 GPU 时由 CPU 等价完成。',
@@ -955,6 +957,7 @@
     },
 
     notasEst: {
+      sanguina: "v0.1.9（PR #135）扛住了 152 个用例中的 151 个和模糊测试（150/150）：一个把巨大符号引用一千次的 JBIG2（jbig2_citado）会让它要 24 GB 以上的内存。审查中发现并已验证：一份 80,000 × 80,000 的传真，MuPDF 和 PDFium 打开时面不改色，它却在两秒内要 9 GB 以上；一个没有正确闭合的 PostScript 函数会让它卡死。",
       tizona: "v0.1.2（PR #145）扛住了全部 152 个用例和模糊测试（150/150）。审查中发现并已验证：一个没有外观的手绘注释，带 20,000 个点和半点长的虚线，会让它放弃整页（干净的错误）；400 个表单列表，每个带 65,536 个数字的选中项，会让它忙上 11 秒。",
       orwinkpdf: "v0.1.1（PR #144）扛住了全部 152 个用例和模糊测试（150/150）；用 ASan 和 UBSan 时，152 个全过，模糊测试 149/150（把无穷大转成整数，render.cpp:720）。审查中另写恶意 PDF 验证：表或 CMap 指到文件之外的字体、霍夫曼码过多或表过多的 JPEG、被截短的 ICC 配置文件，以及索引离谱的 Type 1 字体，都会让它越界访问内存。另外，它偶尔会死在正常的 PDF 上：线程池用来通知的互斥锁可能已经不存在了（base.hpp）。",
       lince: "97afc09（PR #143）扛住了全部 152 个用例和模糊测试（150/150）。审查中发现并已验证：一个极小的 JPEG 2000，头部盒子层层嵌套几千层，会让它栈溢出；单元格互相重叠的平铺图案画 120 次，或者同一个软蒙版用 7,000 次，它几秒内就会要 8 GB 以上的内存。",
