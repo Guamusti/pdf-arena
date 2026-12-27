@@ -161,6 +161,14 @@ window.ARENA_PARIENTES = {
     "prueba": "https://github.com/ikurotime/blood-pdf/blob/8062fdb0929d217e2cb8e64684f9dde87f600bfd/README.md"
    }
   ],
+  "cove": [
+   {
+    "de": "mupdf",
+    "tipo": "motor",
+    "que": "MuPDF 1.27.2 con cambios de Cove",
+    "prueba": "https://github.com/AOE-234/cove/blob/pdf-arena-2026-12-27/vendor/PATCHES.md"
+   }
+  ],
   "emipdf": [
    {
     "de": "mupdf",

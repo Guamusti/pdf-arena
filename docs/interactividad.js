@@ -316,6 +316,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "cove",
+   "nombre": "Cove 0.1.0",
+   "nota": "MuPDF 1.27.2 con cambios propios y dibujo en bandas en Rust",
+   "autor": "AOE-234",
+   "emoji": null
+  },
+  {
    "id": "emipdf",
    "nombre": "emiPDF 1.0.0",
    "nota": "motor propio en C, con MuPDF de reserva",
@@ -2243,6 +2250,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 2.05,
    "zoom1000": 3.73,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "cove": {
+   "inter": 0.984,
+   "ms": {
+    "pasar": 1.45,
+    "abrir": 3.6,
+    "ampliar": 4.32,
+    "scroll": 2.47,
+    "salto": 3.0,
+    "zoom": 7.96,
+    "gigante": 407.58
+   },
+   "p90": {
+    "pasar": 5.02,
+    "abrir": 11.95,
+    "ampliar": 20.27
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     0,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9972,
+    "abrir": 0.9927,
+    "ampliar": 0.9822,
+    "scroll": 0.9344,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 0.9217
+   },
+   "abrir": 13.23,
+   "zoom1000": 3.0,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
