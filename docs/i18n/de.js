@@ -1007,7 +1007,7 @@
       lista_opciones: "Vierhundert Formularlisten mit 4.096 Optionen und 65.536 ausgewählten (quadratische Zeit; Tizona).",
       xref_cadena: "Gültiges PDF: hunderttausend Aktualisierungen, jede mit eigener xref (Stack; Tizona).",
       recortes_texto: "Gültiges PDF: zwanzigtausend Beschneidungen mit einem riesigen Buchstaben, ineinander verschachtelt (Cove).",
-      recortes_curvos: "Gültiges PDF: zwanzigtausend gekrümmte Beschneidungen ineinander, und nach jedem Schließen wird gemalt (Cove).",
+      recortes_curvos: "Gültiges PDF: siebentausend gekrümmte Beschneidungen ineinander, und nach jedem Schließen wird gemalt (Cove).",
       patrones_sin_color: "Gültiges PDF: vierzig verkettete farblose Kachelmuster, jedes zweimal im vorherigen gemalt (2^40; Cove).",
       guiones_minimos: "Gültiges PDF: fünftausend Linien von Rand zu Rand mit Strichen von zweieinhalb Tausendstel Punkt (Cove).",
       objeto_sin_cerrar: "Zweihundertfünfzigtausend Objekte hintereinander, die einen String öffnen und nie schließen (pdfcer).",
@@ -1017,7 +1017,7 @@
       xref_al_mismo: "Dreihunderttausend xref-Einträge, die auf dasselbe riesige Objekt zeigen (pdfcer).",
       mosaico_sin_paso: "Kachelmuster mit Schrittweite 10^-17 und einer 10^21 hohen Zelle (Schleife kommt nicht voran; Centollo).",
       jpeg_app: "Gültiges PDF: ein JPEG mit dreitausendfünfhundert leeren APP1-Segmenten zu 64 KB (Centollo).",
-      mascara_cambiada: "Gültiges PDF: fünftausend Wechsel der weichen Maske unter einer Beschneidung mit fünfzigtausend Seiten (LeyendaPDF).",
+      mascara_cambiada: "Gültiges PDF: viertausend Wechsel der weichen Maske unter einer Beschneidung mit fünfzigtausend Seiten (LeyendaPDF).",
     },
 
     notasEst: {

@@ -1018,7 +1018,7 @@
       lista_opciones: "四百个表单列表，各有 4,096 个选项和 65,536 个选中项（平方级时间；Tizona）。",
       xref_cadena: "合法 PDF：十万次增量更新，每次都有自己的 xref（栈；Tizona）。",
       recortes_texto: "有效 PDF：两万个以巨大字母为界的裁剪，层层嵌套（Cove）。",
-      recortes_curvos: "有效 PDF：两万个弯曲裁剪层层嵌套，每关闭一个就绘制一次（Cove）。",
+      recortes_curvos: "有效 PDF：七千个弯曲裁剪层层嵌套，每关闭一个就绘制一次（Cove）。",
       patrones_sin_color: "有效 PDF：四十个串联的无色平铺图案，每个在前一个里画两次（2^40；Cove）。",
       guiones_minimos: "有效 PDF：五千条贯穿页面的线，虚线段只有千分之二点五点（Cove）。",
       objeto_sin_cerrar: "连续二十五万个对象，每个都打开一个字符串却不关闭（pdfcer）。",
@@ -1028,7 +1028,7 @@
       xref_al_mismo: "三十万个 xref 条目都指向同一个巨大的对象（pdfcer）。",
       mosaico_sin_paso: "步长 10^-17、单元高 10^21 的平铺（循环原地不动；Centollo）。",
       jpeg_app: "有效 PDF：一个 JPEG，带三千五百个 64 KB 的空 APP1 段（Centollo）。",
-      mascara_cambiada: "有效 PDF：在五万条边的裁剪下切换五千次软遮罩（LeyendaPDF）。",
+      mascara_cambiada: "有效 PDF：在五万条边的裁剪下切换四千次软遮罩（LeyendaPDF）。",
     },
 
     notasEst: {

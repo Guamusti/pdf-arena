@@ -1007,7 +1007,7 @@
       lista_opciones: "Quatrocentas listas de formulário com 4.096 opções e 65.536 escolhidas (tempo quadrático; Tizona).",
       xref_cadena: "PDF válido: cem mil atualizações, cada uma com a sua xref (pilha; Tizona).",
       recortes_texto: "PDF válido: vinte mil recortes com uma letra enorme, um dentro do outro (Cove).",
-      recortes_curvos: "PDF válido: vinte mil recortes curvos, um dentro do outro, e tinta ao fechar cada um (Cove).",
+      recortes_curvos: "PDF válido: sete mil recortes curvos, um dentro do outro, e tinta ao fechar cada um (Cove).",
       patrones_sin_color: "PDF válido: quarenta mosaicos sem cor em cadeia, cada um pintado duas vezes no anterior (2^40; Cove).",
       guiones_minimos: "PDF válido: cinco mil linhas de lado a lado com tracejado de duas milésimas e meia de ponto (Cove).",
       objeto_sin_cerrar: "Duzentos e cinquenta mil objetos seguidos que abrem uma cadeia e não a fecham (pdfcer).",
@@ -1017,7 +1017,7 @@
       xref_al_mismo: "Trezentas mil entradas da xref que apontam para o mesmo objeto, que é enorme (pdfcer).",
       mosaico_sin_paso: "Mosaico com um passo de 10^-17 e uma célula de 10^21 de altura (ciclo que não avança; Centollo).",
       jpeg_app: "PDF válido: um JPEG com três mil e quinhentos segmentos APP1 vazios de 64 KB (Centollo).",
-      mascara_cambiada: "PDF válido: cinco mil mudanças de máscara suave sob um recorte de cinquenta mil lados (LeyendaPDF).",
+      mascara_cambiada: "PDF válido: quatro mil mudanças de máscara suave sob um recorte de cinquenta mil lados (LeyendaPDF).",
     },
 
     notasEst: {

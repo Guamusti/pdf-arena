@@ -1008,7 +1008,7 @@
       lista_opciones: "Quattrocento elenchi di modulo con 4.096 opzioni e 65.536 scelte (tempo quadratico; Tizona).",
       xref_cadena: "PDF valido: centomila aggiornamenti, ognuno con la sua xref (pila; Tizona).",
       recortes_texto: "PDF valido: ventimila ritagli con una lettera enorme, uno dentro l'altro (Cove).",
-      recortes_curvos: "PDF valido: ventimila ritagli curvi, uno dentro l'altro, e una pennellata alla chiusura di ognuno (Cove).",
+      recortes_curvos: "PDF valido: settemila ritagli curvi, uno dentro l'altro, e una pennellata alla chiusura di ognuno (Cove).",
       patrones_sin_color: "PDF valido: quaranta motivi senza colore in catena, ognuno dipinto due volte nel precedente (2^40; Cove).",
       guiones_minimos: "PDF valido: cinquemila linee da un lato all'altro con trattini da due millesimi e mezzo di punto (Cove).",
       objeto_sin_cerrar: "Duecentocinquantamila oggetti di fila che aprono una stringa e non la chiudono (pdfcer).",
@@ -1018,7 +1018,7 @@
       xref_al_mismo: "Trecentomila voci della xref che puntano allo stesso oggetto, che è enorme (pdfcer).",
       mosaico_sin_paso: "Motivo con un passo di 10^-17 e una cella alta 10^21 (ciclo che non avanza; Centollo).",
       jpeg_app: "PDF valido: un JPEG con tremilacinquecento segmenti APP1 vuoti da 64 KB (Centollo).",
-      mascara_cambiada: "PDF valido: cinquemila cambi di maschera morbida sotto un ritaglio da cinquantamila lati (LeyendaPDF).",
+      mascara_cambiada: "PDF valido: quattromila cambi di maschera morbida sotto un ritaglio da cinquantamila lati (LeyendaPDF).",
     },
 
     notasEst: {

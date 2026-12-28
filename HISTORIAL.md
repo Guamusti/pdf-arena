@@ -355,7 +355,7 @@ Antes de la ronda completa, el usuario pidió sacar de los PRs todo lo que se pu
 - **`menuda`**: celdas de 1 × 1 que amplía su `/Matrix`, un motivo de más de mil puntos y una pila de cuarenta piezas (Darkline 1.5.13).
 - **`aparte`**: un anillo entre cientos de agujas, una `/BBox` de seis celdas y máscaras suaves en un JPEG o en cuatro y dieciséis bits (goPDF, Sangría, Churro).
 - Hay también un envoltorio nuevo: el fichero **híbrido** (`/XRefStm`) con una actualización encima (Centollo 1.4.1).
-- **Descartado**: rectángulos contiguos con sentidos alternos, agujas casi horizontales solapadas, pajaritas de menos de un píxel y mosaicos con paso de menos de un píxel (los maduros no coinciden entre sí, o ninguna página corriente los lleva); más de un millón de guiones en un path (lo prueba el monstruo de los guiones).
+- **Descartado**: rectángulos contiguos con sentidos alternos, agujas casi horizontales solapadas, pajaritas de menos de un píxel y mosaicos con paso de menos de un píxel (los maduros no coinciden entre sí, o ninguna página corriente los lleva; los rectángulos contiguos entraron el 28-12-2026, ver «Los fallos de los PRs, para todos»); más de un millón de guiones en un path (lo prueba el monstruo de los guiones).
 - **Comprobado** con la semilla 82004: MuPDF, Xpdf, Ghostscript y pdf.js aciertan las 96; PDFium y Poppler, 93; PDFKit, 86.
 - **Qué separan** (misma semilla): goPDF, Teseo, Legio, Centollo y COBOL PDF, 96; Fiuu-Boom, 93; Darkline y ZigZagPdf, 92; Sangría y Churro, 90; H1st0ry, BoquitaPDF y Reader Core, 88; Parrocha, 85; LaminaPDF y PDFinitivo, 81; KriptaPDF, 80; Solstice, 78; Cota PDF, 77; kret, 55; Anacleto, 25. Solstice, Sangría, Churro y Darkline acertaban las 224 anteriores.
 
@@ -640,3 +640,30 @@ Con ellos son 199. Salen de los fallos vistos al revisar los PRs n.º 128 a 150,
 - **Lo que solo ven los sanitizers**: memoria ya liberada en Anacleto (`patrones_formularios`) y Thorpedf (`grupo_dos_veces`), y tablas de tamaño fijo que se quedan cortas con un DeviceN de veinte tintas en Anacleto y Parrocha.
 - **La semilla cambiaba la dificultad de `fuente_directa` y `fuentes_alias`.** Ghostscript recorre la lista de anchos en cada `Tf` y se cuelga, pero con más de 262.144 entradas rechaza la fuente y acaba en segundo y medio. El tamaño iba de 250.000 a 287.500, así que según la ronda se colgaba o no. Ahora se queda siempre por debajo, que es lo difícil, y los dos casos se repitieron en todos los lectores.
 - pdf.js en `diccionario_ancho` y Churro en `sin_endstream` tardan de 43 a 53 s, así que unas rondas llegan a tiempo y otras no.
+
+## Los fallos de los PRs, para todos (28-12-2026)
+
+Al revisar los PRs n.º 100 a 160 se escribieron 528 PDFs pequeños para comprobar sospechas de un lector concreto. El usuario preguntó si tenía sentido pasárselos a los demás. Se le pasaron a los 51: muchos fallos que parecían de uno eran de diez o veinte. De ahí salen 23 pruebas de Conformidad, 80 Páginas corrientes y 12 casos de Estabilidad. Los monstruos no se tocan.
+
+**Cómo se eligieron.** Entra lo que la norma decide sin ambigüedad, lo que dibujan bien al menos dos maduros independientes y lo que separa a unos lectores de otros. Nunca el PDF de entonces, que su autor ya conoce: se generaliza el tipo de fallo y la semilla pone los números. Las pruebas de antes salen byte a byte iguales con la misma semilla.
+
+### Conformidad: de 101 a 124
+
+- **Capas**: `ocmd_ve` y `ocmd_politica`. **Color**: `separation_none`, `nombre_abreviado`, `funcion_not_entero` y `funcion_trece`. **Transparencia**: `smask_manda`, `smask_decode`, `imagen_matte`, `knockout_anidado`, `knockout_transparente` y `mascara_misma`. **Filtros**: `mascara_jpeg`, `jpeg_colortransform`, `predictor_bits` y `predictor_16`. **Sombreados**: `malla_relleno`, `axial_nulo` y `patron_bbox`. **Otras**: `type3_grosor`, `inline_ei`, `inline_detras` y `anotacion_matriz`.
+- **Los maduros también suspenden**: `knockout_anidado` solo lo aprueban MuPDF y Ghostscript, y `knockout_transparente`, Xpdf y Ghostscript. Se quedan, porque la norma es clara (§11.4.6).
+- **Descartadas por ambiguas**: el patrón que un Form hereda de la página (la norma se puede leer de dos formas) y el `/Background` de un sombreado con `/BBox`.
+- Con semilla, los errores típicos de cada prueba (`_MALOS`) quedan a 25 o más del objetivo. En `ocmd_politica` hay que mirar todas las combinaciones, porque dos errores juntos se compensaban.
+
+### Páginas corrientes: de 320 a 400
+
+- **32 páginas de cosas raras pero válidas**: `ajedrez` (miles de piezas pegadas en un path, cada una al revés que sus vecinas), `lejana` (mosaicos que pintan a diez o veinte celdas de la suya), `enorme` (imágenes enormes en Lab, en tinta plana, de un bit con predictor o de 120.000 puntos de ancho) y `muestras` (funciones de millones de muestras).
+- **48 páginas cargadas**, con diez segundos de límite: `sellos`, `recambio`, `copias`, `fotos`, `parches` e `ida`. Nacen de que muchos lectores bordan una página corriente y se atragantan con un plano: el fallo más repetido en los PRs era rehacer el mismo trabajo miles de veces. Los más lentos de los maduros, con el Mac libre: Ghostscript y Poppler en `fotos`, de 4 a 6,5 s.
+- **Los rectángulos contiguos con sentidos alternos** se habían descartado el 24-12-2026. Vuelven como `ajedrez` porque la regla del número de vueltas no deja dudas y seis de los siete maduros los dibujan bien. Quien suma el área con signo dentro de cada píxel (PDFium y unos quince más) deja una rejilla de rayas claras.
+- **Fallos de los maduros que se han comprobado a mano**: PDFium en `ajedrez` y en los mosaicos de `ida`; PDFKit y pdf.js en `lejana`; pdf.js en las funciones de dos entradas de `muestras`; MuPDF y los suyos en las mallas translúcidas de `parches` (dejan una sombra alrededor); PDFium, Poppler, PDFKit y pdf.js en los grupos sin aislar que se multiplican, de `copias` (MuPDF, Xpdf y Ghostscript dan lo que sale de la fórmula de §11.4.8).
+- LaminaPDF, KriptaPDF, El Puntillista y pdfcer se dejan el último parche de una malla de 3.501, y no avisan.
+
+### Estabilidad: de 199 a 211
+
+- `recortes_texto`, `recortes_curvos`, `patrones_sin_color` y `guiones_minimos` (de la revisión de Cove); `objeto_sin_cerrar`, `predictor_vacio`, `contenidos_ramas`, `recursos_heredados` y `xref_al_mismo` (pdfcer); `mosaico_sin_paso` y `jpeg_app` (Centollo), y `mascara_cambiada` (LeyendaPDF).
+- **Los tamaños se ajustaron** hasta que los aguantan cuatro maduros: `recortes_curvos` empezó con veinte mil recortes, y solo podían MuPDF y Xpdf.
+- **`sin_endstream` y `jpx_bloques` iban al filo de los 45 s** en varios lectores. Con semilla, ahora llevan más datos, y el resultado no depende del ruido del reloj.

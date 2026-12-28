@@ -1007,7 +1007,7 @@
       lista_opciones: "Four hundred form lists with 4,096 options and 65,536 selected (quadratic time; Tizona).",
       xref_cadena: "Valid PDF: a hundred thousand updates, each with its own xref (stack; Tizona).",
       recortes_texto: "Valid PDF: twenty thousand clips to a giant letter, each inside the last (Cove).",
-      recortes_curvos: "Valid PDF: twenty thousand curved clips, each inside the last, with paint after closing each one (Cove).",
+      recortes_curvos: "Valid PDF: seven thousand curved clips, each inside the last, with paint after closing each one (Cove).",
       patrones_sin_color: "Valid PDF: forty chained uncoloured tilings, each painted twice inside the last (2^40; Cove).",
       guiones_minimos: "Valid PDF: five thousand edge-to-edge lines with dashes of two and a half thousandths of a point (Cove).",
       objeto_sin_cerrar: "Two hundred and fifty thousand objects in a row that open a string and never close it (pdfcer).",
@@ -1017,7 +1017,7 @@
       xref_al_mismo: "Three hundred thousand xref entries that point to the same object, which is huge (pdfcer).",
       mosaico_sin_paso: "Tiling with a step of 10^-17 and a cell 10^21 tall (a loop that never advances; Centollo).",
       jpeg_app: "Valid PDF: a JPEG with three and a half thousand empty 64 KB APP1 segments (Centollo).",
-      mascara_cambiada: "Valid PDF: five thousand soft mask changes under a clip with fifty thousand sides (LeyendaPDF).",
+      mascara_cambiada: "Valid PDF: four thousand soft mask changes under a clip with fifty thousand sides (LeyendaPDF).",
     },
 
     notasEst: {

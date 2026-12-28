@@ -199,21 +199,21 @@ Las cifras están en la web. Lo que conviene saber al medir y al juzgar (el rest
 
 ## Estabilidad (sección aparte, decidida el 20-12-2026)
 
-Premia aguantar PDFs hostiles: 199 casos y 150 mutaciones, con 45 s y 24 GB de tope. `aguanta` es dar un error limpio o dibujar algo; lo demás es `cierre`, `cuelgue` o `memoria`. **Solo sanitizers, nunca exploits que funcionen.**
+Premia aguantar PDFs hostiles: 211 casos y 150 mutaciones, con 45 s y 24 GB de tope. `aguanta` es dar un error limpio o dibujar algo; lo demás es `cierre`, `cuelgue` o `memoria`. **Solo sanitizers, nunca exploits que funcionen.**
 
 - Los motores que compilamos en C pasan también con ASan y UBSan (`--asan`, binarios de `bin-asan`): un informe del sanitizer cuenta como `cierre` aunque el proceso no muera.
 - Los hallazgos por lector van en `medir/estabilidad_notas.json` (la web los lista en «Fallos encontrados»); el relato, en `HISTORIAL.md` y `LECTORES.md`.
-- Al revisar un PR, añadir a `hostil.py` un caso dirigido a cada fallo encontrado, y comprobar que los motores maduros lo aguantan.
+- Al revisar un PR, añadir a `hostil.py` un caso dirigido a cada fallo encontrado, y comprobar que al menos cuatro de los siete maduros lo aguantan, y que nadie quede al filo de los 45 s.
 - Para repetir: `python3 hostil.py todos --semilla N`, `python3 medir/estabilidad.py medir` (`--solo-fuzz`, `--asan --lectores ...`) y `python3 medir/estabilidad.py web`.
 
 ## Conformidad (tercer eje, decidido el 20-12-2026)
 
-Mide la amplitud: cuántas de las 101 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
+Mide la amplitud: cuántas de las 124 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
 
 - **Manda la norma, no la mayoría.** Solo entran casos que ISO 32000-1 decide sin ambigüedad.
 - **Descartados, con su porqué en `HISTORIAL.md`**: ICCBased, CalRGB y CalGray, `/Rotate`, sobreimpresión, AES-256, anotaciones sin `/AP`, `/Interpolate false`, fuentes CJK sin incrustar, extracción de texto. Pendientes: `JPXDecode` y AcroForm.
 - **`jpeg_progresivo`** (rehecha el 23-12-2026): antes, saltarse los barridos de refinamiento cambiaba 2 niveles y nadie lo notaba. Ahora los dos últimos bits de cada coeficiente llegan en ellos y pesan al menos 25. La página es la esquina de una imagen de 64×64 porque `stb_image` (kret, KriptaPDF) se salta los bloques que caen en los últimos 32 bits de cada barrido: en una de 16×16 serían todos. Contrastada píxel a píxel con libjpeg en 40 semillas. La suspenden BoquitaPDF, Anacleto, PDFinitivo, Galgo y GoodhartPDF.
-- Al añadir una prueba: comprobarla con todos los lectores y varias semillas, y mirar que quien suspende lo haga por esa feature y no por otra cosa.
+- Al añadir una prueba: comprobarla con todos los lectores y varias semillas, y mirar que quien suspende lo haga por esa feature y no por otra cosa. Los errores típicos van en `_MALOS`, y la semilla se sortea hasta que queden a 25 o más del objetivo.
 - Para repetir: `python3 conforme.py todos --semilla N`, `python3 medir/conformidad.py medir` y `python3 medir/conformidad.py web`.
 
 ## Interactividad (cuarto eje, decidido el 20-12-2026)
@@ -239,13 +239,14 @@ Mil PDFs sorteados entre los ocho millones de una colección pública (`medir/in
 
 ## Páginas corrientes (séptimo eje, 23-12-2026)
 
-Nace de Thorpedf, que dibuja bien 11 monstruos y 55 features sin saber pintar un triángulo: tiene un dibujante por monstruo. `corrientes.py` escribe 320 páginas de 488 a 512 px con tres de 43 elementos (`TIPOS`) y un envoltorio (`ENVOLTORIOS`), y calcula su respuesta con numpy.
+Nace de Thorpedf, que dibuja bien 11 monstruos y 55 features sin saber pintar un triángulo: tiene un dibujante por monstruo. `corrientes.py` escribe 400 páginas de 488 a 512 px con tres de 53 elementos (`TIPOS`) y un envoltorio (`ENVOLTORIOS`), y calcula su respuesta con numpy.
 
 - **El reparto es fijo (`plan`)**: con cualquier semilla hay las mismas páginas de cada tipo. La semilla cambia formas, colores, sitio, palabras y escritura.
-- **Las 96 primeras páginas** llevan los 15 tipos de siempre; las 48 siguientes (24-12-2026, por las rutas rápidas de Solstice), uno de seis nuevos cada una; las 56 siguientes (24-12-2026, por BoquitaPDF, Darkline y Fiuu-Boom), uno de otros siete; las 24 siguientes (24-12-2026, por BloodPDF), uno de otros tres; las 96 últimas (24-12-2026, por los PRs n.º 76 a 86), uno de otros doce, ocho páginas cada uno. La variante de un tipo nuevo se elige con `self.vez`, no con `self.i`: se repiten cada tres, seis o siete páginas.
+- **Las 96 primeras páginas** llevan los 15 tipos de siempre; las 48 siguientes (24-12-2026, por las rutas rápidas de Solstice), uno de seis nuevos cada una; las 56 siguientes (24-12-2026, por BoquitaPDF, Darkline y Fiuu-Boom), uno de otros siete; las 24 siguientes (24-12-2026, por BloodPDF), uno de otros tres; las 96 siguientes (24-12-2026, por los PRs n.º 76 a 86), uno de otros doce, ocho páginas cada uno; las 32 siguientes (28-12-2026, por los PRs n.º 100 a 160), uno de otros cuatro; y las 48 últimas (de ese día también), uno de los seis de las páginas cargadas. La variante de un tipo nuevo se elige con `self.vez`, no con `self.i`: se repiten cada tres, seis o siete páginas.
 - **Cada elemento se tiene que notar**: la página se sortea hasta que, si falta uno cualquiera, cambia al menos 2 puntos más de lo que se perdona (`umbral`: 2,5 % de los bloques, 4,5 % con mosaicos, tramas o celdas). Desde la 144 se tiene que notar también el fallo típico de su variante (`self.mal` dibuja la respuesta de quien cae en él): al añadir una variante, darle la suya.
 - **La respuesta tiene que cuadrar con los maduros** (MuPDF, PDFium, Poppler, Xpdf, pdf.js y Ghostscript). Al tocar un elemento, repetirlo con varias semillas. Lo que se evita, y por qué, en `HISTORIAL.md`.
-- La velocidad no cuenta, así que se puede medir con el Mac ocupado.
+- **Las 48 cargadas** (desde `CARGADAS`; miles de sellos, máscaras, mallas o fotos) tienen que salir en 10 s (`SEGUNDOS_CARGADA`). Solo entra lo que los siete maduros hacen en un segundo o poco más, y nunca en más de siete con el Mac libre.
+- La velocidad no cuenta en las demás, pero por las cargadas **ya no se puede medir con el Mac ocupado**: el arnés las pasa de una en una y espera a que los núcleos rápidos estén libres.
 - Para repetir: `python3 corrientes.py --semilla N`, `python3 medir/paginas_corrientes.py medir` y `web`.
 
 ## PDFs reales (sexto eje, decidido el 22-12-2026)

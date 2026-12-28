@@ -97,7 +97,7 @@ def tamanos(semilla):
         "sin_endstream": {"n": cerca(80000)},
         "jpx_bloques": {"ancho": rnd.randrange(19500, 21000)},
         "recortes_texto": {"n": cerca(20000)},
-        "recortes_curvos": {"n": cerca(20000)},
+        "recortes_curvos": {"n": cerca(7000)},
         "patrones_sin_color": {"n": rnd.randrange(36, 46)},
         "guiones_minimos": {"n": cerca(5000)},
         "objeto_sin_cerrar": {"n": cerca(250000)},
@@ -105,7 +105,7 @@ def tamanos(semilla):
         "recursos_heredados": {"n": cerca(5000), "claves": cerca(50000)},
         "xref_al_mismo": {"n": cerca(300000)},
         "jpeg_app": {"n": cerca(3500)},
-        "mascara_cambiada": {"n": cerca(5000)},
+        "mascara_cambiada": {"n": cerca(4000)},
     }
 
 # --------------------------------------------------------------------------------------------- utilidades
@@ -2636,8 +2636,8 @@ def recortes_texto(n=20000):
                                    recursos=b"/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >>"), 1)
 
 
-def recortes_curvos(n=20000):
-    """PDF válido: veinte mil recortes curvos, uno dentro de otro, y un cuadradito tras cerrar cada uno (Cove 0.1.0)."""
+def recortes_curvos(n=7000):
+    """PDF válido: siete mil recortes curvos, uno dentro de otro, y un cuadradito tras cerrar cada uno (Cove 0.1.0)."""
     return ensamblar(pagina_simple(b"q 250 0 m 500 0 500 500 250 500 c 0 500 0 0 250 0 c W n\n" * n + b"1 0 0 rg 0 0 5 5 re f\n"
                                    + b"Q 0 0 5 5 re f\n" * n), 1)
 
@@ -2650,7 +2650,7 @@ def patrones_sin_color(n=40):
         o[5 + i] = flujo(b"0 0 1 1 re f" if fin else b"/C cs 0 0 0 1 /P scn 0 0 .5 1 re f .5 0 .5 1 re f",
                          b"/Type /Pattern /PatternType 1 /PaintType 2 /TilingType 1 /BBox [0 0 1 1] /XStep 1 /YStep 1 /Matrix [%s] "
                          b"/Resources << /ColorSpace << /C [/Pattern /DeviceCMYK] >> %s>> "
-                         % (b"50 0 0 50 0 0" if i == 0 else b".009 0 0 .009 0 0", b"" if fin else b"/Pattern << /P %d 0 R >> " % (6 + i)))
+                         % ((b"50 0 0 50 0 0", b".0018 0 0 .0018 0 0", b".009 0 0 .009 0 0")[min(i, 2)], b"" if fin else b"/Pattern << /P %d 0 R >> " % (6 + i)))
     return ensamblar(o, 1)
 
 
@@ -2723,8 +2723,8 @@ def jpeg_app(n=3500):
     return ensamblar(o, 1)
 
 
-def mascara_cambiada(n=5000, lados=50000):
-    """PDF válido: cinco mil cambios de máscara suave bajo un recorte de cincuenta mil lados (LeyendaPDF)."""
+def mascara_cambiada(n=4000, lados=50000):
+    """PDF válido: cuatro mil cambios de máscara suave bajo un recorte de cincuenta mil lados (LeyendaPDF)."""
     o = pagina_simple(b"q /A gs 250 495 m " + b"".join(b"%.3f %.3f l " % (250 + 245 * math.sin(k * 2 * math.pi / lados),
                                                                        250 + 245 * math.cos(k * 2 * math.pi / lados)) for k in range(1, lados))
                       + b"h W n\n" + b"q /B gs Q\n" * n + b"1 0 0 rg 0 0 500 500 re f Q",
@@ -2935,7 +2935,7 @@ CASOS = {
     "lista_opciones": ("interprete", "Cuatrocientas listas de formulario con 4.096 opciones y 65.536 elegidas (tiempo cuadrático; Tizona).", lista_opciones),
     "xref_cadena": ("estructura", "PDF válido: cien mil actualizaciones, cada una con su xref (pila; Tizona).", xref_cadena),
     "recortes_texto": ("interprete", "PDF válido: veinte mil recortes con una letra enorme, uno dentro de otro (Cove).", recortes_texto),
-    "recortes_curvos": ("interprete", "PDF válido: veinte mil recortes curvos, uno dentro de otro, y pintura al cerrar cada uno (Cove).", recortes_curvos),
+    "recortes_curvos": ("interprete", "PDF válido: siete mil recortes curvos, uno dentro de otro, y pintura al cerrar cada uno (Cove).", recortes_curvos),
     "patrones_sin_color": ("interprete", "PDF válido: cuarenta mosaicos sin color en cadena, cada uno pintado dos veces en el anterior (2^40; Cove).", patrones_sin_color),
     "guiones_minimos": ("interprete", "PDF válido: cinco mil líneas de lado a lado con guiones de dos milésimas y media de punto (Cove).", guiones_minimos),
     "objeto_sin_cerrar": ("estructura", "Doscientos cincuenta mil objetos seguidos que abren una cadena y no la cierran (pdfcer).", objeto_sin_cerrar),
@@ -2945,7 +2945,7 @@ CASOS = {
     "xref_al_mismo": ("estructura", "Trescientas mil entradas de la xref que apuntan al mismo objeto, que es enorme (pdfcer).", xref_al_mismo),
     "mosaico_sin_paso": ("interprete", "Mosaico con un paso de 10^-17 y una celda de 10^21 de alto (bucle que no avanza; Centollo).", mosaico_sin_paso),
     "jpeg_app": ("descompresion", "PDF válido: un JPEG con tres mil quinientos segmentos APP1 vacíos de 64 KB (Centollo).", jpeg_app),
-    "mascara_cambiada": ("interprete", "PDF válido: cinco mil cambios de máscara suave bajo un recorte de cincuenta mil lados (LeyendaPDF).", mascara_cambiada),
+    "mascara_cambiada": ("interprete", "PDF válido: cuatro mil cambios de máscara suave bajo un recorte de cincuenta mil lados (LeyendaPDF).", mascara_cambiada),
 }
 
 
