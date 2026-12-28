@@ -23,16 +23,31 @@ const CLAVE_IDIOMA = 'pdf-arena.idioma';
 
 // Cada idioma tiene su página (la raíz en español y las demás en su carpeta; las genera `arena.py paginas`), y la página dice cuál
 // es y dónde están los ficheros comunes. El idioma no cambia según el navegador: como mucho se sugiere (sugerencia()).
-const RAIZ = document.documentElement.dataset.base || '';
+// Con la dirección entera: al pasar de una sección a otra cambia la carpeta, y una ruta relativa apuntaría a otro sitio.
+const RAIZ = new URL(document.documentElement.dataset.base || './', location.href).href;
 const idioma = I18N[document.documentElement.dataset.idioma] ? document.documentElement.dataset.idioma : 'es';
 const LEMA = document.documentElement.dataset.lema || document.title;
 // Con lo que haya en la dirección (un duelo, una ficha), menos el ?lang= de los enlaces de antes.
 const consulta = () => { const q = new URLSearchParams(location.search); q.delete('lang'); return q.toString() ? `?${q}` : ''; };
-// Las secciones tienen además su página, con la sección ya pintada para los buscadores (docs/<idioma>/<sección>/, de
-// `arena.py paginas`); en ellas manda el ancla si la hay.
-const SECCION_FIJA = document.documentElement.dataset.seccion || '';
-const hrefIdioma = k => RAIZ + (k === 'es' ? '' : `${k}/`) + (SECCION_FIJA && !location.hash ? `${SECCION_FIJA}/` : '')
-  + (location.protocol === 'file:' ? 'index.html' : '') + consulta() + location.hash;
+// Cada tabla y cada monstruo tienen su página (docs/<idioma>/<sección>/, de `arena.py paginas`), con la sección ya pintada
+// para los buscadores, y a ella van los enlaces. Con la web abierta desde el disco, hay que decir el index.html.
+const DISCO = location.protocol === 'file:' ? 'index.html' : '';
+const carpetaIdioma = k => RAIZ + (k === 'es' ? '' : `${k}/`);
+const esSeccion = s => ['panorama', 'rendimiento', 'dibujos', 'metodo'].includes(s) || (s === 'estabilidad' && !!E) || (s === 'conformidad' && !!C)
+  || (s === 'interactividad' && !!I) || (s === 'reales' && !!V) || (s === 'corrientes' && !!P) || (s === 'arbol' && !!F) || A.pruebas.some(p => p.id === s);
+// La dirección de una sección (rendimiento, babel), de una parte de ella (babel-zoom) o de la portada (vs, ejes; resumen es
+// la portada entera).
+function enlace(s, k = idioma) {
+  const sec = s.split('-')[0];
+  if (esSeccion(sec)) return `${carpetaIdioma(k)}${sec}/${DISCO}${s === sec ? '' : `#${s}`}`;
+  return carpetaIdioma(k) + DISCO + (s === 'resumen' || s === 'inicio' ? '' : `#${s}`);
+}
+// En el código y en los textos los enlaces internos se escriben href="#rendimiento"; al pintarlos llevan su dirección.
+const enlazar = h => h.replace(/href="#([\w-]+)"/g, (_, s) => `href="${esc(enlace(s))}"`);
+const hrefIdioma = k => {
+  const h = ancla(), sec = seccionActual();
+  return `${carpetaIdioma(k)}${sec === 'resumen' ? '' : `${sec}/`}${DISCO}${consulta()}${h && h !== sec && h !== 'resumen' ? `#${h}` : ''}`;
+};
 // Los enlaces de antes, con ?lang=en, van a la página de ese idioma.
 {
   const q = new URLSearchParams(location.search).get('lang');
@@ -1324,7 +1339,7 @@ const MARCA_REG = '<svg class="reg" style="%" viewBox="0 0 26 26" aria-hidden="t
 // en el disco, una vista previa), los enlaces apuntan a la web publicada.
 const WEB = 'https://pdf-arena.com/';
 const enLaWeb = /(^|\.)pdf-arena\.com$/.test(location.hostname);
-const urlWeb = (q, hash) => `${enLaWeb && !SECCION_FIJA ? location.origin + location.pathname : WEB + (idioma === 'es' ? '' : `${idioma}/`)}?${q}#${hash}`;
+const urlWeb = (q, hash) => `${enLaWeb ? carpetaIdioma(idioma) : WEB + (idioma === 'es' ? '' : `${idioma}/`)}?${q}#${hash}`;
 const intentX = (texto, url) => `https://x.com/intent/post?text=${encodeURIComponent(texto)}&url=${encodeURIComponent(url)}`;
 // En la web, X en otra pestaña. Algunos bloqueadores esconden los enlaces a x.com/intent: si no se ve, sale un botón.
 function prepararX(a) {
@@ -1344,12 +1359,15 @@ async function copiar(url, ok, dice = t('enlaceCopiado')) {
   catch (_) { ok.textContent = url; ok.style.userSelect = 'all'; }
   ok.classList.add('si');
 }
+// La dirección de lo que está pintado.
+let direccion = location.href;
 function guardarURL(cambia, hash) {
   if (!/^https?:$/.test(location.protocol)) return;
   const q = new URLSearchParams(location.search);
   for (const [k, v] of Object.entries(cambia)) if (v == null) q.delete(k); else q.set(k, v);
   const h = hash == null ? location.hash : hash ? `#${hash}` : '';
   try { history.replaceState(history.state, '', `${location.pathname}${q.toString() ? `?${q}` : ''}${h}`); } catch (_) { /* sin historial */ }
+  direccion = location.href;
   enlacesIdioma();
 }
 
@@ -1438,6 +1456,13 @@ function seccionPortada() {
     <p class="sr" role="status" id="rows-n"></p>
     <div class="mas-filas" id="mas-filas"></div>
     <div class="legend"><span>${t('leyHuella')}</span><span><span class="vet" style="margin:0">${t('veterano')}</span> ${t('leyVeterano')}</span><a href="#panorama">${t('verTablaNotas')}</a></div>
+  </div>
+</section>
+
+<section class="band" id="resultados">
+  <div class="wrap">
+    <div class="head"><h2>${t('resTit')}</h2><p class="lede">${t('resLede')}</p></div>
+    <div class="tablas-g">${tarjetasResultados(D)}</div>
   </div>
 </section>
 
@@ -1562,6 +1587,28 @@ ${F ? familiasPortada() : ''}
 </section>`;
 }
 
+// Una tarjeta por tabla, con lo mejor que hay en ella y de quién es.
+function tarjetasResultados(D) {
+  const dato = {
+    panorama: () => D.rank[0] && [pc(D.rank[0].m, 1), esc(corto(D.rank[0].n))],
+    arbol: () => [D.L.filter(l => ((F.de || {})[l.id] || []).length).length, t('resArbol')],
+    metodo: () => [D.AX.length, t('statEjes')],
+  };
+  for (const a of D.AX) {
+    dato[a.href.slice(1)] = () => {
+      // Si varios empatan, se nombra al que va mejor en la clasificación.
+      const ls = D.rank.filter(l => l.ax[a.k] != null);
+      const tope = Math.max(...ls.map(l => l.ax[a.k]));
+      const iguales = ls.filter(l => l.ax[a.k] >= tope - 1e-9);
+      return iguales.length ? [a.c(iguales[0]), esc(corto(iguales[0].n)) + (iguales.length > 1 ? t('yMas', iguales.length - 1) : '')] : null;
+    };
+  }
+  return tablas().map(([h, n]) => {
+    const [v, de] = (dato[h] && dato[h]()) || ['', ''];
+    return `<a class="tabla-c" href="#${h}"><span class="tc-t">${n}</span><b>${v}</b><span class="tc-d">${de}</span></a>`;
+  }).join('');
+}
+
 function pie() {
   return `<footer id="pie">
   <div class="wrap">
@@ -1570,6 +1617,10 @@ function pie() {
       <p>${t('pieTexto', esc(A.maquina))}</p>
       <nav aria-label="${esc(t('pieEnlaces'))}"><a href="${esc(A.repo)}">${t('pieCodigo')}</a><a href="#participa">${t('piePresentar')}</a><a href="#nota">${t('pieComo')}</a><a href="#metodo">${t('navMetodo')}</a></nav>
     </div>
+    <nav class="mapa-web" aria-label="${esc(t('menuTablas'))}">
+      <div><b>${t('menuTablas')}</b>${tablas().map(([h, n]) => `<a href="#${h}">${n}</a>`).join('')}</div>
+      <div><b>${t('navMonstruos')}</b>${A.pruebas.map(p => `<a href="#${p.id}">${esc(nomM(p.id))}</a>`).join('')}</div>
+    </nav>
     <div class="cmyk" aria-hidden="true" style="max-width:260px;border-radius:2px;overflow:hidden"><i style="background:#00a0e3"></i><i style="background:#e5007d"></i><i style="background:#ffed00"></i><i style="background:#888"></i></div>
   </div>
 </footer>`;
@@ -1681,7 +1732,7 @@ function montarPortada() {
   function ejes() {
     $('#sigue').value = st.sigo;
     const yo = byId(st.sigo);
-    $('#axes').innerHTML = AX.map(a => {
+    $('#axes').innerHTML = enlazar(AX.map(a => {
       const ls = LS.filter(l => l.ax[a.k] != null).sort((x, y) => x.ax[a.k] - y.ax[a.k]);
       if (!ls.length) return '';
       const tope = ls[ls.length - 1].ax[a.k];
@@ -1714,7 +1765,7 @@ function montarPortada() {
         <div class="ticks"><span style="left:0">0 %</span><span style="left:50%">50 %</span><span style="left:100%">100 %</span></div>
         <p class="lead">${dice} ${t('mediana', pc(med))}</p>
         <a class="ir" href="${a.href}">${t('verTabla')}</a></article>`;
-    }).join('');
+    }).join(''));
   }
   ejes();
   $('#sigue').addEventListener('change', e => { st.sigo = e.target.value; ejes(); });
@@ -1731,7 +1782,7 @@ function montarPortada() {
   axes.addEventListener('click', e => { const d = e.target.closest('.swarm i'); if (!d) return; st.sigo = d.dataset.l; ocultarTip(); ejes(); });
 
   // Tiempos: una fila por lector, una casilla por prueba.
-  $('#heat').innerHTML = '<div class="fila" role="row"><span role="columnheader"><span class="sr">' + esc(t('lector')) + '</span></span>'
+  $('#heat').innerHTML = enlazar('<div class="fila" role="row"><span role="columnheader"><span class="sr">' + esc(t('lector')) + '</span></span>'
     + SESIONES.map(s => `<a class="h" role="columnheader" href="${anclaSes(s)}">${esc(etiquetaSes(s))}</a>`).join('') + '</div>'
     + rank.map(l => `<div class="fila" role="row"><button type="button" class="n" role="rowheader" data-id="${esc(l.id)}" title="${esc(l.n)}">${esc(l.n)}</button>` + SESIONES.map((s, i) => {
       const r = l.s[i], q = `${l.n} · ${etiquetaSes(s)}`;
@@ -1740,7 +1791,7 @@ function montarPortada() {
       if (r.clase === 'ok') return celda('ok', fmtS(r.pagina), ` style="opacity:${(1 - lg(r.pagina) * 0.7).toFixed(2)}"`);
       if (r.clase === 'limite') return celda('lim', t('celdaLim', A.limite, A.memoria_gb));
       return celda('na', `N/A${r.motivo ? ` · ${motivoTr(r.motivo)}` : ''}`);
-    }).join('') + '</div>').join('');
+    }).join('') + '</div>').join(''));
 
   // Cara a cara
   const selA = $('#vs-a'), selB = $('#vs-b');
@@ -1766,10 +1817,10 @@ function montarPortada() {
         ${barra(e.va, a, e.ax, ' l', e.g === 1)}
         <span role="rowheader">${esc(e.ax.nc)}</span>
         ${barra(e.vb, b, e.ax, '', e.g === 2)}</div>`).join('')}</div>` + luchador(b, !winA);
-    $('#mons').innerHTML = mons.map(({ s, ra, rb, ta, tb, g }) => {
+    $('#mons').innerHTML = enlazar(mons.map(({ s, ra, rb, ta, tb, g }) => {
       const txt = (r, tt) => (tt != null ? fmtS(tt) : !r ? t('sinMedir') : r.clase === 'limite' ? t('limiteCorto') : 'N/A');
       return `<a class="mon" href="${anclaSes(s)}"><span class="t${g === 1 ? ' w' : ''}${ta == null ? ' x' : ''}">${txt(ra, ta)}</span><span>${esc(etiquetaSes(s))}</span><span class="t${g === 2 ? ' w' : ''}${tb == null ? ' x' : ''}">${txt(rb, tb)}</span></a>`;
-    }).join('');
+    }).join(''));
     $('#veredicto').textContent = veredicto;
     const x = $('#vs-x');
     x.href = intentX(texto, enlaceDuelo(a, b));
@@ -2047,7 +2098,7 @@ function ficha(id) {
 python3 generar.py todos --semilla ${semilla}
 python3 medir/arena.py compilar
 python3 medir/arena.py medir --lectores ${l.id}`;
-  dlg.innerHTML = `<div class="dlg"><button class="x" type="button" aria-label="${esc(t('cerrar'))}">×</button>
+  dlg.innerHTML = enlazar(`<div class="dlg"><button class="x" type="button" aria-label="${esc(t('cerrar'))}">×</button>
     <div class="top"><div style="display:grid;gap:10px"><span class="mute small">${l.m == null ? esc(t('sinMedir')) : t('fichaPuesto', D.pos.get(l.id), D.L.length)}${autor}</span>
       <h2 id="ficha-tit" tabindex="-1">${esc(l.n)}</h2><p class="mute">${esc(l.d || '')}</p><div class="big">${l.m == null ? `<span role="img" aria-label="${esc(t('sinMedir'))}">${esc(l.e || '—')}</span>` : pc(l.m, 1)}</div>
       ${l.m == null ? '' : `<p class="small mute">${t('fichaDetalle', pc(l.luce, 1), pc(l.bas, 1))}${l.r ? ` · <a href="${esc(l.r)}" target="_blank" rel="noopener">${t('codigo')}</a>` : ''}</p>`}
@@ -2065,7 +2116,7 @@ python3 medir/arena.py medir --lectores ${l.id}`;
     ${falla.length ? `<h3>${t('fichaFalla')}</h3><ul class="falla">${falla.map(([h, tit, det]) => `<li><a href="${h}">${tit}</a><span>${det}</span></li>`).join('')}</ul>` : ''}
     ${l.m == null ? '' : `<h3>${t('fichaReproducir')}</h3><p class="small mute">${t('fichaReproducirTexto', semilla)}</p>
     <div class="code"><div class="top"><span>${t('repetir')}</span><button type="button" data-copiar-cmds>${t('copiar')}</button></div><pre>${esc(cmds)}</pre></div>`}
-    </div>`;
+    </div>`);
   if (!dlg.open) dlg.showModal();
   dibujarHistorial();
   prepararX($('#ficha-x'));
@@ -2158,6 +2209,8 @@ function cerrarFicha() { const d = $('#ficha'); if (d.open) d.close(); guardarUR
 
 // ------------------------------------------------------------------ cabecera, pie y navegación
 
+// En la cabecera, lo que más se busca; el resto de la portada, en el menú (en pantallas estrechas) y al desplazarse.
+const NAV_CORTA = ['clasificacion', 'vs', 'monstruos', 'participa'];
 const NAV_PORTADA = [['clasificacion', 'navClasificacion'], ['vs', 'navVs'], ['nota', 'navNota'], ['ejes', 'navEjes'], ['monstruos', 'navMonstruos'], ['tiempos', 'navTiempos'], ['participa', 'navParticipa']];
 // Las tablas completas, en el orden de los ejes.
 const tablas = () => [
@@ -2169,19 +2222,26 @@ const tablas = () => [
 ];
 
 function pintarCabecera() {
+  // Lo primero de todo, la dirección: quien llega con un enlace de antes pasa a la página de ahora.
+  direccionNueva();
+  direccion = location.href;
   $('#logo').setAttribute('aria-label', t('inicioAria'));
   $('#nav-portada').setAttribute('aria-label', t('secciones'));
-  $('#nav-portada').innerHTML = NAV_PORTADA.map(([h, k]) => `<a href="#${h}">${t(k)}</a>`).join('');
+  $('#logo').href = enlace('resumen');
+  $('#nav-portada').innerHTML = enlazar(NAV_PORTADA.filter(([h]) => NAV_CORTA.includes(h)).map(([h, k]) => `<a href="#${h}">${t(k)}</a>`).join(''));
   $('#menu-tablas-txt').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span class="largo">${t('menuTablas')}</span>`;
   $('#menu-tablas-txt').setAttribute('aria-label', t('menuTablas'));
-  $('#menu-portada').innerHTML = `<span class="grupo">${t('menuPortada')}</span>` + NAV_PORTADA.map(([h, k]) => `<a href="#${h}">${t(k)}</a>`).join('');
+  $('#menu-portada').innerHTML = enlazar(`<span class="grupo">${t('menuPortada')}</span>` + NAV_PORTADA.map(([h, k]) => `<a href="#${h}">${t(k)}</a>`).join(''));
   $('#secciones').setAttribute('aria-label', t('menuTablas'));
-  $('#secciones').innerHTML = `<span class="grupo">${t('menuTablasGrupo')}</span>
-    <a href="#resumen">${t('menuPortadaEnlace')}</a>
-    ${tablas().map(([h, n]) => `<a href="#${h}">${n}</a>`).join('')}
+  $('#secciones').innerHTML = enlazar(`<span class="grupo">${t('menuTablasGrupo')}</span>
+    <a href="#resumen" data-sec="resumen">${t('menuPortadaEnlace')}</a>
+    ${tablas().map(([h, n]) => `<a href="#${h}" data-sec="${h}">${n}</a>`).join('')}
     <span class="grupo">${t('navPruebas')}</span>
-    ${A.pruebas.map(p => `<a class="sub" href="#${p.id}">${esc(nomM(p.id))}</a>`).join('')}`;
-  $('#pie').outerHTML = pie();
+    ${A.pruebas.map(p => `<a class="sub" href="#${p.id}" data-sec="${p.id}">${esc(nomM(p.id))}</a>`).join('')}`);
+  // Las tablas, a la vista en todas las páginas, debajo de la cabecera.
+  $('#tira').setAttribute('aria-label', t('menuTablas'));
+  $('#tira').innerHTML = enlazar(`<div>${tablas().map(([h, n]) => `<a href="#${h}" data-sec="${h}">${h === 'dibujos' ? t('ejeFid') : n}</a>`).join('')}</div>`);
+  $('#pie').outerHTML = enlazar(pie());
   enlacesIdioma();
   // Aviso de patrocinio: quien lo cierra no lo vuelve a ver en este navegador.
   const patro = $('#patro');
@@ -2192,9 +2252,9 @@ function pintarCabecera() {
 }
 const CLAVE_PATRO = 'pdf-arena.patrocinio';
 
-// Las páginas de detalle llevan arriba la vuelta a la portada, las demás tablas y el filtro de lectores.
+// Las páginas de detalle llevan arriba la vuelta a la portada, el filtro de lectores y, en un monstruo, los demás.
 let filtroAbierto = false;
-function cabeceraDetalle(sec, p) {
+function cabeceraDetalle(p) {
   const vis = visibles().length;
   const filtro = `<details class="filtro" id="filtro"${filtroAbierto ? ' open' : ''}><summary>${t('lectores')} <b>${vis}/${A.lectores.length}</b></summary>
     <div class="pop"><div class="acciones"><button type="button" id="todos">${t('todos')}</button><button type="button" id="ninguno">${t('ninguno')}</button></div>
@@ -2202,29 +2262,35 @@ function cabeceraDetalle(sec, p) {
       const n = notaLector(l);
       return `<li><label><input type="checkbox" value="${esc(l.id)}" ${ocultos.has(l.id) ? '' : 'checked'}><span>${esc(l.nombre)}${n ? `<small>${esc(n)}</small>` : ''}</span></label></li>`;
     }).join('')}</ul></div></details>`;
-  const chips = tablas().map(([h, n]) => `<a href="#${h}"${h === sec ? ' aria-current="page"' : ''}>${n}</a>`).join('');
   const mons = p ? `<nav class="det-nav mons-nav det-mons" aria-label="${esc(t('navPruebas'))}">${A.pruebas.map(x => `<a href="#${x.id}"${x.id === p.id ? ' aria-current="page"' : ''}>${esc(nomM(x.id))}</a>`).join('')}</nav>` : '';
-  return `<div class="det-cab"><a class="volver" href="#resumen">← ${t('volverPortada')}</a><nav class="det-nav" aria-label="${esc(t('menuTablas'))}">${chips}</nav>${filtro}${mons}</div>`;
+  return `<div class="det-cab"><a class="volver" href="#resumen">← ${t('volverPortada')}</a>${filtro}${mons}</div>`;
 }
 
 // El ancla de la dirección; una mal escrita (un % suelto) no debe dejar la página en blanco.
-function ancla() {
-  const h = location.hash.slice(1);
-  try { return decodeURIComponent(h); } catch (_) { return h; }
-}
+function decodificar(h) { try { return decodeURIComponent(h); } catch (_) { return h; } }
+function ancla() { return decodificar(location.hash.slice(1)); }
 
-// Las anclas de la portada (#clasificacion, #vs…) y cualquier otra desconocida abren la portada.
-function seccionActual() {
-  const h = ancla() || SECCION_FIJA;
-  const base = h.split('-')[0];
-  if (base === 'estabilidad' && E) return base;
-  if (base === 'conformidad' && C) return base;
-  if (base === 'interactividad' && I) return base;
-  if (base === 'reales' && V) return base;
-  if (base === 'corrientes' && P) return base;
-  if (base === 'arbol' && F) return base;
-  if (['panorama', 'rendimiento', 'dibujos', 'metodo'].includes(base)) return base;
-  return A.pruebas.some(p => p.id === base) ? base : 'resumen';
+// La sección es la carpeta de la dirección (/rendimiento/, /en/babel/). Si el ancla nombra una, manda el ancla: así eran los
+// enlaces de antes (/#rendimiento, /#babel-zoom). Lo que no sea ninguna sección es la portada.
+function seccionDe(url) {
+  const base = decodificar(url.hash.slice(1)).split('-')[0];
+  if (esSeccion(base)) return base;
+  const raiz = new URL(carpetaIdioma(idioma)).pathname;
+  if (!url.pathname.startsWith(raiz)) return null;
+  const s = url.pathname.slice(raiz.length).replace(/index\.html$/, '').replace(/\/$/, '');
+  return s === '' ? 'resumen' : esSeccion(s) ? s : null;
+}
+function seccionActual() { return seccionDe(location) || 'resumen'; }
+
+// Un enlace de los de antes se cambia por el de ahora, sin recargar: /#rendimiento → /rendimiento/, y /rendimiento/#vs → /#vs.
+function direccionNueva() {
+  const h = ancla(), sec = h.split('-')[0];
+  const dePortada = !esSeccion(sec) && seccionActual() !== 'resumen' && (h === 'resumen' || h === 'inicio' || h === 'resultados' || NAV_PORTADA.some(([x]) => x === h));
+  if (!h || !(esSeccion(sec) || dePortada)) return;
+  const u = new URL(enlace(h));
+  if (u.pathname === location.pathname && u.hash === location.hash) return;
+  u.search = consulta();
+  try { history.replaceState(history.state, '', u.href); } catch (_) { /* desde el disco no se puede: manda el ancla */ }
 }
 
 const TITULOS = {
@@ -2250,7 +2316,7 @@ function pintar(volverArriba = false) {
   if ($('#visor').open) $('#visor').close();
   desmontar();
   if (sec === 'resumen') {
-    main.innerHTML = sugerencia() + seccionPortada();
+    main.innerHTML = enlazar(sugerencia() + seccionPortada());
   } else {
     const cuerpo = sec === 'dibujos' ? seccionDibujos()
       : sec === 'metodo' ? seccionMetodo()
@@ -2263,7 +2329,7 @@ function pintar(volverArriba = false) {
       : sec === 'rendimiento' ? seccionRendimiento()
       : sec === 'panorama' ? seccionResumen()
       : seccionPrueba(p);
-    main.innerHTML = `${sugerencia()}<div class="det">${cabeceraDetalle(sec, p)}${cuerpo}</div>`;
+    main.innerHTML = enlazar(`${sugerencia()}<div class="det">${cabeceraDetalle(p)}${cuerpo}</div>`);
   }
   pintada = sec;
   if (sec === 'resumen') montarPortada();
@@ -2274,12 +2340,18 @@ function pintar(volverArriba = false) {
     const b = [...main.querySelectorAll('button, input')].find(x => claveFoco(x) === foco);
     if (b) b.focus({ preventScroll: true });
   }
-  document.querySelectorAll('#secciones a').forEach(a => {
-    if (a.getAttribute('href') === `#${sec}`) a.setAttribute('aria-current', 'page');
+  document.querySelectorAll('#secciones a, #tira a').forEach(a => {
+    if (a.dataset.sec === sec) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
+  // En el móvil la tira se desplaza: que se vea en cuál estás.
+  const aqui = $('#tira a[aria-current]'), tira = $('#tira > div');
+  if (aqui && tira && !misma) tira.scrollLeft = aqui.offsetLeft - 24;
+  // La dirección que copian los botones de compartir de los navegadores.
+  const canonica = $('link[rel="canonical"]');
+  if (canonica) canonica.href = `${WEB}${idioma === 'es' ? '' : `${idioma}/`}${sec === 'resumen' ? '' : `${sec}/`}`;
   // La portada lleva el lema de la arena (lo que enseña Google); las demás secciones, su nombre.
-  document.title = sec === 'resumen' ? `${LEMA} · PDF Arena` : `${p ? nomM(p.id) : t(TITULOS[sec])} · PDF Arena`;
+  document.title = sec === 'resumen' ? `${LEMA} · PDF Arena` : `${p ? t('monstruoTit', nomM(p.id)) : t(TITULOS[sec])} · PDF Arena`;
   if (volverArriba) irAlAncla();
 }
 
@@ -2365,8 +2437,6 @@ document.addEventListener('click', ev => {
   const cp = ev.target.closest('[data-copiar]');
   if (cp) { copiar(cp.dataset.copiar, cp.parentElement.querySelector('.ok')); return; }
   if (fichaDlg.contains(ev.target) && (ev.target.closest('.x') || ev.target === fichaDlg)) { cerrarFicha(); return; }
-  // «Árbol genealógico» en una ficha abierta desde el propio árbol: la dirección no cambia, así que basta con cerrarla.
-  if (pintada === 'arbol' && fichaDlg.contains(ev.target) && ev.target.closest('a[href="#arbol"]')) { cerrarFicha(); return; }
   const pariente = ev.target.closest('[data-ficha]');
   if (pariente) { ficha(pariente.dataset.ficha); $('#ficha').scrollTop = 0; $('#ficha-tit').focus({ preventScroll: true }); return; }
   const quien = ev.target.closest('#contenido [data-id]');
@@ -2390,11 +2460,13 @@ document.addEventListener('click', ev => {
   }
   // Saltar al contenido, sin tocar el ancla (que en esta web es la sección).
   if (ev.target.closest('[data-saltar]')) { ev.preventDefault(); enfocarTitulo(); return; }
-  // Un enlace interno pulsado lleva arriba (o a su ancla); Atrás y Adelante, a donde estabas.
-  if (ev.target.closest('a[href^="#"]')) porClic = true;
-  // Volver a pulsar «Portada» o el logo estando ya en ella: arriba del todo.
-  const arriba = ev.target.closest('a[href="#resumen"]');
-  if (arriba && location.hash === '#resumen' && pintada === 'resumen') { ev.preventDefault(); irAlAncla(true); return; }
+  // Un enlace a otra sección la pinta aquí mismo, sin cargar otra página (salvo si se abre aparte, o desde el disco).
+  const interno = ev.target.closest('a[href]:not([target]):not([data-idioma])');
+  if (interno && !ev.defaultPrevented && !ev.button && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey) {
+    const u = new URL(interno.href);
+    const sec = u.origin === location.origin && !u.search ? seccionDe(u) : null;
+    if (sec && irA(u, sec)) { ev.preventDefault(); return; }
+  }
 
   const leg = ev.target.closest('.radar-leg-it');
   if (leg) {
@@ -2496,25 +2568,49 @@ $('#ficha').addEventListener('close', () => { if (!$('#ficha').open) guardarURL(
 // recordarla porque cada sección se pinta de nuevo).
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const posiciones = new Map();
-let porClic = false;
-window.addEventListener('hashchange', ev => {
-  posiciones.set(ev.oldURL, scrollY);
-  const clic = porClic;
-  porClic = false;
+// Va a una dirección de la web. Devuelve si se ha hecho cargo; si no, sigue el enlace el navegador.
+function irA(u, sec) {
+  if ($('#ficha').open && sec === pintada) cerrarFicha();
+  // Dentro de la portada (el duelo que haya en la dirección se queda) o de una página, solo hay que desplazarse.
+  if (sec === pintada) {
+    const h = decodificar(u.hash.slice(1));
+    if (h && h !== ancla()) { location.hash = h; return true; }
+    if (!h && location.hash) {
+      posiciones.set(direccion, scrollY);
+      try { history.pushState(null, '', location.pathname + location.search); } catch (_) { return false; }
+      direccion = location.href;
+      enlacesIdioma();
+    }
+    irAlAncla(true);
+    return true;
+  }
+  if (DISCO) return false;
+  posiciones.set(direccion, scrollY);
+  try { history.pushState(null, '', u.href); } catch (_) { return false; }
+  alMoverse(true);
+  return true;
+}
+// La dirección ha cambiado: por un enlace, por Atrás y Adelante, o porque se ha escrito otra ancla.
+function alMoverse(clic = false) {
+  if (location.href === direccion) return;
+  if (!clic) posiciones.set(direccion, scrollY);
+  direccionNueva();
+  direccion = location.href;
   const sec = seccionActual();
-  if (sec === 'resumen' && pintada === 'resumen') {
-    const h = ancla();
-    if (!h || h === 'resumen' || h === 'inicio') irAlAncla(true);
+  if (sec === pintada) {
+    if (sec === 'resumen' && !ancla()) irAlAncla(true);
     enlacesIdioma();
     return;
   }
   if (pintada === 'resumen') guardarURL({ a: null, b: null, lector: null });
-  const volver = clic ? null : posiciones.get(location.href);
+  const volver = clic ? null : posiciones.get(direccion);
   pintar(volver == null);
   if (volver != null) window.scrollTo({ top: volver, behavior: 'instant' });
   enlacesIdioma();
   enfocarTitulo();
-});
+}
+window.addEventListener('popstate', () => alMoverse());
+window.addEventListener('hashchange', () => alMoverse());
 
 window.addEventListener('resize', () => { if ($('#ficha').open) dibujarHistorial(); });
 

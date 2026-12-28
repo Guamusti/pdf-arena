@@ -79,7 +79,17 @@ header .wrap { display: flex; align-items: center; gap: 14px; height: 64px; padd
 nav.sec { display: flex; gap: 2px; margin-inline-start: auto; overflow-x: auto; scrollbar-width: none; }
 nav.sec a { flex: none; text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 11px; border-radius: 8px; white-space: nowrap; color: var(--mute); }
 nav.sec a:hover, nav.sec a.on { color: var(--ink); background: var(--field); }
-@media (max-width: 1180px) { nav.sec { display: none; } }
+@media (max-width: 1080px) { nav.sec { display: none; } }
+/* Las tablas, a la vista debajo de la cabecera. En pantallas estrechas se desplaza, y el borde difuminado dice que hay más. */
+.tira { border-bottom: 1px solid var(--line); background: var(--paper); padding-inline: max(calc(5vw - 10px), 6px); }
+.tira > div { display: flex; flex-wrap: wrap; gap: 0 2px; padding-block: 5px; }
+.tira a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 550; white-space: nowrap; color: var(--mute); }
+.tira a:hover { color: var(--ink); background: var(--field); }
+.tira a[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--mag); border-radius: 8px 8px 0 0; }
+@media (max-width: 900px) {
+  .tira { padding-inline: 0; }
+  .tira > div { position: relative; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 5px 40px 5px 6px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+}
 .menu { position: relative; flex: none; }
 .menu > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 650; white-space: nowrap; user-select: none; }
 .menu > summary::-webkit-details-marker { display: none; }
@@ -93,11 +103,11 @@ nav.sec a:hover, nav.sec a.on { color: var(--ink); background: var(--field); }
 .menu .pop a:hover { background: var(--field); }
 .menu .pop a[aria-current] { color: var(--mag); font-weight: 700; }
 .menu-tablas { margin-inline-start: 4px; }
-@media (max-width: 1180px) { .menu-tablas { margin-inline-start: auto; } }
+@media (max-width: 1080px) { .menu-tablas { margin-inline-start: auto; } }
 .menu-tablas .pop { width: min(520px, calc(100vw - 24px)); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; max-height: calc(100dvh - 90px); overflow-y: auto; }
 .menu-tablas .grupo { grid-column: 1 / -1; padding: 10px 12px 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
 .menu-tablas .portada-g { display: contents; }
-@media (min-width: 1181px) { .menu-tablas .portada-g { display: none; } }
+@media (min-width: 1081px) { .menu-tablas .portada-g { display: none; } }
 .menu-tablas .pop a.sub { font-size: 14px; padding-block: 6px; }
 @media (max-width: 520px) { .menu-tablas .pop { grid-template-columns: minmax(0, 1fr); right: -60px; } }
 
@@ -216,6 +226,17 @@ nav.sec a:hover, nav.sec a.on { color: var(--ink); background: var(--field); }
 .blk b { font-family: Archivo, sans-serif; font-size: 28px; font-weight: 820; }
 
 /* ------------------------------------------------------------------ ejes */
+.tablas-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .tablas-g { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); } }
+@media (max-width: 520px) { .tablas-g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.tabla-c { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1.5px solid var(--line-2); border-radius: 14px; background: var(--paper); text-decoration: none; }
+@media (max-width: 520px) { .tabla-c { padding: 14px 12px; } }
+.tabla-c .tc-t { overflow-wrap: anywhere; hyphens: auto; }
+.tabla-c:hover { border-color: var(--ink); }
+.tabla-c:hover .tc-t { text-decoration: underline; text-underline-offset: 3px; }
+.tabla-c .tc-t { font-weight: 650; font-size: 15px; line-height: 1.3; }
+.tabla-c b { margin-top: auto; padding-top: 12px; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 820; font-size: clamp(24px, 2.3vw, 32px); line-height: 1; }
+.tabla-c .tc-d { font-size: 13.5px; line-height: 1.35; color: var(--mute); overflow-wrap: anywhere; }
 .axes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
 @media (min-width: 1200px) { .axes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .ax { border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 12px; background: var(--paper); align-content: start; }
@@ -322,6 +343,9 @@ footer .wrap { display: grid; gap: 28px; }
 footer .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
 footer .big { font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(36px, 7vw, 92px); line-height: .9; letter-spacing: -.02em; }
 footer p { font-size: 14px; opacity: .75; max-width: 60ch; }
+footer .mapa-web { display: grid; gap: 18px; padding-top: 22px; border-top: 1px solid #2c2c30; }
+footer .mapa-web div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+footer .mapa-web b { flex-basis: 100%; font-size: 13px; opacity: .75; }
 footer nav { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
 
 /* ------------------------------------------------------------------ cara a cara */

@@ -681,3 +681,13 @@ Al revisar los PRs n.º 100 a 160 se escribieron 528 PDFs pequeños para comprob
 - **Las cargadas no van al filo**: el maduro más lento es Ghostscript, con 6 s de los 10 (`fotos`).
 - **En Estabilidad**, los casos nuevos que más tiran son `patrones_sin_color` (cinco lectores), `mosaico_sin_paso` y `mascara_cambiada` (cuatro cada uno). `jpeg_app` no tira a nadie. Los que iban al filo se repitieron a solas: tres pasaron a aguantar, por décimas (Centollo en `ps4_larga`, Corchete en `trazos_tenues` y Sioyek en `mosaico_sin_paso`).
 - **Pendiente**: `funcion_enorme` tumba a OrwinkPDF con 53.923 sumas y no con 49.081. El tamaño lo sortea la semilla y no debería decidir un aprobado: en la próxima tanda, fijar el caso difícil. A ZigZagPdf le pasa lo contrario con `forms_diez_nombres`: se cuelga con 15 niveles y no con 17.
+
+## Enlaces de verdad y tablas a la vista (28-12-2026)
+
+El usuario se dio cuenta de que las tablas (`#panorama`, `#corrientes`, `#rendimiento`…) no se encontraban, y preguntó si tanto `#` perjudicaba en los buscadores.
+
+- **Qué pasaba.** Las tablas solo salían en el desplegable «Resultados», en las tarjetas de «Los ejes» y en la ficha de cada lector. El `#` no penaliza, pero un buscador ignora lo que va detrás: `/#rendimiento` es la portada. Las páginas de sección ya existían y estaban en el sitemap, pero ningún enlace de la web iba a ellas. Los monstruos no tenían página.
+- **Qué se hizo.** Todos los enlaces internos llevan a su página; un clic la pinta sin recargar (`irA`, con `pushState`), y desde el disco (`file://`) se abre el fichero. Las direcciones de antes se cambian por las nuevas (`direccionNueva`). Cada monstruo tiene la suya: 23 secciones en ocho idiomas. Las páginas llevan ya escritos la cabecera, la tira y el pie, con sus enlaces.
+- **A la vista.** Una tira con las diez tablas debajo de la cabecera, en todas las páginas; el bloque «Todos los resultados» tras la clasificación, con lo mejor de cada tabla (si hay empate, se nombra al que va mejor en la clasificación), y un mapa de la web en el pie. En la cabecera quedan cuatro enlaces de la portada.
+- **Por si se repite.** `RAIZ` es una dirección entera: con una relativa, al cambiar de carpeta sin recargar se perderían las imágenes. `medir/compartir/imagenes.js` ejecuta `visor.js` sin navegador y quita sus dos últimas líneas: lo que se haga al arrancar va dentro de `pintarCabecera`. `test_web.py` sirve la web en local, sigue los enlaces y comprueba que ninguno vaya a donde no hay nada.
+- **Para más adelante**: una página por lector (más de 400), si las de los monstruos traen visitas.

@@ -55,11 +55,11 @@
 <div class="patro" id="patro" hidden></div>
 <header>
   <div class="wrap">
-    <a class="logo" href="#resumen" id="logo">
+    <a class="logo" href="../../zh/" id="logo">
       <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M2 2h18l8 8v22H2z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 2v8h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="21" r="5.5" fill="none" stroke="#d1006c" stroke-width="2"/><path d="M15 13v16M7 21h16" stroke="#d1006c" stroke-width="2"/></svg>
       PDF Arena
     </a>
-    <nav class="sec" id="nav-portada"></nav>
+    <nav class="sec" id="nav-portada"><a href="../../zh/#clasificacion">排行榜</a><a href="../../zh/#vs">单挑</a><a href="../../zh/#monstruos">怪兽</a><a href="../../zh/#participa">参赛</a></nav>
     <details class="menu menu-tablas" id="menu-tablas">
       <summary id="menu-tablas-txt"></summary>
       <div class="pop"><span class="portada-g" id="menu-portada"></span><nav id="secciones" style="display:contents"></nav></div>
@@ -67,7 +67,8 @@
     <details class="menu lang-m"><summary aria-label="Idioma · Language · 语言: 中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>中文</span></summary><div class="pop" id="idiomas"><a href="../../rendimiento/" hreflang="es" lang="es">Español</a><a href="../../en/rendimiento/" hreflang="en" lang="en">English</a><a href="../../zh/rendimiento/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a><a href="../../pt/rendimiento/" hreflang="pt" lang="pt">Português</a><a href="../../fr/rendimiento/" hreflang="fr" lang="fr">Français</a><a href="../../de/rendimiento/" hreflang="de" lang="de">Deutsch</a><a href="../../it/rendimiento/" hreflang="it" lang="it">Italiano</a><a href="../../ru/rendimiento/" hreflang="ru" lang="ru">Русский</a></div></details>
   </div>
 </header>
-<main id="contenido" tabindex="-1"><div class="det"><div class="det-cab"><a class="volver" href="#resumen">← 首页</a><nav class="det-nav" aria-label="结果"><a href="#panorama">全部分数</a><a href="#corrientes">普通页面</a><a href="#reales">真实 PDF</a><a href="#rendimiento" aria-current="page">性能</a><a href="#interactividad">交互性</a><a href="#dibujos">各家画了个啥</a><a href="#estabilidad">稳定性</a><a href="#conformidad">符合度</a><a href="#arbol">家谱</a><a href="#metodo">测量方法</a></nav><details class="filtro" id="filtro"><summary>阅读器 <b>54/54</b></summary>
+<nav class="tira" id="tira"><div><a href="../../zh/panorama/" data-sec="panorama">全部分数</a><a href="../../zh/corrientes/" data-sec="corrientes">普通页面</a><a href="../../zh/reales/" data-sec="reales">真实 PDF</a><a href="../../zh/rendimiento/" data-sec="rendimiento" aria-current="page">性能</a><a href="../../zh/interactividad/" data-sec="interactividad">交互性</a><a href="../../zh/dibujos/" data-sec="dibujos">保真度</a><a href="../../zh/estabilidad/" data-sec="estabilidad">稳定性</a><a href="../../zh/conformidad/" data-sec="conformidad">符合度</a><a href="../../zh/arbol/" data-sec="arbol">家谱</a><a href="../../zh/metodo/" data-sec="metodo">测量方法</a></div></nav>
+<main id="contenido" tabindex="-1"><div class="det"><div class="det-cab"><a class="volver" href="../../zh/">← 首页</a><details class="filtro" id="filtro"><summary>阅读器 <b>54/54</b></summary>
     </details></div>
     <h1>性能</h1>
     <p class="meta">本轮：2026年12月27日 · 53 款阅读器 · Apple M1 Pro, 32 GB · 种子 <code>344430630</code></p>
@@ -75,14 +76,14 @@
       <p>每项测试都在一个全新进程里启动阅读器，打开一个 PDF，按长边 992/1008 px 渲染一页。
       90&nbsp;s 内没跑完就掐掉；内存超过 24 GB 也掐掉。
       每一轮都用新种子现写的 PDF：难度不变，但画面（颜色、形状、密钥、旋转）和写法都会变，而且 PDF 里不带种子。认出文件没用，抄答案也没用，得真看懂才行。</p>
-    </div><details class="explica"><summary>怎么测的</summary><p>“画对”统计的是阅读器跑完且画对的测试数。跑完不报错 ≠ 画对了：去看看<a href="#dibujos">各家画了个啥</a>。</p></details>
+    </div><details class="explica"><summary>怎么测的</summary><p>“画对”统计的是阅读器跑完且画对的测试数。跑完不报错 ≠ 画对了：去看看<a href="../../zh/dibujos/">各家画了个啥</a>。</p></details>
     <div class="selector" role="group" aria-label="显示内容">
       <button type="button" data-metrica="pagina" aria-pressed="true">渲染</button><button type="button" data-metrica="abrir" aria-pressed="false">打开</button><button type="button" data-metrica="rss_mb" aria-pressed="false">内存</button><button type="button" data-metrica="cpu" aria-pressed="false">CPU</button>
     </div>
     <p class="meta">从文档打开到页面画完的时间。</p>
     <div class="desliza"><table class="resumen">
       <thead>
-        <tr><th class="izq fija" aria-sort="none" scope="col" rowspan="2"><button class="ordena" data-tabla="rendimiento:pagina" data-col="lector">阅读器</button></th><th class="" aria-sort="ascending" scope="col" rowspan="2"><button class="ordena" data-tabla="rendimiento:pagina" data-col="bien">画对</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="#fractal">分形</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s0">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="#gigapixel">十亿像素</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s1">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="#abismo">深渊</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s2">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="#malla">网格</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s3">第 1 页</button></th><th scope="colgroup" colspan="3" class="centro"><a href="#infinito">无限</a></th><th scope="colgroup" colspan="2" class="centro"><a href="#babel">巴别塔</a></th><th scope="col" rowspan="2" aria-sort="none"><a href="#oraculo">神谕</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s9">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="#firmamento">苍穹</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s10">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="#enigma">谜机</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s11">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="#guiones">虚线</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s12">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="#ovillo">线团</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s13">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="#cebolla">洋葱</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s14">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="#helipuerto">直升机场</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s15">第 1 页</button></th></tr>
+        <tr><th class="izq fija" aria-sort="none" scope="col" rowspan="2"><button class="ordena" data-tabla="rendimiento:pagina" data-col="lector">阅读器</button></th><th class="" aria-sort="ascending" scope="col" rowspan="2"><button class="ordena" data-tabla="rendimiento:pagina" data-col="bien">画对</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/fractal/">分形</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s0">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/gigapixel/">十亿像素</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s1">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/abismo/">深渊</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s2">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/malla/">网格</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s3">第 1 页</button></th><th scope="colgroup" colspan="3" class="centro"><a href="../../zh/infinito/">无限</a></th><th scope="colgroup" colspan="2" class="centro"><a href="../../zh/babel/">巴别塔</a></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/oraculo/">神谕</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s9">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/firmamento/">苍穹</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s10">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/enigma/">谜机</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s11">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/guiones/">虚线</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s12">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/ovillo/">线团</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s13">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/cebolla/">洋葱</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s14">第 1 页</button></th><th scope="col" rowspan="2" aria-sort="none"><a href="../../zh/helipuerto/">直升机场</a><br><button class="ordena" data-tabla="rendimiento:pagina" data-col="s15">第 1 页</button></th></tr>
         <tr><th class="" aria-sort="none" scope="col"><button class="ordena" data-tabla="rendimiento:pagina" data-col="s4">第 1 页</button></th><th class="" aria-sort="none" scope="col"><button class="ordena" data-tabla="rendimiento:pagina" data-col="s5">第 982,335 页</button></th><th class="" aria-sort="none" scope="col"><button class="ordena" data-tabla="rendimiento:pagina" data-col="s6">第 999,999 页</button></th><th class="" aria-sort="none" scope="col"><button class="ordena" data-tabla="rendimiento:pagina" data-col="s7">第 1 页</button></th><th class="" aria-sort="none" scope="col"><button class="ordena" data-tabla="rendimiento:pagina" data-col="s8">第 2 页 × 10²⁰</button></th></tr>
       </thead>
       <tbody><tr>
@@ -142,7 +143,20 @@
     <li><span class="lim">—</span> 未测</li>
     <li><span>洋红色</span> 画对的选手里最好的</li>
   </ul></div></main>
-<div id="pie"></div>
+<footer id="pie">
+  <div class="wrap">
+    <div class="big">PDF Arena</div>
+    <div class="cols">
+      <p>一个专为 PDF 阅读器准备的基准测试：它们得打开巨型文档，滚动和缩放还要丝滑。一切都在同一台机器上测：Apple M1 Pro, 32 GB。</p>
+      <nav aria-label="链接"><a href="https://github.com/devruso-php-caca/pdf-arena">GitHub 上的代码</a><a href="../../zh/#participa">提交阅读器</a><a href="../../zh/#nota">怎么打分</a><a href="../../zh/metodo/">测量方法</a></nav>
+    </div>
+    <nav class="mapa-web" aria-label="结果">
+      <div><b>结果</b><a href="../../zh/panorama/">全部分数</a><a href="../../zh/corrientes/">普通页面</a><a href="../../zh/reales/">真实 PDF</a><a href="../../zh/rendimiento/">性能</a><a href="../../zh/interactividad/">交互性</a><a href="../../zh/dibujos/">各家画了个啥</a><a href="../../zh/estabilidad/">稳定性</a><a href="../../zh/conformidad/">符合度</a><a href="../../zh/arbol/">家谱</a><a href="../../zh/metodo/">测量方法</a></div>
+      <div><b>怪兽</b><a href="../../zh/fractal/">分形</a><a href="../../zh/gigapixel/">十亿像素</a><a href="../../zh/abismo/">深渊</a><a href="../../zh/malla/">网格</a><a href="../../zh/infinito/">无限</a><a href="../../zh/babel/">巴别塔</a><a href="../../zh/oraculo/">神谕</a><a href="../../zh/firmamento/">苍穹</a><a href="../../zh/enigma/">谜机</a><a href="../../zh/guiones/">虚线</a><a href="../../zh/ovillo/">线团</a><a href="../../zh/cebolla/">洋葱</a><a href="../../zh/helipuerto/">直升机场</a></div>
+    </nav>
+    <div class="cmyk" aria-hidden="true" style="max-width:260px;border-radius:2px;overflow:hidden"><i style="background:#00a0e3"></i><i style="background:#e5007d"></i><i style="background:#ffed00"></i><i style="background:#888"></i></div>
+  </div>
+</footer>
 <dialog id="ficha" aria-labelledby="ficha-tit"></dialog>
 <dialog id="visor" aria-labelledby="visor-titulo"></dialog>
 <div class="fptip" id="fptip" aria-hidden="true"></div>
