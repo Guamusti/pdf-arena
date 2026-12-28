@@ -132,8 +132,8 @@ TIZONA_TAG = 'v0.1.3'
 PELICANOPDF_COMMIT = '3e537c40ce96a9783191c5be0d73cfdb896c4967'
 # Etiqueta de COBOL PDF que se compila (ver compilar); su binario `cobolpdf` ya es el adaptador.
 COBOLPDF_TAG = 'v0.6.2'
-# Etiqueta de emiPDF que se compila (ver compilar), commit 9f04f4c; su binario `emipdf` ya es el adaptador.
-EMIPDF_TAG = 'v1.1.0'
+# Etiqueta de emiPDF que se compila (ver compilar), commit 452bacd; su binario `emipdf` ya es el adaptador.
+EMIPDF_TAG = 'v1.2.0'
 # Etiqueta de Sangría que se compila y el Blood oficial con el que se compila (ver compilar).
 SANGRIA_TAG = 'v0.1.1'
 BLOOD_VERSION = '0.0.21'
