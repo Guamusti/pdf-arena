@@ -295,6 +295,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "azahar",
+   "nombre": "Azahar PDF Reader 0.1.0",
+   "nota": "motor propio en Rust (MIT), en paralelo con Rayon",
+   "autor": "fgabriel78",
+   "emoji": null
+  },
+  {
    "id": "bloodpdf",
    "nombre": "BloodPDF 0.1.0",
    "nota": "motor propio en Blood",
@@ -2115,6 +2122,54 @@ window.ARENA_INTERACTIVIDAD = {
      "motivo": "La manzana más grande no sale con sus guiones en su sitio (bien en 0 de 40 tramos): no hace caso del patrón de guiones o deforma los lados"
     }
    }
+  },
+  "azahar": {
+   "inter": 0.292,
+   "ms": {
+    "pasar": 26.34,
+    "abrir": 22.48,
+    "ampliar": 103.52,
+    "scroll": 13.21,
+    "salto": 14.76,
+    "zoom": 157.75,
+    "gigante": null
+   },
+   "p90": {
+    "pasar": 237.03,
+    "abrir": 143.36,
+    "ampliar": 1451.61
+   },
+   "malas": {
+    "pasar": [
+     16,
+     575
+    ],
+    "abrir": [
+     3,
+     57
+    ],
+    "ampliar": [
+     1,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.2862,
+    "abrir": 0.3111,
+    "ampliar": 0.1638,
+    "scroll": 0.4135,
+    "salto": 0.8855,
+    "zoom": 0.329,
+    "gigante": 0.0
+   },
+   "abrir": 15.3,
+   "zoom1000": 13.83,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
   },
   "bloodpdf": {
    "inter": 0.1321,
