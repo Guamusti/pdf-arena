@@ -22313,5 +22313,265 @@ null
 0.9978
 ]
 ]
+},
+"1bd17fc39e0eaf333c2487e3119bc60bbaf8d6e7": {
+"fecha": "2026-12-28T04:27:34+01:00",
+"notas": [
+[
+"pdfium",
+"PDFium 8206",
+0.5117
+],
+[
+"mupdf",
+"MuPDF 1.28.7",
+0.6272
+],
+[
+"asscii",
+"ASSCII 0.9 / MuPDF 1.28.7",
+0.0057
+],
+[
+"sumatrapdf",
+"SumatraPDF 3.6.1",
+0.5965
+],
+[
+"pdfjs",
+"pdf.js 6.5.438",
+0.4065
+],
+[
+"pdfkit",
+"PDFKit macOS 26.6.2",
+0.528
+],
+[
+"poppler",
+"Poppler 24.04.0",
+0.4838
+],
+[
+"ghostscript",
+"Ghostscript 10.08.1",
+0.4667
+],
+[
+"xpdf",
+"Xpdf 4.06",
+0.499
+],
+[
+"puntillista",
+"El Puntillista 5 (KriptaPDF 53b5cea)",
+0.9081
+],
+[
+"laminapdf",
+"LeyendaPDF 0.9.0",
+0.9379
+],
+[
+"kret-pdf-engine",
+"kret-pdf-engine 0.1.0 (arena-d2bdff5)",
+0.7393
+],
+[
+"boquitapdf",
+"BoquitaPDF 3.2.1",
+0.8011
+],
+[
+"kriptapdf",
+"KriptaPDF The Two Towers 235fad5",
+0.91
+],
+[
+"quijote",
+"Quijote 2 + MuPDF 1.28.7",
+0.7673
+],
+[
+"sioyek",
+"Sioyek 2.0.0",
+0.5764
+],
+[
+"churro",
+"Churro (con chocolate) 2.2 (PHP 8.6.0)",
+0.8712
+],
+[
+"anacleto",
+"Anacleto 0.5.0",
+0.8406
+],
+[
+"vibepdf",
+"vibe-pdf 1.0",
+null
+],
+[
+"pdfinitivo",
+"PDFinitivo 0.1.5",
+0.6897
+],
+[
+"darkline",
+"Darkline 1133152",
+0.945
+],
+[
+"onlyoffice",
+"ONLYOFFICE 10.0.0.169",
+0.419
+],
+[
+"galgo",
+"Galgo 0.1.0",
+0.0574
+],
+[
+"centollo",
+"centollo-pdf 1.9.0",
+0.9769
+],
+[
+"tinta",
+"tinta 0.5.0",
+0.5204
+],
+[
+"teseo",
+"Teseo 0.1.0",
+0.9502
+],
+[
+"gopdf",
+"goPDF 0.1.8",
+0.9946
+],
+[
+"reader-core",
+"reader-core 0.5.1",
+0.7247
+],
+[
+"cotapdf",
+"Cota PDF 0.1.9",
+0.6707
+],
+[
+"parrocha",
+"parrocha 0.1.13",
+0.8387
+],
+[
+"goodhartpdf",
+"GoodhartPDF 1.0.0",
+0.236
+],
+[
+"zigzagpdf",
+"ZigZagPdf 0.1.11",
+0.9798
+],
+[
+"legio",
+"Legio 0.2.1",
+0.6378
+],
+[
+"solstice",
+"Solstice 0.8.0",
+0.9415
+],
+[
+"corchete",
+"Corchete 0.19",
+0.3788
+],
+[
+"thorpedf",
+"Thorpedf 1.0.0",
+0.0051
+],
+[
+"bloodpdf",
+"BloodPDF 0.1.0",
+0.2247
+],
+[
+"cobolpdf",
+"COBOL PDF 0.6.2",
+0.8364
+],
+[
+"colibri",
+"Colibrí 1.3.0",
+0.975
+],
+[
+"cove",
+"Cove 0.1.0",
+0.9002
+],
+[
+"emipdf",
+"emiPDF 1.0.0",
+0.9308
+],
+[
+"fiuuboom",
+"Fiuu-Boom 0.4.0",
+0.9917
+],
+[
+"graimitopdf",
+"GraimitoPDF 0.1.6",
+0.9984
+],
+[
+"h1st0ry",
+"H1st0ry 0.1.13",
+0.9971
+],
+[
+"lectorjavaphpero",
+"lectorJavaPhpero 1.0.0",
+0.7444
+],
+[
+"lince",
+"Lince 0.1.0",
+0.9892
+],
+[
+"orwinkpdf",
+"OrwinkPDF 0.1.1",
+0.5965
+],
+[
+"pelicanopdf",
+"PelicanoPDF 0.5.0",
+0.9979
+],
+[
+"sangria",
+"Sangría 0.1.1",
+0.9299
+],
+[
+"sanguina",
+"sanguina 0.1.9",
+0.9878
+],
+[
+"tizona",
+"Tizona 0.1.3",
+0.9978
+]
+]
 }
 }

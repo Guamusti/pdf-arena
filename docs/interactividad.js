@@ -324,7 +324,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "emipdf",
-   "nombre": "emiPDF 1.0.0",
+   "nombre": "emiPDF 1.1.0",
    "nota": "motor propio en C, con MuPDF de reserva",
    "autor": "emidevv",
    "emoji": null
@@ -2306,20 +2306,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "emipdf": {
-   "inter": 0.9999,
+   "inter": 0.9998,
    "ms": {
-    "pasar": 1.18,
-    "abrir": 2.38,
-    "ampliar": 4.0,
-    "scroll": 1.11,
-    "salto": 1.86,
-    "zoom": 3.19,
-    "gigante": 241.27
+    "pasar": 1.16,
+    "abrir": 2.41,
+    "ampliar": 4.33,
+    "scroll": 1.71,
+    "salto": 1.61,
+    "zoom": 3.55,
+    "gigante": 192.26
    },
    "p90": {
-    "pasar": 4.46,
-    "abrir": 7.39,
-    "ampliar": 15.24
+    "pasar": 4.33,
+    "abrir": 7.19,
+    "ampliar": 14.76
    },
    "malas": {
     "pasar": [
@@ -2336,7 +2336,7 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.9997,
+    "pasar": 0.9992,
     "abrir": 1.0,
     "ampliar": 1.0,
     "scroll": 1.0,
@@ -2344,8 +2344,8 @@ window.ARENA_INTERACTIVIDAD = {
     "zoom": 1.0,
     "gigante": 1.0
    },
-   "abrir": 0.89,
-   "zoom1000": 1.74,
+   "abrir": 0.73,
+   "zoom1000": 1.61,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
