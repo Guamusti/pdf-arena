@@ -280,6 +280,7 @@
     realCae: 'Crashes or hangs',
     realIntro1: (corpus, lista) => `We wrote the monsters, the conformance tests and the hostile files ourselves, and an engine can end up knowing our exam by heart. So here it sits other people's: the <a href="${corpus}">pdf.js test PDFs</a>, mostly from bug reports by people who just wanted to open an invoice, and <a href="${lista}">a thousand internet PDFs picked by lottery</a>, the same for everyone. From the former, the first page gets drawn; from the latter, up to four: first, second, middle and last. The prize goes to whoever shows what should be there. Speed doesn't count.`,
     realIntro2: (n, tot) => `The answer can't be computed, so four mature readers act as judges: MuPDF, PDFium, Poppler and PDFKit. Only pages where at least three of them agree are judged (${n} of ${tot}), and each judge, along with any engine built from its code, is judged by the other three; that's why their totals are lower. Antialiasing and letters nudged by a pixel don't count as differences. Leaving a nearly empty page blank does.`,
+    realSinFallos: n => `Chokes on nothing: all ${n} right.`,
     realFallosTitulo: 'What each one chokes on',
     realFallosIntro: `Names come from the pdf.js corpus and link to the PDF. Numbers come from the internet, document and page: <code>python3 medir/internet.py bajar</code> fetches them all. Judges get it wrong too: if you think your reader draws one of these right and they don't, open an issue.`,
 

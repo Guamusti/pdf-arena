@@ -280,6 +280,7 @@
     realCae: 'Crasha o si blocca',
     realIntro1: (corpus, lista) => `I mostri, la conformità e la stabilità li abbiamo scritti noi, e un motore può finire per sapere il nostro esame a memoria. Qui gli diamo quelli di altri: i <a href="${corpus}">PDF di prova di pdf.js</a>, quasi tutti da segnalazioni di gente che voleva solo aprire una fattura, e <a href="${lista}">mille PDF di internet estratti a sorte</a>, gli stessi per tutti. Dei primi si disegna la prima pagina; dei secondi, fino a quattro: la prima, la seconda, quella di mezzo e l'ultima. Si premia chi mostra quello che ci deve essere. La velocità non conta.`,
     realIntro2: (n, tot) => `La risposta non si può calcolare, quindi fanno da giudici quattro lettori maturi: MuPDF, PDFium, Poppler e PDFKit. Si giudicano solo le pagine su cui almeno tre sono d'accordo (${n} su ${tot}), e ogni giudice, come i motori fatti con il suo codice, è giudicato dagli altri tre; per questo il loro totale è più basso. L'antialiasing e le lettere spostate di un pixel non contano come differenze. Lasciare in bianco un foglio quasi vuoto, sì.`,
+    realSinFallos: n => `Non gli va di traverso niente: tutte e ${n}, giuste.`,
     realFallosTitulo: 'Che cosa va di traverso a ciascuno',
     realFallosIntro: 'I nomi sono del corpus di pdf.js e portano al PDF. I numeri sono di internet, documento e pagina: <code>python3 medir/internet.py bajar</code> li scarica tutti. Anche i giudici sbagliano: se pensi che il tuo lettore ne disegni bene uno e loro no, apri una issue.',
 
