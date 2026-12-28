@@ -178,7 +178,7 @@
     estabIntro1: '跑得再快，一摔就趴下也白搭。这里每款阅读器都要硬吃一整套<strong>恶意</strong> PDF——故意弄坏的，和怪兽正好相反——专挑每个解析器的软肋下手：绕圈的交叉引用表、成环的页面树、谎报的 <code>/Length</code>、溢出的整数、解压炸弹、没有上限的解释器栈、无限递归……其中好几个就诞生于审查引擎时抓到的 bug。奖励的是<strong>扛得住</strong>：干净利落地报个错，或者画点什么出来，既不超时也不爆内存。',
     estabIntro2: n => `手里有源码的引擎，还会额外用 <a href="https://clang.llvm.org/docs/AddressSanitizer.html">AddressSanitizer</a> 和 UBSan 编译一遍（标为 <span class="est-badge">ASan</span>），越界写入发生的那一刻当场逮住，哪怕普通版本没崩。这里不写 exploit：我们只看它崩不崩、有没有那个洞，不研究怎么钻进去。<strong>fuzz</strong> 一列是对五个种子 PDF 的 ${n} 次随机变异。`,
     fallosTitulo: '抓到的问题',
-    fallosIntro: tot => `每款阅读器没过的关，来自测试本身或 sanitizer。没上榜的阅读器，${tot} 个用例全部扛住，毫发无伤。`,
+    fallosIntro: '每款阅读器没过的关，来自测试本身或 sanitizer。选一款，看看它的软肋在哪里。',
     fallosRonda: (n, tot, l) => (n ? `最近一轮在 ${tot} 个用例中倒在 ${n} 个上：${l}。` : `最近一轮 ${tot} 个用例全部扛住。`),
     leyEstOk: '扛住（干净报错或画出点东西）',
     leyEstCuelga: '卡死',

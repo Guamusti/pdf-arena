@@ -143,6 +143,20 @@ addEventListener('load', async () => {
       raroEn('corrientes, ' + o.value, document.querySelector('#corr-muestra').innerHTML);
     }
   } catch (e) { fallos.push('corrientes, muestras: ' + e.message); }
+  // Los fallos de Estabilidad: con cada lector, algo que contar.
+  try {
+    history.replaceState(null, '', DISCO ? '#estabilidad' : enlace('estabilidad'));
+    pintar(true);
+    const s = document.querySelector('#est-lector');
+    if (s.options.length !== E.lectores.length) fallos.push(`estabilidad: el desplegable lleva ${s.options.length} lectores de ${E.lectores.length}`);
+    for (const o of [...s.options]) {
+      s.value = o.value;
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+      const m = document.querySelector('#est-fallos');
+      if (m.querySelectorAll('p').length !== ((E.notas || {})[o.value] ? 2 : 1)) fallos.push('estabilidad: a ' + o.value + ' le falta su nota');
+      raroEn('estabilidad, ' + o.value, m.innerHTML);
+    }
+  } catch (e) { fallos.push('estabilidad, fallos: ' + e.message); }
   // La navegación de verdad: el ancla, atrás y el foco en el título.
   try {
     history.replaceState(null, '', DISCO ? '#resumen' : enlace('resumen'));

@@ -253,6 +253,10 @@ const METRICAS = {
   cpu: { nombre: () => 'CPU', celda: r => acumulado(r, 'cpu') },
 };
 
+// El desplegable de lo que se enseña de un lector cada vez, con lo que ha sacado cada uno (`marca`).
+const eligeLector = (id, ls, elegido, marca) => `<label class="elige-lector"><span>${t('lector')}</span><span class="sel"><select id="${id}">${ls.map(l =>
+  `<option value="${esc(l.id)}"${l === elegido ? ' selected' : ''}>${esc(l.nombre)} · ${marca(l)}</option>`).join('')}</select></span></label>`;
+
 // El orden por defecto de cada tabla, para que su cabecera lo diga y el primer clic en esa columna lo invierta.
 const defecto = {};
 function cabeceraOrdenable(id, col, texto, css = '') {
@@ -809,6 +813,16 @@ function celdaFuzz(l) {
 let estTodos = false;
 // Qué es cada caso o feature: una lista plegada debajo de la tabla (en la cabecera solo cabe el id).
 const glosario = (titulo, items, grupo) => `<details class="explica glosario"><summary>${titulo}</summary><dl>${items.map(c => `<dt><code>${esc(c.id)}</code></dt><dd>${esc(td(grupo, c.id, c.desc))}</dd>`).join('')}</dl></details>`;
+// Lo que se sabe de un lector: la nota escrita a mano (medir/estabilidad_notas.json), que es del día en que se escribió, y
+// en qué cae ahora, que sale de los datos.
+let estElegido = null;
+function fallosDe(l) {
+  const nota = (E.notas || {})[l.id], tot = E.casos.length;
+  const mal = E.casos.filter(c => { const e = estEfectivo((E.resultados[l.id] || {})[c.id]); return e && !e.estable; });
+  const lista = mal.map(c => `<code title="${esc(td('casos', c.id, c.desc))}">${esc(c.id)}</code>`).join(', ');
+  return `${nota ? `<p>${mdHtml(td('notasEst', l.id, nota))}</p>` : ''}<p class="meta">${t('fallosRonda', mal.length, tot, lista)}</p>`;
+}
+
 function seccionEstabilidad() {
   const ls = visibles().filter(a => E.lectores.some(l => l.id === a.id)).map(a => E.lectores.find(l => l.id === a.id));
   const caeAlguno = c => ls.some(l => { const e = estEfectivo((E.resultados[l.id] || {})[c.id]); return e && !e.estable; });
@@ -837,20 +851,13 @@ function seccionEstabilidad() {
   }).join('');
   const cab1 = grupos.map(g => `<th scope="colgroup" colspan="${g.casos.length}" class="centro est-cat">${esc(categoriaTr(g.cat))}</th>`).join('');
   const cab2 = CASOS.map(c => `<th scope="col" class="est-col"><span title="${esc(td('casos', c.id, c.desc))}">${esc(c.id)}</span></th>`).join('');
-  // Hallazgos por lector (medir/estabilidad_notas.json), peor primero.
-  const notas = (E.notas || {});
-  const conNota = ordenados.filter(l => notas[l.id]).slice().reverse();
-  // Las notas son del día en que se escribieron; en qué cae ahora sale de los datos.
-  const ronda = l => {
-    const mal = E.casos.filter(c => { const e = estEfectivo((E.resultados[l.id] || {})[c.id]); return e && !e.estable; });
-    return `<span class="meta">${t('fallosRonda', mal.length, tot, mal.map(c => `<code>${esc(c.id)}</code>`).join(', '))}</span>`;
-  };
-  const fallos = conNota.length ? `
+  // Los hallazgos, de un lector cada vez. De entrada, el primero de la tabla que caiga en algo.
+  const elegido = ordenados.find(l => l.id === estElegido) || ordenados.find(l => estable(l) < tot) || ordenados[0];
+  const fallos = elegido ? `
     <h2 id="estabilidad-fallos">${t('fallosTitulo')}</h2>
-    <p class="meta">${t('fallosIntro', tot)}</p>
-    <dl class="est-fallos">
-      ${conNota.map(l => `<dt>${conAutor(l)}</dt><dd>${mdHtml(td('notasEst', l.id, notas[l.id]))} ${ronda(l)}</dd>`).join('')}
-    </dl>` : '';
+    <p class="meta">${t('fallosIntro')}</p>
+    ${eligeLector('est-lector', ordenados, elegido, l => `${estable(l)}/${tot}`)}
+    <div id="est-fallos" class="est-fallos">${fallosDe(elegido)}</div>` : '';
   const nFuzz = (E.fuzz && Object.values(E.fuzz).map(f => f.normal && f.normal.n).find(Boolean)) || '';
   return `
     <h1>${t('navEstabilidad')}</h1>
@@ -1061,8 +1068,7 @@ function seccionCorrientes() {
     <ul class="leyenda"><li>${t('leyCorr')}</li></ul>
     ${elegido ? `<h2>${t('corrMuestraTitulo')}</h2>
     <p class="meta">${t('corrMuestraIntro', P.muestra.length)}</p>
-    <label class="corr-elige"><span>${t('lector')}</span><span class="sel"><select id="corr-lector">${conMuestra.map(l =>
-      `<option value="${esc(l.id)}"${l === elegido ? ' selected' : ''}>${esc(l.nombre)} · ${corrPorMuestra(P.resultados[l.id])}/${P.muestra.length}</option>`).join('')}</select></span></label>
+    ${eligeLector('corr-lector', conMuestra, elegido, l => `${corrPorMuestra(P.resultados[l.id])}/${P.muestra.length}`)}
     <div id="corr-muestra">${muestraCorrientes(elegido)}</div>` : ''}` : sinLectores()}`;
 }
 
@@ -2541,6 +2547,11 @@ document.addEventListener('change', ev => {
   if (c.id === 'corr-lector') {
     corrElegido = c.value;
     $('#corr-muestra').innerHTML = muestraCorrientes(P.lectores.find(l => l.id === c.value));
+    return;
+  }
+  if (c.id === 'est-lector') {
+    estElegido = c.value;
+    $('#est-fallos').innerHTML = fallosDe(E.lectores.find(l => l.id === c.value));
     return;
   }
   if (!c.matches('#lectores input')) return;

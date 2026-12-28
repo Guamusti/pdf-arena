@@ -585,13 +585,13 @@ table.estabilidad th.est-cat { text-transform: uppercase; font-size: 10.5px; let
 .est-a { color: var(--cyan); font-size: 9px; font-weight: 700; }
 .est-badge { display: inline-block; padding: 0 5px; border-radius: 4px; background: var(--field); color: var(--cyan); border: 1px solid currentColor; font-size: 10.5px; font-weight: 700; vertical-align: middle; }
 .est-badge.juez { background: var(--field); color: var(--cyan); border: 1px solid currentColor; }
-dl.est-fallos { margin: 0; max-width: 60em; }
-dl.est-fallos dt { font-weight: 700; margin-top: 16px; }
-dl.est-fallos dd { margin: 4px 0 0; padding-left: 14px; border-left: 3px solid var(--mag); }
+.est-fallos { margin-top: 20px; max-width: 60em; padding-left: 14px; border-left: 3px solid var(--mag); }
+.est-fallos p { margin: 0; }
+.est-fallos p + p { margin-top: 10px; }
 .real-fallos { margin: .4rem 0; border-bottom: 1px solid var(--line); padding: 4px 0; }
 .real-fallos summary { cursor: pointer; font-weight: 600; }
 .real-fallos p { margin: .4rem 0 .6rem 1rem; font-size: .88em; overflow-wrap: anywhere; }
-.corr-elige { display: grid; gap: 6px; max-width: 420px; margin: 16px 0 0; font-size: 14px; font-weight: 600; color: var(--mute); }
+.elige-lector { display: grid; gap: 6px; max-width: 420px; margin: 16px 0 0; font-size: 14px; font-weight: 600; color: var(--mute); }
 .det h3.corr-mal, .det h3.corr-bien { margin: 32px 0 0; }
 .pags-mal, .pags-bien { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
 .pags-mal { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }

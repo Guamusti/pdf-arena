@@ -180,7 +180,7 @@
     estabIntro1: 'Running fast is worthless if you trip and fall flat on your face. Here every reader gets a barrage of <strong>hostile</strong> PDFs (malformed on purpose, the exact opposite of the monsters), each one aimed at a parser\'s soft spot: looping reference tables, page trees that swallow their own tail, lying <code>/Length</code> values, overflowing integers, decompression bombs, bottomless interpreter stacks, infinite recursion… Several were born from bugs spotted while reviewing the engines. What we reward is <strong>holding up</strong>: bowing out with a clean error, or drawing something, without blowing the time or memory budget.',
     estabIntro2: n => `Engines whose source we have are also built with <a href="https://clang.llvm.org/docs/AddressSanitizer.html">AddressSanitizer</a> and UBSan (marked <span class="est-badge">ASan</span>), which catch an out-of-bounds write the very instant it happens, even when the regular binary doesn't crash. No exploits are written here: we check whether they fall over and whether the hole is there, not how to sneak through it. The <strong>fuzz</strong> column is ${n} random mutations of five seed PDFs.`,
     fallosTitulo: 'Bugs found',
-    fallosIntro: tot => `What each reader fails to survive, seen in the tests or under the sanitizer. Everyone else takes all ${tot} cases without a scratch.`,
+    fallosIntro: 'What each reader fails to survive, seen in the tests or under the sanitizer. Pick one and see where it limps.',
     fallosRonda: (n, tot, l) => (n ? `In the latest round it falls on ${n} of the ${tot} cases: ${l}.` : `In the latest round it holds up on all ${tot} cases.`),
     leyEstOk: 'holds up (clean error or draws something)',
     leyEstCuelga: 'hangs',
