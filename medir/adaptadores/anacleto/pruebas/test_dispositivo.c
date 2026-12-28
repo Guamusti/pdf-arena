@@ -1002,6 +1002,38 @@ static void prueba_wt2_060(void) {
             lienzo_libre(lz);
         }
     }
+    // 5. ImageMask rellenado con PatternType 2 (sombreado axial): solo pinta bits 0.
+    {
+        Buf b = {0};
+        const char *cont =
+            "/Pattern cs /P1 scn q 80 0 0 80 10 10 cm /IM1 Do Q";
+        const char *extras[3] = {
+            "<< /Type /Pattern /PatternType 2 /Shading 6 0 R >>",
+            "<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [0 0 100 0] "
+            "/Extend [true true] /Function << /FunctionType 2 /Domain [0 1] "
+            "/C0 [1 0 0] /C1 [0 0 1] /N 1 >> >>",
+            "<< /Type /XObject /Subtype /Image /Width 2 /Height 1 "
+            "/BitsPerComponent 1 /ImageMask true /Length 1 >>\nstream\n\x40\nendstream",
+        };
+        pdf_con_objetos(&b, "0 0 100 100",
+                        "/Pattern << /P1 5 0 R >> /XObject << /IM1 7 0 R >>",
+                        cont, extras, 3);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "imagemask patron: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            // Mitad izquierda (bit 0 = pinta): rojo-azulado del gradiente.
+            const uint8_t *izq = px + (50 * 100 + 25) * 4;
+            // Mitad derecha (bit 1 = oculta): transparente (sin pintar).
+            const uint8_t *der = px + (50 * 100 + 75) * 4;
+            COMPROBAR(izq[3] > 200 && izq[0] > izq[2],
+                      "imagemask patron izq rgba=(%u,%u,%u,%u)",
+                      izq[0], izq[1], izq[2], izq[3]);
+            COMPROBAR(der[3] < 20, "imagemask patron der a=%u", der[3]);
+            lienzo_libre(lz);
+        }
+    }
 }
 
 int main(void) {

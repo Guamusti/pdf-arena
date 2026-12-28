@@ -87,6 +87,21 @@ typedef struct {
     double escala_h;          // Tz/100 (si != 0)
 } Texto;
 
+// Relleno con patrón (/Pattern cs /P1 scn, o no coloreado
+// [/Pattern /DeviceRGB] cs r g b /P1 scn). `objeto` es el patrón ya resuelto
+// por el recurso /Pattern (NULL si falta), `matriz` su /Matrix compuesta con la
+// CTM vigente al pintar (espacio del patrón -> página) y, en el no coloreado,
+// `color_base` el color de los componentes del espacio base y `sin_color` = 1.
+// Ojo al construir el Patron en el dispositivo: patron_pintar ya compone la
+// /Matrix del Patron, así que o se le pone identidad y se usa esta matriz, o se
+// le pone la del diccionario y se usa solo la CTM (no las dos).
+typedef struct {
+    const PdfObj *objeto;
+    Matriz matriz;
+    Color color_base;
+    int sin_color;
+} PatronRelleno;
+
 typedef struct {
     const PdfObj *objeto;     // XObject de imagen; NULL en imágenes inline
     const uint8_t *datos;     // datos en bruto de la imagen inline
@@ -116,27 +131,14 @@ typedef struct {
     Matriz matriz;            // cuadrado unidad -> página
     Color color;              // color de relleno para /ImageMask
     double opacidad;          // opacidad de relleno (/ca) para /ImageMask
+    int hay_patron;           // 1 si /ImageMask pinta con el patrón de relleno activo
+    PatronRelleno patron;     // patrón de relleno para /ImageMask
 } ImagenPintada;
 
 typedef struct {
     const PdfObj *objeto;     // diccionario de sombreado, ya resuelto
     Matriz matriz;
 } Sombreado;
-
-// Relleno con patrón (/Pattern cs /P1 scn, o no coloreado
-// [/Pattern /DeviceRGB] cs r g b /P1 scn). `objeto` es el patrón ya resuelto
-// por el recurso /Pattern (NULL si falta), `matriz` su /Matrix compuesta con la
-// CTM vigente al pintar (espacio del patrón -> página) y, en el no coloreado,
-// `color_base` el color de los componentes del espacio base y `sin_color` = 1.
-// Ojo al construir el Patron en el dispositivo: patron_pintar ya compone la
-// /Matrix del Patron, así que o se le pone identidad y se usa esta matriz, o se
-// le pone la del diccionario y se usa solo la CTM (no las dos).
-typedef struct {
-    const PdfObj *objeto;
-    Matriz matriz;
-    Color color_base;
-    int sin_color;
-} PatronRelleno;
 
 typedef struct {
     const PdfObj *mascara;    // /SMask del ExtGState, ya resuelto, o NULL

@@ -60,13 +60,9 @@ static void xyz_a_rgb_espacio(const ColorEspacio *cs, const float xyz[3], float 
     xyz_a_rgb(x, rgb);
 }
 
-// DeviceCMYK a RGB. La especificación deja la fórmula al visor; esta es la
-// sustractiva clásica: el negro multiplica a los otros tres.
+// DeviceCMYK a sRGB usando las esquinas U.S. Web Coated (SWOP) v2.
 static void cmyk_a_rgb(const float *e, float *rgb) {
-    float k = 1.0f - e[3];
-    rgb[0] = (1.0f - e[0]) * k;
-    rgb[1] = (1.0f - e[1]) * k;
-    rgb[2] = (1.0f - e[2]) * k;
+    color_cmyk_a_rgb(e[0], e[1], e[2], e[3], rgb);
 }
 
 // Componentes de la entrada que convertir() puede llegar a leer de e: los del

@@ -10,6 +10,7 @@
 // flujo de 6 GB; los filtros ASCIIHex, ASCII85, RunLength y LZW también se
 // resuelven por tramos con estado propio.
 
+#include "color.h"
 #include "imagen.h"
 #include "hilos.h"
 #include "jpeg.h"
@@ -996,10 +997,11 @@ static void a_rgb(ImEspacio esp, const double *c, uint8_t *rgb) {
         rgb[2] = canal(c[2]);
         break;
     case IM_ESPACIO_CMYK: {
-        double k = c[3];
-        rgb[0] = canal((1.0 - c[0]) * (1.0 - k));
-        rgb[1] = canal((1.0 - c[1]) * (1.0 - k));
-        rgb[2] = canal((1.0 - c[2]) * (1.0 - k));
+        float crgb[3];
+        color_cmyk_a_rgb((float)c[0], (float)c[1], (float)c[2], (float)c[3], crgb);
+        rgb[0] = canal((double)crgb[0]);
+        rgb[1] = canal((double)crgb[1]);
+        rgb[2] = canal((double)crgb[2]);
         break;
     }
     }

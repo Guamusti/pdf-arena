@@ -22,6 +22,7 @@
 #pragma STDC FP_CONTRACT OFF
 #endif
 
+#include "color.h"
 #include "sombra.h"
 #include "hilos.h"
 
@@ -148,13 +149,9 @@ void sombra_color_estandar(void *ctx, const double *comp, float rgb[3]) {
     case 1:
         rgb[0] = rgb[1] = rgb[2] = (float)comp[0];
         break;
-    case 4: {
-        double k = comp[3];
-        rgb[0] = (float)((1.0 - comp[0]) * (1.0 - k));
-        rgb[1] = (float)((1.0 - comp[1]) * (1.0 - k));
-        rgb[2] = (float)((1.0 - comp[2]) * (1.0 - k));
+    case 4:
+        color_cmyk_a_rgb((float)comp[0], (float)comp[1], (float)comp[2], (float)comp[3], rgb);
         break;
-    }
     default:
         for (int i = 0; i < 3; i++) rgb[i] = (float)(i < n ? comp[i] : 0.0);
         break;

@@ -367,18 +367,18 @@ static void prueba_cmyk(void) {
     f = fuente(1, 1, 8, IM_ESPACIO_CMYK, 4, negro, 4);
     COMPROBAR(imagen_decodificar(&f, 1, 1, &im) == A_OK);
     if (im.rgb) {
-        COMPROBAR_IGUAL(im.rgb[0], 0);
-        COMPROBAR_IGUAL(im.rgb[1], 0);
-        COMPROBAR_IGUAL(im.rgb[2], 0);
+        COMPROBAR_IGUAL(im.rgb[0], 35);
+        COMPROBAR_IGUAL(im.rgb[1], 31);
+        COMPROBAR_IGUAL(im.rgb[2], 32);
     }
     imagen_reducida_liberar(&im);
 
     f = fuente(1, 1, 8, IM_ESPACIO_CMYK, 4, rojo, 4);
     COMPROBAR(imagen_decodificar(&f, 1, 1, &im) == A_OK);
     if (im.rgb) {
-        COMPROBAR_IGUAL(im.rgb[0], 255);
-        COMPROBAR_IGUAL(im.rgb[1], 0);
-        COMPROBAR_IGUAL(im.rgb[2], 0);
+        COMPROBAR_IGUAL(im.rgb[0], 237);
+        COMPROBAR_IGUAL(im.rgb[1], 28);
+        COMPROBAR_IGUAL(im.rgb[2], 36);
     }
     imagen_reducida_liberar(&im);
 }

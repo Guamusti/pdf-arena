@@ -1012,7 +1012,8 @@ static void prueba_color(void) {
                   fabsf(rgb[2] - 0.5f) < 1e-6f,
               "gris = %f %f %f", (double)rgb[0], (double)rgb[1], (double)rgb[2]);
     sombra_color_estandar((void *)(intptr_t)4, cmyk, rgb);
-    COMPROBAR(fabsf(rgb[0] - 1.0f) < 1e-6f && fabsf(rgb[1]) < 1e-6f && fabsf(rgb[2]) < 1e-6f,
+    COMPROBAR(fabsf(rgb[0] - 0.929f) < 1e-6f && fabsf(rgb[1] - 0.110f) < 1e-6f &&
+                  fabsf(rgb[2] - 0.141f) < 1e-6f,
               "cmyk = %f %f %f", (double)rgb[0], (double)rgb[1], (double)rgb[2]);
     sombra_color_estandar((void *)(intptr_t)2, dos, rgb);
     COMPROBAR(fabsf(rgb[0] - 0.25f) < 1e-6f && fabsf(rgb[1] - 0.75f) < 1e-6f &&
@@ -1031,7 +1032,7 @@ static void prueba_cmyk(void) {
     def.a_rgb = sombra_color_estandar;
     def.ctx_color = (void *)(intptr_t)4;
     sombra_dibujar(l, &def, matriz_identidad(), (Rect){0, 0, 10, 10}, fn_cmyk, NULL);
-    comprobar_pixel(l, 5, 5, 255, 0, 0, 0);
+    comprobar_pixel(l, 5, 5, 237, 28, 36, 0);
     lienzo_libre(l);
 }
 

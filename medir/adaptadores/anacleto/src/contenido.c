@@ -788,10 +788,9 @@ static Color color_de_rgb(double r, double g, double b) {
 }
 
 static Color color_de_cmyk(double c, double m, double y, double k) {
-    double kk = acota01(k);
-    return (Color){(float)((1 - acota01(c)) * (1 - kk)),
-                   (float)((1 - acota01(m)) * (1 - kk)),
-                   (float)((1 - acota01(y)) * (1 - kk)), 1};
+    float rgb[3];
+    color_cmyk_a_rgb((float)c, (float)m, (float)y, (float)k, rgb);
+    return (Color){rgb[0], rgb[1], rgb[2], 1};
 }
 
 static Color color_de(const Espacio *e, const double *comp, int n) {
@@ -2600,7 +2599,31 @@ static void mostrar(Interprete *it, const unsigned char *s, size_t n) {
     }
     int dibuja_texto = !oculto && it->disp->texto && (!usa_patron || traza_t);
     int dibuja_patron = !oculto && usa_patron && hay_ruta && it->disp->rellenar_patron;
-    int grupo = (dibuja_texto || dibuja_patron) ? abre_grupo_objeto(it, e->opacidad_r) : 0;
+    int glifo_unico_n = (n == 1 && !compuesta);
+    if (!glifo_unico_n && compuesta && n <= 2) {
+        const PdfObj *enc_u = dget(it, e->fuente_obj, "Encoding");
+        const char *en_u = (enc_u && pdf_tipo(enc_u) == PDF_NOMBRE) ? pdf_nombre(enc_u) : NULL;
+        if (n == 2 && en_u &&
+            (strcmp(en_u, "Identity-H") == 0 || strcmp(en_u, "Identity-V") == 0)) {
+            glifo_unico_n = 1;
+        } else if (n == 1 && en_u &&
+                   (strcmp(en_u, "OneByteIdentityH") == 0 ||
+                    strcmp(en_u, "OneByteIdentityV") == 0)) {
+            glifo_unico_n = 1;
+        } else if (enc_u && pdf_tipo(enc_u) == PDF_STREAM) {
+            const CMap *cm_u = cmap_de_enc(it, enc_u);
+            uint32_t cid_tmp = 0;
+            size_t cons_tmp = 0;
+            if (cm_u && cmap_decodificar(cm_u, s, n, &cid_tmp, &cons_tmp) && cons_tmp == n)
+                glifo_unico_n = 1;
+        }
+    }
+    int es_glifo_unico = (dibuja_texto && !dibuja_patron && mr == 0 && !e->smask &&
+                          (!e->fusion || strcmp(e->fusion, "Normal") == 0) &&
+                          glifo_unico_n);
+    int grupo = (dibuja_texto || dibuja_patron) && !es_glifo_unico
+                    ? abre_grupo_objeto(it, e->opacidad_r)
+                    : 0;
     if (dibuja_patron) {
         PatronRelleno pr = patron_relleno_actual(it);
         Clip clip = clip_actual(it);
@@ -2616,6 +2639,7 @@ static void mostrar(Interprete *it, const unsigned char *s, size_t n) {
         t.cadena = s;
         t.n = n;
         t.color = e->relleno;
+        if (es_glifo_unico) t.color.a = (float)acota01(e->opacidad_r);
         t.modo_render = usa_patron ? 1 : mr;
         t.color_trazo = e->trazo;
         t.grosor_trazo = e->grosor;
@@ -3540,6 +3564,10 @@ static void hacer_xobject(Interprete *it, const char *nombre) {
             im.matriz = it->estado.ctm;
             im.color = it->estado.relleno;
             im.opacidad = it->estado.opacidad_r;
+            if (im.con_mascara && it->estado.hay_patron_r && it->estado.patron_r) {
+                im.hay_patron = 1;
+                im.patron = patron_relleno_actual(it);
+            }
             Clip clip = clip_actual(it);
             it->disp->imagen(it->ctx, &im, &clip);
             if (grupo) it->disp->grupo_fin(it->ctx);
@@ -4137,6 +4165,10 @@ static int imagen_inline(Interprete *it, Lexico *l) {
         im.matriz = it->estado.ctm;
         im.color = it->estado.relleno;
         im.opacidad = it->estado.opacidad_r;
+        if (im.con_mascara && it->estado.hay_patron_r && it->estado.patron_r) {
+            im.hay_patron = 1;
+            im.patron = patron_relleno_actual(it);
+        }
         Clip clip = clip_actual(it);
         it->disp->imagen(it->ctx, &im, &clip);
         if (grupo) it->disp->grupo_fin(it->ctx);

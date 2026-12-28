@@ -88,9 +88,9 @@ static void prueba_cmyk(void) {
     ColorEspacio *cs = color_cmyk();
     comprueba(color_componentes(cs) == 4, "DeviceCMYK tiene 4 componentes");
     espera_rgb("DeviceCMYK blanco", cs, blanco, 4, 255, 255, 255, 0);
-    espera_rgb("DeviceCMYK negro", cs, negro, 4, 0, 0, 0, 0);
-    espera_rgb("DeviceCMYK rojo", cs, rojo, 4, 255, 0, 0, 0);
-    espera_rgb("DeviceCMYK cian medio", cs, cian_medio, 4, 128, 255, 255, 0);
+    espera_rgb("DeviceCMYK negro", cs, negro, 4, 35, 31, 32, 0);
+    espera_rgb("DeviceCMYK rojo", cs, rojo, 4, 237, 28, 36, 0);
+    espera_rgb("DeviceCMYK cian medio", cs, cian_medio, 4, 128, 214, 247, 0);
     color_espacio_libre(cs);
 }
 
@@ -173,8 +173,8 @@ static void prueba_separation(void) {
     comprueba(cs != NULL, "color_separation crea el espacio");
     comprueba(color_componentes(cs) == 1, "Separation tiene 1 componente de entrada");
     espera_rgb("Separation 0", cs, cero, 1, 255, 255, 255, 1);
-    espera_rgb("Separation 0.5", cs, medio, 1, 128, 128, 128, 1);
-    espera_rgb("Separation 1", cs, uno, 1, 0, 0, 0, 1);
+    espera_rgb("Separation 0.5", cs, medio, 1, 145, 143, 143, 1);
+    espera_rgb("Separation 1", cs, uno, 1, 35, 31, 32, 1);
     color_espacio_libre(cs);
 }
 
@@ -211,7 +211,7 @@ static void prueba_iccbased(void) {
     cs = color_iccbased(NULL, 4);
     comprueba(color_componentes(cs) == 4, "ICCBased sin alternativo usa /N");
     espera_rgb("ICCBased N=4 blanco", cs, nada, 4, 255, 255, 255, 0);
-    espera_rgb("ICCBased N=4 gris", cs, gris, 4, 102, 77, 51, 0);
+    espera_rgb("ICCBased N=4 gris", cs, gris, 4, 117, 86, 59, 0);
     color_espacio_libre(cs);
 }
 
@@ -695,15 +695,15 @@ static void prueba_devicen_cero_dominio_y_func4(void) {
 
     color_funcion4(eval_func4_prueba, NULL);
 
-    // 1. DeviceN con Domain [0 0] en /None: (0.5, 0, 0) -> CMYK(0.5, 0.1, 0.36, 0) -> RGB(128, 230, 163)
+    // 1. DeviceN con Domain [0 0] en /None: (0.5, 0, 0) -> CMYK(0.5, 0.1, 0.36, 0) -> SWOP RGB(129, 193, 166)
     {
         ColorEspacio *cs0 = color_espacio(d, pdf_dict_get(pdf_catalogo(d), "CS0"));
         const float spot_medio[3] = {0.5f, 0.0f, 0.0f};
         const float negro[3] = {0.0f, 0.0f, 1.0f};
         comprueba(cs0 != NULL && color_componentes(cs0) == 3, "DeviceN dominio cero se crea");
         if (cs0) {
-            espera_rgb("DeviceN dominio [0 0] spot 0.5", cs0, spot_medio, 3, 128, 230, 163, 1);
-            espera_rgb("DeviceN dominio [0 0] black 1.0", cs0, negro, 3, 0, 0, 0, 0);
+            espera_rgb("DeviceN dominio [0 0] spot 0.5", cs0, spot_medio, 3, 129, 193, 166, 1);
+            espera_rgb("DeviceN dominio [0 0] black 1.0", cs0, negro, 3, 35, 31, 32, 0);
             color_espacio_libre(cs0);
         }
     }
@@ -730,7 +730,7 @@ static void prueba_devicen_cero_dominio_y_func4(void) {
         const float v9[9] = {0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f};
         comprueba(cs9 != NULL && color_componentes(cs9) == 9, "DeviceN 9 componentes se crea");
         if (cs9) {
-            espera_rgb("DeviceN 9 componentes cian 0.6", cs9, v9, 9, 102, 255, 255, 1);
+            espera_rgb("DeviceN 9 componentes cian 0.6", cs9, v9, 9, 102, 206, 245, 1);
             color_espacio_libre(cs9);
         }
     }

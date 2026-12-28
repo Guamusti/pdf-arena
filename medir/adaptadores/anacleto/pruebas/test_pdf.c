@@ -1591,6 +1591,23 @@ static void prueba_ccitt_api_y_xref_desplazado(void) {
               out_n);
     free(out);
 
+    // Fax hostil 80000x80000 G4 con 10000 bytes 0xFF: se rechaza por tope anti-bomba.
+    {
+        uint8_t *bomba = a_malloc(10000);
+        COMPROBAR(bomba != NULL, "ccitt_bomba alloc");
+        if (bomba) {
+            memset(bomba, 0xFF, 10000);
+            out = NULL;
+            out_n = 0;
+            int r = pdf_decodificar_ccitt(bomba, 10000, -1, 80000, 80000, 0, 0, 0, 1,
+                                          &out, &out_n);
+            COMPROBAR(r == 0 && out == NULL && out_n == 0,
+                      "ccitt_bomba 80000x80000 rechazado (r=%d out_n=%zu)", r, out_n);
+            free(out);
+            free(bomba);
+        }
+    }
+
     // Xref clásica desplazada en 1 ("xref 1 4" con "0000000000 65535 f" y luego obj 1).
     Buf b = {0};
     size_t offs[4] = {0};

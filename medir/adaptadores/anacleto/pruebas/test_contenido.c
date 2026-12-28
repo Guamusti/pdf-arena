@@ -838,10 +838,10 @@ static void prueba_color_inicial_y_patron_cs(void) {
     ejecuta(&g, "0 1 0 rg [/Indexed /DeviceRGB 1 <FF00000000FF>] cs 0 0 m f", NULL);
     comprueba(&g, cerca(g.ultimo_color.r, 1) && cerca(g.ultimo_color.g, 0),
               "color_inicial: Indexed toma entrada 0");
-    // DeviceCMYK sin sc -> 0,0,0,1 (negro).
+    // DeviceCMYK sin sc -> 0,0,0,1 (negro SWOP v2).
     ejecuta(&g, "1 1 1 rg /DeviceCMYK cs 0 0 m f", NULL);
-    comprueba(&g, cerca(g.ultimo_color.r, 0) && cerca(g.ultimo_color.g, 0) &&
-                      cerca(g.ultimo_color.b, 0),
+    comprueba(&g, cerca(g.ultimo_color.r, 0.137f) && cerca(g.ultimo_color.g, 0.122f) &&
+                      cerca(g.ultimo_color.b, 0.125f),
               "color_inicial: DeviceCMYK inicia en negro");
     // DeviceRGB sin sc -> 0,0,0 y limpia hay_patron_r.
     memset(&g, 0, sizeof g);

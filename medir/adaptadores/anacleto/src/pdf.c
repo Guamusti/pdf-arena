@@ -1734,21 +1734,43 @@ static int ccitt_modo(CcittLector *l) {
 static void ccitt_pinta(uint8_t *fila, int desde, int hasta, int columnas, int bit) {
     if (desde < 0) desde = 0;
     if (hasta > columnas) hasta = columnas;
-    for (int x = desde; x < hasta; x++) {
-        if (bit) fila[x >> 3] |= (uint8_t)(0x80u >> (x & 7));
-        else fila[x >> 3] &= (uint8_t)~(0x80u >> (x & 7));
+    if (desde >= hasta) return;
+    int b0 = desde >> 3;
+    int b1 = (hasta - 1) >> 3;
+    uint8_t mask_ini = (uint8_t)(0xFFu >> (desde & 7));
+    uint8_t mask_fin = (uint8_t)(0xFFu << (7 - ((hasta - 1) & 7)));
+    if (b0 == b1) {
+        uint8_t m = (uint8_t)(mask_ini & mask_fin);
+        if (bit) fila[b0] |= m;
+        else fila[b0] &= (uint8_t)~m;
+        return;
     }
+    if (bit) fila[b0] |= mask_ini;
+    else fila[b0] &= (uint8_t)~mask_ini;
+    if (b1 > b0 + 1)
+        memset(fila + b0 + 1, bit ? 0xFF : 0x00, (size_t)(b1 - b0 - 1));
+    if (bit) fila[b1] |= mask_fin;
+    else fila[b1] &= (uint8_t)~mask_fin;
 }
 
 // Transiciones (elementos cambiantes) de una fila, desde blanco en el borde
 // izquierdo. El color tras ref[i] es negro si i es par.
 static int ccitt_transiciones(const uint8_t *fila, int columnas, int *ref) {
-    int n = 0, anterior = 0;
-    for (int x = 0; x < columnas; x++) {
-        int bit = (fila[x >> 3] >> (7 - (x & 7))) & 1;
-        if (bit != anterior) {
-            ref[n++] = x;
-            anterior = bit;
+    int n = 0, anterior = 0, x = 0;
+    while (x < columnas) {
+        if ((x & 7) == 0 && x + 8 <= columnas) {
+            uint8_t uniforme = anterior ? 0xFFu : 0x00u;
+            while (x + 8 <= columnas && fila[x >> 3] == uniforme) x += 8;
+            if (x >= columnas) break;
+        }
+        int lim = (x & ~7) + 8;
+        if (lim > columnas) lim = columnas;
+        for (; x < lim; x++) {
+            int bit = (fila[x >> 3] >> (7 - (x & 7))) & 1;
+            if (bit != anterior) {
+                ref[n++] = x;
+                anterior = bit;
+            }
         }
     }
     if (anterior != 0) ref[n++] = columnas;
@@ -1861,9 +1883,16 @@ static int ccitt_decodificar_buf(const uint8_t *src, size_t n, int K, int column
     if (filas < 0) filas = 0;
 
     size_t fila_bytes = ((size_t)columnas + 7) / 8;
-    size_t filas_tope = PDF_DESCOMPRIMIDO_MAX / fila_bytes;
+    size_t limite_ccitt = PDF_DESCOMPRIMIDO_MAX;
+    if (n > 0 && n <= PDF_DESCOMPRIMIDO_MAX / 256u) {
+        size_t por_razon = n * 256u;
+        if (por_razon < ((size_t)64 << 20)) por_razon = (size_t)64 << 20;
+        if (por_razon < limite_ccitt) limite_ccitt = por_razon;
+    }
+    size_t filas_tope = limite_ccitt / fila_bytes;
     if (filas_tope == 0) return 0;
-    size_t filas_limite = filas > 0 && (size_t)filas < filas_tope ? (size_t)filas : filas_tope;
+    if (filas > 0 && (size_t)filas > filas_tope) return 0;
+    size_t filas_limite = filas > 0 ? (size_t)filas : (filas_tope + 1);
 
     uint32_t *tb = a_calloc((size_t)1 << CCITT_TABLA_BITS, sizeof *tb);
     uint32_t *tn = a_calloc((size_t)1 << CCITT_TABLA_BITS, sizeof *tn);
@@ -1907,6 +1936,10 @@ static int ccitt_decodificar_buf(const uint8_t *src, size_t n, int K, int column
         int estado = es_1d ? ccitt_fila_g3(&c, columnas, fila)
                            : ccitt_fila_g4(&c, ref, nref, columnas, fila);
         if (estado <= 0) break;
+        if (filas == 0 && r == filas_tope) {
+            ok = 0;
+            break;
+        }
         if (alinear) c.l.pos = (c.l.pos + 7) & ~(size_t)7;
         nref = ccitt_transiciones(fila, columnas, ref);
         // Convención de salida: por defecto (BlackIs1 falso) 1 = blanco, 0 = negro.
