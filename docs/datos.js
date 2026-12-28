@@ -7,7 +7,7 @@ window.ARENA = {
  "memoria_gb": 24,
  "semilla": 344430630,
  "actualizado": "2026-12-27",
- "metodo": "<p><strong>Para repetir las mediciones:</strong></p>\n<ol><li><code>python3 generar.py todos --semilla 344430630</code> escribe los PDFs de esta ronda.</li><li><code>python3 medir/arena.py compilar</code> compila los adaptadores.</li><li><code>python3 medir/arena.py medir</code> mide (<code>--help</code> para elegir lectores y PDFs) y guarda los resultados en <code>medir/resultados.jsonl</code>.</li></ol>\n<p><code>python3 medir/arena.py ronda</code> hace una ronda completa con una semilla nueva. <code>python3 medir/arena.py web</code> regenera los datos de la web (en <code>docs/</code>) y <code>python3 medir/arena.py tabla</code>, el resumen del README.</p>\n<p><strong>Qué se permite.</strong> Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la Fidelidad y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.</p>\n<p><strong>La semilla.</strong> Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.</p>\n<p><strong>Las mil caras de cada monstruo.</strong> Cada monstruo que un lector dibuja bien se le vuelve a dar tres veces, escrito de otras formas que sortea la semilla: el mismo dibujo, con otros operadores, otro orden, otros nombres, otra envoltura, repartido en más trozos o metido en un formulario o en un grupo. A un lector de verdad le da igual. Quien reconoce cómo escribimos nosotros los PDFs, en vez de leerlos, tropieza con alguna, y entonces ese monstruo es N/A. El tiempo que se enseña es el de la más lenta, con su semilla y su combinación, para que cualquiera pueda generarla y arreglar su lector (qué hace cada rasgo, en <code>figuras.py</code>).</p>\n<p><strong>Cómo se mide cada lector.</strong> Cada uno tiene un adaptador en <code>medir/adaptadores/</code> que usa su librería directamente. Los lectores se buscan en <code>lectores/</code>, fuera de git.</p>\n<ul><li><strong><a href=\"https://github.com/fgabriel78/Azahar-PDF-Reader\">Azahar</a></strong> (MIT): motor propio en Rust puro, sin MuPDF ni PDFium, con paralelismo mediante Rayon. Cargo instala el adaptador <code>velopdf-arena</code> desde el commit fijado en <code>medir/arena.py</code>; se copia a <code>lectores/bin/azahar</code>. Usa los decodificadores JBIG2 y JPEG 2000 de Hayro (MIT/Apache-2.0) y escribe cada PPM fuera del tiempo de dibujo.</li><li><strong><a href=\"https://github.com/XMihura/GoodhartPDF\">GoodhartPDF</a></strong>: motor propio en C11 (sin MuPDF ni PDFium), que compilamos desde su código. Su nombre alude a la ley de Goodhart: nace con la intención de aprobar este benchmark. Tiene una ruta rápida por cada monstruo que lee la geometría y los colores del propio PDF, valida su forma y, si no encaja, cae a un intérprete general. Varias de esas rutas copiaban el modelo con que <code>referencia.py</code> calcula la respuesta (la cobertura del ovillo, el tono de los guiones, el muestreo de 4×4 de la cebolla, el helipuerto y babel) o reconocían las plantillas de PostScript del oráculo, el firmamento y el Enigma; desde el endurecimiento del 21-12-2026 (dibujo por semilla, semilla oculta, testigos y referencias más finas) ya no encajan, y su intérprete general no dibuja esos monstruos. Aproxima las curvas, los glifos sin incrustar y la cobertura subpíxel. Dibuja con todos los núcleos.</li><li><strong>PDFium y Xpdf</strong>: binarios oficiales (<a href=\"https://github.com/bblanchon/pdfium-binaries\">PDFium</a>, <a href=\"https://www.xpdfreader.com/download.html\">Xpdf</a>). Xpdf no tiene librería: cada paso es un proceso nuevo (<code>pdfinfo</code> para abrir y <code>pdftoppm</code> para cada página), que vuelve a abrir el documento.</li><li><strong><a href=\"https://github.com/AOE-234/cove\">Cove</a></strong> (AGPL v3): lector para macOS con MuPDF 1.27.2 modificado y rutinas propias en Rust para imágenes, vectores, sombreados, formularios y patrones. El adaptador abre el PDF una vez y dibuja páginas enteras en bandas paralelas en sRGB. La etiqueta del motor se fija en <code>medir/adaptadores/cove/Cargo.toml</code>. Las funciones PostScript (tipo 4) largas las calcula en la GPU (Metal) y repite en doble precisión, en la CPU, los píxeles que se separan mucho de sus vecinos. Es el motor de un lector con ventana para macOS, que nació de <a href=\"https://github.com/scrambletoolsllc/prev\">prev</a>; aquí no se abre la ventana.</li><li><strong>MuPDF y Ghostscript</strong>: compilados desde su código fuente. Ghostscript dibuja con suavizado (<code>-dGraphicsAlphaBits=4</code>), como en los visores. Escribe la imagen en el mismo paso que la dibuja, así que su tiempo incluye esa escritura, unas centésimas de segundo.</li><li><strong>pdf.js, PDFKit y Poppler</strong>: pdf.js es el paquete oficial de npm en Node, con el lienzo de @napi-rs/canvas (Skia); no se mide en un navegador. PDFKit es el de macOS, el motor de Vista Previa. Poppler se usa con su librería poppler-cpp.</li><li><strong>SumatraPDF</strong>: solo existe para Windows. Se mide su motor, la copia modificada de MuPDF de su repositorio, compilada en macOS y con los mismos pasos que da la aplicación al abrir (medidas de todas las páginas e índice) y al dibujar (extraer antes el texto y los enlaces). No incluye su ventana, su caché ni las fuentes de Windows.</li><li><strong>Sioyek</strong>: su versión publicada (2.0.0) usa MuPDF 1.20.0. Se mide con los pasos que da la aplicación al abrir (la página central, el índice) y, a la vez que dibuja, con sus hilos de fondo, que reabren el documento para medir todas las páginas y extraer todo el texto, y calculan el MD5 del fichero.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/puntillista/README.md\">El Puntillista</a></strong> (de felipebasurto): desde la versión 5, derivado de <a href=\"https://github.com/Kripta-Studios/KriptaPDF\">KriptaPDF</a> y de <a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a> (C11, AGPL-3.0-only). Integra los rellenos densos de intervalos por lotes de cuatro subfilas, hasta 24 × 2048 muestras por píxel. Conserva en memoria las dos últimas páginas pequeñas de la sesión.</li><li><strong><a href=\"https://github.com/SecureCMD/laminapdf\">LeyendaPDF</a></strong> (antes LaminaPDF), <strong><a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a></strong> y <strong><a href=\"https://github.com/AlekJulM/BoquitaPDF\">BoquitaPDF</a></strong>: motores propios (kret-pdf-engine y BoquitaPDF en C11 desde cero, sin MuPDF ni PDFium) que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Todos dibujan con todos los núcleos.</li><li><strong><a href=\"https://github.com/Kripta-Studios/KriptaPDF\">KriptaPDF</a></strong> (de Kripta Studios; en X <code>@JinskuKripta</code>): motor en C11 (AGPL-3.0), <strong>obra derivada de <a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a>, de no0bie</strong>: parte de su v0.1.0, adapta piezas de su etiqueta <code>arena-5f0974a</code> y conserva su API y su adaptador. Adapta también, con su licencia MIT, el Deflate continuo de la imagen gigante de <a href=\"https://github.com/DVerdeV/quijote\">Quijote 2</a> v2.0.0 (de DVerdeV), y reimplementa ideas de Quijote 2, BoquitaPDF y otros lectores; todo acreditado en su <code>NOTICE</code>. Lo propio: lista de dibujo por franjas, lector de fuentes incrustadas (TrueType, CFF, Type 1, Type0/CID, sin FreeType), Type3, CCITT, mallas 4/6/7, máscaras, contenido opcional y capas de rendimiento detrás de macros <code>KRIPTA_*</code>. Trae libdeflate 1.24 (MIT). Descifra documentos protegidos, lee JBIG2 y JPEG 2000 con código propio y, en macOS, reparte las cadenas largas de rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal), con el mismo dibujo. En «The Two Towers», el borde lleva el área que cubre en cada píxel también en las figuras sueltas de un trazado muy denso, en lo que se pinta dentro de un recorte curvo, en los remates de los trazos, en los sombreados recortados y en la caja de los formularios; DeviceCMYK usa el color de las tintas de imprenta, y lee CMap predefinidos, perfiles ICC de matriz y JPEG, JPEG 2000 y CCITT poco comunes. CMake lo descarga y compila desde su repositorio, en la etiqueta fijada (<code>The_Two_Towers_53b5cea</code>, commit <code>53b5cea</code>). Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/DVerdeV/quijote\">Quijote</a></strong>: motor propio sobre MuPDF 1.28.7, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Dibuja con motores propios lo que a un rasterizador corriente le cuesta minutos (geometría más fina que un píxel, patrones anidados, funciones larguísimas, imágenes y mallas enormes) y deja el resto a MuPDF. Reparte el trabajo entre todos los núcleos.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/churro/README.md\">Churro</a></strong>: PHP sin librerías de dibujo (solo el zlib de PHP), con analizador, rasterizador e intérprete propios. Lo pesado lo compila él mismo a ARM64, con un compilador escrito en PHP, y lo ejecuta en un proceso aparte. Se mide con PHP 8.6.0 compilado desde su código fuente, con el JIT activado, y reparte los sombreados caros entre los núcleos con procesos (<code>pcntl_fork</code>).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/anacleto/README.md\">Anacleto</a></strong>: motor propio en C11 desde cero, sin MuPDF, sin PDFium y sin dependencias externas: analizador, intérprete, descompresor Inflate paralelo, rasterizador, sombreados, transparencia y pool de hilos propios; se compila con <code>cc -std=c11 -O3 -pthread</code> desde su código fuente.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/vibepdf/README.md\">vibe-pdf</a></strong>: MuPDF, pero divide cada página en 62.500 baldosas de 4 × 4 píxeles y abre un proceso nuevo por baldosa, que reabre el documento, dibuja la página entera y conserva su trozo. No se mide: con el límite de 90 segundos no terminaría ninguna página (la más rápida, la de los guiones, le llevaría unos 47 minutos).</li><li><strong><a href=\"https://github.com/WinixRunFun/PDFinitivo\">PDFinitivo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/anomalyco/darkline\">Darkline</a></strong>: lector en Rust de Anomaly, de código abierto (MIT o Apache-2.0). Se mide su motor, el crate <code>reader-core</code> (hayro, de Linebender, con sus parches, dibujando en CPU con vello_cpu), compilado desde su repositorio en el commit fijado en <code>medir/arena.py</code> y con el adaptador como ejemplo del crate. Dibuja cada página entera como su orden <code>darkline render</code>, con los hilos del rasterizador (8 como mucho) y unos pocos más para descomprimir los flujos grandes. Su motor deja de dibujar una página cuando pasa de su presupuesto de seguridad.</li><li><strong><a href=\"https://github.com/ONLYOFFICE/core\">ONLYOFFICE</a></strong>: su motor de PDF (<code>PdfFile</code>, que lee el PDF con un Xpdf modificado y dibuja con su propio rasterizador, sobre AGG), el de las aplicaciones de escritorio y, compilado a WebAssembly, el del visor de ONLYOFFICE Docs. Se usan las librerías oficiales de ONLYOFFICE Desktop Editors 10.0.0 para Mac, con las cabeceras de su repositorio en la misma compilación. Dibuja cada página entera como su visor (<code>ConvertToPixels</code>); las fuentes del sistema se cargan antes de abrir el documento.</li><li><strong><a href=\"https://github.com/s-counago/galgo\">Galgo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium y sin dependencias, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Descomprime cada flujo Deflate con todos los núcleos a la vez y dibuja por área cubierta, también con todos los núcleos.</li><li><strong><a href=\"https://github.com/kudedev/centollo-pdf\">Centollo PDF</a></strong> 2.0.0 es un motor en Rust (Apache-2.0) con analizador, intérprete y rasterizador propios. La arena usa el perfil predeterminado de CPU, con hasta 32 hilos. Ajusta la altura de las franjas al ampliar la página y reutiliza contornos de glifos y perfiles ICC. Calcula una sola vez la cobertura de trazos consecutivos idénticos con guiones mucho menores que un píxel. Puede decodificar en paralelo una misma imagen JPEG. Al reducir imágenes y máscaras, calcula qué parte de cada píxel cubren, sin redondear su posición ni su tamaño. Mantiene un bit por píxel en CCITT y JBIG2 y reconstruye JPEG 2000 por filas de bloques. Los tres decodificadores son adaptaciones locales de Hayro (MIT o Apache-2.0). Usa scan-inflate (Apache-2.0) y zlib-rs (Zlib) para Flate y brotli-decompressor (BSD-3-Clause o MIT) para Brotli. Las fuentes Chrom Serif, Chrom Symbol y Chrom Dingbats (BSD-3-Clause) sustituyen a Times-Roman, Symbol y ZapfDingbats cuando no están incrustadas. Cargo instala <code>centollo-arena</code> con <code>--locked</code> desde el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/ivanheral/tinta\">Tinta</a></strong>: visor minimalista en Rust + egui, un solo ejecutable estático. Desde la v0.3.0 trae un motor propio (el crate <code>tinta-engine</code>, un rasterizador de cobertura en Rust puro) además de MuPDF: el motor dibuja siempre primero, en paralelo por bandas de filas, y MuPDF solo entra cuando ese motor se rinde con la página. Desde la v0.5.0 el motor dibuja también el texto TrueType incrustado, y en la arena se lanza a por todos los monstruos. En documentos de más de 10.000 páginas va solo, porque el recorrido recursivo de páginas de MuPDF se desborda. Cargo lo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>; su binario trae el modo arena integrado (<code>tinta --arena</code>), sin adaptador aparte.</li><li><strong><a href=\"https://github.com/aintoniodev/teseo-blood\">Teseo</a></strong> (de <a href=\"https://x.com/aintonio_dev\">@aintonio_dev</a>): motor propio en <a href=\"https://blood-lang.org/\">Blood</a>, código público (licencia MITNC-1.0: los permisos de la MIT para todos menos Anthropic y sus filiales), sin MuPDF ni PDFium y sin dependencias, que se compila desde su repositorio con el Blood oficial (binario comprobado por SHA-256), en el commit fijado en <code>medir/arena.py</code>; su binario <code>teseo</code> ya es el adaptador. Dibuja con todos los núcleos y, en macOS, reparte las rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal, el del sistema); sin GPU, todo en la CPU, con el mismo dibujo.</li><li><strong><a href=\"https://github.com/antooro/goPDF\">goPDF</a></strong>: motor propio en Go puro, sin cgo, sin MuPDF ni PDFium, con su propio analizador, Deflate y rasterizador por área cubierta (la única dependencia es <code>golang.org/x/image</code>, de los autores de Go, para leer fuentes). Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con <code>go build</code>; su orden <code>gopdf</code> ya es el adaptador. Descomprime los flujos Deflate grandes con todos los núcleos, dibuja por franjas con todos los núcleos y compila a código ARM64 las funciones PostScript (tipo 4) que se evalúan por píxel.</li><li><strong><a href=\"https://github.com/Somaliadreams/ZigZagPdf\">ZigZagPdf</a></strong> (AGPL-3.0): motor propio en Zig 0.15.2, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias: analizador, Deflate (en paralelo para flujos enormes), intérprete, rasterizador por área, fuentes, imágenes, sombreados y transparencia. CMake lo descarga de su repositorio en la etiqueta fijada en su <a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/zigzagpdf/README.md\">adaptador</a> y lo compila con Zig 0.15.2 (el del sistema o el binario oficial de ziglang.org, con su SHA-256 fijado). Dibuja con todos los núcleos. Compila las funciones PostScript (tipo 4) a un núcleo vectorial y, con un JIT propio, a código ARM64 (NEON); las cadenas modulares <code>(x, y) -&gt; (y, (x + a·y² + c·y + k) mod d)</code> (<code>a</code> 0 o 1) las reconoce por su forma algebraica y las evalúa con aritmética entera, comprobada al compilar (si no cuadra, usa el núcleo general).</li><li><strong><a href=\"https://github.com/caviri/reader-core\">reader-core</a></strong> (<a href=\"https://caviri.github.io/reader-core/\">demo web</a>): motor en Rust puro (AGPL-3.0, <code>#![forbid(unsafe_code)]</code>) sobre Hayro y Vello CPU multihilo, sin MuPDF ni PDFium. Cargo lo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>reader-core</code> ya es el adaptador. Descomprime flujos e imágenes Flate grandes por franjas y evalúa patrones recursivos y sombreados con todos los núcleos. Elige la manera de dibujar para cada elemento, no para la página entera, y lo pinta sobre lo que ya hay, dentro del recorte activo. Lleva dentro las fuentes DejaVu, con su licencia, para los caracteres que le faltan a la fuente del documento, y los CMap Adobe-KR (BSD). Si el PDF nombra una fuente que no trae, usa la del sistema que se llame igual.</li><li><strong><a href=\"https://github.com/robexe7/cotapdf\">Cota PDF</a></strong> (de <a href=\"https://x.com/Robexe_\">@Robexe_</a>): lector y editor de PDF con motor propio en Rust (MIT), sin MuPDF ni PDFium (usa crates puros de Rust solo para códecs y cifrado). Cargo compila su ejemplo <code>cota_arena</code> desde la etiqueta fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos, descomprime flujos Deflate grandes en paralelo y compila a VM SIMD las funciones PostScript tipo 4.</li><li><strong><a href=\"https://github.com/jesus-seijas-sp/parrocha\">parrocha</a></strong>: motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador; se compila con las opciones de cada arquitectura (AVX2 en x86-64, <code>-mcpu=apple-m1</code> en Apple Silicon). Descomprime, analiza y dibuja con todos los núcleos, con el mismo dibujo sea cual sea su número, y compila las funciones PostScript (tipo 4) a un programa de registros con aritmética entera vectorial donde el análisis de rangos lo permite. Las fuentes sin incrustar las dibuja con la del sistema que se llame igual o, si no hay, con las URW base-35.</li><li><strong><a href=\"https://github.com/CarlosCaoLopez/legio\">Legio</a></strong> (AGPL-3.0): motor en C con MuPDF 1.28.7 de reserva; de MuPDF usa también la lectura del fichero, los objetos y las fuentes. Se clona en la etiqueta fijada en <code>medir/arena.py</code>, su <code>terceros/mupdf.sh</code> baja MuPDF y comprueba su SHA-256, y se compila con <code>make</code>; su binario <code>legio</code> ya es el adaptador. Antes del reloj solo crea los hilos y los contextos. Descomprime e interpreta en paralelo, leyendo el contenido según se descomprime, y dibuja por bandas. Sus rutas rápidas (rachas de puntos, rondas módulo p, recortes encadenados, árboles de páginas en cadena, rellenos con muchísimas aristas, mallas en retícula, mosaicos, guiones, rellenos, trazos y letras mucho más finos que un píxel) comprueban una propiedad de los datos y, si no se cumple, siguen el camino normal. Parte de esas condiciones están demostradas en Lean 4; el resto del C está probado, no demostrado.</li><li><strong><a href=\"https://github.com/cavearr/solstice-pdf\">Solstice</a></strong> (de <a href=\"https://x.com/cavearr\">@cavearr</a>): motor propio en Rust (MIT o Apache-2.0), sin MuPDF ni PDFium y sin dependencias externas, que Cargo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>solstice</code> ya es el adaptador. Analizador, descompresor Deflate paralelo, motor de fuentes y rasterizador analítico propios; dibuja con todos los núcleos y, en macOS, acelera las funciones PostScript tipo 4 en GPU (Metal del sistema) con respaldo equivalente en CPU.</li><li><strong><a href=\"https://github.com/albumon/colibri-pdf\">Colibrí</a></strong>: motor propio en Rust (MIT), sin MuPDF ni PDFium y sin dependencias, que <code>medir/arena.py</code> clona en el commit fijado y compila con Cargo; su binario <code>colibri-arena</code> ya es el adaptador. Compila las funciones de tipo 4 a código de registros que evalúa 64 puntos a la vez, reparte los sombreados y las páginas pesadas entre todos los núcleos y abandona con un error si una página pasa de 42 s o de 16 GB. Lleva dentro las tipografías de sustitución de Foxit que distribuye PDFium (BSD), los CMaps de Adobe (BSD) y un perfil CMYK de Compact ICC Profiles (CC0).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/thorpedf\">Thorpedf</a></strong> (de <a href=\"https://github.com/imadp7\">imadp7</a>): motor propio en C11 (MIT), sin MuPDF ni PDFium; solo usa zlib. Su código está en <code>medir/adaptadores/thorpedf/</code>. Lleva un dibujante para cada tipo de contenido y elige uno por el tamaño y por los operadores que ve al principio de la página.</li><li><strong><a href=\"https://github.com/Gmarcoel/corchete\">Corchete</a></strong>: lector en Brainfuck, sin MuPDF ni PDFium: un generador en Python escribe el programa (1,4 GB), que lee el PDF, resuelve colores, fuentes y sombreados y dibuja la página, y un traductor propio lo pasa a C para ejecutarlo. Es Brainfuck puro, con casillas de 64 bits: las cuentas van escritas con las ocho órdenes y el traductor las reconoce y las pasa a operaciones de C. El repositorio incluye el generador en Python, el Brainfuck sin comprimir en 28 trozos verificables con SHA-256 y el host. El host no analiza ni reescribe el PDF: lo pasa al motor, por la vía clásica si cabe o por rangos sobre el fichero original si es mayor. <code>construir.sh</code> monta y verifica los trozos, traduce el programa y compila el motor y el host. Se clona en el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/javieratomic/fiuu-boom\">Fiuu-Boom</a></strong> (de <a href=\"https://github.com/javieratomic\">javieratomic</a>): motor propio en RPG IV (MIT), el lenguaje de los AS/400, sin MuPDF ni PDFium y sin dependencias. Como no hay compilador de RPG para macOS, el repositorio trae el suyo: <code>rpgc.py</code> traduce a C un subconjunto de RPG IV en formato libre, y lo compila clang. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y su binario ya es el adaptador. Descomprime, interpreta y dibuja con todos los núcleos, sin JIT. En las funciones PostScript con muchas rondas (Enigma) ayuda la GPU del Mac, con Metal llamado desde el propio RPG: los hilos empiezan por el principio de la página y ella por el final, con las mismas cuentas enteras y exactas; si no la hay, falla o se retrasa, lo termina el procesador y sale lo mismo. Las rutas rápidas (contenidos enormes, recortes encadenados, puntos en masa, mosaicos anidados, grupos repetidos, funciones PostScript con pasos repetidos y rondas modulares) comprueban sus condiciones con lo que hay en el PDF y, si no se cumplen, siguen el camino general. Un recorte de forma libre se aplaza: lo de dentro se dibuja sin él y su máscara se mezcla una sola vez, al quitarlo. Lo que no sabe dibujar o está mal escrito (una imagen, un sombreado…) lo salta y lo dice en la salida con un <code>aviso</code>; si falta memoria, o si una página pasa de 35 s de reloj y 15 de CPU, da error. En las fuentes TrueType que solo colocan sus trazos al ejecutar sus instrucciones, las ejecuta. Lleva dentro los CMaps y la lista de glifos de Adobe (BSD-3-Clause), los nombres estándar de CFF de fontTools (MIT), las codificaciones de Symbol y ZapfDingbats de pdf.js (Apache-2.0) y el diccionario de Brotli (RFC 7932; MIT).</li><li><strong><a href=\"https://github.com/felipe9962/h1st0ry-pdf\">H1st0ry PDF</a></strong> (Apache-2.0): motor propio en Rust, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate, intérprete, fuentes (Type 1, CFF, TrueType, Type 3), imágenes (JPEG, JPEG 2000, JBIG2, CCITT), color, sombreados, transparencia y rasterizador por área cubierta. Cargo lo descarga de su repositorio en la etiqueta fijada en <code>medir/arena.py</code> y lo compila; su binario <code>h1st0ry</code> ya es el adaptador. Dibuja con todos los núcleos: lee a trozos el contenido grande mientras dibuja, venga en un flujo o en miles, comprimido o no y también dentro de un formulario o de un grupo de transparencia, y reparte la página en bandas. Lo que queda muy por debajo del píxel (trazos, glifos, mosaicos) lo integra como tinta, también bajo recortes, uno o varios encadenados, dentro de grupos de transparencia, bajo máscaras suaves y con modos de mezcla; de un trazo fino, cada línea una sola vez aunque su path la repita. El borde que comparten dos figuras lo pinta de cada una en su parte del píxel. Compila las funciones PostScript (tipo 4) a un núcleo vectorial (NEON en ARM64, AVX2 en x86-64), y a la función de un sombreado le pregunta por el centro de cada píxel hallado por el camino de la página: el sitio del píxel en la página y, de ahí, la matriz del sombreado deshecha. Mide mientras dibuja cuántos bordes distintos caen en los mismos píxeles y, si son muchos, la repite a 4 × 4 y la reduce, salvo que el trabajo contado en el primer pase (no el reloj) diga que saldría demasiado cara; como red de seguridad, si el segundo pase no acaba dentro del tiempo de la página se queda con el primero. Los recortes encadenados no los calcula hasta que algo pinta dentro, y entonces resuelve la cadena entera sobre 8 × 8 muestras por píxel, también cuando lo que se pinta dentro deja ver lo de debajo o se mezcla con ello (cualquier opacidad y modo de mezcla, dentro de grupos, también knockout, y bajo máscaras suaves). Una máscara suave que lo deja pasar todo la quita. Las imágenes y los mosaicos los pinta por filas, sin convertirlos enteros antes, también las imágenes que traen una opacidad para cada muestra; una imagen girada un cuarto de vuelta la guarda como viene, y cada banda junta en su hilo las filas que pinta. Las imágenes que dibuja una página las lee todas a la vez antes de dibujar la primera, cada una en un hilo y al tamaño al que su matriz dice que se va a ver, dentro del tiempo de la página: cuando para el reloj no queda ninguna a medias. Las letras cuyo contorno da una sola vuelta a lo que encierra no pasan por el barrido: suma, píxel a píxel, el área que deja cada arista de un polígono de la letra que guarda mientras dura el proceso; las que se pisan van al barrido. Una banda de figuras lisas empieza siendo el papel, o la pintura opaca que la cubre entera, y solo se pinta y se pasa a bytes el tramo de cada fila al que llega alguna figura. Un JPEG lo lee por tramos entre marcas de reinicio, cada tramo en un hilo, mientras el lote anterior se pasa a muestras y a píxeles (los mismos bytes que leyéndolo en orden), y lo pide a su descodificador a la mitad, a un cuarto o a un octavo cuando se va a ver así de pequeño y queda una muestra por píxel. Una página grande la pinta en bloques de memoria aparte, cada hilo en los suyos, y la entrega en trozos seguidos: cuando para el reloj todos los hilos han acabado y están todos sus bytes. Cuando el contenido de una página ocupa megabytes en el fichero, al empezar a dibujarla, ya con el reloj en marcha, avisa al sistema de que lo va a leer entero (<code>madvise</code>), para que un fichero que no está en memoria se lea de un tirón y no a saltos. Las fuentes TrueType que guardan sus glifos en piezas las monta con los programas de la propia fuente. Las 14 fuentes estándar sin incrustar las dibuja con TeX Gyre, que lleva dentro; las demás que el documento no trae, con la del sistema si está instalada, y el fichero de esa fuente lo mapea en memoria en vez de leerlo entero. Cada página tiene 24 s para leerse y hasta 6 más para pintar lo leído; pasado eso la entrega como está y lo dice (<code>\"parcial\": true</code>). Lleva la cuenta de la memoria que tiene viva: cuando una página toma 2 GB suelta lo que puede volver a hacer y pinta lo que lleva leído, y al doble la entrega como está. El reloj y la memoria se miran también dentro de una sola figura, de una imagen y de una cadena de texto; como último recurso, si una página no acaba 8 s después de su tiempo o el programa pasa de 12 GB vivos, termina con un error limpio.</li><li><strong><a href=\"https://github.com/Guamusti/lince\">Lince</a></strong> (MIT): motor propio en Rust, solo con la biblioteca estándar. Cargo instala el adaptador <code>lince-arena</code> de la revisión fijada en <code>medir/arena.py</code> y lo compila para la CPU local. Abre el documento una vez y reparte la interpretación, la decodificación de imágenes y el dibujo por bandas entre hilos de CPU. Espera a que termine todo el trabajo de la página antes de dar su tiempo. Reutiliza hilos, glifos y formularios dentro del documento. Calcula la cobertura por área y usa muestreo en las filas con muchos cruces. Aproxima los guiones menores de 0,05 píxeles por su fracción de tinta. Suma las coberturas de tiras del mismo color si sus proyecciones son disjuntas con una tolerancia de 0,00001 píxeles. En texto diminuto comprueba la separación antes y después del giro para poder sumar áreas. El repertorio de fuentes asiáticas y las instrucciones TrueType tienen soporte parcial. Incluye fuentes Foxit procedentes de PDFium (BSD), Liberation Sans y BIZ UDGothic (OFL 1.1) y datos de Adobe. Los avisos se conservan en <a href=\"https://github.com/Guamusti/lince/tree/main/crates/fuentes/datos\">los recursos del motor</a>.</li><li><strong><a href=\"https://github.com/KenM76/pdfcer\">pdfcer</a></strong> (MIT): motor propio en Rust, sin MuPDF ni PDFium (de ellos, solo las fuentes de sustitución Foxit que trae PDFium, BSD). Cargo instala el adaptador <code>pdf-arena-adapter</code> de la revisión fijada en <code>medir/arena.py</code>. Abre el documento una vez y dibuja cada página con <code>pdfcer-render</code>, un rasterizador por CPU en un solo hilo. El tiempo de cada página es el del dibujo; escribir el PPM queda fuera.</li><li><strong><a href=\"https://github.com/frank-graimito/GraimitoPDF\">GraimitoPDF</a></strong> (MIT o Apache-2.0): motor propio en Rust, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate en paralelo, intérprete, fuentes (con las instrucciones TrueType), códecs de imagen, color, transparencia y rasterizador de área exacta. Cargo lo descarga en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>graimito</code> ya es el adaptador. Interpreta la página a una cinta de órdenes y la dibuja por bandas con todos los núcleos; el dibujo es el mismo con cualquier número de hilos. Cada página tiene contados la memoria y el trabajo que puede gastar, y si aun así un paso pasa de 30 s o el proceso de 4 GB, acaba con un error limpio. Los contenidos enormes se leen a trozos mientras se dibujan. Los formularios y las letras que se repiten se calculan una vez por proceso, también entre páginas. Sus atajos (figuras menores que un píxel, recortes encadenados, funciones PostScript compiladas a un programa vectorial, texturas de formularios repetidos) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general. Uno se queda corto fuera de la arena: con más de 262.144 guiones menores que un píxel en un mismo trazo, el tono sale más claro de la cuenta donde sus líneas se pisan. Las catorce fuentes estándar las toma del sistema y, si no están, de Liberation y Noto, que lleva dentro. De otros solo toma ideas y tablas públicas, apuntadas una a una en su <code>NOTICE.md</code>; entre ellas, de H1st0ry, la composición por bandas y la repetición a 4 × 4 donde coinciden muchos bordes, escritas de nuevo.</li><li><strong><a href=\"https://github.com/ect2000/tizona\">Tizona</a></strong> (MIT o Apache-2.0): motor en Rust sin dependencias, <strong>obra derivada de <a href=\"https://github.com/frank-graimito/GraimitoPDF\">GraimitoPDF</a> 0.1.4, de frank-graimito</strong>: suyos son el analizador, el intérprete, las fuentes, los códecs, el color y el rasterizador. Cambia el reparto entre hilos: bandas más bajas, trabajo anidado que también se reparte, JPEG grandes partidos aunque haya otras imágenes, y un inflado en paralelo que empieza con trozos pequeños. El dibujo es el mismo con cualquier número de hilos. Dibuja también los campos de formulario y las anotaciones que llegan sin <code>/AP</code>. Cargo lo descarga en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>tizona</code> ya es el adaptador.</li><li><strong><a href=\"https://github.com/byneur/pelicanopdf\">PelicanoPDF</a></strong> (Apache-2.0): motor en Rust sin dependencias, <strong>obra derivada de <a href=\"https://github.com/felipe9962/h1st0ry-pdf\">H1st0ry PDF</a> 0.1.8, de felipe9962</strong>: suyos son el analizador, el intérprete, las fuentes, los códecs y el rasterizador, y de sus versiones 0.1.10 y 0.1.11 vienen también los sombreados por función (con el mismo orden de cálculo del punto de cada píxel) y los grupos de copias. Cambia cómo se dibuja: resuelve cada letra una vez y la repite como un sello, calcula figuras, trazos y palabras entre todos los núcleos, pinta directo en la página lo que no pisa a nadie, guarda resueltos los formularios que se repiten de página en página, reparte la lectura de los JPEG, copia lo opaco sin mezclarlo y cierra las costuras entre figuras que comparten borde. Los grupos hechos de copias de otros (el Infinito y el Fractal) los compone, a propósito, con la misma resolución de texturas que <code>medir/referencia.py</code>: lados potencia de dos, cuatro muestras por píxel y copias interpoladas, con código propio. Cargo lo descarga en el commit fijado en <code>medir/arena.py</code>; su binario <code>pelicanopdf</code> ya es el adaptador.</li><li><strong><a href=\"https://github.com/ddmr2811/cobol-pdf\">COBOL PDF</a></strong> (de ddmr2811): motor propio en COBOL (AGPL-3.0), sin MuPDF ni PDFium ni bibliotecas de compresión, imagen, fuentes o cifrado. Se clona en la etiqueta fijada en <code>medir/arena.py</code>; su <code>terceros/gnucobol.sh</code> baja GnuCOBOL 3.2 y GMP 6.3.0, comprueba su SHA-256 y los compila en su carpeta. Su binario <code>cobolpdf</code> ya es el adaptador. Reparte las páginas pesadas entre los núcleos con procesos; un contenido de muchos megas también se descomprime y se lee entre varios. Los mosaicos repetidos a menos de unos pocos píxeles los pinta con su color medio, los girados salen de una celda ampliada, y los grupos pequeños que se repiten muchas veces los dibuja una vez y los pega reducidos. En los recortes encadenados con rellenos que lo tapan todo, solo pinta lo que cada recorte deja fuera. Si varias páginas seguidas empiezan con el mismo formulario y el mismo estado, copia ese comienzo de la anterior. Incluye fuentes libres (Liberation, URW, DejaVu y Droid Sans Fallback) y los CMap de Adobe.</li><li><strong><a href=\"https://github.com/Nsttt/sangria\">Sangría</a></strong> (de <a href=\"https://github.com/Nsttt\">Nsttt</a>): motor propio en <a href=\"https://blood-lang.org\">Blood</a> (MIT), sin MuPDF ni PDFium y sin dependencias. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con el Blood oficial (SHA-256 fijado); su binario <code>sangria</code> ya es el adaptador. Son propios el analizador, el Deflate en paralelo, las fuentes, los códecs, el rasterizador de cobertura exacta y la transparencia. Interpreta la página una vez y la dibuja por franjas con todos los núcleos. Compila a código ARM64 las funciones PostScript (tipo 4) largas y, si tienen muchísimas rondas de enteros, reparte los puntos entre la GPU (Metal) y los núcleos; si la GPU falla o tarda, lo hacen todo los núcleos. Sus rutas rápidas (rachas de puntos y polígonos, recortes encadenados, franjas de guiones invisibles, celdas de mosaico, grupos anidados, contenidos e imágenes enormes leídos según se descomprimen) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general; <code>AUDIT.md</code> dice cuál es la de cada una y cuánto se aproxima. Las letras sin incrustar las dibuja con la fuente del Mac que se llame igual o, si no hay, con las de Foxit que distribuye PDFium (BSD), que lleva dentro; el CMYK, con una tabla de colores medidos en la salida de PDFium.</li><li><strong><a href=\"https://github.com/raloonsoc/TartesoPDF\">TartesoPDF</a></strong> (de <a href=\"https://github.com/raloonsoc\">raloonsoc</a>, <a href=\"https://x.com/RushWTF_\">@RushWTF_</a>, y <a href=\"https://github.com/angelmsz\">angelmsz</a>, <a href=\"https://x.com/quiereselchupo\">@quiereselchupo</a>): motor propio en TypeScript sobre <a href=\"https://bun.sh\">Bun</a> (MIT o Apache-2.0), sin MuPDF, PDFium ni pdf.js y sin paquetes de npm. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con el Bun oficial (SHA-256 fijado); su binario <code>tartesopdf</code> ya es el adaptador y lleva dentro el entorno. Son propios el analizador, las fuentes, los códecs de imagen (JPEG, JPEG 2000, JBIG2, CCITT), el color, la transparencia y el rasterizador de área cubierta, que genera en WebAssembly con su propio ensamblador; el Deflate es el de Bun. Dibuja con un núcleo y, si la página pasa de 3 s, la reparte por franjas entre hasta 8. Compila a WebAssembly las funciones PostScript (tipo 4), evalúa las largas de cuatro en cuatro puntos y recuerda los argumentos repetidos de las operaciones caras. Lee según se descomprimen los contenidos, las mallas y las imágenes enormes, estrecha en su sitio los recortes seguidos y pinta las formas mucho menores que un píxel por el área que cubren, solo si demuestra que sus contornos no se cruzan. Cada ruta rápida comprueba una propiedad de los datos y, si no se cumple, sigue el camino general. El adaptador corta cada página a los 84 s, y el proceso a los 86, y entrega lo dibujado: es un plazo elegido a partir de los 90 s por sesión de esta arena, igual para cualquier PDF. Las letras sin incrustar las dibuja con Liberation, XITS y Noto (OFL), que lleva dentro; el CMYK sin perfil, con un polinomio ajustado a los colores que dibujan MuPDF, PDFium, Poppler y PDFKit.</li><li><strong><a href=\"https://github.com/emidevv/emipdf\">emiPDF</a></strong> (AGPL-3.0): motor propio en C11 con MuPDF 1.28.7 de reserva. Lee el fichero, descomprime (también JPEG, JPEG 2000, JBIG2 y el fax G4), lee las fuentes incrustadas, interpreta y dibuja con código propio; de MuPDF usa las fuentes estándar, las listas de nombres de glifos, el resto del fax, las fuentes e imágenes que su código rechaza, el paso de CMYK a RGB, las tablas del cifrado y las páginas que no sabe dibujar, en las que sustituye 28 funciones de MuPDF. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con <code>make</code> contra el MuPDF que ya está en <code>lectores/</code>; su binario <code>emipdf</code> ya es el adaptador. Descomprime los flujos Deflate enormes en paralelo desde el medio y los va leyendo mientras salen, y dibuja por área cubierta con todos los núcleos (32 hilos como mucho). Sus rutas rápidas comprueban una propiedad de los datos y, si no se cumple, siguen el camino normal o la página pasa a MuPDF. Entre páginas guarda las fuentes, las imágenes, los formularios y los fondos del documento. Abandona con un error si una página pasa de 28 s (40 si la máquina va cargada) o de 1,75 GB. No usa GPU ni genera código máquina. Si el PDF no trae una fuente, la busca entre las del sistema, y cada página que dibuja MuPDF lo dice en su salida (<code>mupdf</code>: <code>true</code>).</li><li><strong>ASSCII</strong> (de <a href=\"https://x.com/LarryWalters_\">@LarryWalters_</a>): lector de broma en C, sobre MuPDF 1.28.7, en <code>medir/adaptadores/asscii/</code>. MuPDF interpreta la página y un dispositivo propio la convierte en 80 × 40 caracteres ASCII con dos colores ANSI 256 cada uno; nunca la rasteriza. Para la arena, cada carácter se dibuja con su glifo de 8 × 8 y se amplía a 1000 px, así que todas sus pruebas salen N/A: es arte ASCII, no una imagen de la página.</li><li><strong><a href=\"https://github.com/ikurotime/blood-pdf\">BloodPDF</a></strong>: motor propio en Blood 0.0.19 (MIT), sin MuPDF ni PDFium; su analizador parte de <code>pkg/pdf</code> de Anomaly (MIT), con cifrado RC4/AES-128 y límites añadidos, y la única dependencia es <code>pkg/image</code> de Anomaly (MIT) para JPEG. CMake lo descarga de su repositorio en el commit fijado y lo compila con Blood 0.0.19 (el del PATH o el binario oficial de GitHub, con su SHA-256 fijado); su binario <code>bloodpdf</code> ya es el adaptador. Sus decodificadores de CCITT y las mallas de parches están portados de Anacleto (MIT), y los de JPEG 2000 y JBIG2, de pdf.js (Apache-2.0). Dibuja con todos los núcleos. Tiene rutas rápidas para los trabajos de la arena, y tres (los paths de más de 200.000 segmentos, los recortes repetidos y los puntos sueltos) no comprueban todas sus condiciones: fuera de aquí pueden perder parte del dibujo. Las 14 fuentes estándar sin incrustar se aproximan con cajas de sus métricas reales.</li><li><strong><a href=\"https://github.com/rafadc/sanguina\">sanguina</a></strong> (de <a href=\"https://github.com/rafadc\">rafadc</a>, <a href=\"https://x.com/rafadc\">@rafadc</a> en Twitter): motor propio en <a href=\"https://blood-lang.org\">Blood</a> (MIT), sin MuPDF ni PDFium y sin dependencias, hecho con Claude. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con el Blood oficial (SHA-256 fijado); su binario <code>sanguina</code> ya es el adaptador. Son propios el analizador, el Deflate, las fuentes, los códecs de imagen, el color, la transparencia y el rasterizador por área cubierta. Un hilo interpreta la página y la apunta en una lista, que se dibuja por bandas con todos los núcleos; los contenidos de 4 MB o más se cortan en trozos de alrededor de 1 MB, que interpretan todos los núcleos tras una lectura rápida de lo que cada trozo deja al siguiente, y se unen en orden en la misma lista (los trozos con imágenes, formularios, patrones o máscaras los hace el hilo principal, y lo que no se puede cortar con seguridad no se corta); si la lista pasa de cuatro millones de elementos, se dibuja por tandas. En esos trozos, las rachas de más de 1.024 figuras seguidas de color liso y de no más de 2 píxeles de lado no van a la lista: cada hilo las suma según las lee y guarda, por cada píxel que tocan, su color, la parte que cubren y su sitio, y eso se junta con lo de los demás trozos al pintar la banda; los trazos largos se suman igual, y los de menos de 0,05 píxeles de grueso se reparten a lo largo de su línea central. Si los pedazos de un trazo cubren de más algún píxel, la página se dibuja otra vez entera desde la lista. Los flujos Deflate de 2 MB comprimidos o más se descomprimen entre varios hilos, y las teselas de JPEG 2000 se decodifican varias a la vez. Un JPEG secuencial se lee por tramos en varios hilos. Con marcas de reinicio, desde cada marca, si no falta ninguna; sin ellas, y desde 16 KB, cada hilo empieza en un punto cualquiera y lo suyo solo vale desde el bloque que empieza en el mismo bit que uno del hilo anterior. Donde no se puede, un hilo lee grupos de ocho filas de bloques mientras los demás pasan a píxeles el grupo anterior. Una letra que vuelve con el mismo tamaño se desplaza, sin partir otra vez sus curvas en rectas: cada hilo guarda alrededor de 1 MB de lados como mucho. Una imagen que se repite ampliada en una página no se vuelve a descomprimir si coinciden el flujo, los recursos y, en las máscaras, el color: se guarda la ya preparada, hasta 256 MB por página y nunca de una página a otra. Los faxes se leen por bytes enteros, y los grises opacos siguen en un byte por píxel hasta que se pintan. No usa GPU ni JIT. Las funciones PostScript (tipo 4) se evalúan sobre 256 puntos a la vez, y las que no se dejan, punto a punto; las cadenas de multiplicar, sumar y sacar el resto con enteros menores de 2^24 se hacen de cuatro en cuatro pasos y en 32 bits, donde es exacto. Las imágenes de una página esperan a que se lea su contenido y se descomprimen varias a la vez. Las Deflate enormes se descomprimen, pierden el predictor y se reducen por trozos entre varios hilos; si no se puede, fila a fila mientras un hilo descomprime y otro deshace el predictor. Sus rutas rápidas comprueban una propiedad de los datos y, si no se cumple, siguen el camino general. Varias aproximan: cuando un grupo aislado que se repite ya ha costado 100.000 elementos, sus copias de hasta 160 px se pegan reducidas desde una imagen suya con al menos el triple de detalle; los mosaicos de muchas celdas, o de celdas giradas, salen de una celda ya dibujada, con 4 o 6 puntos por píxel y hasta 4.000 de lado (2.000 cuando las que guarda pasan de 32 millones de puntos), y los de menos de un píxel, de su color medio; los guiones y las letras muy por debajo del píxel se pintan con su proporción de tinta; donde un relleno amontona, según una muestra de sus lados, más cruces que píxeles, cuenta las vueltas en 32 × 128 puntos por píxel (64 × 128 en la malla 4 veces más fina de más abajo), y si no, suma áreas; donde calcula, por las cajas de las figuras, más de dos lados por píxel, pinta la banda en una malla 4 veces más fina y la promedia (2 veces si la página pasa de dos millones de píxeles o si el trabajo o la memoria serían excesivos, y ninguna si ni así cabe) (las figuras de menos de un píxel que quedan una junto a otra no pasan por ella: se reparten el píxel por sus áreas, miradas en octavos de píxel), y en esa malla cada punto es todo o nada para los recortes anidados y para las figuras de hasta 8 lados cuyas esquinas son todas esquinas de otras, si de media no son más finos que un punto; y los degradados son una tabla de 1.024 colores en la que un tramo de 16 se da por recto solo donde la función es una sola pieza lisa y su punto medio cae en la recta: si no, se parte por la mitad, hasta colores sueltos. En los documentos de más de 20.000 páginas se fía de <code>/Count</code>. Pasados 80 s deja la página como esté y lo dice (<code>\"parcial\":true</code>), igual que si un JPEG pide releer más de 200 millones de bloques, que si necesita más de 1 GB (entonces no se dibuja), que si sus imágenes y degradados juntos se acercan a ese límite, que si usa un recurso que no está en el archivo o que si no tiene con qué dibujar una letra. Solo ejecuta las instrucciones TrueType de las fuentes que montan con ellas las letras: las que tienen 4 KB o más de funciones y, de hasta 100 letras probadas, al menos un 5 % con algún punto que se mueve más de un quinto del cuadratín. Lleva dentro datos de otros, no código: las fuentes de sustitución de Foxit que distribuye PDFium, la Adobe Glyph List y las codificaciones asiáticas de Adobe (<code>cmap-resources</code> y <code>mapping-resources-pdf</code>), todo BSD. De macOS lee, sin incluirlas, la Arial Unicode para las letras que no están en esas fuentes y, si el documento las nombra y no las trae, Arial, Times New Roman y otras ocho familias. El CMYK sale del perfil ICC del documento si lo trae y, si no, de una fórmula ajustada a los colores que enseñan los lectores corrientes.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/lectorjavaphpero/README.md\">lectorJavaPhpero</a></strong>: motor propio, sin MuPDF ni PDFium y sin dependencias, repartido entre PHP y Java, que se necesitan el uno al otro: PHP abre el documento (xref, objetos, cifrado, páginas y fuentes) y Java interpreta los contenidos y dibuja, pidiéndole a PHP por una tubería cada objeto y cada letra. Se mide con los dos procesos: el tiempo incluye arrancar la máquina virtual de Java. Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/dafmdev/orwinkpdf\">OrwinkPDF</a></strong> (de <a href=\"https://github.com/dafmdev\">dafmdev</a>): motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias externas (solo librería estándar y POSIX): analizador, tabla XRef plana e indexación paralela de árboles de páginas, descompresor Inflate incremental con desfiltrado PNG vectorial, códecs propios (JPEG, CCITT, JBIG2; JPEG 2000, todavía no), cifrado RC4/AES, fuentes (TrueType, CFF, Type 1, Type 3, CID/Type0), funciones PostScript tipo 4 compiladas a registros SSA (el evaluador rápido, solo con AVX2: no en los Mac con chip de Apple), sombreados, transparencia y rasterizador paralelo por área cubierta. CMake lo descarga y compila desde la etiqueta fijada en su adaptador; su binario <code>orwinkpdf</code> ya es el adaptador.</li></ul>",
+ "metodo": "<p><strong>Para repetir las mediciones:</strong></p>\n<ol><li><code>python3 generar.py todos --semilla 344430630</code> escribe los PDFs de esta ronda.</li><li><code>python3 medir/arena.py compilar</code> compila los adaptadores.</li><li><code>python3 medir/arena.py medir</code> mide (<code>--help</code> para elegir lectores y PDFs) y guarda los resultados en <code>medir/resultados.jsonl</code>.</li></ol>\n<p><code>python3 medir/arena.py ronda</code> hace una ronda completa con una semilla nueva. <code>python3 medir/arena.py web</code> regenera los datos de la web (en <code>docs/</code>) y <code>python3 medir/arena.py tabla</code>, el resumen del README.</p>\n<p><strong>Qué se permite.</strong> Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la Fidelidad y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.</p>\n<p><strong>La semilla.</strong> Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.</p>\n<p><strong>Las mil caras de cada monstruo.</strong> Cada monstruo que un lector dibuja bien se le vuelve a dar tres veces, escrito de otras formas que sortea la semilla: el mismo dibujo, con otros operadores, otro orden, otros nombres, otra envoltura, repartido en más trozos o metido en un formulario o en un grupo. A un lector de verdad le da igual. Quien reconoce cómo escribimos nosotros los PDFs, en vez de leerlos, tropieza con alguna, y entonces ese monstruo es N/A. El tiempo que se enseña es el de la más lenta, con su semilla y su combinación, para que cualquiera pueda generarla y arreglar su lector (qué hace cada rasgo, en <code>figuras.py</code>).</p>\n<p><strong>Cómo se mide cada lector.</strong> Cada uno tiene un adaptador en <code>medir/adaptadores/</code> que usa su librería directamente. Los lectores se buscan en <code>lectores/</code>, fuera de git.</p>\n<ul><li><strong><a href=\"https://github.com/fgabriel78/Azahar-PDF-Reader\">Azahar</a></strong> (MIT): motor propio en Rust puro, sin MuPDF ni PDFium, con paralelismo mediante Rayon. Cargo instala el adaptador <code>velopdf-arena</code> desde el commit fijado en <code>medir/arena.py</code>; se copia a <code>lectores/bin/azahar</code>. Usa los decodificadores JBIG2 y JPEG 2000 de Hayro (MIT/Apache-2.0) y escribe cada PPM fuera del tiempo de dibujo.</li><li><strong><a href=\"https://github.com/XMihura/GoodhartPDF\">GoodhartPDF</a></strong>: motor propio en C11 (sin MuPDF ni PDFium), que compilamos desde su código. Su nombre alude a la ley de Goodhart: nace con la intención de aprobar este benchmark. Tiene una ruta rápida por cada monstruo que lee la geometría y los colores del propio PDF, valida su forma y, si no encaja, cae a un intérprete general. Varias de esas rutas copiaban el modelo con que <code>referencia.py</code> calcula la respuesta (la cobertura del ovillo, el tono de los guiones, el muestreo de 4×4 de la cebolla, el helipuerto y babel) o reconocían las plantillas de PostScript del oráculo, el firmamento y el Enigma; desde el endurecimiento del 21-12-2026 (dibujo por semilla, semilla oculta, testigos y referencias más finas) ya no encajan, y su intérprete general no dibuja esos monstruos. Aproxima las curvas, los glifos sin incrustar y la cobertura subpíxel. Dibuja con todos los núcleos.</li><li><strong>PDFium y Xpdf</strong>: binarios oficiales (<a href=\"https://github.com/bblanchon/pdfium-binaries\">PDFium</a>, <a href=\"https://www.xpdfreader.com/download.html\">Xpdf</a>). Xpdf no tiene librería: cada paso es un proceso nuevo (<code>pdfinfo</code> para abrir y <code>pdftoppm</code> para cada página), que vuelve a abrir el documento.</li><li><strong><a href=\"https://github.com/AOE-234/cove\">Cove</a></strong> (AGPL v3): lector para macOS con MuPDF 1.27.2 modificado y rutinas propias en Rust para imágenes, vectores, sombreados, formularios y patrones. El adaptador abre el PDF una vez y dibuja páginas enteras en bandas paralelas en sRGB. La etiqueta del motor se fija en <code>medir/adaptadores/cove/Cargo.toml</code>. Las funciones PostScript (tipo 4) largas las calcula en la GPU (Metal) y repite en doble precisión, en la CPU, los píxeles que se separan mucho de sus vecinos. Es el motor de un lector con ventana para macOS, que nació de <a href=\"https://github.com/scrambletoolsllc/prev\">prev</a>; aquí no se abre la ventana.</li><li><strong>MuPDF y Ghostscript</strong>: compilados desde su código fuente. Ghostscript dibuja con suavizado (<code>-dGraphicsAlphaBits=4</code>), como en los visores. Escribe la imagen en el mismo paso que la dibuja, así que su tiempo incluye esa escritura, unas centésimas de segundo.</li><li><strong>pdf.js, PDFKit y Poppler</strong>: pdf.js es el paquete oficial de npm en Node, con el lienzo de @napi-rs/canvas (Skia); no se mide en un navegador. PDFKit es el de macOS, el motor de Vista Previa. Poppler se usa con su librería poppler-cpp.</li><li><strong>SumatraPDF</strong>: solo existe para Windows. Se mide su motor, la copia modificada de MuPDF de su repositorio, compilada en macOS y con los mismos pasos que da la aplicación al abrir (medidas de todas las páginas e índice) y al dibujar (extraer antes el texto y los enlaces). No incluye su ventana, su caché ni las fuentes de Windows.</li><li><strong>Sioyek</strong>: su versión publicada (2.0.0) usa MuPDF 1.20.0. Se mide con los pasos que da la aplicación al abrir (la página central, el índice) y, a la vez que dibuja, con sus hilos de fondo, que reabren el documento para medir todas las páginas y extraer todo el texto, y calculan el MD5 del fichero.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/puntillista/README.md\">El Puntillista</a></strong> (de felipebasurto): desde la versión 5, derivado de <a href=\"https://github.com/Kripta-Studios/KriptaPDF\">KriptaPDF</a> y de <a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a> (C11, AGPL-3.0-only). Integra los rellenos densos de intervalos por lotes de cuatro subfilas, hasta 24 × 2048 muestras por píxel. Conserva en memoria las dos últimas páginas pequeñas de la sesión.</li><li><strong><a href=\"https://github.com/SecureCMD/laminapdf\">LeyendaPDF</a></strong> (antes LaminaPDF), <strong><a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a></strong> y <strong><a href=\"https://github.com/AlekJulM/BoquitaPDF\">BoquitaPDF</a></strong>: motores propios (kret-pdf-engine y BoquitaPDF en C11 desde cero, sin MuPDF ni PDFium) que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Todos dibujan con todos los núcleos.</li><li><strong><a href=\"https://github.com/Kripta-Studios/KriptaPDF\">KriptaPDF</a></strong> (de Kripta Studios; en X <code>@JinskuKripta</code>): motor en C11 (AGPL-3.0), <strong>obra derivada de <a href=\"https://github.com/no0bie/kret-pdf-engine\">kret-pdf-engine</a>, de no0bie</strong>: parte de su v0.1.0, adapta piezas de su etiqueta <code>arena-5f0974a</code> y conserva su API y su adaptador. Adapta también, con su licencia MIT, el Deflate continuo de la imagen gigante de <a href=\"https://github.com/DVerdeV/quijote\">Quijote 2</a> v2.0.0 (de DVerdeV), y reimplementa ideas de Quijote 2, BoquitaPDF y otros lectores; todo acreditado en su <code>NOTICE</code>. Lo propio: lista de dibujo por franjas, lector de fuentes incrustadas (TrueType, CFF, Type 1, Type0/CID, sin FreeType), Type3, CCITT, mallas 4/6/7, máscaras, contenido opcional y capas de rendimiento detrás de macros <code>KRIPTA_*</code>. Trae libdeflate 1.24 (MIT). Descifra documentos protegidos, lee JBIG2 y JPEG 2000 con código propio y, en macOS, reparte las cadenas largas de rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal), con el mismo dibujo. En «The Two Towers», el borde lleva el área que cubre en cada píxel también en las figuras sueltas de un trazado muy denso, en lo que se pinta dentro de un recorte curvo, en los remates de los trazos, en los sombreados recortados y en la caja de los formularios; DeviceCMYK usa el color de las tintas de imprenta, y lee CMap predefinidos, perfiles ICC de matriz y JPEG, JPEG 2000 y CCITT poco comunes. CMake lo descarga y compila desde su repositorio, en la etiqueta fijada (<code>The_Two_Towers_53b5cea</code>, commit <code>53b5cea</code>). Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/DVerdeV/quijote\">Quijote</a></strong>: motor propio sobre MuPDF 1.28.7, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador. Dibuja con motores propios lo que a un rasterizador corriente le cuesta minutos (geometría más fina que un píxel, patrones anidados, funciones larguísimas, imágenes y mallas enormes) y deja el resto a MuPDF. Reparte el trabajo entre todos los núcleos.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/churro/README.md\">Churro</a></strong>: PHP sin librerías de dibujo (solo el zlib de PHP), con analizador, rasterizador e intérprete propios. Lo pesado lo compila él mismo a ARM64, con un compilador escrito en PHP, y lo ejecuta en un proceso aparte. Se mide con PHP 8.6.0 compilado desde su código fuente, con el JIT activado, y reparte los sombreados caros entre los núcleos con procesos (<code>pcntl_fork</code>).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/anacleto/README.md\">Anacleto</a></strong>: motor propio en C11 desde cero, sin MuPDF, sin PDFium y sin dependencias externas: analizador, intérprete, descompresor Inflate paralelo, rasterizador, sombreados, transparencia y pool de hilos propios; se compila con <code>cc -std=c11 -O3 -pthread</code> desde su código fuente.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/vibepdf/README.md\">vibe-pdf</a></strong>: MuPDF, pero divide cada página en 62.500 baldosas de 4 × 4 píxeles y abre un proceso nuevo por baldosa, que reabre el documento, dibuja la página entera y conserva su trozo. No se mide: con el límite de 90 segundos no terminaría ninguna página (la más rápida, la de los guiones, le llevaría unos 47 minutos).</li><li><strong><a href=\"https://github.com/WinixRunFun/PDFinitivo\">PDFinitivo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/anomalyco/darkline\">Darkline</a></strong>: lector en Rust de Anomaly, de código abierto (MIT o Apache-2.0). Se mide su motor, el crate <code>reader-core</code> (hayro, de Linebender, con sus parches, dibujando en CPU con vello_cpu), compilado desde su repositorio en el commit fijado en <code>medir/arena.py</code> y con el adaptador como ejemplo del crate. Dibuja cada página entera como su orden <code>darkline render</code>, con los hilos del rasterizador (8 como mucho) y unos pocos más para descomprimir los flujos grandes. Su motor deja de dibujar una página cuando pasa de su presupuesto de seguridad.</li><li><strong><a href=\"https://github.com/ONLYOFFICE/core\">ONLYOFFICE</a></strong>: su motor de PDF (<code>PdfFile</code>, que lee el PDF con un Xpdf modificado y dibuja con su propio rasterizador, sobre AGG), el de las aplicaciones de escritorio y, compilado a WebAssembly, el del visor de ONLYOFFICE Docs. Se usan las librerías oficiales de ONLYOFFICE Desktop Editors 10.0.0 para Mac, con las cabeceras de su repositorio en la misma compilación. Dibuja cada página entera como su visor (<code>ConvertToPixels</code>); las fuentes del sistema se cargan antes de abrir el documento.</li><li><strong><a href=\"https://github.com/s-counago/galgo\">Galgo</a></strong>: motor propio en Rust, sin MuPDF ni PDFium y sin dependencias, que Cargo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>. Descomprime cada flujo Deflate con todos los núcleos a la vez y dibuja por área cubierta, también con todos los núcleos.</li><li><strong><a href=\"https://github.com/kudedev/centollo-pdf\">Centollo PDF</a></strong> 2.0.0 es un motor en Rust (Apache-2.0) con analizador, intérprete y rasterizador propios. La arena usa el perfil predeterminado de CPU, con hasta 32 hilos. Ajusta la altura de las franjas al ampliar la página y reutiliza contornos de glifos y perfiles ICC. Calcula una sola vez la cobertura de trazos consecutivos idénticos con guiones mucho menores que un píxel. Puede decodificar en paralelo una misma imagen JPEG. Al reducir imágenes y máscaras, calcula qué parte de cada píxel cubren, sin redondear su posición ni su tamaño. Mantiene un bit por píxel en CCITT y JBIG2 y reconstruye JPEG 2000 por filas de bloques. Los tres decodificadores son adaptaciones locales de Hayro (MIT o Apache-2.0). Usa scan-inflate (Apache-2.0) y zlib-rs (Zlib) para Flate y brotli-decompressor (BSD-3-Clause o MIT) para Brotli. Las fuentes Chrom Serif, Chrom Symbol y Chrom Dingbats (BSD-3-Clause) sustituyen a Times-Roman, Symbol y ZapfDingbats cuando no están incrustadas. Cargo instala <code>centollo-arena</code> con <code>--locked</code> desde el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/ivanheral/tinta\">Tinta</a></strong>: visor minimalista en Rust + egui, un solo ejecutable estático. Desde la v0.3.0 trae un motor propio (el crate <code>tinta-engine</code>, un rasterizador de cobertura en Rust puro) además de MuPDF: el motor dibuja siempre primero, en paralelo por bandas de filas, y MuPDF solo entra cuando ese motor se rinde con la página. Desde la v0.5.0 el motor dibuja también el texto TrueType incrustado, y en la arena se lanza a por todos los monstruos. En documentos de más de 10.000 páginas va solo, porque el recorrido recursivo de páginas de MuPDF se desborda. Cargo lo descarga y compila desde su repositorio, en la versión fijada en <code>medir/arena.py</code>; su binario trae el modo arena integrado (<code>tinta --arena</code>), sin adaptador aparte.</li><li><strong><a href=\"https://github.com/aintoniodev/teseo-blood\">Teseo</a></strong> (de <a href=\"https://x.com/aintonio_dev\">@aintonio_dev</a>): motor propio en <a href=\"https://blood-lang.org/\">Blood</a>, código público (licencia MITNC-1.0: los permisos de la MIT para todos menos Anthropic y sus filiales), sin MuPDF ni PDFium y sin dependencias, que se compila desde su repositorio con el Blood oficial (binario comprobado por SHA-256), en el commit fijado en <code>medir/arena.py</code>; su binario <code>teseo</code> ya es el adaptador. Dibuja con todos los núcleos y, en macOS, reparte las rondas modulares de las funciones tipo 4 entre la CPU y la GPU (Metal, el del sistema); sin GPU, todo en la CPU, con el mismo dibujo.</li><li><strong><a href=\"https://github.com/antooro/goPDF\">goPDF</a></strong>: motor propio en Go puro, sin cgo, sin MuPDF ni PDFium, con su propio analizador, Deflate y rasterizador por área cubierta (la única dependencia es <code>golang.org/x/image</code>, de los autores de Go, para leer fuentes). Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con <code>go build</code>; su orden <code>gopdf</code> ya es el adaptador. Descomprime los flujos Deflate grandes con todos los núcleos, dibuja por franjas con todos los núcleos y compila a código ARM64 las funciones PostScript (tipo 4) que se evalúan por píxel.</li><li><strong><a href=\"https://github.com/Somaliadreams/ZigZagPdf\">ZigZagPdf</a></strong> (AGPL-3.0): motor propio en Zig 0.15.2, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias: analizador, Deflate (en paralelo para flujos enormes), intérprete, rasterizador por área, fuentes, imágenes, sombreados y transparencia. CMake lo descarga de su repositorio en la etiqueta fijada en su <a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/zigzagpdf/README.md\">adaptador</a> y lo compila con Zig 0.15.2 (el del sistema o el binario oficial de ziglang.org, con su SHA-256 fijado). Dibuja con todos los núcleos. Compila las funciones PostScript (tipo 4) a un núcleo vectorial y, con un JIT propio, a código ARM64 (NEON); las cadenas modulares <code>(x, y) -&gt; (y, (x + a·y² + c·y + k) mod d)</code> (<code>a</code> 0 o 1) las reconoce por su forma algebraica y las evalúa con aritmética entera, comprobada al compilar (si no cuadra, usa el núcleo general).</li><li><strong><a href=\"https://github.com/caviri/reader-core\">reader-core</a></strong> (<a href=\"https://caviri.github.io/reader-core/\">demo web</a>): motor en Rust puro (AGPL-3.0, <code>#![forbid(unsafe_code)]</code>) sobre Hayro y Vello CPU multihilo, sin MuPDF ni PDFium. Cargo lo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>reader-core</code> ya es el adaptador. Descomprime flujos e imágenes Flate grandes por franjas y evalúa patrones recursivos y sombreados con todos los núcleos. Elige la manera de dibujar para cada elemento, no para la página entera, y lo pinta sobre lo que ya hay, dentro del recorte activo. Lleva dentro las fuentes DejaVu, con su licencia, para los caracteres que le faltan a la fuente del documento, y los CMap Adobe-KR (BSD). Si el PDF nombra una fuente que no trae, usa la del sistema que se llame igual.</li><li><strong><a href=\"https://github.com/robexe7/cotapdf\">Cota PDF</a></strong> (de <a href=\"https://x.com/Robexe_\">@Robexe_</a>): lector y editor de PDF con motor propio en Rust (MIT), sin MuPDF ni PDFium (usa crates puros de Rust solo para códecs y cifrado). Cargo compila su ejemplo <code>cota_arena</code> desde la etiqueta fijada en <code>medir/arena.py</code>. Dibuja con todos los núcleos, descomprime flujos Deflate grandes en paralelo y compila a VM SIMD las funciones PostScript tipo 4.</li><li><strong><a href=\"https://github.com/jesus-seijas-sp/parrocha\">parrocha</a></strong>: motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias, que CMake descarga y compila desde su repositorio, en la versión fijada en su adaptador; se compila con las opciones de cada arquitectura (AVX2 en x86-64, <code>-mcpu=apple-m1</code> en Apple Silicon). Descomprime, analiza y dibuja con todos los núcleos, con el mismo dibujo sea cual sea su número, y compila las funciones PostScript (tipo 4) a un programa de registros con aritmética entera vectorial donde el análisis de rangos lo permite. Las fuentes sin incrustar las dibuja con la del sistema que se llame igual o, si no hay, con las URW base-35.</li><li><strong><a href=\"https://github.com/CarlosCaoLopez/legio\">Legio</a></strong> (AGPL-3.0): motor en C con MuPDF 1.28.7 de reserva; de MuPDF usa también la lectura del fichero, los objetos y las fuentes. Se clona en la etiqueta fijada en <code>medir/arena.py</code>, su <code>terceros/mupdf.sh</code> baja MuPDF y comprueba su SHA-256, y se compila con <code>make</code>; su binario <code>legio</code> ya es el adaptador. Antes del reloj solo crea los hilos y los contextos. Descomprime e interpreta en paralelo, leyendo el contenido según se descomprime, y dibuja por bandas. Sus rutas rápidas (rachas de puntos, rondas módulo p, recortes encadenados, árboles de páginas en cadena, rellenos con muchísimas aristas, mallas en retícula, mosaicos, guiones, rellenos, trazos y letras mucho más finos que un píxel) comprueban una propiedad de los datos y, si no se cumple, siguen el camino normal. Parte de esas condiciones están demostradas en Lean 4; el resto del C está probado, no demostrado.</li><li><strong><a href=\"https://github.com/cavearr/solstice-pdf\">Solstice</a></strong> (de <a href=\"https://x.com/cavearr\">@cavearr</a>): motor propio en Rust (MIT o Apache-2.0), sin MuPDF ni PDFium y sin dependencias externas, que Cargo descarga y compila desde su repositorio en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>solstice</code> ya es el adaptador. Analizador, descompresor Deflate paralelo, motor de fuentes y rasterizador analítico propios; dibuja con todos los núcleos y, en macOS, acelera las funciones PostScript tipo 4 en GPU (Metal del sistema) con respaldo equivalente en CPU.</li><li><strong><a href=\"https://github.com/albumon/colibri-pdf\">Colibrí</a></strong>: motor propio en Rust (MIT), sin MuPDF ni PDFium y sin dependencias, que <code>medir/arena.py</code> clona en el commit fijado y compila con Cargo; su binario <code>colibri-arena</code> ya es el adaptador. Compila las funciones de tipo 4 a código de registros que evalúa 64 puntos a la vez, reparte los sombreados y las páginas pesadas entre todos los núcleos y abandona con un error si una página pasa de 42 s o de 16 GB. Lleva dentro las tipografías de sustitución de Foxit que distribuye PDFium (BSD), los CMaps de Adobe (BSD) y un perfil CMYK de Compact ICC Profiles (CC0).</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/tree/main/medir/adaptadores/thorpedf\">Thorpedf</a></strong> (de <a href=\"https://github.com/imadp7\">imadp7</a>): motor propio en C11 (MIT), sin MuPDF ni PDFium; solo usa zlib. Su código está en <code>medir/adaptadores/thorpedf/</code>. Lleva un dibujante para cada tipo de contenido y elige uno por el tamaño y por los operadores que ve al principio de la página.</li><li><strong><a href=\"https://github.com/Gmarcoel/corchete\">Corchete</a></strong>: lector en Brainfuck, sin MuPDF ni PDFium: un generador en Python escribe el programa (1,4 GB), que lee el PDF, resuelve colores, fuentes y sombreados y dibuja la página, y un traductor propio lo pasa a C para ejecutarlo. Es Brainfuck puro, con casillas de 64 bits: las cuentas van escritas con las ocho órdenes y el traductor las reconoce y las pasa a operaciones de C. El repositorio incluye el generador en Python, el Brainfuck sin comprimir en 28 trozos verificables con SHA-256 y el host. El host no analiza ni reescribe el PDF: lo pasa al motor, por la vía clásica si cabe o por rangos sobre el fichero original si es mayor. <code>construir.sh</code> monta y verifica los trozos, traduce el programa y compila el motor y el host. Se clona en el commit fijado en <code>medir/arena.py</code>.</li><li><strong><a href=\"https://github.com/javieratomic/fiuu-boom\">Fiuu-Boom</a></strong> (de <a href=\"https://github.com/javieratomic\">javieratomic</a>): motor propio en RPG IV (MIT), el lenguaje de los AS/400, sin MuPDF ni PDFium y sin dependencias. Como no hay compilador de RPG para macOS, el repositorio trae el suyo: <code>rpgc.py</code> traduce a C un subconjunto de RPG IV en formato libre, y lo compila clang. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y su binario ya es el adaptador. Descomprime, interpreta y dibuja con todos los núcleos, sin JIT. En las funciones PostScript con muchas rondas (Enigma) ayuda la GPU del Mac, con Metal llamado desde el propio RPG: los hilos empiezan por el principio de la página y ella por el final, con las mismas cuentas enteras y exactas; si no la hay, falla o se retrasa, lo termina el procesador y sale lo mismo. Las rutas rápidas (contenidos enormes, recortes encadenados, puntos en masa, mosaicos anidados, grupos repetidos, funciones PostScript con pasos repetidos y rondas modulares) comprueban sus condiciones con lo que hay en el PDF y, si no se cumplen, siguen el camino general. Un recorte de forma libre se aplaza: lo de dentro se dibuja sin él y su máscara se mezcla una sola vez, al quitarlo. Lo que no sabe dibujar o está mal escrito (una imagen, un sombreado…) lo salta y lo dice en la salida con un <code>aviso</code>; si falta memoria, o si una página pasa de 35 s de reloj y 15 de CPU, da error. En las fuentes TrueType que solo colocan sus trazos al ejecutar sus instrucciones, las ejecuta. Lleva dentro los CMaps y la lista de glifos de Adobe (BSD-3-Clause), los nombres estándar de CFF de fontTools (MIT), las codificaciones de Symbol y ZapfDingbats de pdf.js (Apache-2.0) y el diccionario de Brotli (RFC 7932; MIT).</li><li><strong><a href=\"https://github.com/felipe9962/h1st0ry-pdf\">H1st0ry PDF</a></strong> (Apache-2.0): motor propio en Rust, escrito desde la especificación, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate, intérprete, fuentes (Type 1, CFF, TrueType, Type 3), imágenes (JPEG, JPEG 2000, JBIG2, CCITT), color, sombreados, transparencia y rasterizador por área cubierta. Cargo lo descarga de su repositorio en la etiqueta fijada en <code>medir/arena.py</code> y lo compila; su binario <code>h1st0ry</code> ya es el adaptador. Dibuja con todos los núcleos: lee a trozos el contenido grande mientras dibuja, venga en un flujo o en miles, comprimido o no y también dentro de un formulario o de un grupo de transparencia, y reparte la página en bandas. Lo que queda muy por debajo del píxel (trazos, glifos, mosaicos) lo integra como tinta, también bajo recortes, uno o varios encadenados, dentro de grupos de transparencia, bajo máscaras suaves y con modos de mezcla; de un trazo fino, cada línea una sola vez aunque su path la repita. El borde que comparten dos figuras lo pinta de cada una en su parte del píxel. Compila las funciones PostScript (tipo 4) a un núcleo vectorial (NEON en ARM64, AVX2 en x86-64), y a la función de un sombreado le pregunta por el centro de cada píxel hallado por el camino de la página: el sitio del píxel en la página y, de ahí, la matriz del sombreado deshecha. Mide mientras dibuja cuántos bordes distintos caen en los mismos píxeles y, si son muchos, la repite a 4 × 4 y la reduce, salvo que el trabajo contado en el primer pase (no el reloj) diga que saldría demasiado cara; como red de seguridad, si el segundo pase no acaba dentro del tiempo de la página se queda con el primero. Los recortes encadenados no los calcula hasta que algo pinta dentro, y entonces resuelve la cadena entera sobre 8 × 8 muestras por píxel, también cuando lo que se pinta dentro deja ver lo de debajo o se mezcla con ello (cualquier opacidad y modo de mezcla, dentro de grupos, también knockout, y bajo máscaras suaves). Una máscara suave que lo deja pasar todo la quita. Las imágenes y los mosaicos los pinta por filas, sin convertirlos enteros antes, también las imágenes que traen una opacidad para cada muestra; una imagen girada un cuarto de vuelta la guarda como viene, y cada banda junta en su hilo las filas que pinta. Las imágenes que dibuja una página las lee todas a la vez antes de dibujar la primera, cada una en un hilo y al tamaño al que su matriz dice que se va a ver, dentro del tiempo de la página: cuando para el reloj no queda ninguna a medias. Las letras cuyo contorno da una sola vuelta a lo que encierra no pasan por el barrido: suma, píxel a píxel, el área que deja cada arista de un polígono de la letra que guarda mientras dura el proceso; las que se pisan van al barrido. Una banda de figuras lisas empieza siendo el papel, o la pintura opaca que la cubre entera, y solo se pinta y se pasa a bytes el tramo de cada fila al que llega alguna figura. Un JPEG lo lee por tramos entre marcas de reinicio, cada tramo en un hilo, mientras el lote anterior se pasa a muestras y a píxeles (los mismos bytes que leyéndolo en orden), y lo pide a su descodificador a la mitad, a un cuarto o a un octavo cuando se va a ver así de pequeño y queda una muestra por píxel. Una página grande la pinta en bloques de memoria aparte, cada hilo en los suyos, y la entrega en trozos seguidos: cuando para el reloj todos los hilos han acabado y están todos sus bytes. Cuando el contenido de una página ocupa megabytes en el fichero, al empezar a dibujarla, ya con el reloj en marcha, avisa al sistema de que lo va a leer entero (<code>madvise</code>), para que un fichero que no está en memoria se lea de un tirón y no a saltos. Las fuentes TrueType que guardan sus glifos en piezas las monta con los programas de la propia fuente. Las 14 fuentes estándar sin incrustar las dibuja con TeX Gyre, que lleva dentro; las demás que el documento no trae, con la del sistema si está instalada, y el fichero de esa fuente lo mapea en memoria en vez de leerlo entero. Cada página tiene 24 s para leerse y hasta 6 más para pintar lo leído; pasado eso la entrega como está y lo dice (<code>\"parcial\": true</code>). Lleva la cuenta de la memoria que tiene viva: cuando una página toma 2 GB suelta lo que puede volver a hacer y pinta lo que lleva leído, y al doble la entrega como está. El reloj y la memoria se miran también dentro de una sola figura, de una imagen y de una cadena de texto; como último recurso, si una página no acaba 8 s después de su tiempo o el programa pasa de 12 GB vivos, termina con un error limpio.</li><li><strong><a href=\"https://github.com/Guamusti/lince\">Lince</a></strong> (MIT): motor propio en Rust, solo con la biblioteca estándar. Cargo instala el adaptador <code>lince-arena</code> de la revisión fijada en <code>medir/arena.py</code> y lo compila para la CPU local. Abre el documento una vez y reparte la interpretación, la decodificación de imágenes y el dibujo por bandas entre hilos de CPU. Espera a que termine todo el trabajo de la página antes de dar su tiempo. Reutiliza hilos, glifos y formularios dentro del documento. Calcula la cobertura por área y usa muestreo en las filas con muchos cruces. Aproxima los guiones menores de 0,05 píxeles por su fracción de tinta. Suma las coberturas de tiras del mismo color si sus proyecciones son disjuntas con una tolerancia de 0,00001 píxeles. En texto diminuto comprueba la separación antes y después del giro para poder sumar áreas. El repertorio de fuentes asiáticas y las instrucciones TrueType tienen soporte parcial. Incluye fuentes Foxit procedentes de PDFium (BSD), Liberation Sans y BIZ UDGothic (OFL 1.1) y datos de Adobe. Los avisos se conservan en <a href=\"https://github.com/Guamusti/lince/tree/main/crates/fuentes/datos\">los recursos del motor</a>.</li><li><strong><a href=\"https://github.com/KenM76/pdfcer\">pdfcer</a></strong> (MIT): motor propio en Rust, sin MuPDF ni PDFium (de ellos, solo las fuentes de sustitución Foxit que trae PDFium, BSD). Cargo instala el adaptador <code>pdf-arena-adapter</code> de la revisión fijada en <code>medir/arena.py</code>. Abre el documento una vez y dibuja cada página con <code>pdfcer-render</code>, un rasterizador por CPU en un solo hilo. El tiempo de cada página es el del dibujo; escribir el PPM queda fuera.</li><li><strong><a href=\"https://github.com/frank-graimito/GraimitoPDF\">GraimitoPDF</a></strong> (MIT o Apache-2.0): motor propio en Rust, sin MuPDF ni PDFium y sin dependencias (solo la biblioteca estándar): analizador, Deflate en paralelo, intérprete, fuentes (con las instrucciones TrueType), códecs de imagen, color, transparencia y rasterizador de área exacta. Cargo lo descarga en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>graimito</code> ya es el adaptador. Interpreta la página a una cinta de órdenes y la dibuja por bandas con todos los núcleos; el dibujo es el mismo con cualquier número de hilos. Cada página tiene contados la memoria y el trabajo que puede gastar, y si aun así un paso pasa de 30 s o el proceso de 4 GB, acaba con un error limpio. Los contenidos enormes se leen a trozos mientras se dibujan. Los formularios y las letras que se repiten se calculan una vez por proceso, también entre páginas. Sus atajos (figuras menores que un píxel, recortes encadenados, funciones PostScript compiladas a un programa vectorial, texturas de formularios repetidos) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general. Uno se queda corto fuera de la arena: con más de 262.144 guiones menores que un píxel en un mismo trazo, el tono sale más claro de la cuenta donde sus líneas se pisan. Las catorce fuentes estándar las toma del sistema y, si no están, de Liberation y Noto, que lleva dentro. De otros solo toma ideas y tablas públicas, apuntadas una a una en su <code>NOTICE.md</code>; entre ellas, de H1st0ry, la composición por bandas y la repetición a 4 × 4 donde coinciden muchos bordes, escritas de nuevo.</li><li><strong><a href=\"https://github.com/ect2000/tizona\">Tizona</a></strong> (MIT o Apache-2.0): motor en Rust sin dependencias, <strong>obra derivada de <a href=\"https://github.com/frank-graimito/GraimitoPDF\">GraimitoPDF</a> 0.1.4, de frank-graimito</strong>: suyos son el analizador, el intérprete, las fuentes, los códecs, el color y el rasterizador. Cambia el reparto entre hilos: bandas más bajas, trabajo anidado que también se reparte, JPEG grandes partidos aunque haya otras imágenes, y un inflado en paralelo que empieza con trozos pequeños. El dibujo es el mismo con cualquier número de hilos. Dibuja también los campos de formulario y las anotaciones que llegan sin <code>/AP</code>. Cargo lo descarga en la etiqueta fijada en <code>medir/arena.py</code>; su binario <code>tizona</code> ya es el adaptador.</li><li><strong><a href=\"https://github.com/byneur/pelicanopdf\">PelicanoPDF</a></strong> (Apache-2.0): motor en Rust sin dependencias, <strong>obra derivada de <a href=\"https://github.com/felipe9962/h1st0ry-pdf\">H1st0ry PDF</a> 0.1.8, de felipe9962</strong>: suyos son el analizador, el intérprete, las fuentes, los códecs y el rasterizador, y de sus versiones 0.1.10 y 0.1.11 vienen también los sombreados por función (con el mismo orden de cálculo del punto de cada píxel) y los grupos de copias. Cambia cómo se dibuja: resuelve cada letra una vez y la repite como un sello, calcula figuras, trazos y palabras entre todos los núcleos, pinta directo en la página lo que no pisa a nadie, guarda resueltos los formularios que se repiten de página en página, reparte la lectura de los JPEG, copia lo opaco sin mezclarlo y cierra las costuras entre figuras que comparten borde. Los grupos hechos de copias de otros (el Infinito y el Fractal) los compone, a propósito, con la misma resolución de texturas que <code>medir/referencia.py</code> (hasta el 28-12-2026): lados potencia de dos, cuatro muestras por píxel y copias interpoladas, con código propio. Cargo lo descarga en el commit fijado en <code>medir/arena.py</code>; su binario <code>pelicanopdf</code> ya es el adaptador.</li><li><strong><a href=\"https://github.com/ddmr2811/cobol-pdf\">COBOL PDF</a></strong> (de ddmr2811): motor propio en COBOL (AGPL-3.0), sin MuPDF ni PDFium ni bibliotecas de compresión, imagen, fuentes o cifrado. Se clona en la etiqueta fijada en <code>medir/arena.py</code>; su <code>terceros/gnucobol.sh</code> baja GnuCOBOL 3.2 y GMP 6.3.0, comprueba su SHA-256 y los compila en su carpeta. Su binario <code>cobolpdf</code> ya es el adaptador. Reparte las páginas pesadas entre los núcleos con procesos; un contenido de muchos megas también se descomprime y se lee entre varios. Los mosaicos repetidos a menos de unos pocos píxeles los pinta con su color medio, los girados salen de una celda ampliada, y los grupos pequeños que se repiten muchas veces los dibuja una vez y los pega reducidos. En los recortes encadenados con rellenos que lo tapan todo, solo pinta lo que cada recorte deja fuera. Si varias páginas seguidas empiezan con el mismo formulario y el mismo estado, copia ese comienzo de la anterior. Incluye fuentes libres (Liberation, URW, DejaVu y Droid Sans Fallback) y los CMap de Adobe.</li><li><strong><a href=\"https://github.com/Nsttt/sangria\">Sangría</a></strong> (de <a href=\"https://github.com/Nsttt\">Nsttt</a>): motor propio en <a href=\"https://blood-lang.org\">Blood</a> (MIT), sin MuPDF ni PDFium y sin dependencias. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con el Blood oficial (SHA-256 fijado); su binario <code>sangria</code> ya es el adaptador. Son propios el analizador, el Deflate en paralelo, las fuentes, los códecs, el rasterizador de cobertura exacta y la transparencia. Interpreta la página una vez y la dibuja por franjas con todos los núcleos. Compila a código ARM64 las funciones PostScript (tipo 4) largas y, si tienen muchísimas rondas de enteros, reparte los puntos entre la GPU (Metal) y los núcleos; si la GPU falla o tarda, lo hacen todo los núcleos. Sus rutas rápidas (rachas de puntos y polígonos, recortes encadenados, franjas de guiones invisibles, celdas de mosaico, grupos anidados, contenidos e imágenes enormes leídos según se descomprimen) comprueban una propiedad de los datos y, si no se cumple, siguen el camino general; <code>AUDIT.md</code> dice cuál es la de cada una y cuánto se aproxima. Las letras sin incrustar las dibuja con la fuente del Mac que se llame igual o, si no hay, con las de Foxit que distribuye PDFium (BSD), que lleva dentro; el CMYK, con una tabla de colores medidos en la salida de PDFium.</li><li><strong><a href=\"https://github.com/raloonsoc/TartesoPDF\">TartesoPDF</a></strong> (de <a href=\"https://github.com/raloonsoc\">raloonsoc</a>, <a href=\"https://x.com/RushWTF_\">@RushWTF_</a>, y <a href=\"https://github.com/angelmsz\">angelmsz</a>, <a href=\"https://x.com/quiereselchupo\">@quiereselchupo</a>): motor propio en TypeScript sobre <a href=\"https://bun.sh\">Bun</a> (MIT o Apache-2.0), sin MuPDF, PDFium ni pdf.js y sin paquetes de npm. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con el Bun oficial (SHA-256 fijado); su binario <code>tartesopdf</code> ya es el adaptador y lleva dentro el entorno. Son propios el analizador, las fuentes, los códecs de imagen (JPEG, JPEG 2000, JBIG2, CCITT), el color, la transparencia y el rasterizador de área cubierta, que genera en WebAssembly con su propio ensamblador; el Deflate es el de Bun. Dibuja con un núcleo y, si la página pasa de 3 s, la reparte por franjas entre hasta 8. Compila a WebAssembly las funciones PostScript (tipo 4), evalúa las largas de cuatro en cuatro puntos y recuerda los argumentos repetidos de las operaciones caras. Lee según se descomprimen los contenidos, las mallas y las imágenes enormes, estrecha en su sitio los recortes seguidos y pinta las formas mucho menores que un píxel por el área que cubren, solo si demuestra que sus contornos no se cruzan. Cada ruta rápida comprueba una propiedad de los datos y, si no se cumple, sigue el camino general. El adaptador corta cada página a los 84 s, y el proceso a los 86, y entrega lo dibujado: es un plazo elegido a partir de los 90 s por sesión de esta arena, igual para cualquier PDF. Las letras sin incrustar las dibuja con Liberation, XITS y Noto (OFL), que lleva dentro; el CMYK sin perfil, con un polinomio ajustado a los colores que dibujan MuPDF, PDFium, Poppler y PDFKit.</li><li><strong><a href=\"https://github.com/emidevv/emipdf\">emiPDF</a></strong> (AGPL-3.0): motor propio en C11 con MuPDF 1.28.7 de reserva. Lee el fichero, descomprime (también JPEG, JPEG 2000, JBIG2 y el fax G4), lee las fuentes incrustadas, interpreta y dibuja con código propio; de MuPDF usa las fuentes estándar, las listas de nombres de glifos, el resto del fax, las fuentes e imágenes que su código rechaza, el paso de CMYK a RGB, las tablas del cifrado y las páginas que no sabe dibujar, en las que sustituye 28 funciones de MuPDF. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con <code>make</code> contra el MuPDF que ya está en <code>lectores/</code>; su binario <code>emipdf</code> ya es el adaptador. Descomprime los flujos Deflate enormes en paralelo desde el medio y los va leyendo mientras salen, y dibuja por área cubierta con todos los núcleos (32 hilos como mucho). Sus rutas rápidas comprueban una propiedad de los datos y, si no se cumple, siguen el camino normal o la página pasa a MuPDF. Entre páginas guarda las fuentes, las imágenes, los formularios y los fondos del documento. Abandona con un error si una página pasa de 28 s (40 si la máquina va cargada) o de 1,75 GB. No usa GPU ni genera código máquina. Si el PDF no trae una fuente, la busca entre las del sistema, y cada página que dibuja MuPDF lo dice en su salida (<code>mupdf</code>: <code>true</code>).</li><li><strong>ASSCII</strong> (de <a href=\"https://x.com/LarryWalters_\">@LarryWalters_</a>): lector de broma en C, sobre MuPDF 1.28.7, en <code>medir/adaptadores/asscii/</code>. MuPDF interpreta la página y un dispositivo propio la convierte en 80 × 40 caracteres ASCII con dos colores ANSI 256 cada uno; nunca la rasteriza. Para la arena, cada carácter se dibuja con su glifo de 8 × 8 y se amplía a 1000 px, así que todas sus pruebas salen N/A: es arte ASCII, no una imagen de la página.</li><li><strong><a href=\"https://github.com/ikurotime/blood-pdf\">BloodPDF</a></strong>: motor propio en Blood 0.0.19 (MIT), sin MuPDF ni PDFium; su analizador parte de <code>pkg/pdf</code> de Anomaly (MIT), con cifrado RC4/AES-128 y límites añadidos, y la única dependencia es <code>pkg/image</code> de Anomaly (MIT) para JPEG. CMake lo descarga de su repositorio en el commit fijado y lo compila con Blood 0.0.19 (el del PATH o el binario oficial de GitHub, con su SHA-256 fijado); su binario <code>bloodpdf</code> ya es el adaptador. Sus decodificadores de CCITT y las mallas de parches están portados de Anacleto (MIT), y los de JPEG 2000 y JBIG2, de pdf.js (Apache-2.0). Dibuja con todos los núcleos. Tiene rutas rápidas para los trabajos de la arena, y tres (los paths de más de 200.000 segmentos, los recortes repetidos y los puntos sueltos) no comprueban todas sus condiciones: fuera de aquí pueden perder parte del dibujo. Las 14 fuentes estándar sin incrustar se aproximan con cajas de sus métricas reales.</li><li><strong><a href=\"https://github.com/rafadc/sanguina\">sanguina</a></strong> (de <a href=\"https://github.com/rafadc\">rafadc</a>, <a href=\"https://x.com/rafadc\">@rafadc</a> en Twitter): motor propio en <a href=\"https://blood-lang.org\">Blood</a> (MIT), sin MuPDF ni PDFium y sin dependencias, hecho con Claude. Se clona en la etiqueta fijada en <code>medir/arena.py</code> y se compila con el Blood oficial (SHA-256 fijado); su binario <code>sanguina</code> ya es el adaptador. Son propios el analizador, el Deflate, las fuentes, los códecs de imagen, el color, la transparencia y el rasterizador por área cubierta. Un hilo interpreta la página y la apunta en una lista, que se dibuja por bandas con todos los núcleos; los contenidos de 4 MB o más se cortan en trozos de alrededor de 1 MB, que interpretan todos los núcleos tras una lectura rápida de lo que cada trozo deja al siguiente, y se unen en orden en la misma lista (los trozos con imágenes, formularios, patrones o máscaras los hace el hilo principal, y lo que no se puede cortar con seguridad no se corta); si la lista pasa de cuatro millones de elementos, se dibuja por tandas. En esos trozos, las rachas de más de 1.024 figuras seguidas de color liso y de no más de 2 píxeles de lado no van a la lista: cada hilo las suma según las lee y guarda, por cada píxel que tocan, su color, la parte que cubren y su sitio, y eso se junta con lo de los demás trozos al pintar la banda; los trazos largos se suman igual, y los de menos de 0,05 píxeles de grueso se reparten a lo largo de su línea central. Si los pedazos de un trazo cubren de más algún píxel, la página se dibuja otra vez entera desde la lista. Los flujos Deflate de 2 MB comprimidos o más se descomprimen entre varios hilos, y las teselas de JPEG 2000 se decodifican varias a la vez. Un JPEG secuencial se lee por tramos en varios hilos. Con marcas de reinicio, desde cada marca, si no falta ninguna; sin ellas, y desde 16 KB, cada hilo empieza en un punto cualquiera y lo suyo solo vale desde el bloque que empieza en el mismo bit que uno del hilo anterior. Donde no se puede, un hilo lee grupos de ocho filas de bloques mientras los demás pasan a píxeles el grupo anterior. Una letra que vuelve con el mismo tamaño se desplaza, sin partir otra vez sus curvas en rectas: cada hilo guarda alrededor de 1 MB de lados como mucho. Una imagen que se repite ampliada en una página no se vuelve a descomprimir si coinciden el flujo, los recursos y, en las máscaras, el color: se guarda la ya preparada, hasta 256 MB por página y nunca de una página a otra. Los faxes se leen por bytes enteros, y los grises opacos siguen en un byte por píxel hasta que se pintan. No usa GPU ni JIT. Las funciones PostScript (tipo 4) se evalúan sobre 256 puntos a la vez, y las que no se dejan, punto a punto; las cadenas de multiplicar, sumar y sacar el resto con enteros menores de 2^24 se hacen de cuatro en cuatro pasos y en 32 bits, donde es exacto. Las imágenes de una página esperan a que se lea su contenido y se descomprimen varias a la vez. Las Deflate enormes se descomprimen, pierden el predictor y se reducen por trozos entre varios hilos; si no se puede, fila a fila mientras un hilo descomprime y otro deshace el predictor. Sus rutas rápidas comprueban una propiedad de los datos y, si no se cumple, siguen el camino general. Varias aproximan: cuando un grupo aislado que se repite ya ha costado 100.000 elementos, sus copias de hasta 160 px se pegan reducidas desde una imagen suya con al menos el triple de detalle; los mosaicos de muchas celdas, o de celdas giradas, salen de una celda ya dibujada, con 4 o 6 puntos por píxel y hasta 4.000 de lado (2.000 cuando las que guarda pasan de 32 millones de puntos), y los de menos de un píxel, de su color medio; los guiones y las letras muy por debajo del píxel se pintan con su proporción de tinta; donde un relleno amontona, según una muestra de sus lados, más cruces que píxeles, cuenta las vueltas en 32 × 128 puntos por píxel (64 × 128 en la malla 4 veces más fina de más abajo), y si no, suma áreas; donde calcula, por las cajas de las figuras, más de dos lados por píxel, pinta la banda en una malla 4 veces más fina y la promedia (2 veces si la página pasa de dos millones de píxeles o si el trabajo o la memoria serían excesivos, y ninguna si ni así cabe) (las figuras de menos de un píxel que quedan una junto a otra no pasan por ella: se reparten el píxel por sus áreas, miradas en octavos de píxel), y en esa malla cada punto es todo o nada para los recortes anidados y para las figuras de hasta 8 lados cuyas esquinas son todas esquinas de otras, si de media no son más finos que un punto; y los degradados son una tabla de 1.024 colores en la que un tramo de 16 se da por recto solo donde la función es una sola pieza lisa y su punto medio cae en la recta: si no, se parte por la mitad, hasta colores sueltos. En los documentos de más de 20.000 páginas se fía de <code>/Count</code>. Pasados 80 s deja la página como esté y lo dice (<code>\"parcial\":true</code>), igual que si un JPEG pide releer más de 200 millones de bloques, que si necesita más de 1 GB (entonces no se dibuja), que si sus imágenes y degradados juntos se acercan a ese límite, que si usa un recurso que no está en el archivo o que si no tiene con qué dibujar una letra. Solo ejecuta las instrucciones TrueType de las fuentes que montan con ellas las letras: las que tienen 4 KB o más de funciones y, de hasta 100 letras probadas, al menos un 5 % con algún punto que se mueve más de un quinto del cuadratín. Lleva dentro datos de otros, no código: las fuentes de sustitución de Foxit que distribuye PDFium, la Adobe Glyph List y las codificaciones asiáticas de Adobe (<code>cmap-resources</code> y <code>mapping-resources-pdf</code>), todo BSD. De macOS lee, sin incluirlas, la Arial Unicode para las letras que no están en esas fuentes y, si el documento las nombra y no las trae, Arial, Times New Roman y otras ocho familias. El CMYK sale del perfil ICC del documento si lo trae y, si no, de una fórmula ajustada a los colores que enseñan los lectores corrientes.</li><li><strong><a href=\"https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/adaptadores/lectorjavaphpero/README.md\">lectorJavaPhpero</a></strong>: motor propio, sin MuPDF ni PDFium y sin dependencias, repartido entre PHP y Java, que se necesitan el uno al otro: PHP abre el documento (xref, objetos, cifrado, páginas y fuentes) y Java interpreta los contenidos y dibuja, pidiéndole a PHP por una tubería cada objeto y cada letra. Se mide con los dos procesos: el tiempo incluye arrancar la máquina virtual de Java. Dibuja con todos los núcleos.</li><li><strong><a href=\"https://github.com/dafmdev/orwinkpdf\">OrwinkPDF</a></strong> (de <a href=\"https://github.com/dafmdev\">dafmdev</a>): motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias externas (solo librería estándar y POSIX): analizador, tabla XRef plana e indexación paralela de árboles de páginas, descompresor Inflate incremental con desfiltrado PNG vectorial, códecs propios (JPEG, CCITT, JBIG2; JPEG 2000, todavía no), cifrado RC4/AES, fuentes (TrueType, CFF, Type 1, Type 3, CID/Type0), funciones PostScript tipo 4 compiladas a registros SSA (el evaluador rápido, solo con AVX2: no en los Mac con chip de Apple), sombreados, transparencia y rasterizador paralelo por área cubierta. CMake lo descarga y compila desde la etiqueta fijada en su adaptador; su binario <code>orwinkpdf</code> ya es el adaptador.</li></ul>",
  "lectores": [
   {
    "id": "pdfium",
@@ -508,7 +508,7 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_fractal_p1.19dfafd1.webp"
+     "referencia": "img/referencia_fractal_p1.f9d1264a.webp"
     }
    ]
   },
@@ -568,21 +568,21 @@ window.ARENA = {
      "pagina": 1,
      "titulo": "Página 1",
      "texto": "Abrir el documento y dibujar la página 1.",
-     "referencia": "img/referencia_infinito_p1.e6f7d387.webp"
+     "referencia": "img/referencia_infinito_p1.932a08d9.webp"
     },
     {
      "id": "aleatoria",
      "pagina": 982335,
      "titulo": "Página 982.335",
      "texto": "Abrir el documento y saltar directamente a una página lejana, sacada al azar una vez, sin pasar por la primera.",
-     "referencia": "img/referencia_infinito_p982335.ebfd0add.webp"
+     "referencia": "img/referencia_infinito_p982335.a9da5070.webp"
     },
     {
      "id": "honda",
      "pagina": 999999,
      "titulo": "Página 999.999",
      "texto": "Abrir el documento y saltar directamente a la página que está en lo más hondo del árbol de páginas.",
-     "referencia": "img/referencia_infinito_p999999.e570b4cd.webp"
+     "referencia": "img/referencia_infinito_p999999.5e30acc0.webp"
     }
    ]
   },
@@ -797,9 +797,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 23.408,
+   "dif": 23.57,
    "imagen": "img/pdfium_infinito_p1.74c20523.webp",
-   "mapa_dif": "img/dif/pdfium_infinito_p1_s344430630.dff8c3cf.webp",
+   "mapa_dif": "img/dif/pdfium_infinito_p1_s344430630.7e009a4c.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -1093,9 +1093,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 7.997,
+   "dif": 8.176,
    "imagen": "img/mupdf_infinito_p1.48904e87.webp",
-   "mapa_dif": "img/dif/mupdf_infinito_p1_s344430630.c04664eb.webp",
+   "mapa_dif": "img/dif/mupdf_infinito_p1_s344430630.614b1460.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -2209,9 +2209,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 23.713,
+   "dif": 23.822,
    "imagen": "img/pdfkit_infinito_p1.08d38f94.webp",
-   "mapa_dif": "img/dif/pdfkit_infinito_p1_s344430630.82b061b1.webp",
+   "mapa_dif": "img/dif/pdfkit_infinito_p1_s344430630.f4b64d6c.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -2492,9 +2492,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 7.546,
+   "dif": 7.671,
    "imagen": "img/poppler_infinito_p1.5583126e.webp",
-   "mapa_dif": "img/dif/poppler_infinito_p1_s344430630.f122a1c0.webp",
+   "mapa_dif": "img/dif/poppler_infinito_p1_s344430630.4d0810a6.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -2797,9 +2797,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 15.755,
+   "dif": 15.856,
    "imagen": "img/ghostscript_infinito_p1.fea409a1.webp",
-   "mapa_dif": "img/dif/ghostscript_infinito_p1_s344430630.185d350b.webp",
+   "mapa_dif": "img/dif/ghostscript_infinito_p1_s344430630.2c13d33d.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -3287,9 +3287,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.224,
+   "dif": 2.451,
    "imagen": "img/puntillista_fractal_p1.662a3533.webp",
-   "mapa_dif": "img/dif/puntillista_fractal_p1_s344430630.fa4a1308.webp",
+   "mapa_dif": "img/dif/puntillista_fractal_p1_s344430630.1718a40c.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -3403,9 +3403,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.23,
+   "dif": 0.697,
    "imagen": "img/puntillista_infinito_p1.c563d484.webp",
-   "mapa_dif": "img/dif/puntillista_infinito_p1_s344430630.1d39a3ca.webp",
+   "mapa_dif": "img/dif/puntillista_infinito_p1_s344430630.3a4fec91.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -3662,9 +3662,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.266,
+   "dif": 0.495,
    "imagen": "img/puntillista_infinito_p982335.bd06296a.webp",
-   "mapa_dif": "img/dif/puntillista_infinito_p982335_s344430630.a50be684.webp",
+   "mapa_dif": "img/dif/puntillista_infinito_p982335_s344430630.6d54aa8d.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -3692,9 +3692,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.227,
+   "dif": 0.656,
    "imagen": "img/puntillista_infinito_p999999.af3fc49f.webp",
-   "mapa_dif": "img/dif/puntillista_infinito_p999999_s344430630.e1828ab4.webp",
+   "mapa_dif": "img/dif/puntillista_infinito_p999999_s344430630.469042e6.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -3751,10 +3751,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 1.644,
+   "dif": 1.616,
    "imagen": "img/laminapdf_fractal_p1.32feb725.webp",
-   "referencia": "img/referencia_fractal_p1_531365263.b12203b3.webp",
-   "mapa_dif": "img/dif/laminapdf_fractal_p1_s531365263.86b48a67.webp",
+   "referencia": "img/referencia_fractal_p1_531365263.ea7e9340.webp",
+   "mapa_dif": "img/dif/laminapdf_fractal_p1_s531365263.f3638567.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -3871,10 +3871,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 1.127,
+   "dif": 1.339,
    "imagen": "img/laminapdf_infinito_p1.a9f354df.webp",
-   "referencia": "img/referencia_infinito_p1_531365263.95d7aa73.webp",
-   "mapa_dif": "img/dif/laminapdf_infinito_p1_s531365263.9b9add94.webp",
+   "referencia": "img/referencia_infinito_p1_531365263.47956bb9.webp",
+   "mapa_dif": "img/dif/laminapdf_infinito_p1_s531365263.ef370227.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -4129,10 +4129,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 1.016,
+   "dif": 1.19,
    "imagen": "img/laminapdf_infinito_p982335.bea00ad0.webp",
-   "referencia": "img/referencia_infinito_p982335_531365263.317c0e5c.webp",
-   "mapa_dif": "img/dif/laminapdf_infinito_p982335_s531365263.bd33bfbc.webp",
+   "referencia": "img/referencia_infinito_p982335_531365263.3000a1c4.webp",
+   "mapa_dif": "img/dif/laminapdf_infinito_p982335_s531365263.5dc927bb.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -4160,10 +4160,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 1.548,
+   "dif": 1.792,
    "imagen": "img/laminapdf_infinito_p999999.196dda19.webp",
-   "referencia": "img/referencia_infinito_p999999_531365263.ce6e4e58.webp",
-   "mapa_dif": "img/dif/laminapdf_infinito_p999999_s531365263.c9bbb430.webp",
+   "referencia": "img/referencia_infinito_p999999_531365263.62e7479e.webp",
+   "mapa_dif": "img/dif/laminapdf_infinito_p999999_s531365263.dd8a1584.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -4222,9 +4222,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.702,
+   "dif": 2.582,
    "imagen": "img/kret-pdf-engine_fractal_p1.15c55787.webp",
-   "mapa_dif": "img/dif/kret-pdf-engine_fractal_p1_s344430630.72f4a5ab.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_fractal_p1_s344430630.8b156866.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -4325,9 +4325,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.988,
+   "dif": 2.378,
    "imagen": "img/kret-pdf-engine_infinito_p1.f1b56c02.webp",
-   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p1_s344430630.4cf703d7.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p1_s344430630.50ee8a32.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -4592,9 +4592,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.321,
+   "dif": 1.409,
    "imagen": "img/kret-pdf-engine_infinito_p982335.a16c8e14.webp",
-   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p982335_s344430630.5612638e.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p982335_s344430630.deacf6d0.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -4621,9 +4621,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 2.06,
+   "dif": 2.403,
    "imagen": "img/kret-pdf-engine_infinito_p999999.17db3868.webp",
-   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p999999_s344430630.33297445.webp",
+   "mapa_dif": "img/dif/kret-pdf-engine_infinito_p999999_s344430630.8de29fa6.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -4679,9 +4679,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.454,
+   "dif": 2.302,
    "imagen": "img/boquitapdf_fractal_p1.e2c1c8ae.webp",
-   "mapa_dif": "img/dif/boquitapdf_fractal_p1_s344430630.eae8ef8b.webp",
+   "mapa_dif": "img/dif/boquitapdf_fractal_p1_s344430630.63b9fa29.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -4790,9 +4790,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.411,
+   "dif": 0.835,
    "imagen": "img/boquitapdf_infinito_p1.056d1ba7.webp",
-   "mapa_dif": "img/dif/boquitapdf_infinito_p1_s344430630.6e41753b.webp",
+   "mapa_dif": "img/dif/boquitapdf_infinito_p1_s344430630.c839f202.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -5046,9 +5046,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.272,
+   "dif": 0.442,
    "imagen": "img/boquitapdf_infinito_p982335.5ced5223.webp",
-   "mapa_dif": "img/dif/boquitapdf_infinito_p982335_s344430630.93dd155c.webp",
+   "mapa_dif": "img/dif/boquitapdf_infinito_p982335_s344430630.52585faa.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -5073,9 +5073,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.395,
+   "dif": 0.771,
    "imagen": "img/boquitapdf_infinito_p999999.a60cc0ef.webp",
-   "mapa_dif": "img/dif/boquitapdf_infinito_p999999_s344430630.e3bb96b7.webp",
+   "mapa_dif": "img/dif/boquitapdf_infinito_p999999_s344430630.5aeaecbf.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -5129,9 +5129,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.224,
+   "dif": 2.451,
    "imagen": "img/kriptapdf_fractal_p1.662a3533.webp",
-   "mapa_dif": "img/dif/kriptapdf_fractal_p1_s344430630.fa4a1308.webp",
+   "mapa_dif": "img/dif/kriptapdf_fractal_p1_s344430630.1718a40c.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -5245,9 +5245,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.23,
+   "dif": 0.697,
    "imagen": "img/kriptapdf_infinito_p1.c563d484.webp",
-   "mapa_dif": "img/dif/kriptapdf_infinito_p1_s344430630.1d39a3ca.webp",
+   "mapa_dif": "img/dif/kriptapdf_infinito_p1_s344430630.3a4fec91.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -5504,9 +5504,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.266,
+   "dif": 0.495,
    "imagen": "img/kriptapdf_infinito_p982335.bd06296a.webp",
-   "mapa_dif": "img/dif/kriptapdf_infinito_p982335_s344430630.a50be684.webp",
+   "mapa_dif": "img/dif/kriptapdf_infinito_p982335_s344430630.6d54aa8d.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -5534,9 +5534,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.227,
+   "dif": 0.656,
    "imagen": "img/kriptapdf_infinito_p999999.af3fc49f.webp",
-   "mapa_dif": "img/dif/kriptapdf_infinito_p999999_s344430630.e1828ab4.webp",
+   "mapa_dif": "img/dif/kriptapdf_infinito_p999999_s344430630.469042e6.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -5593,9 +5593,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.032,
+   "dif": 2.153,
    "imagen": "img/quijote_fractal_p1.c110accd.webp",
-   "mapa_dif": "img/dif/quijote_fractal_p1_s344430630.8b9af242.webp",
+   "mapa_dif": "img/dif/quijote_fractal_p1_s344430630.6e78d2ba.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -5705,9 +5705,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 2.765,
+   "dif": 3.209,
    "imagen": "img/quijote_infinito_p1.de255b60.webp",
-   "mapa_dif": "img/dif/quijote_infinito_p1_s344430630.9e634014.webp",
+   "mapa_dif": "img/dif/quijote_infinito_p1_s344430630.df341167.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -5911,9 +5911,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 2.021,
+   "dif": 2.22,
    "imagen": "img/quijote_infinito_p982335.1081845d.webp",
-   "mapa_dif": "img/dif/quijote_infinito_p982335_s344430630.3497b9ca.webp",
+   "mapa_dif": "img/dif/quijote_infinito_p982335_s344430630.1ac72587.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -5939,9 +5939,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 2.655,
+   "dif": 3.062,
    "imagen": "img/quijote_infinito_p999999.66cd1ab4.webp",
-   "mapa_dif": "img/dif/quijote_infinito_p999999_s344430630.11c84768.webp",
+   "mapa_dif": "img/dif/quijote_infinito_p999999_s344430630.3962cbc3.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -6297,9 +6297,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.412,
+   "dif": 2.313,
    "imagen": "img/churro_fractal_p1.fcc01677.webp",
-   "mapa_dif": "img/dif/churro_fractal_p1_s344430630.6abd6769.webp",
+   "mapa_dif": "img/dif/churro_fractal_p1_s344430630.bd594aa2.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -6406,9 +6406,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.585,
+   "dif": 0.457,
    "imagen": "img/churro_infinito_p1.6c30d6d3.webp",
-   "mapa_dif": "img/dif/churro_infinito_p1_s344430630.873ee60f.webp",
+   "mapa_dif": "img/dif/churro_infinito_p1_s344430630.1b8e5dc7.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -6666,9 +6666,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.487,
+   "dif": 0.425,
    "imagen": "img/churro_infinito_p982335.bd694a16.webp",
-   "mapa_dif": "img/dif/churro_infinito_p982335_s344430630.fb2178fb.webp",
+   "mapa_dif": "img/dif/churro_infinito_p982335_s344430630.50caf790.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -6696,9 +6696,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.571,
+   "dif": 0.436,
    "imagen": "img/churro_infinito_p999999.39db6691.webp",
-   "mapa_dif": "img/dif/churro_infinito_p999999_s344430630.cd42f4ca.webp",
+   "mapa_dif": "img/dif/churro_infinito_p999999_s344430630.5af30853.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -6751,10 +6751,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 1.79,
+   "dif": 3.103,
    "imagen": "img/anacleto_fractal_p1.d91b1507.webp",
-   "referencia": "img/referencia_fractal_p1_531365263.b12203b3.webp",
-   "mapa_dif": "img/dif/anacleto_fractal_p1_s531365263.8e6c9ea9.webp",
+   "referencia": "img/referencia_fractal_p1_531365263.ea7e9340.webp",
+   "mapa_dif": "img/dif/anacleto_fractal_p1_s531365263.57eeb487.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -6865,10 +6865,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 3.888,
+   "dif": 4.163,
    "imagen": "img/anacleto_infinito_p1.71ca2687.webp",
-   "referencia": "img/referencia_infinito_p1_531365263.95d7aa73.webp",
-   "mapa_dif": "img/dif/anacleto_infinito_p1_s531365263.ff71223c.webp",
+   "referencia": "img/referencia_infinito_p1_531365263.47956bb9.webp",
+   "mapa_dif": "img/dif/anacleto_infinito_p1_s531365263.a1b1caa9.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -7129,10 +7129,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 3.59,
+   "dif": 3.795,
    "imagen": "img/anacleto_infinito_p982335.407e8f89.webp",
-   "referencia": "img/referencia_infinito_p982335_531365263.317c0e5c.webp",
-   "mapa_dif": "img/dif/anacleto_infinito_p982335_s531365263.badad90a.webp",
+   "referencia": "img/referencia_infinito_p982335_531365263.3000a1c4.webp",
+   "mapa_dif": "img/dif/anacleto_infinito_p982335_s531365263.c60aa3c6.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -7158,10 +7158,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 4.409,
+   "dif": 5.011,
    "imagen": "img/anacleto_infinito_p999999.5c55c306.webp",
-   "referencia": "img/referencia_infinito_p999999_531365263.ce6e4e58.webp",
-   "mapa_dif": "img/dif/anacleto_infinito_p999999_s531365263.21fcfa12.webp",
+   "referencia": "img/referencia_infinito_p999999_531365263.62e7479e.webp",
+   "mapa_dif": "img/dif/anacleto_infinito_p999999_s531365263.ae43651e.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -7220,9 +7220,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.678,
+   "dif": 2.24,
    "imagen": "img/pdfinitivo_fractal_p1.23afbbe5.webp",
-   "mapa_dif": "img/dif/pdfinitivo_fractal_p1_s344430630.88ed0476.webp",
+   "mapa_dif": "img/dif/pdfinitivo_fractal_p1_s344430630.a44f2554.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -7331,9 +7331,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.731,
+   "dif": 2.114,
    "imagen": "img/pdfinitivo_infinito_p1.2a9155d5.webp",
-   "mapa_dif": "img/dif/pdfinitivo_infinito_p1_s344430630.022739a3.webp",
+   "mapa_dif": "img/dif/pdfinitivo_infinito_p1_s344430630.46df4094.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -7576,9 +7576,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.287,
+   "dif": 1.445,
    "imagen": "img/pdfinitivo_infinito_p982335.69af3cd0.webp",
-   "mapa_dif": "img/dif/pdfinitivo_infinito_p982335_s344430630.63519652.webp",
+   "mapa_dif": "img/dif/pdfinitivo_infinito_p982335_s344430630.f3c07d9e.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -7604,9 +7604,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.607,
+   "dif": 1.948,
    "imagen": "img/pdfinitivo_infinito_p999999.fc4c0937.webp",
-   "mapa_dif": "img/dif/pdfinitivo_infinito_p999999_s344430630.d928620e.webp",
+   "mapa_dif": "img/dif/pdfinitivo_infinito_p999999_s344430630.a882f61c.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -7659,9 +7659,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.537,
+   "dif": 2.246,
    "imagen": "img/darkline_fractal_p1.4df0a0ac.webp",
-   "mapa_dif": "img/dif/darkline_fractal_p1_s344430630.6671ca4f.webp",
+   "mapa_dif": "img/dif/darkline_fractal_p1_s344430630.9199bcd8.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -7774,9 +7774,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.424,
+   "dif": 0.816,
    "imagen": "img/darkline_infinito_p1.00f852bd.webp",
-   "mapa_dif": "img/dif/darkline_infinito_p1_s344430630.73e73dfa.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p1_s344430630.c5f4efde.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -8033,9 +8033,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.444,
+   "dif": 0.644,
    "imagen": "img/darkline_infinito_p982335.811f3457.webp",
-   "mapa_dif": "img/dif/darkline_infinito_p982335_s344430630.4766ed3f.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p982335_s344430630.18ccb618.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -8061,9 +8061,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.45,
+   "dif": 0.814,
    "imagen": "img/darkline_infinito_p999999.e613c352.webp",
-   "mapa_dif": "img/dif/darkline_infinito_p999999_s344430630.904dffc9.webp",
+   "mapa_dif": "img/dif/darkline_infinito_p999999_s344430630.47ec8779.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -8621,10 +8621,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.481,
+   "dif": 2.239,
    "imagen": "img/centollo_fractal_p1.53467ae2.webp",
-   "referencia": "img/referencia_fractal_p1_585694819.a531d50b.webp",
-   "mapa_dif": "img/dif/centollo_fractal_p1_s585694819.b513485f.webp",
+   "referencia": "img/referencia_fractal_p1_585694819.48a686fb.webp",
+   "mapa_dif": "img/dif/centollo_fractal_p1_s585694819.2d4e9e45.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -8738,10 +8738,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.053,
+   "dif": 0.048,
    "imagen": "img/centollo_infinito_p1.c46d0227.webp",
-   "referencia": "img/referencia_infinito_p1_585694819.1bf5ef5f.webp",
-   "mapa_dif": "img/dif/centollo_infinito_p1_s585694819.cbb46b96.webp",
+   "referencia": "img/referencia_infinito_p1_585694819.6ca721c3.webp",
+   "mapa_dif": "img/dif/centollo_infinito_p1_s585694819.8093fa1a.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -9014,10 +9014,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.262,
+   "dif": 0.633,
    "imagen": "img/centollo_infinito_p982335.568a4b14.webp",
-   "referencia": "img/referencia_infinito_p982335_585694819.94384a61.webp",
-   "mapa_dif": "img/dif/centollo_infinito_p982335_s585694819.9f3a654d.webp",
+   "referencia": "img/referencia_infinito_p982335_585694819.009d2b99.webp",
+   "mapa_dif": "img/dif/centollo_infinito_p982335_s585694819.75df0bcd.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -9045,10 +9045,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.201,
+   "dif": 0.417,
    "imagen": "img/centollo_infinito_p999999.86117cea.webp",
-   "referencia": "img/referencia_infinito_p999999_585694819.0e3ee53a.webp",
-   "mapa_dif": "img/dif/centollo_infinito_p999999_s585694819.19b761fd.webp",
+   "referencia": "img/referencia_infinito_p999999_585694819.338d2e10.webp",
+   "mapa_dif": "img/dif/centollo_infinito_p999999_s585694819.057e841b.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -9105,9 +9105,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 5.928,
+   "dif": 5.809,
    "imagen": "img/tinta_fractal_p1.1dc6e23f.webp",
-   "mapa_dif": "img/dif/tinta_fractal_p1_s344430630.49b2c42f.webp",
+   "mapa_dif": "img/dif/tinta_fractal_p1_s344430630.7a619a38.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -9207,9 +9207,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 4.967,
+   "dif": 5.36,
    "imagen": "img/tinta_infinito_p1.bce997c9.webp",
-   "mapa_dif": "img/dif/tinta_infinito_p1_s344430630.559ba2ef.webp"
+   "mapa_dif": "img/dif/tinta_infinito_p1_s344430630.7bb3b5bd.webp"
   },
   "tinta:babel:portada": {
    "clase": "na",
@@ -9390,9 +9390,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 3.892,
+   "dif": 4.052,
    "imagen": "img/tinta_infinito_p982335.231a7456.webp",
-   "mapa_dif": "img/dif/tinta_infinito_p982335_s344430630.d88a8967.webp"
+   "mapa_dif": "img/dif/tinta_infinito_p982335_s344430630.f697f6ba.webp"
   },
   "tinta:infinito:honda": {
    "clase": "na",
@@ -9406,9 +9406,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 5.049,
+   "dif": 5.399,
    "imagen": "img/tinta_infinito_p999999.7551fc97.webp",
-   "mapa_dif": "img/dif/tinta_infinito_p999999_s344430630.8601e510.webp"
+   "mapa_dif": "img/dif/tinta_infinito_p999999_s344430630.0beea7ff.webp"
   },
   "tinta:babel:zoom": {
    "clase": "na",
@@ -9438,9 +9438,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.325,
+   "dif": 2.211,
    "imagen": "img/teseo_fractal_p1.85fc6d96.webp",
-   "mapa_dif": "img/dif/teseo_fractal_p1_s344430630.eb35a7e2.webp",
+   "mapa_dif": "img/dif/teseo_fractal_p1_s344430630.c9fdc1f3.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -9547,9 +9547,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.218,
+   "dif": 0.484,
    "imagen": "img/teseo_infinito_p1.35fb57bc.webp",
-   "mapa_dif": "img/dif/teseo_infinito_p1_s344430630.85881109.webp",
+   "mapa_dif": "img/dif/teseo_infinito_p1_s344430630.023bbea1.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -9812,9 +9812,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.178,
+   "dif": 0.374,
    "imagen": "img/teseo_infinito_p982335.0ee20ecd.webp",
-   "mapa_dif": "img/dif/teseo_infinito_p982335_s344430630.741c3265.webp",
+   "mapa_dif": "img/dif/teseo_infinito_p982335_s344430630.6089e374.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -9842,9 +9842,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.212,
+   "dif": 0.469,
    "imagen": "img/teseo_infinito_p999999.65daeff1.webp",
-   "mapa_dif": "img/dif/teseo_infinito_p999999_s344430630.8c9c2573.webp",
+   "mapa_dif": "img/dif/teseo_infinito_p999999_s344430630.41e77515.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -9896,9 +9896,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.279,
+   "dif": 2.567,
    "imagen": "img/gopdf_fractal_p1.7854d4be.webp",
-   "mapa_dif": "img/dif/gopdf_fractal_p1_s344430630.99605713.webp",
+   "mapa_dif": "img/dif/gopdf_fractal_p1_s344430630.851710fa.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -10011,9 +10011,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.717,
+   "dif": 1.182,
    "imagen": "img/gopdf_infinito_p1.a9034d44.webp",
-   "mapa_dif": "img/dif/gopdf_infinito_p1_s344430630.aa281a77.webp",
+   "mapa_dif": "img/dif/gopdf_infinito_p1_s344430630.9d2b9c8f.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -10268,9 +10268,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.466,
+   "dif": 0.674,
    "imagen": "img/gopdf_infinito_p982335.5b30ced1.webp",
-   "mapa_dif": "img/dif/gopdf_infinito_p982335_s344430630.5f5574f3.webp",
+   "mapa_dif": "img/dif/gopdf_infinito_p982335_s344430630.e2407a8a.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -10297,9 +10297,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.688,
+   "dif": 1.107,
    "imagen": "img/gopdf_infinito_p999999.73ee8e02.webp",
-   "mapa_dif": "img/dif/gopdf_infinito_p999999_s344430630.14635864.webp",
+   "mapa_dif": "img/dif/gopdf_infinito_p999999_s344430630.c38451c1.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -10355,9 +10355,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.026,
+   "dif": 2.212,
    "imagen": "img/reader-core_fractal_p1.c14853b3.webp",
-   "mapa_dif": "img/dif/reader-core_fractal_p1_s344430630.494b1306.webp",
+   "mapa_dif": "img/dif/reader-core_fractal_p1_s344430630.d351ae6f.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -10468,9 +10468,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.33,
+   "dif": 1.787,
    "imagen": "img/reader-core_infinito_p1.e81b508f.webp",
-   "mapa_dif": "img/dif/reader-core_infinito_p1_s344430630.64703fd7.webp",
+   "mapa_dif": "img/dif/reader-core_infinito_p1_s344430630.99a9198c.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -10725,9 +10725,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.848,
+   "dif": 1.054,
    "imagen": "img/reader-core_infinito_p982335.1ffd096a.webp",
-   "mapa_dif": "img/dif/reader-core_infinito_p982335_s344430630.74536847.webp",
+   "mapa_dif": "img/dif/reader-core_infinito_p982335_s344430630.d882d9c5.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -10753,9 +10753,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.264,
+   "dif": 1.683,
    "imagen": "img/reader-core_infinito_p999999.d8ef6270.webp",
-   "mapa_dif": "img/dif/reader-core_infinito_p999999_s344430630.21d2f7f6.webp",
+   "mapa_dif": "img/dif/reader-core_infinito_p999999_s344430630.ef815c27.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -10809,9 +10809,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 14.746,
+   "dif": 17.092,
    "imagen": "img/cotapdf_fractal_p1.21e93131.webp",
-   "mapa_dif": "img/dif/cotapdf_fractal_p1_s344430630.17b82f8c.webp",
+   "mapa_dif": "img/dif/cotapdf_fractal_p1_s344430630.4248b0fb.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -10894,9 +10894,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 3.337,
+   "dif": 3.579,
    "imagen": "img/cotapdf_infinito_p1.54c29365.webp",
-   "mapa_dif": "img/dif/cotapdf_infinito_p1_s344430630.33290795.webp",
+   "mapa_dif": "img/dif/cotapdf_infinito_p1_s344430630.0c7dbfff.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -11113,9 +11113,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 3.959,
+   "dif": 4.127,
    "imagen": "img/cotapdf_infinito_p982335.2121e43e.webp",
-   "mapa_dif": "img/dif/cotapdf_infinito_p982335_s344430630.41335de3.webp",
+   "mapa_dif": "img/dif/cotapdf_infinito_p982335_s344430630.cf6c52b0.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -11143,9 +11143,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 3.153,
+   "dif": 3.364,
    "imagen": "img/cotapdf_infinito_p999999.a4f577a0.webp",
-   "mapa_dif": "img/dif/cotapdf_infinito_p999999_s344430630.6bacb20c.webp",
+   "mapa_dif": "img/dif/cotapdf_infinito_p999999_s344430630.19b45ecf.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -11202,9 +11202,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.622,
+   "dif": 2.38,
    "imagen": "img/parrocha_fractal_p1.beb16412.webp",
-   "mapa_dif": "img/dif/parrocha_fractal_p1_s344430630.d6fa5595.webp",
+   "mapa_dif": "img/dif/parrocha_fractal_p1_s344430630.8f6edcdb.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -11315,9 +11315,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 2.187,
+   "dif": 2.448,
    "imagen": "img/parrocha_infinito_p1.ffdd747b.webp",
-   "mapa_dif": "img/dif/parrocha_infinito_p1_s344430630.ed6865d9.webp",
+   "mapa_dif": "img/dif/parrocha_infinito_p1_s344430630.8e3ef7e4.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -11575,9 +11575,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 1.368,
+   "dif": 1.47,
    "imagen": "img/parrocha_infinito_p982335.d9b66265.webp",
-   "mapa_dif": "img/dif/parrocha_infinito_p982335_s344430630.e4562ff5.webp",
+   "mapa_dif": "img/dif/parrocha_infinito_p982335_s344430630.e2f6254c.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -11604,9 +11604,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 2.23,
+   "dif": 2.472,
    "imagen": "img/parrocha_infinito_p999999.21903dc4.webp",
-   "mapa_dif": "img/dif/parrocha_infinito_p999999_s344430630.e32b5db1.webp",
+   "mapa_dif": "img/dif/parrocha_infinito_p999999_s344430630.937998fd.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -11913,10 +11913,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.202,
+   "dif": 2.461,
    "imagen": "img/zigzagpdf_fractal_p1.8bbfe909.webp",
-   "referencia": "img/referencia_fractal_p1_531365263.b12203b3.webp",
-   "mapa_dif": "img/dif/zigzagpdf_fractal_p1_s531365263.51f7d2c2.webp",
+   "referencia": "img/referencia_fractal_p1_531365263.ea7e9340.webp",
+   "mapa_dif": "img/dif/zigzagpdf_fractal_p1_s531365263.4a9cda40.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -12030,10 +12030,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.234,
+   "dif": 0.639,
    "imagen": "img/zigzagpdf_infinito_p1.722d28aa.webp",
-   "referencia": "img/referencia_infinito_p1_531365263.95d7aa73.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p1_s531365263.cbd9c925.webp",
+   "referencia": "img/referencia_infinito_p1_531365263.47956bb9.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p1_s531365263.edc02447.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -12300,10 +12300,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.223,
+   "dif": 0.541,
    "imagen": "img/zigzagpdf_infinito_p982335.a9a184da.webp",
-   "referencia": "img/referencia_infinito_p982335_531365263.317c0e5c.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p982335_s531365263.bcaa547f.webp",
+   "referencia": "img/referencia_infinito_p982335_531365263.3000a1c4.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p982335_s531365263.49bb0c3b.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -12330,10 +12330,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.326,
+   "dif": 0.996,
    "imagen": "img/zigzagpdf_infinito_p999999.dcbf520b.webp",
-   "referencia": "img/referencia_infinito_p999999_531365263.ce6e4e58.webp",
-   "mapa_dif": "img/dif/zigzagpdf_infinito_p999999_s531365263.534b77ca.webp",
+   "referencia": "img/referencia_infinito_p999999_531365263.62e7479e.webp",
+   "mapa_dif": "img/dif/zigzagpdf_infinito_p999999_s531365263.96837e45.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -12488,9 +12488,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 7.997,
+   "dif": 8.176,
    "imagen": "img/legio_infinito_p1.09377a09.webp",
-   "mapa_dif": "img/dif/legio_infinito_p1_s344430630.947e94b4.webp",
+   "mapa_dif": "img/dif/legio_infinito_p1_s344430630.feffc5ea.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -12710,10 +12710,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.273,
+   "dif": 2.447,
    "imagen": "img/solstice_fractal_p1.2cecc717.webp",
-   "referencia": "img/referencia_fractal_p1_531365263.b12203b3.webp",
-   "mapa_dif": "img/dif/solstice_fractal_p1_s531365263.3f4c211f.webp",
+   "referencia": "img/referencia_fractal_p1_531365263.ea7e9340.webp",
+   "mapa_dif": "img/dif/solstice_fractal_p1_s531365263.57c73bce.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -12825,10 +12825,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.204,
+   "dif": 0.627,
    "imagen": "img/solstice_infinito_p1.e4461ba4.webp",
-   "referencia": "img/referencia_infinito_p1_531365263.95d7aa73.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p1_s531365263.8a8b201a.webp",
+   "referencia": "img/referencia_infinito_p1_531365263.47956bb9.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p1_s531365263.0978abc9.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -13096,10 +13096,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.257,
+   "dif": 0.632,
    "imagen": "img/solstice_infinito_p982335.dfdb9c06.webp",
-   "referencia": "img/referencia_infinito_p982335_531365263.317c0e5c.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p982335_s531365263.e3b28ed8.webp",
+   "referencia": "img/referencia_infinito_p982335_531365263.3000a1c4.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p982335_s531365263.29e07df4.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -13126,10 +13126,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.353,
+   "dif": 1.037,
    "imagen": "img/solstice_infinito_p999999.9c7c8c08.webp",
-   "referencia": "img/referencia_infinito_p999999_531365263.ce6e4e58.webp",
-   "mapa_dif": "img/dif/solstice_infinito_p999999_s531365263.32cf9983.webp",
+   "referencia": "img/referencia_infinito_p999999_531365263.62e7479e.webp",
+   "mapa_dif": "img/dif/solstice_infinito_p999999_s531365263.4aeadf82.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -13183,10 +13183,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 21.168,
+   "dif": 18.707,
    "imagen": "img/corchete_fractal_p1.0db66a0d.webp",
-   "referencia": "img/referencia_fractal_p1_531365263.b12203b3.webp",
-   "mapa_dif": "img/dif/corchete_fractal_p1_s531365263.acc1f154.webp",
+   "referencia": "img/referencia_fractal_p1_531365263.ea7e9340.webp",
+   "mapa_dif": "img/dif/corchete_fractal_p1_s531365263.13bd39ed.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -13292,10 +13292,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 2.863,
+   "dif": 3.185,
    "imagen": "img/corchete_infinito_p1.6e651f43.webp",
-   "referencia": "img/referencia_infinito_p1_531365263.95d7aa73.webp",
-   "mapa_dif": "img/dif/corchete_infinito_p1_s531365263.e9e13f40.webp",
+   "referencia": "img/referencia_infinito_p1_531365263.47956bb9.webp",
+   "mapa_dif": "img/dif/corchete_infinito_p1_s531365263.98687c60.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -13550,10 +13550,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 6.067,
+   "dif": 6.311,
    "imagen": "img/corchete_infinito_p982335.aa9854e7.webp",
-   "referencia": "img/referencia_infinito_p982335_531365263.317c0e5c.webp",
-   "mapa_dif": "img/dif/corchete_infinito_p982335_s531365263.b1ac397e.webp"
+   "referencia": "img/referencia_infinito_p982335_531365263.3000a1c4.webp",
+   "mapa_dif": "img/dif/corchete_infinito_p982335_s531365263.9c2a8af5.webp"
   },
   "corchete:infinito:honda": {
    "clase": "na",
@@ -13567,10 +13567,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 20.506,
+   "dif": 20.864,
    "imagen": "img/corchete_infinito_p999999.4d5c6fb3.webp",
-   "referencia": "img/referencia_infinito_p999999_531365263.ce6e4e58.webp",
-   "mapa_dif": "img/dif/corchete_infinito_p999999_s531365263.56f4724d.webp"
+   "referencia": "img/referencia_infinito_p999999_531365263.62e7479e.webp",
+   "mapa_dif": "img/dif/corchete_infinito_p999999_s531365263.c7c16976.webp"
   },
   "corchete:babel:zoom": {
    "clase": "ok",
@@ -13612,9 +13612,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 24.196,
+   "dif": 22.056,
    "imagen": "img/thorpedf_fractal_p1.e2e5119d.webp",
-   "mapa_dif": "img/dif/thorpedf_fractal_p1_s344430630.ed9d9ab7.webp"
+   "mapa_dif": "img/dif/thorpedf_fractal_p1_s344430630.cf83b1a4.webp"
   },
   "thorpedf:gigapixel:portada": {
    "clase": "na",
@@ -13674,9 +13674,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 202.74,
+   "dif": 202.855,
    "imagen": "img/thorpedf_infinito_p1.00d564c1.webp",
-   "mapa_dif": "img/dif/thorpedf_infinito_p1_s344430630.986e6658.webp"
+   "mapa_dif": "img/dif/thorpedf_infinito_p1_s344430630.344e4add.webp"
   },
   "thorpedf:babel:portada": {
    "clase": "na",
@@ -13818,9 +13818,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 208.129,
+   "dif": 208.207,
    "imagen": "img/thorpedf_infinito_p982335.6b90ff2d.webp",
-   "mapa_dif": "img/dif/thorpedf_infinito_p982335_s344430630.cc02dafc.webp"
+   "mapa_dif": "img/dif/thorpedf_infinito_p982335_s344430630.4765a151.webp"
   },
   "thorpedf:infinito:honda": {
    "clase": "na",
@@ -13834,9 +13834,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 203.21,
+   "dif": 203.321,
    "imagen": "img/thorpedf_infinito_p999999.acaafd43.webp",
-   "mapa_dif": "img/dif/thorpedf_infinito_p999999_s344430630.4d00dfca.webp"
+   "mapa_dif": "img/dif/thorpedf_infinito_p999999_s344430630.df8ca1a1.webp"
   },
   "thorpedf:babel:zoom": {
    "clase": "na",
@@ -13866,10 +13866,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 36.541,
+   "dif": 34.08,
    "imagen": "img/azahar_fractal_p1.085efc41.webp",
-   "referencia": "img/referencia_fractal_p1_531365263.b12203b3.webp",
-   "mapa_dif": "img/dif/azahar_fractal_p1_s531365263.ead89648.webp"
+   "referencia": "img/referencia_fractal_p1_531365263.ea7e9340.webp",
+   "mapa_dif": "img/dif/azahar_fractal_p1_s531365263.dc846205.webp"
   },
   "azahar:gigapixel:portada": {
    "clase": "na",
@@ -13932,7 +13932,7 @@ window.ARENA = {
    "fecha": "2026-12-28",
    "dif": null,
    "imagen": null,
-   "referencia": "img/referencia_infinito_p1_531365263.95d7aa73.webp"
+   "referencia": "img/referencia_infinito_p1_531365263.47956bb9.webp"
   },
   "azahar:babel:portada": {
    "clase": "na",
@@ -14112,7 +14112,7 @@ window.ARENA = {
    "fecha": "2026-12-28",
    "dif": null,
    "imagen": null,
-   "referencia": "img/referencia_infinito_p982335_531365263.317c0e5c.webp"
+   "referencia": "img/referencia_infinito_p982335_531365263.3000a1c4.webp"
   },
   "azahar:infinito:honda": {
    "clase": "limite",
@@ -14128,7 +14128,7 @@ window.ARENA = {
    "fecha": "2026-12-28",
    "dif": null,
    "imagen": null,
-   "referencia": "img/referencia_infinito_p999999_531365263.ce6e4e58.webp"
+   "referencia": "img/referencia_infinito_p999999_531365263.62e7479e.webp"
   },
   "azahar:babel:zoom": {
    "clase": "na",
@@ -14159,9 +14159,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 2.004,
+   "dif": 2.611,
    "imagen": "img/bloodpdf_fractal_p1.254e0909.webp",
-   "mapa_dif": "img/dif/bloodpdf_fractal_p1_s344430630.71eb86d1.webp",
+   "mapa_dif": "img/dif/bloodpdf_fractal_p1_s344430630.52192949.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -14249,9 +14249,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 4.861,
+   "dif": 5.28,
    "imagen": "img/bloodpdf_infinito_p1.2e3b4e2b.webp",
-   "mapa_dif": "img/dif/bloodpdf_infinito_p1_s344430630.e732b0d2.webp",
+   "mapa_dif": "img/dif/bloodpdf_infinito_p1_s344430630.4bab64db.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -14485,9 +14485,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 3.438,
+   "dif": 3.609,
    "imagen": "img/bloodpdf_infinito_p982335.4185a891.webp",
-   "mapa_dif": "img/dif/bloodpdf_infinito_p982335_s344430630.c792abe3.webp",
+   "mapa_dif": "img/dif/bloodpdf_infinito_p982335_s344430630.9ae4fa98.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -14512,9 +14512,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 4.652,
+   "dif": 5.037,
    "imagen": "img/bloodpdf_infinito_p999999.062f1c2e.webp",
-   "mapa_dif": "img/dif/bloodpdf_infinito_p999999_s344430630.61fe6dad.webp",
+   "mapa_dif": "img/dif/bloodpdf_infinito_p999999_s344430630.12c5fe8c.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -14558,9 +14558,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 3.332,
+   "dif": 5.67,
    "imagen": "img/cobolpdf_fractal_p1.87a5e610.webp",
-   "mapa_dif": "img/dif/cobolpdf_fractal_p1_s344430630.f563f0bd.webp",
+   "mapa_dif": "img/dif/cobolpdf_fractal_p1_s344430630.1a0fd5bf.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -14671,9 +14671,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.907,
+   "dif": 0.801,
    "imagen": "img/cobolpdf_infinito_p1.6026b08f.webp",
-   "mapa_dif": "img/dif/cobolpdf_infinito_p1_s344430630.cdd5e7b6.webp",
+   "mapa_dif": "img/dif/cobolpdf_infinito_p1_s344430630.d9b27ec9.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -14931,9 +14931,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.646,
+   "dif": 0.63,
    "imagen": "img/cobolpdf_infinito_p982335.e658017a.webp",
-   "mapa_dif": "img/dif/cobolpdf_infinito_p982335_s344430630.8aeaee17.webp",
+   "mapa_dif": "img/dif/cobolpdf_infinito_p982335_s344430630.1fb0883a.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -14960,9 +14960,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.884,
+   "dif": 0.79,
    "imagen": "img/cobolpdf_infinito_p999999.1dd650f4.webp",
-   "mapa_dif": "img/dif/cobolpdf_infinito_p999999_s344430630.26991111.webp",
+   "mapa_dif": "img/dif/cobolpdf_infinito_p999999_s344430630.acda0beb.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -15017,9 +15017,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 1.262,
+   "dif": 2.582,
    "imagen": "img/colibri_fractal_p1.acb6b469.webp",
-   "mapa_dif": "img/dif/colibri_fractal_p1_s344430630.8360e37d.webp",
+   "mapa_dif": "img/dif/colibri_fractal_p1_s344430630.2df7ff68.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -15131,9 +15131,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.92,
+   "dif": 0.849,
    "imagen": "img/colibri_infinito_p1.6a474889.webp",
-   "mapa_dif": "img/dif/colibri_infinito_p1_s344430630.1baf6315.webp",
+   "mapa_dif": "img/dif/colibri_infinito_p1_s344430630.64d459be.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -15387,9 +15387,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.734,
+   "dif": 0.717,
    "imagen": "img/colibri_infinito_p982335.43f1aea4.webp",
-   "mapa_dif": "img/dif/colibri_infinito_p982335_s344430630.9a54db57.webp",
+   "mapa_dif": "img/dif/colibri_infinito_p982335_s344430630.febc0bc2.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -15414,9 +15414,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.885,
+   "dif": 0.805,
    "imagen": "img/colibri_infinito_p999999.4cb9005d.webp",
-   "mapa_dif": "img/dif/colibri_infinito_p999999_s344430630.e60f7d3a.webp",
+   "mapa_dif": "img/dif/colibri_infinito_p999999_s344430630.1c5f02f3.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -15468,10 +15468,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.139,
+   "dif": 2.202,
    "imagen": "img/cove_fractal_p1.1dee38ce.webp",
-   "referencia": "img/referencia_fractal_p1_650386133.94c5dde5.webp",
-   "mapa_dif": "img/dif/cove_fractal_p1_s650386133.118202f3.webp",
+   "referencia": "img/referencia_fractal_p1_650386133.4aadbc4d.webp",
+   "mapa_dif": "img/dif/cove_fractal_p1_s650386133.4aca7824.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -15586,10 +15586,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.247,
+   "dif": 0.78,
    "imagen": "img/cove_infinito_p1.9a13623f.webp",
-   "referencia": "img/referencia_infinito_p1_650386133.a80d5294.webp",
-   "mapa_dif": "img/dif/cove_infinito_p1_s650386133.05ac973c.webp",
+   "referencia": "img/referencia_infinito_p1_650386133.37f848a8.webp",
+   "mapa_dif": "img/dif/cove_infinito_p1_s650386133.2ced6bbb.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -15816,10 +15816,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.307,
+   "dif": 0.465,
    "imagen": "img/cove_infinito_p982335.08428804.webp",
-   "referencia": "img/referencia_infinito_p982335_650386133.882538b9.webp",
-   "mapa_dif": "img/dif/cove_infinito_p982335_s650386133.db1566b8.webp",
+   "referencia": "img/referencia_infinito_p982335_650386133.6d98737f.webp",
+   "mapa_dif": "img/dif/cove_infinito_p982335_s650386133.88f2f15f.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -15843,10 +15843,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.216,
+   "dif": 0.6,
    "imagen": "img/cove_infinito_p999999.5f306b45.webp",
-   "referencia": "img/referencia_infinito_p999999_650386133.9e753d63.webp",
-   "mapa_dif": "img/dif/cove_infinito_p999999_s650386133.8e917317.webp",
+   "referencia": "img/referencia_infinito_p999999_650386133.e698df61.webp",
+   "mapa_dif": "img/dif/cove_infinito_p999999_s650386133.d69fa5c9.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -15905,10 +15905,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.14,
+   "dif": 2.24,
    "imagen": "img/emipdf_fractal_p1.17980382.webp",
-   "referencia": "img/referencia_fractal_p1_171601609.ae647dea.webp",
-   "mapa_dif": "img/dif/emipdf_fractal_p1_s171601609.49509cca.webp",
+   "referencia": "img/referencia_fractal_p1_171601609.e924d9fb.webp",
+   "mapa_dif": "img/dif/emipdf_fractal_p1_s171601609.852a20ea.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -16022,10 +16022,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.228,
+   "dif": 0.501,
    "imagen": "img/emipdf_infinito_p1.218583d5.webp",
-   "referencia": "img/referencia_infinito_p1_171601609.c993f630.webp",
-   "mapa_dif": "img/dif/emipdf_infinito_p1_s171601609.95c7311b.webp",
+   "referencia": "img/referencia_infinito_p1_171601609.38f347c5.webp",
+   "mapa_dif": "img/dif/emipdf_infinito_p1_s171601609.c067f832.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -16294,10 +16294,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.033,
+   "dif": 0.031,
    "imagen": "img/emipdf_infinito_p982335.fb32b5eb.webp",
-   "referencia": "img/referencia_infinito_p982335_171601609.46cdebf1.webp",
-   "mapa_dif": "img/dif/emipdf_infinito_p982335_s171601609.452c640c.webp",
+   "referencia": "img/referencia_infinito_p982335_171601609.9d1c9b17.webp",
+   "mapa_dif": "img/dif/emipdf_infinito_p982335_s171601609.4070012d.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -16322,10 +16322,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.15,
+   "dif": 0.258,
    "imagen": "img/emipdf_infinito_p999999.d24136d4.webp",
-   "referencia": "img/referencia_infinito_p999999_171601609.ef008323.webp",
-   "mapa_dif": "img/dif/emipdf_infinito_p999999_s171601609.7f1584b2.webp",
+   "referencia": "img/referencia_infinito_p999999_171601609.890f2fea.webp",
+   "mapa_dif": "img/dif/emipdf_infinito_p999999_s171601609.478c84ba.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -16387,9 +16387,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.21,
+   "dif": 2.259,
    "imagen": "img/fiuuboom_fractal_p1.a49b62c4.webp",
-   "mapa_dif": "img/dif/fiuuboom_fractal_p1_s344430630.da58f74e.webp",
+   "mapa_dif": "img/dif/fiuuboom_fractal_p1_s344430630.df79e610.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -16501,9 +16501,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.248,
+   "dif": 0.713,
    "imagen": "img/fiuuboom_infinito_p1.f231d8cb.webp",
-   "mapa_dif": "img/dif/fiuuboom_infinito_p1_s344430630.75ad2773.webp",
+   "mapa_dif": "img/dif/fiuuboom_infinito_p1_s344430630.de50bcef.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -16759,9 +16759,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.285,
+   "dif": 0.488,
    "imagen": "img/fiuuboom_infinito_p982335.7e7707db.webp",
-   "mapa_dif": "img/dif/fiuuboom_infinito_p982335_s344430630.6e9e1320.webp",
+   "mapa_dif": "img/dif/fiuuboom_infinito_p982335_s344430630.0f21f6a8.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -16788,9 +16788,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.246,
+   "dif": 0.662,
    "imagen": "img/fiuuboom_infinito_p999999.4c3b87d6.webp",
-   "mapa_dif": "img/dif/fiuuboom_infinito_p999999_s344430630.33f0f72c.webp",
+   "mapa_dif": "img/dif/fiuuboom_infinito_p999999_s344430630.563da698.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -16842,10 +16842,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.079,
+   "dif": 2.431,
    "imagen": "img/graimitopdf_fractal_p1.fa5bd82e.webp",
-   "referencia": "img/referencia_fractal_p1_106618008.ec63ee69.webp",
-   "mapa_dif": "img/dif/graimitopdf_fractal_p1_s106618008.ab468107.webp",
+   "referencia": "img/referencia_fractal_p1_106618008.b415e385.webp",
+   "mapa_dif": "img/dif/graimitopdf_fractal_p1_s106618008.01948430.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -16959,10 +16959,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.032,
+   "dif": 0.027,
    "imagen": "img/graimitopdf_infinito_p1.e9389a47.webp",
-   "referencia": "img/referencia_infinito_p1_106618008.aaac12cb.webp",
-   "mapa_dif": "img/dif/graimitopdf_infinito_p1_s106618008.06587173.webp",
+   "referencia": "img/referencia_infinito_p1_106618008.ba0a78c3.webp",
+   "mapa_dif": "img/dif/graimitopdf_infinito_p1_s106618008.1bc52aba.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -17229,10 +17229,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.072,
+   "dif": 0.594,
    "imagen": "img/graimitopdf_infinito_p982335.e2ce44ed.webp",
-   "referencia": "img/referencia_infinito_p982335_106618008.5421ce6c.webp",
-   "mapa_dif": "img/dif/graimitopdf_infinito_p982335_s106618008.94329df0.webp",
+   "referencia": "img/referencia_infinito_p982335_106618008.6c097c7c.webp",
+   "mapa_dif": "img/dif/graimitopdf_infinito_p982335_s106618008.beb12f3c.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -17258,10 +17258,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.084,
+   "dif": 0.93,
    "imagen": "img/graimitopdf_infinito_p999999.7b30c644.webp",
-   "referencia": "img/referencia_infinito_p999999_106618008.0cc9ac95.webp",
-   "mapa_dif": "img/dif/graimitopdf_infinito_p999999_s106618008.eff82c2e.webp",
+   "referencia": "img/referencia_infinito_p999999_106618008.d8350970.webp",
+   "mapa_dif": "img/dif/graimitopdf_infinito_p999999_s106618008.67151d61.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -17317,10 +17317,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.181,
+   "dif": 2.302,
    "imagen": "img/h1st0ry_fractal_p1.c9400164.webp",
-   "referencia": "img/referencia_fractal_p1_650386133.94c5dde5.webp",
-   "mapa_dif": "img/dif/h1st0ry_fractal_p1_s650386133.37fa963e.webp",
+   "referencia": "img/referencia_fractal_p1_650386133.4aadbc4d.webp",
+   "mapa_dif": "img/dif/h1st0ry_fractal_p1_s650386133.a110ceaf.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -17436,10 +17436,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.251,
+   "dif": 0.627,
    "imagen": "img/h1st0ry_infinito_p1.f4de8034.webp",
-   "referencia": "img/referencia_infinito_p1_650386133.a80d5294.webp",
-   "mapa_dif": "img/dif/h1st0ry_infinito_p1_s650386133.68c12523.webp",
+   "referencia": "img/referencia_infinito_p1_650386133.37f848a8.webp",
+   "mapa_dif": "img/dif/h1st0ry_infinito_p1_s650386133.7ac067fc.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -17714,10 +17714,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.209,
+   "dif": 0.375,
    "imagen": "img/h1st0ry_infinito_p982335.e8397333.webp",
-   "referencia": "img/referencia_infinito_p982335_650386133.882538b9.webp",
-   "mapa_dif": "img/dif/h1st0ry_infinito_p982335_s650386133.b40427f9.webp",
+   "referencia": "img/referencia_infinito_p982335_650386133.6d98737f.webp",
+   "mapa_dif": "img/dif/h1st0ry_infinito_p982335_s650386133.6d00cba8.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -17743,10 +17743,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.2,
+   "dif": 0.491,
    "imagen": "img/h1st0ry_infinito_p999999.b11ecc4e.webp",
-   "referencia": "img/referencia_infinito_p999999_650386133.9e753d63.webp",
-   "mapa_dif": "img/dif/h1st0ry_infinito_p999999_s650386133.6026cf24.webp",
+   "referencia": "img/referencia_infinito_p999999_650386133.e698df61.webp",
+   "mapa_dif": "img/dif/h1st0ry_infinito_p999999_s650386133.e225a7b2.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -17902,9 +17902,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 2.74,
+   "dif": 2.591,
    "imagen": "img/lectorjavaphpero_infinito_p1.f0e09bc6.webp",
-   "mapa_dif": "img/dif/lectorjavaphpero_infinito_p1_s344430630.f91054de.webp",
+   "mapa_dif": "img/dif/lectorjavaphpero_infinito_p1_s344430630.2c8fb28a.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -18158,9 +18158,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 2.262,
+   "dif": 2.214,
    "imagen": "img/lectorjavaphpero_infinito_p982335.7f3a7f70.webp",
-   "mapa_dif": "img/dif/lectorjavaphpero_infinito_p982335_s344430630.7c0048ec.webp",
+   "mapa_dif": "img/dif/lectorjavaphpero_infinito_p982335_s344430630.0de4d5ff.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -18185,9 +18185,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 2.833,
+   "dif": 2.732,
    "imagen": "img/lectorjavaphpero_infinito_p999999.8df57056.webp",
-   "mapa_dif": "img/dif/lectorjavaphpero_infinito_p999999_s344430630.364d2093.webp",
+   "mapa_dif": "img/dif/lectorjavaphpero_infinito_p999999_s344430630.1a03b7fe.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -18239,10 +18239,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.612,
+   "dif": 1.95,
    "imagen": "img/lince_fractal_p1.fa1afb8f.webp",
-   "referencia": "img/referencia_fractal_p1_106618008.ec63ee69.webp",
-   "mapa_dif": "img/dif/lince_fractal_p1_s106618008.d40d33ac.webp",
+   "referencia": "img/referencia_fractal_p1_106618008.b415e385.webp",
+   "mapa_dif": "img/dif/lince_fractal_p1_s106618008.1ed53afc.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -18355,10 +18355,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.043,
+   "dif": 0.027,
    "imagen": "img/lince_infinito_p1.a8f8b896.webp",
-   "referencia": "img/referencia_infinito_p1_106618008.aaac12cb.webp",
-   "mapa_dif": "img/dif/lince_infinito_p1_s106618008.60f2e87a.webp",
+   "referencia": "img/referencia_infinito_p1_106618008.ba0a78c3.webp",
+   "mapa_dif": "img/dif/lince_infinito_p1_s106618008.d38f2c8c.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -18628,10 +18628,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.343,
+   "dif": 0.654,
    "imagen": "img/lince_infinito_p982335.d406718e.webp",
-   "referencia": "img/referencia_infinito_p982335_106618008.5421ce6c.webp",
-   "mapa_dif": "img/dif/lince_infinito_p982335_s106618008.e505ca5b.webp",
+   "referencia": "img/referencia_infinito_p982335_106618008.6c097c7c.webp",
+   "mapa_dif": "img/dif/lince_infinito_p982335_s106618008.7f5f7250.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -18657,10 +18657,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.645,
+   "dif": 0.709,
    "imagen": "img/lince_infinito_p999999.5bd9cae0.webp",
-   "referencia": "img/referencia_infinito_p999999_106618008.0cc9ac95.webp",
-   "mapa_dif": "img/dif/lince_infinito_p999999_s106618008.9751565b.webp",
+   "referencia": "img/referencia_infinito_p999999_106618008.d8350970.webp",
+   "mapa_dif": "img/dif/lince_infinito_p999999_s106618008.7bc0d09f.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -18719,9 +18719,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 1.165,
+   "dif": 1.857,
    "imagen": "img/orwinkpdf_fractal_p1.5a9c8a5c.webp",
-   "mapa_dif": "img/dif/orwinkpdf_fractal_p1_s344430630.fc740356.webp",
+   "mapa_dif": "img/dif/orwinkpdf_fractal_p1_s344430630.0c372bb3.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -18822,9 +18822,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 1.89,
+   "dif": 2.202,
    "imagen": "img/orwinkpdf_infinito_p1.88ab2c7e.webp",
-   "mapa_dif": "img/dif/orwinkpdf_infinito_p1_s344430630.edc67c8e.webp",
+   "mapa_dif": "img/dif/orwinkpdf_infinito_p1_s344430630.f539c11e.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -19043,9 +19043,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 1.385,
+   "dif": 1.512,
    "imagen": "img/orwinkpdf_infinito_p982335.c2e0250f.webp",
-   "mapa_dif": "img/dif/orwinkpdf_infinito_p982335_s344430630.99d651fa.webp",
+   "mapa_dif": "img/dif/orwinkpdf_infinito_p982335_s344430630.4eb17867.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -19073,9 +19073,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 1.994,
+   "dif": 2.301,
    "imagen": "img/orwinkpdf_infinito_p999999.ee9256bd.webp",
-   "mapa_dif": "img/dif/orwinkpdf_infinito_p999999_s344430630.1d188769.webp",
+   "mapa_dif": "img/dif/orwinkpdf_infinito_p999999_s344430630.ee196fe5.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -19132,7 +19132,7 @@ window.ARENA = {
    "fecha": "2026-12-28",
    "dif": null,
    "imagen": null,
-   "referencia": "img/referencia_fractal_p1_585694819.a531d50b.webp"
+   "referencia": "img/referencia_fractal_p1_585694819.48a686fb.webp"
   },
   "pdfcer:gigapixel:portada": {
    "clase": "na",
@@ -19195,7 +19195,7 @@ window.ARENA = {
    "fecha": "2026-12-28",
    "dif": null,
    "imagen": null,
-   "referencia": "img/referencia_infinito_p1_585694819.1bf5ef5f.webp"
+   "referencia": "img/referencia_infinito_p1_585694819.6ca721c3.webp"
   },
   "pdfcer:babel:portada": {
    "clase": "na",
@@ -19360,7 +19360,7 @@ window.ARENA = {
    "fecha": "2026-12-28",
    "dif": null,
    "imagen": null,
-   "referencia": "img/referencia_infinito_p982335_585694819.94384a61.webp"
+   "referencia": "img/referencia_infinito_p982335_585694819.009d2b99.webp"
   },
   "pdfcer:infinito:honda": {
    "clase": "na",
@@ -19376,7 +19376,7 @@ window.ARENA = {
    "fecha": "2026-12-28",
    "dif": null,
    "imagen": null,
-   "referencia": "img/referencia_infinito_p999999_585694819.0e3ee53a.webp"
+   "referencia": "img/referencia_infinito_p999999_585694819.338d2e10.webp"
   },
   "pdfcer:babel:zoom": {
    "clase": "na",
@@ -19407,10 +19407,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.062,
+   "dif": 2.404,
    "imagen": "img/pelicanopdf_fractal_p1.cf657325.webp",
-   "referencia": "img/referencia_fractal_p1_585694819.a531d50b.webp",
-   "mapa_dif": "img/dif/pelicanopdf_fractal_p1_s585694819.cb2cece8.webp",
+   "referencia": "img/referencia_fractal_p1_585694819.48a686fb.webp",
+   "mapa_dif": "img/dif/pelicanopdf_fractal_p1_s585694819.e107f998.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -19523,10 +19523,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.037,
+   "dif": 0.032,
    "imagen": "img/pelicanopdf_infinito_p1.9a94cf71.webp",
-   "referencia": "img/referencia_infinito_p1_585694819.1bf5ef5f.webp",
-   "mapa_dif": "img/dif/pelicanopdf_infinito_p1_s585694819.9c1cedf7.webp",
+   "referencia": "img/referencia_infinito_p1_585694819.6ca721c3.webp",
+   "mapa_dif": "img/dif/pelicanopdf_infinito_p1_s585694819.690cc398.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -19801,10 +19801,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.082,
+   "dif": 0.665,
    "imagen": "img/pelicanopdf_infinito_p982335.218d75d6.webp",
-   "referencia": "img/referencia_infinito_p982335_585694819.94384a61.webp",
-   "mapa_dif": "img/dif/pelicanopdf_infinito_p982335_s585694819.e2b3ce66.webp",
+   "referencia": "img/referencia_infinito_p982335_585694819.009d2b99.webp",
+   "mapa_dif": "img/dif/pelicanopdf_infinito_p982335_s585694819.dfc435be.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -19831,10 +19831,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.074,
+   "dif": 0.32,
    "imagen": "img/pelicanopdf_infinito_p999999.d2751f35.webp",
-   "referencia": "img/referencia_infinito_p999999_585694819.0e3ee53a.webp",
-   "mapa_dif": "img/dif/pelicanopdf_infinito_p999999_s585694819.20b3efaf.webp",
+   "referencia": "img/referencia_infinito_p999999_585694819.338d2e10.webp",
+   "mapa_dif": "img/dif/pelicanopdf_infinito_p999999_s585694819.f013e084.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -19892,9 +19892,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.081,
+   "dif": 2.406,
    "imagen": "img/sangria_fractal_p1.5afa23de.webp",
-   "mapa_dif": "img/dif/sangria_fractal_p1_s344430630.0a99a89b.webp",
+   "mapa_dif": "img/dif/sangria_fractal_p1_s344430630.e64d9816.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -20004,9 +20004,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.189,
+   "dif": 0.576,
    "imagen": "img/sangria_infinito_p1.12c7309f.webp",
-   "mapa_dif": "img/dif/sangria_infinito_p1_s344430630.d7638211.webp",
+   "mapa_dif": "img/dif/sangria_infinito_p1_s344430630.0f89cea0.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -20268,9 +20268,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.145,
+   "dif": 0.311,
    "imagen": "img/sangria_infinito_p982335.eaeff239.webp",
-   "mapa_dif": "img/dif/sangria_infinito_p982335_s344430630.9c8ecd58.webp",
+   "mapa_dif": "img/dif/sangria_infinito_p982335_s344430630.d6506b63.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -20297,9 +20297,9 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-26",
-   "dif": 0.191,
+   "dif": 0.537,
    "imagen": "img/sangria_infinito_p999999.d8e1c488.webp",
-   "mapa_dif": "img/dif/sangria_infinito_p999999_s344430630.f86a2758.webp",
+   "mapa_dif": "img/dif/sangria_infinito_p999999_s344430630.0eef659b.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -20354,10 +20354,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.833,
+   "dif": 1.931,
    "imagen": "img/sanguina_fractal_p1.7aefa3a5.webp",
-   "referencia": "img/referencia_fractal_p1_784017759.3618ff91.webp",
-   "mapa_dif": "img/dif/sanguina_fractal_p1_s784017759.69a595e4.webp",
+   "referencia": "img/referencia_fractal_p1_784017759.34905623.webp",
+   "mapa_dif": "img/dif/sanguina_fractal_p1_s784017759.8827cc69.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -20469,10 +20469,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.483,
+   "dif": 0.668,
    "imagen": "img/sanguina_infinito_p1.a6d66f3a.webp",
-   "referencia": "img/referencia_infinito_p1_784017759.f74d4443.webp",
-   "mapa_dif": "img/dif/sanguina_infinito_p1_s784017759.fa4497e3.webp",
+   "referencia": "img/referencia_infinito_p1_784017759.9466f5c6.webp",
+   "mapa_dif": "img/dif/sanguina_infinito_p1_s784017759.57ef08e0.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -20749,10 +20749,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.983,
+   "dif": 0.778,
    "imagen": "img/sanguina_infinito_p982335.20d90552.webp",
-   "referencia": "img/referencia_infinito_p982335_784017759.33fc4725.webp",
-   "mapa_dif": "img/dif/sanguina_infinito_p982335_s784017759.70263543.webp",
+   "referencia": "img/referencia_infinito_p982335_784017759.b6464616.webp",
+   "mapa_dif": "img/dif/sanguina_infinito_p982335_s784017759.14346c14.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -20779,10 +20779,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.452,
+   "dif": 0.589,
    "imagen": "img/sanguina_infinito_p999999.3b109b4f.webp",
-   "referencia": "img/referencia_infinito_p999999_784017759.39af8675.webp",
-   "mapa_dif": "img/dif/sanguina_infinito_p999999_s784017759.f246f113.webp",
+   "referencia": "img/referencia_infinito_p999999_784017759.e68d5d34.webp",
+   "mapa_dif": "img/dif/sanguina_infinito_p999999_s784017759.1ab92ef7.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -20837,10 +20837,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 35.479,
+   "dif": 33.243,
    "imagen": "img/tartesopdf_fractal_p1.2876f9b3.webp",
-   "referencia": "img/referencia_fractal_p1_171601609.ae647dea.webp",
-   "mapa_dif": "img/dif/tartesopdf_fractal_p1_s171601609.c0393276.webp"
+   "referencia": "img/referencia_fractal_p1_171601609.e924d9fb.webp",
+   "mapa_dif": "img/dif/tartesopdf_fractal_p1_s171601609.ed8735b9.webp"
   },
   "tartesopdf:gigapixel:portada": {
    "clase": "ok",
@@ -20947,10 +20947,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 1.806,
+   "dif": 1.463,
    "imagen": "img/tartesopdf_infinito_p1.dafba69f.webp",
-   "referencia": "img/referencia_infinito_p1_171601609.c993f630.webp",
-   "mapa_dif": "img/dif/tartesopdf_infinito_p1_s171601609.a3436548.webp",
+   "referencia": "img/referencia_infinito_p1_171601609.38f347c5.webp",
+   "mapa_dif": "img/dif/tartesopdf_infinito_p1_s171601609.8b669ce5.webp",
    "version": {
     "n": 0,
     "rasgos": [
@@ -21213,10 +21213,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 0.273,
+   "dif": 0.25,
    "imagen": "img/tartesopdf_infinito_p982335.dec3489d.webp",
-   "referencia": "img/referencia_infinito_p982335_171601609.46cdebf1.webp",
-   "mapa_dif": "img/dif/tartesopdf_infinito_p982335_s171601609.003394d3.webp",
+   "referencia": "img/referencia_infinito_p982335_171601609.9d1c9b17.webp",
+   "mapa_dif": "img/dif/tartesopdf_infinito_p982335_s171601609.d9c378a0.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -21246,10 +21246,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-28",
-   "dif": 1.709,
+   "dif": 1.617,
    "imagen": "img/tartesopdf_infinito_p999999.a391ee73.webp",
-   "referencia": "img/referencia_infinito_p999999_171601609.ef008323.webp",
-   "mapa_dif": "img/dif/tartesopdf_infinito_p999999_s171601609.4bf40329.webp",
+   "referencia": "img/referencia_infinito_p999999_171601609.890f2fea.webp",
+   "mapa_dif": "img/dif/tartesopdf_infinito_p999999_s171601609.1c2f5078.webp",
    "version": {
     "n": 2,
     "rasgos": [
@@ -21296,10 +21296,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.05,
+   "dif": 2.195,
    "imagen": "img/tizona_fractal_p1.bff43e6a.webp",
-   "referencia": "img/referencia_fractal_p1_650386133.94c5dde5.webp",
-   "mapa_dif": "img/dif/tizona_fractal_p1_s650386133.09ed44f5.webp",
+   "referencia": "img/referencia_fractal_p1_650386133.4aadbc4d.webp",
+   "mapa_dif": "img/dif/tizona_fractal_p1_s650386133.6ad3c2da.webp",
    "version": {
     "n": 3,
     "rasgos": [
@@ -21408,10 +21408,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.067,
+   "dif": 0.786,
    "imagen": "img/tizona_infinito_p1.2f59ae93.webp",
-   "referencia": "img/referencia_infinito_p1_650386133.a80d5294.webp",
-   "mapa_dif": "img/dif/tizona_infinito_p1_s650386133.e8fd3eff.webp",
+   "referencia": "img/referencia_infinito_p1_650386133.37f848a8.webp",
+   "mapa_dif": "img/dif/tizona_infinito_p1_s650386133.cc7dde6b.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -21683,10 +21683,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.068,
+   "dif": 0.287,
    "imagen": "img/tizona_infinito_p982335.7f508bef.webp",
-   "referencia": "img/referencia_infinito_p982335_650386133.882538b9.webp",
-   "mapa_dif": "img/dif/tizona_infinito_p982335_s650386133.3ca673fa.webp",
+   "referencia": "img/referencia_infinito_p982335_650386133.6d98737f.webp",
+   "mapa_dif": "img/dif/tizona_infinito_p982335_s650386133.d6f40f84.webp",
    "version": {
     "n": 1,
     "rasgos": [
@@ -21713,10 +21713,10 @@ window.ARENA = {
    "cortado": false,
    "limite": 90,
    "fecha": "2026-12-27",
-   "dif": 0.073,
+   "dif": 0.596,
    "imagen": "img/tizona_infinito_p999999.e7ac2a47.webp",
-   "referencia": "img/referencia_infinito_p999999_650386133.9e753d63.webp",
-   "mapa_dif": "img/dif/tizona_infinito_p999999_s650386133.19b1fd6c.webp",
+   "referencia": "img/referencia_infinito_p999999_650386133.e698df61.webp",
+   "mapa_dif": "img/dif/tizona_infinito_p999999_s650386133.2fb82c72.webp",
    "version": {
     "n": 1,
     "rasgos": [
