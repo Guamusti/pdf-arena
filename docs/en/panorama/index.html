@@ -82,7 +82,7 @@
         <li><strong>Fidelity</strong>: on the pages with a computable answer, how close the drawing gets. Whatever it fails to draw (error, crash, out of time) or draws wrong is worth zero. It rewards whoever <em>gets the picture right</em>, not whoever sprints; plenty of mature engines approximate these monsters and score low.</li>
         <li><a href="#estabilidad"><strong>Stability</strong></a>: what happens with <em>hostile</em> PDFs, broken on purpose. Counts how many of 211 it survives without crashing, hanging or gobbling up all the memory.</li>
         <li><a href="#conformidad"><strong>Conformance</strong></a>: how many ISO 32000 features it really draws, using tiny valid PDFs (out of 124). This is <em>breadth</em>, what separates a 20-year-old engine from one written over a weekend.</li>
-      </ul><p class="meta">By the numbers: the champion draws <strong>16</strong> of 16 tests right; the most faithful scores <strong>99%</strong>; the smoothest gets <strong>100%</strong> on interactivity; <strong>2</strong> readers draw all 124 features; <strong>11</strong> survive all 211 hostile cases. Sorted by <strong>Score</strong>, the average of the other five axes multiplied by the basics (Everyday and Real); click a column name to sort by it, or a number to jump to its full table.</p></details>
+      </ul><p class="meta">By the numbers: the champion draws <strong>16</strong> of 16 tests right; the most faithful scores <strong>99%</strong>; the smoothest gets <strong>100%</strong> on interactivity; <strong>2</strong> readers draw all 124 features; <strong>12</strong> survive all 211 hostile cases. Sorted by <strong>Score</strong>, the average of the other five axes multiplied by the basics (Everyday and Real); click a column name to sort by it, or a number to jump to its full table.</p></details>
     <div class="desliza"><table class="resumen panorama">
       <thead>
         <tr>
@@ -188,6 +188,16 @@
       <td class="centro bien"><a href="#estabilidad">208/211</a></td>
       <td class="centro bien"><a href="#conformidad">121/124</a></td>
     </tr><tr>
+      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/Somaliadreams/ZigZagPdf" target="_blank" rel="noopener" title="Engine's repository">ZigZagPdf 0.2.0</a> <a class="autor" href="https://github.com/Somaliadreams" target="_blank" rel="noopener">(Somaliadreams)</a></th>
+      <td class="centro media" title="97.5% on average across the other five axes × 99.4% on the basics (Everyday and Real)">96.9%</td>
+      <td class="centro bien"><a href="#corrientes">395/400</a></td>
+      <td class="centro media"><a href="#reales" title="3220 of 3220 pages from real PDFs, drawn the way the mature readers do">100%</a></td>
+      <td class="centro bien"><a href="#rendimiento">16/16</a></td>
+      <td class="centro media"><a href="#interactividad" title="Smoothness when flipping pages, opening and zooming ordinary and giant documents">98%</a></td>
+      <td class="centro media" title="Average closeness to the correct answer: draws 14 of the 14 pages that have one correctly; the rest are worth zero">99%</td>
+      <td class="centro bien"><a href="#estabilidad">211/211</a></td>
+      <td class="centro bien"><a href="#conformidad">113/124</a></td>
+    </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/antooro/goPDF" target="_blank" rel="noopener" title="Engine's repository">goPDF 0.1.8</a> <a class="autor" href="https://github.com/antooro" target="_blank" rel="noopener">(antooro)</a></th>
       <td class="centro media" title="98.3% on average across the other five axes × 98.1% on the basics (Everyday and Real)">96.5%</td>
       <td class="centro bien"><a href="#corrientes">385/400</a></td>
@@ -207,16 +217,6 @@
       <td class="centro media" title="Average closeness to the correct answer: draws 14 of the 14 pages that have one correctly; the rest are worth zero">98%</td>
       <td class="centro bien"><a href="#estabilidad">211/211</a></td>
       <td class="centro bien"><a href="#conformidad">119/124</a></td>
-    </tr><tr>
-      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/albumon/colibri-pdf" target="_blank" rel="noopener" title="Engine's repository">Colibrí 1.3.0</a> <a class="autor" href="https://github.com/albumon" target="_blank" rel="noopener">(albumon)</a></th>
-      <td class="centro media" title="96.8% on average across the other five axes × 98.7% on the basics (Everyday and Real)">95.5%</td>
-      <td class="centro bien"><a href="#corrientes">390/400</a></td>
-      <td class="centro media"><a href="#reales" title="3215 of 3220 pages from real PDFs, drawn the way the mature readers do">99.8%</a></td>
-      <td class="centro bien"><a href="#rendimiento">16/16</a></td>
-      <td class="centro media"><a href="#interactividad" title="Smoothness when flipping pages, opening and zooming ordinary and giant documents">95%</a></td>
-      <td class="centro media" title="Average closeness to the correct answer: draws 14 of the 14 pages that have one correctly; the rest are worth zero">94%</td>
-      <td class="centro bien"><a href="#estabilidad">211/211</a></td>
-      <td class="centro bien"><a href="#conformidad">118/124</a></td>
     </tr></tbody>
     </table></div>
     <p class="meta">Each contender is a polygon with one axis per dimension (Everyday · Real · Performance · Interactivity · Fidelity · Stability · Conformance), each running from 0 at the center to 100 % of its total at the tip. The bigger the polygon, the better the engine; its shape gives away the weak spots. Click a name in the legend to hide it, or filter readers under “Readers”, at the top.</p>
