@@ -559,6 +559,7 @@
   datos: {
     antepasados: { 'blood-pdf': "Blood 的 pkg/pdf" },
     parientes: {
+      'azahar:reader-core': "使用 Hayro 的 JBIG2 和 JPEG 2000 解码器",
       'pelicanopdf:h1st0ry': "从 H1st0ry PDF 0.1.8 出发，加上 0.1.10 和 0.1.11 的函数渐变和副本组：整个引擎都是它的，除了图像、图案和蒙版的绘制、字母印章、页与页之间保留的内容以及多核分配",
       'sumatrapdf:mupdf': "自带改动的 MuPDF 1.27",
       'sioyek:mupdf': "MuPDF 1.20.0",
@@ -672,6 +673,7 @@
       sanguina: "用 Blood 自研的引擎，没有依赖",
       cove: "MuPDF 1.27.2 加上自己的修改，用 Rust 分条带绘制",
       pdfcer: "自研 Rust 引擎（MIT），不用 MuPDF 也不用 PDFium",
+      azahar: "纯 Rust 自研引擎（MIT），使用 Rayon 并行",
     },
 
     metodo: {
@@ -691,6 +693,8 @@
         '**每只怪物的千张面孔。** 阅读器画对的每只怪物，都会再给它三次，按种子抽签换成别的写法：同样的画面，不同的运算符、顺序、名称和外壳，切成更多小块，或者塞进一个表单或透明组里。真正的阅读器根本不在乎。靠认出我们写 PDF 的习惯、而不是真正去读的，总会在某一种上绊倒，于是这只怪物就是 N/A。显示的是最慢那一版的时间，并附上它的种子和组合，谁都可以自己生成出来，修好自己的阅读器（每个特征的作用见 `figuras.py`）。',
         '',
         '**每款阅读器怎么测。** 每款都有一个适配器，放在 `medir/adaptadores/`，直接调用它的库。阅读器本体放在 `lectores/` 里，不进 git。',
+        '- **[Azahar](https://github.com/fgabriel78/Azahar-PDF-Reader)**（MIT）：纯 Rust 自研引擎，不用 MuPDF 或 PDFium，使用 Rayon 并行。Cargo 从 `medir/arena.py` 固定的 commit 安装 `velopdf-arena` 适配器，并复制为 `lectores/bin/azahar`。它使用 Hayro 的 JBIG2 和 JPEG 2000 解码器（MIT/Apache-2.0）；写出 PPM 不计入绘制时间。',
+        '',
         '',
         '- **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)**：自研 C11 引擎（不用 MuPDF 也不用 PDFium），我们从源码编译。名字暗指古德哈特定律：它生来就是为了通过这个基准。每个怪物都有一条快速路径，从 PDF 本身读取几何和颜色、校验形状，不符合就退回通用解释器。其中好几条路径照搬了 `referencia.py` 计算答案的模型（线团的覆盖率、虚线的色调、洋葱、直升机坪和巴别塔的 4×4 采样），或者认出神谕、苍穹和 Enigma 的 PostScript 模板；自 2026-12-21 的加固（画面随种子变化、种子隐藏、见证区和更精细的参考）以来，这些路径都对不上了，而它的通用解释器画不出这些怪物。曲线、未嵌入字形和亚像素覆盖都是近似的。用全部核心绘制。',
         '- **PDFium 和 Xpdf**：官方二进制（[PDFium](https://github.com/bblanchon/pdfium-binaries)、[Xpdf](https://www.xpdfreader.com/download.html)）。Xpdf 没有库：每一步都是一个新进程（打开用 `pdfinfo`，每页用 `pdftoppm`），每次都重新打开文档。',

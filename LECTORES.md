@@ -189,6 +189,8 @@ Ronda de la semilla 344430630 (1008 px). Cada monstruo va además en tres versio
 
 Estabilidad, casos nuevos en los que caen: `ocmd_cadena` (SumatraPDF, Sioyek, Tinta y GraimitoPDF), `jbig2_citado` (GraimitoPDF), `a85_zetas` (Churro), `forms_cruzados` (reader-core y Solstice), `tt_compuesto_bucle` (PelicanoPDF) y, solo con sanitizers, `objeto_da_la_vuelta` (Quijote) y `jpeg_muestreo` (Thorpedf).
 
+- **Azahar** (MIT): motor propio en Rust puro, sin MuPDF ni PDFium, con paralelismo mediante Rayon. `arena.py compilar` instala desde el commit `1541224d6d7adeaf8067bafc9d70e54f2c841365` el paquete `velopdf-arena` (`--locked`) y copia el adaptador del protocolo de `comun.h` a `lectores/bin/azahar`. Usa `hayro-jbig2` y `hayro-jpeg2000` (MIT/Apache-2.0), de la familia Hayro. El adaptador descarta los errores de escritura del PPM; si falla, la arena detectará que falta el dibujo, pero no recibirá el motivo. Aún no hay mediciones publicadas.
+
 ## Historial de mediciones por lector
 
 - **Los 51 lectores, con las pruebas nuevas de Conformidad (124), Páginas corrientes (400) y Estabilidad (211)** (28-12-2026, semilla 794311961, 992 px; los otros ejes, los de su última medición): pleno en los tres ejes, GraimitoPDF y Tizona. Lo que cambia y lo que separa, en «Los fallos de los PRs, para todos» de HISTORIAL.md.

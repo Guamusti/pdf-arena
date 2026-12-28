@@ -559,6 +559,7 @@
   datos: {
     antepasados: { 'blood-pdf': "Blood's pkg/pdf" },
     parientes: {
+      'azahar:reader-core': "uses Hayro's JBIG2 and JPEG 2000 decoders",
       'pelicanopdf:h1st0ry': "Starts from H1st0ry PDF 0.1.8, with the function shadings and copy groups of 0.1.10 and 0.1.11: the whole engine except the drawing of images, patterns and masks, the letter stamps, what is kept between pages and the splitting across cores",
       'sumatrapdf:mupdf': "a MuPDF 1.27 with changes of its own",
       'sioyek:mupdf': "MuPDF 1.20.0",
@@ -672,6 +673,7 @@
       sanguina: "homegrown engine in Blood, no dependencies",
       cove: "MuPDF 1.27.2 with its own changes, drawing in bands in Rust",
       pdfcer: "homegrown engine in Rust (MIT), without MuPDF or PDFium",
+      azahar: "pure-Rust engine (MIT), parallel with Rayon",
     },
 
     metodo: {
@@ -684,6 +686,7 @@
         + "**The seed.** Each round has a seed that is only published afterwards. It changes the drawing of every monster (and its answer), the colours and parameters of the conformance tests, the sizes of the stability cases and the side everything is drawn at: 992 or 1008 px, never 1000, close enough that the cost doesn't change. Nothing can be precomputed or recognised by its fingerprint.\n\n"
         + "**The thousand faces of every monster.** Every monster a reader draws well is handed to it three more times, written in other ways drawn by the seed: the same drawing, with other operators, another order, other names, another wrapping, split into more pieces, or tucked inside a form or a group. A real reader couldn't care less. One that recognises how we write our PDFs, instead of reading them, trips over one of them, and then that monster is N/A. The time shown is the slowest one's, with its seed and its combination, so anyone can generate it and fix their reader (what each trait does is in `figuras.py`).\n\n"
         + "**How each reader is measured.** Each one has an adapter in `medir/adaptadores/` that calls its library directly. The readers live in `lectores/`, outside git.\n\n"
+        + "- **[Azahar](https://github.com/fgabriel78/Azahar-PDF-Reader)** (MIT): a homegrown pure-Rust engine, without MuPDF or PDFium, parallelized with Rayon. Cargo installs its `velopdf-arena` adapter from the commit pinned in `medir/arena.py` and copies it to `lectores/bin/azahar`. It uses Hayro's JBIG2 and JPEG 2000 decoders (MIT/Apache-2.0); writing each PPM is outside the drawing time.\n"
         + "- **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)**: homegrown engine in C11 (no MuPDF or PDFium), which we build from its source. The name nods to Goodhart's law: it is born to pass this benchmark. It has a fast path for each monster that reads the geometry and colours from the PDF itself, checks its shape and, if it doesn't fit, falls back to a general interpreter. Several of those paths copied the model `referencia.py` uses to compute the answer (the tangle's coverage, the dashes' tone, the 4×4 sampling of the onion, the heliport and babel) or recognised the PostScript templates of the oracle, the firmament and the Enigma; since the hardening of 21-12-2026 (a picture that depends on the seed, a hidden seed, witnesses and finer references) they no longer fit, and its general interpreter doesn't draw those monsters. It approximates curves, non-embedded glyphs and sub-pixel coverage. It draws with every core.\n"
         + "- **PDFium and Xpdf**: official binaries ([PDFium](https://github.com/bblanchon/pdfium-binaries), [Xpdf](https://www.xpdfreader.com/download.html)). Xpdf has no library: every step is a fresh process (`pdfinfo` to open and `pdftoppm` for each page), which opens the document all over again.\n"
         + "- **[Cove](https://github.com/AOE-234/cove)** (AGPL v3): reader for macOS with a modified MuPDF 1.27.2 and its own Rust routines for images, vectors, shadings, forms and patterns. The adapter opens the PDF once and draws whole pages in parallel bands, in sRGB. The engine's tag is pinned in `medir/adaptadores/cove/Cargo.toml`. Long PostScript (type 4) functions are computed on the GPU (Metal), and the pixels that stray far from their neighbours are redone in double precision on the CPU. It is the engine of a reader with a window for macOS that grew out of [prev](https://github.com/scrambletoolsllc/prev); the window is not opened here.\n"
