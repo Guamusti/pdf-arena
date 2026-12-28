@@ -391,8 +391,14 @@ static int objeto_en_pila(const PdfObj *obj, int prof) {
     return 0;
 }
 
+enum {
+    PUENTE_MODO_NORMAL = 0,
+    PUENTE_MODO_SMASK = 1,
+    PUENTE_MODO_MASCARA_DURA = 2,
+};
+
 static AEstado imagen_fuente_int(PdfDoc *d, const PdfObj *obj, FuenteImagen *f,
-                                 int permitir_mascaras, int es_mascara_dura);
+                                 int permitir_mascaras, int modo);
 
 // /SMask suave: se rellena en la ranura de al lado, sin máscaras anidadas
 // (ISO 32000-1 §8.9.5 Table 89).
@@ -405,11 +411,20 @@ static void mirar_smask(PdfDoc *d, const PdfObj *obj, FuenteImagen *f, int prof)
     memset(hijo, 0, sizeof *hijo);
     int antes = puente_profundidad;
     puente_profundidad = prof + 1;
-    AEstado e = imagen_fuente_int(d, sm, hijo, 0, 0);
+    AEstado e = imagen_fuente_int(d, sm, hijo, 0, PUENTE_MODO_SMASK);
     puente_profundidad = antes;
     if (e == A_OK) {
+        hijo->mascara = 0;
+        hijo->indexed = 0;
+        hijo->n_entradas = 0;
+        hijo->paleta = NULL;
+        hijo->n_paleta = 0;
         hijo->smask = NULL;
         hijo->mascara_dura = NULL;
+        hijo->clave_color = NULL;
+        hijo->n_clave_color = 0;
+        if (hijo->n_decodifica > 2 * hijo->componentes)
+            hijo->n_decodifica = 2 * hijo->componentes;
         f->smask = hijo;
     } else {
         memset(hijo, 0, sizeof *hijo);
@@ -436,10 +451,12 @@ static void mirar_clave_color(const PdfObj *mask, FuenteImagen *f, int prof) {
     }
 }
 
-// /Mask, que es una cosa u otra: clave de color (array) o máscara dura (flujo).
-// La máscara dura es siempre un esténcil de 1 bit con /ImageMask implícita
-// (8.9.6.4), aunque el diccionario no lo declare; su /Decode se respeta. No
-// admite /SMask ni /Mask anidados (una imagen hostil podría anidarlas).
+// /Mask, que es una cosa u otra: clave de color (array) o máscara de imagen
+// (flujo). Por ISO 32000-1 §8.9.6.4 una máscara explícita lleva /ImageMask true
+// y NO declara /ColorSpace (esténcil: 0 pinta, 1 oculta). Si un PDF real pone
+// en /Mask un flujo con /ColorSpace (p.ej. /DeviceGray 1-bit) y sin /ImageMask
+// true, se trata como máscara suave (0 transparente, 1 opaco) al igual que
+// Poppler/PDF.js, siempre que la imagen no tenga ya /SMask.
 static void mirar_mask(PdfDoc *d, const PdfObj *obj, FuenteImagen *f, int prof) {
     const PdfObj *mask = pdf_dict_get(obj, "Mask");
     if (!mask) return;
@@ -450,11 +467,43 @@ static void mirar_mask(PdfDoc *d, const PdfObj *obj, FuenteImagen *f, int prof) 
     if (pdf_tipo(mask) != PDF_STREAM || prof + 1 >= PUENTE_PROFUNDIDAD) return;
     mask = pdf_resolver(d, mask);
     if (!mask || objeto_en_pila(mask, prof)) return;
+
+    int es_im_mask = pdf_bool(pdf_dict_get(mask, "ImageMask"), 0);
+    int tiene_cs = pdf_dict_get(mask, "ColorSpace") != NULL;
+    if (!es_im_mask && tiene_cs && !f->smask) {
+        // ponytail: compatibilidad con PDFs que ponen una máscara gris suave en /Mask
+        // con /ColorSpace en vez de /SMask; si alguna vez aparece un PDF con /ColorSpace
+        // en /Mask pero polaridad de esténcil, habría que revisar heurística por productor.
+        FuenteImagen *hijo = &puente_smask[prof + 1];
+        memset(hijo, 0, sizeof *hijo);
+        int antes = puente_profundidad;
+        puente_profundidad = prof + 1;
+        AEstado e = imagen_fuente_int(d, mask, hijo, 0, PUENTE_MODO_SMASK);
+        puente_profundidad = antes;
+        if (e != A_OK) {
+            memset(hijo, 0, sizeof *hijo);
+            return;
+        }
+        hijo->mascara = 0;
+        hijo->indexed = 0;
+        hijo->n_entradas = 0;
+        hijo->paleta = NULL;
+        hijo->n_paleta = 0;
+        hijo->smask = NULL;
+        hijo->mascara_dura = NULL;
+        hijo->clave_color = NULL;
+        hijo->n_clave_color = 0;
+        if (hijo->n_decodifica > 2 * hijo->componentes)
+            hijo->n_decodifica = 2 * hijo->componentes;
+        f->smask = hijo;
+        return;
+    }
+
     FuenteImagen *hijo = &puente_mascara[prof + 1];
     memset(hijo, 0, sizeof *hijo);
     int antes = puente_profundidad;
     puente_profundidad = prof + 1;
-    AEstado e = imagen_fuente_int(d, mask, hijo, 0, 1);
+    AEstado e = imagen_fuente_int(d, mask, hijo, 0, PUENTE_MODO_MASCARA_DURA);
     puente_profundidad = antes;
     if (e != A_OK) {
         memset(hijo, 0, sizeof *hijo);
@@ -480,7 +529,7 @@ static void mirar_mask(PdfDoc *d, const PdfObj *obj, FuenteImagen *f, int prof) 
 }
 
 static AEstado imagen_fuente_int(PdfDoc *d, const PdfObj *obj, FuenteImagen *f,
-                                 int permitir_mascaras, int es_mascara_dura) {
+                                 int permitir_mascaras, int modo) {
     if (!d || !obj || !f) return A_ERR_FORMATO;
     memset(f, 0, sizeof *f);
     int prof = puente_profundidad;
@@ -495,24 +544,43 @@ static AEstado imagen_fuente_int(PdfDoc *d, const PdfObj *obj, FuenteImagen *f,
     if (v > INT32_MAX) return A_ERR_LIMITE;
     f->alto = v;
 
-    f->mascara = es_mascara_dura || pdf_bool(pdf_dict_get(obj, "ImageMask"), 0) ? 1 : 0;
-    if (f->mascara) {
-        // Esténcil: 1 bit por muestra, sin espacio de color.
-        f->bpc = 1;
-        f->componentes = 1;
-        f->espacio = IM_ESPACIO_GRAY;
-        f->relleno = (Color){0.f, 0.f, 0.f, 1.f};
-    } else {
+    if (modo == PUENTE_MODO_SMASK) {
+        // ISO 32000-1 §11.6.5.3: máscara suave de 1 canal gris (1-16 bpc, 0=transparente,
+        // 1=opaco). Ignora un /ImageMask true espurio para no invertir la polaridad.
+        f->mascara = 0;
         const PdfObj *bo = pdf_dict_get(obj, "BitsPerComponent");
         if (bo) {
             if (!leer_entero(bo, &v) || v < 1) return A_ERR_FORMATO;
             if (v > 16) return A_ERR_LIMITE;
             f->bpc = (int)v;
+        } else if (pdf_bool(pdf_dict_get(obj, "ImageMask"), 0)) {
+            f->bpc = 1;
         } else {
-            f->bpc = 8;  // DCT/JPX y documentos laxos
+            f->bpc = 8;
         }
-        AEstado e = mirar_color(d, obj, f, prof);
-        if (e != A_OK) return e;
+        f->componentes = 1;
+        f->espacio = IM_ESPACIO_GRAY;
+    } else {
+        f->mascara = (modo == PUENTE_MODO_MASCARA_DURA) ||
+                     pdf_bool(pdf_dict_get(obj, "ImageMask"), 0) ? 1 : 0;
+        if (f->mascara) {
+            // Esténcil: 1 bit por muestra, sin espacio de color.
+            f->bpc = 1;
+            f->componentes = 1;
+            f->espacio = IM_ESPACIO_GRAY;
+            f->relleno = (Color){0.f, 0.f, 0.f, 1.f};
+        } else {
+            const PdfObj *bo = pdf_dict_get(obj, "BitsPerComponent");
+            if (bo) {
+                if (!leer_entero(bo, &v) || v < 1) return A_ERR_FORMATO;
+                if (v > 16) return A_ERR_LIMITE;
+                f->bpc = (int)v;
+            } else {
+                f->bpc = 8;  // DCT/JPX y documentos laxos
+            }
+            AEstado e = mirar_color(d, obj, f, prof);
+            if (e != A_OK) return e;
+        }
     }
 
     mirar_decode(obj, f, prof);
@@ -635,5 +703,5 @@ static AEstado imagen_fuente_int(PdfDoc *d, const PdfObj *obj, FuenteImagen *f,
 }
 
 AEstado pdf_imagen_fuente(PdfDoc *d, const PdfObj *obj, FuenteImagen *f) {
-    return imagen_fuente_int(d, obj, f, 1, 0);
+    return imagen_fuente_int(d, obj, f, 1, PUENTE_MODO_NORMAL);
 }

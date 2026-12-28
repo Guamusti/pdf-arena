@@ -297,6 +297,8 @@ typedef struct {
     int str_tam;
     uint32_t nstrings;
     uint16_t *sid;  // SID (no-CID) o CID (CID-keyed) por GID; GID 0 es .notdef
+    uint16_t enc_gid[256];  // CFF Encoding integrada (op 16): código 0..255 -> GID
+    uint8_t tiene_enc;
     double default_width;
     double nominal_width;
     int es_cid;
@@ -570,6 +572,7 @@ static int ttf_carga_tablas(Fuente *f, int cara, int estilo_buscado) {
 
 static int cff_prepara(Fuente *f, const TablaTTF *tabla);  // más abajo
 static int cff_charset_prepara(Fuente *f, const uint8_t *c, const uint8_t *fin, uint32_t offset);
+static int cff_encoding_prepara(Fuente *f, const uint8_t *c, const uint8_t *fin, uint32_t offset);
 static int ttf_post_prepara(Fuente *f);
 static int ttf_post_uni_gid(const Fuente *f, int u);
 static int unicode_a_macroman(int u);
@@ -1051,6 +1054,7 @@ typedef struct {
     uint32_t privado_tam, privado_off;
     uint32_t subrs_locales;
     uint32_t charset;
+    uint32_t encoding;
     uint32_t fd_array;
     uint32_t fd_select;
     int es_cid;
@@ -1201,6 +1205,9 @@ static void cff_dict(const uint8_t *p, const uint8_t *fin, CffDict *d) {
                 }
                 case 15:  // charset
                     if (n >= 1) d->charset = cff_u32(pila[n - 1]);
+                    break;
+                case 16:  // Encoding
+                    if (n >= 1) d->encoding = cff_u32(pila[n - 1]);
                     break;
                 case 17:  // CharStrings
                     if (n >= 1) d->charstrings = cff_u32(pila[n - 1]);
@@ -1365,6 +1372,7 @@ static int cff_prepara(Fuente *f, const TablaTTF *tabla) {
         f->upem = (isfinite(fm) && fm >= 1e-6 && fm <= 1.0) ? (int)(1.0 / fm + 0.5) : 1000;
     }
     (void)cff_charset_prepara(f, c, fin, d.charset);
+    if (!d.es_cid) (void)cff_encoding_prepara(f, c, fin, d.encoding);
     return 0;
 }
 
@@ -1509,6 +1517,118 @@ static int cff_gid_por_nombre(const Fuente *f, const char *nombre) {
     return 0;
 }
 
+static uint16_t cff_gid_por_sid(const Fuente *f, uint16_t sid) {
+    if (!f || !f->cff.sid || f->cff.es_cid || sid == 0) return 0;
+    for (uint32_t g = 1; g < f->cff.ncharstrings; g++)
+        if (f->cff.sid[g] == sid) return (uint16_t)g;
+    return 0;
+}
+
+// Adobe TechNote #5176 Appendix B: ExpertEncoding (código 0..255 -> SID).
+static const uint16_t cff_expert_enc[256] = {
+    [32] = 1,    [33] = 229,  [34] = 230,  [36] = 231,  [37] = 232,  [38] = 233,
+    [39] = 234,  [40] = 235,  [41] = 236,  [42] = 237,  [43] = 238,  [44] = 13,
+    [45] = 14,   [46] = 15,   [47] = 99,   [48] = 239,  [49] = 240,  [50] = 241,
+    [51] = 242,  [52] = 243,  [53] = 244,  [54] = 245,  [55] = 246,  [56] = 247,
+    [57] = 248,  [58] = 27,   [59] = 28,   [60] = 249,  [61] = 250,  [62] = 251,
+    [63] = 252,  [65] = 253,  [66] = 254,  [67] = 255,  [68] = 256,  [69] = 257,
+    [73] = 258,  [76] = 259,  [77] = 260,  [78] = 261,  [79] = 262,  [82] = 263,
+    [83] = 264,  [84] = 265,  [86] = 266,  [87] = 109,  [88] = 110,  [89] = 267,
+    [90] = 268,  [91] = 269,  [93] = 270,  [94] = 271,  [95] = 272,  [96] = 273,
+    [97] = 274,  [98] = 275,  [99] = 276,  [100] = 277, [101] = 278, [102] = 279,
+    [103] = 280, [104] = 281, [105] = 282, [106] = 283, [107] = 284, [108] = 285,
+    [109] = 286, [110] = 287, [111] = 288, [112] = 289, [113] = 290, [114] = 291,
+    [115] = 292, [116] = 293, [117] = 294, [118] = 295, [119] = 296, [120] = 297,
+    [121] = 298, [122] = 299, [123] = 300, [124] = 301, [125] = 302, [126] = 303,
+    [161] = 304, [162] = 305, [163] = 306, [166] = 307, [167] = 308, [168] = 309,
+    [169] = 310, [170] = 311, [172] = 312, [175] = 313, [178] = 314, [179] = 315,
+    [182] = 316, [183] = 317, [184] = 318, [188] = 158, [189] = 155, [190] = 163,
+    [191] = 319, [192] = 320, [193] = 321, [194] = 322, [195] = 323, [196] = 324,
+    [197] = 325, [200] = 326, [201] = 150, [202] = 164, [203] = 169, [204] = 327,
+    [205] = 328, [206] = 329, [207] = 330, [208] = 331, [209] = 332, [210] = 333,
+    [211] = 334, [212] = 335, [213] = 336, [214] = 337, [215] = 338, [216] = 339,
+    [217] = 340, [218] = 341, [219] = 342, [220] = 343, [221] = 344, [222] = 345,
+    [223] = 346, [224] = 347, [225] = 348, [226] = 349, [227] = 350, [228] = 351,
+    [229] = 352, [230] = 353, [231] = 354, [232] = 355, [233] = 356, [234] = 357,
+    [235] = 358, [236] = 359, [237] = 360, [238] = 361, [239] = 362, [240] = 363,
+    [241] = 364, [242] = 365, [243] = 366, [244] = 367, [245] = 368, [246] = 369,
+    [247] = 370, [248] = 371, [249] = 372, [250] = 373, [251] = 374, [252] = 375,
+    [253] = 376, [254] = 377, [255] = 378,
+};
+
+static const char *const t1_standard[256];
+
+static int cff_encoding_prepara(Fuente *f, const uint8_t *c, const uint8_t *fin, uint32_t offset) {
+    uint32_t n = f->cff.ncharstrings;
+    if (n == 0 || !f->cff.sid || f->cff.es_cid) return -1;
+    memset(f->cff.enc_gid, 0, sizeof f->cff.enc_gid);
+    f->cff.tiene_enc = 0;
+    if (offset == 0) {  // StandardEncoding
+        for (int code = 0; code < 256; code++) {
+            if (!t1_standard[code]) continue;
+            int g = cff_gid_por_nombre(f, t1_standard[code]);
+            if (g > 0 && (uint32_t)g < n) f->cff.enc_gid[code] = (uint16_t)g;
+        }
+        f->cff.tiene_enc = 1;
+        return 0;
+    }
+    if (offset == 1) {  // ExpertEncoding
+        for (int code = 0; code < 256; code++) {
+            uint16_t sid = cff_expert_enc[code];
+            if (sid == 0) continue;
+            uint16_t g = cff_gid_por_sid(f, sid);
+            if (g > 0 && (uint32_t)g < n) f->cff.enc_gid[code] = g;
+        }
+        f->cff.tiene_enc = 1;
+        return 0;
+    }
+    if ((size_t)offset >= (size_t)(fin - c)) return -1;
+    const uint8_t *p = c + offset;
+    uint8_t formato = *p++;
+    int fmt = formato & 0x7F;
+    if (fmt == 0) {
+        if (p >= fin) return -1;
+        uint32_t ncodes = *p++;
+        if ((size_t)(fin - p) < ncodes) return -1;
+        for (uint32_t i = 0; i < ncodes; i++) {
+            uint8_t code = p[i];
+            uint32_t gid = i + 1u;
+            if (gid < n && f->cff.enc_gid[code] == 0) f->cff.enc_gid[code] = (uint16_t)gid;
+        }
+        p += ncodes;
+    } else if (fmt == 1) {
+        if (p >= fin) return -1;
+        uint32_t nranges = *p++;
+        if ((size_t)(fin - p) < (size_t)nranges * 2u) return -1;
+        uint32_t gid = 1;
+        for (uint32_t r = 0; r < nranges; r++) {
+            uint32_t first = p[0];
+            uint32_t nleft = p[1];
+            p += 2;
+            for (uint32_t j = 0; j <= nleft && gid < n; j++, gid++) {
+                uint32_t code = first + j;
+                if (code < 256u && f->cff.enc_gid[code] == 0)
+                    f->cff.enc_gid[code] = (uint16_t)gid;
+            }
+        }
+    } else {
+        return -1;
+    }
+    if (formato & 0x80) {  // Supplemental encoding (TechNote #5176 §12)
+        if (p < fin) {
+            uint32_t nsups = *p++;
+            for (uint32_t s = 0; s < nsups && (size_t)(fin - p) >= 3u; s++, p += 3) {
+                uint8_t code = p[0];
+                uint16_t sid = u16(p + 1);
+                uint16_t gid = cff_gid_por_sid(f, sid);
+                if (gid > 0 && (uint32_t)gid < n) f->cff.enc_gid[code] = gid;
+            }
+        }
+    }
+    f->cff.tiene_enc = 1;
+    return 0;
+}
+
 // ponytail: escaneo lineal sobre el charset (típico < pocos miles de glifos);
 // si un CJK gigante lo hace cuello de botella, indexar con tabla ordenada/hash.
 static int cff_gid_por_cid(const Fuente *f, int cid) {
@@ -1552,6 +1672,7 @@ typedef struct {
     double ancho;
     int nhints;
     int prof;
+    int terminado;     // 1 tras endchar (detiene el retorno en callsubr/callgsubr)
     long operaciones;  // bytecodes ejecutados, subrutinas incluidas
 } T2;
 
@@ -1606,7 +1727,6 @@ static void t2_ancho(T2 *t, int esperados) {
     t->ancho_visto = 1;
 }
 
-static const char *const t1_standard[256];
 static int t1_a_int(double v);
 static int t2_ejecuta(T2 *t, const uint8_t *p, const uint8_t *fin);
 
@@ -1615,48 +1735,51 @@ static int t2_ejecuta(T2 *t, const uint8_t *p, const uint8_t *fin);
 static int cff_seac(T2 *t, int bchar, int achar, double adx, double ady) {
     if (!t->f || t->prof >= 4) return t->prof >= 4 ? -1 : 0;
     if (bchar < 0 || bchar > 255 || achar < 0 || achar > 255) return 0;
+    if (!t->f->cff.charstrings_off) return 0;
     const char *nb = t1_standard[bchar], *na = t1_standard[achar];
     int gb = cff_gid_por_nombre(t->f, nb);
     int ga = cff_gid_por_nombre(t->f, na);
-    if (gb <= 0 || ga <= 0 || !t->f->cff.charstrings_off) return 0;
-    if ((uint32_t)gb >= t->f->cff.ncharstrings || (uint32_t)ga >= t->f->cff.ncharstrings)
-        return 0;
-
-    const uint8_t *fin_b, *fin_a;
-    const uint8_t *pb = cff_objeto(t->f->cff.charstrings, t->f->cff.charstrings_off,
-                                   t->f->cff.charstrings_tam, (uint32_t)gb, &fin_b);
-    T2 tb;
-    memset(&tb, 0, sizeof tb);
-    tb.f = t->f;
-    tb.r = t->r;
-    tb.prof = t->prof + 1;
-    tb.operaciones = t->operaciones;
-    int res = t2_ejecuta(&tb, pb, fin_b);
-    t->operaciones = tb.operaciones;
-    if (res != 0) return -1;
-
-    const uint8_t *pa = cff_objeto(t->f->cff.charstrings, t->f->cff.charstrings_off,
-                                   t->f->cff.charstrings_tam, (uint32_t)ga, &fin_a);
-    size_t desde_a = t->r->n;
-    T2 ta;
-    memset(&ta, 0, sizeof ta);
-    ta.f = t->f;
-    ta.r = t->r;
-    ta.prof = t->prof + 1;
-    ta.operaciones = t->operaciones;
-    res = t2_ejecuta(&ta, pa, fin_a);
-    t->operaciones = ta.operaciones;
-    if (res != 0) return -1;
-    for (size_t k = desde_a; k < t->r->n; k++) {
-        GlifoSegmento *s = &t->r->segmentos[k];
-        if (s->tipo == GLIFO_CERRAR) continue;
-        s->destino.x += adx;
-        s->destino.y += ady;
-        if (s->tipo == GLIFO_CURVA) {
-            s->c1.x += adx;
-            s->c1.y += ady;
-            s->c2.x += adx;
-            s->c2.y += ady;
+    if (gb > 0 && (uint32_t)gb < t->f->cff.ncharstrings) {
+        const uint8_t *fin_b;
+        const uint8_t *pb = cff_objeto(t->f->cff.charstrings, t->f->cff.charstrings_off,
+                                       t->f->cff.charstrings_tam, (uint32_t)gb, &fin_b);
+        T2 tb;
+        memset(&tb, 0, sizeof tb);
+        tb.f = t->f;
+        tb.fd = t->fd;
+        tb.r = t->r;
+        tb.prof = t->prof + 1;
+        tb.operaciones = t->operaciones;
+        int res = t2_ejecuta(&tb, pb, fin_b);
+        t->operaciones = tb.operaciones;
+        if (res != 0) return -1;
+    }
+    if (ga > 0 && (uint32_t)ga < t->f->cff.ncharstrings) {
+        const uint8_t *fin_a;
+        const uint8_t *pa = cff_objeto(t->f->cff.charstrings, t->f->cff.charstrings_off,
+                                       t->f->cff.charstrings_tam, (uint32_t)ga, &fin_a);
+        size_t desde_a = t->r->n;
+        T2 ta;
+        memset(&ta, 0, sizeof ta);
+        ta.f = t->f;
+        ta.fd = t->fd;
+        ta.r = t->r;
+        ta.prof = t->prof + 1;
+        ta.operaciones = t->operaciones;
+        int res = t2_ejecuta(&ta, pa, fin_a);
+        t->operaciones = ta.operaciones;
+        if (res != 0) return -1;
+        for (size_t k = desde_a; k < t->r->n; k++) {
+            GlifoSegmento *s = &t->r->segmentos[k];
+            if (s->tipo == GLIFO_CERRAR) continue;
+            s->destino.x += adx;
+            s->destino.y += ady;
+            if (s->tipo == GLIFO_CURVA) {
+                s->c1.x += adx;
+                s->c1.y += ady;
+                s->c2.x += adx;
+                s->c2.y += ady;
+            }
         }
     }
     return 0;
@@ -1871,13 +1994,14 @@ static int t2_ejecuta(T2 *t, const uint8_t *p, const uint8_t *fin) {
                 int res = t2_ejecuta(t, ini, fin_sub);
                 t->prof--;
                 if (res != 0) return -1;
-                if (t->solo_ancho && t->ancho_visto) return 0;
+                if (t->terminado || (t->solo_ancho && t->ancho_visto)) return 0;
                 break;
             }
             case 11:  // return
                 return 0;
             case 14: {  // endchar
                 t2_registra_ancho(t, t->n == 1 || t->n == 5);
+                t->terminado = 1;
                 if (t->solo_ancho) return 0;
                 int es_seac = (t->n >= 4);
                 double adx = es_seac ? t->pila[t->n - 4] : 0;
@@ -2466,6 +2590,7 @@ typedef struct {
     double ancho;
     int ancho_definido;
     int solo_ancho;
+    int terminado;
 } T1E;
 
 static int t1_gid_nombre(const Fuente *f, const char *nombre, size_t nn) {
@@ -2650,7 +2775,7 @@ static int t1_ejecuta(T1E *t, const uint8_t *p, const uint8_t *fin) {
                                      t->f->t1.subrs[idx] + t->f->t1.subrs_n[idx]);
                 t->prof--;
                 if (res != 0) return -1;
-                if (t->solo_ancho && t->ancho_definido) return 0;
+                if (t->terminado || (t->solo_ancho && t->ancho_definido)) return 0;
                 break;
             }
             case 11:  // return
@@ -2668,6 +2793,7 @@ static int t1_ejecuta(T1E *t, const uint8_t *p, const uint8_t *fin) {
                 if (t->solo_ancho && t->ancho_definido) return 0;
                 break;
             case 14:  // endchar
+                t->terminado = 1;
                 if (t1_cerrar(t) != 0) return -1;
                 return 0;
             case 21:  // rmoveto
@@ -3772,6 +3898,11 @@ int fuente_glifo_por_cod_simbolico(Fuente *f, int codigo) {
         }
         return 0;
     }
+    if (f->tipo == TIPO_CFF) {
+        if (codigo < 256 && f->cff.tiene_enc && f->cff.enc_gid[codigo] > 0)
+            return (int)f->cff.enc_gid[codigo];
+        return 0;
+    }
     if (f->tipo != TIPO_TTF) return 0;
     if (f->cmap_sym) return ttf_glifo_simbolico(f, codigo);
     if (f->cmap0 && codigo < 256) {
@@ -3877,6 +4008,12 @@ double fuente_avance(Fuente *f, int unicode) {
     }
     if (f->tipo == TIPO_CFF || f->tipo == TIPO_TYPE1) {
         int gid = cff_t1_gid_por_unicode(f, unicode);
+        if (gid <= 0 && f->tipo == TIPO_CFF && unicode >= 0 && unicode < 256 &&
+            f->cff.tiene_enc && f->cff.enc_gid[unicode] > 0)
+            gid = (int)f->cff.enc_gid[unicode];
+        if (gid <= 0 && f->tipo == TIPO_TYPE1 && unicode >= 0 && unicode < 256 &&
+            f->t1.enc[unicode])
+            gid = t1_gid_nombre(f, f->t1.enc[unicode], 0);
         if (gid <= 0) return 0;
         return fuente_avance_gid(f, gid);
     }
@@ -3949,6 +4086,9 @@ static int glifo_carga(Fuente *f, int unicode, RutaGlifo *salida, Rect *caja) {
         }
     } else if (f->tipo == TIPO_CFF || f->tipo == TIPO_TYPE1) {
         int gid = cff_t1_gid_por_unicode(f, unicode);
+        if (gid <= 0 && f->tipo == TIPO_CFF && unicode >= 0 && unicode < 256 &&
+            f->cff.tiene_enc && f->cff.enc_gid[unicode] > 0)
+            gid = (int)f->cff.enc_gid[unicode];
         if (gid <= 0 && f->tipo == TIPO_TYPE1 && unicode >= 0 && unicode < 256 &&
             f->t1.enc[unicode])
             gid = t1_gid_nombre(f, f->t1.enc[unicode], 0);
@@ -4074,6 +4214,33 @@ double fuente_avance_cid(Fuente *f, int cid) {
     return fuente_avance_gid(f, gid);
 }
 
+// Parsea nombres Adobe de GID/CID numéricos: "g<digits>", "gid<digits>", "CID+<digits>".
+static int parse_gid_numerico(const char *nombre, int *es_cid_out) {
+    if (!nombre) return 0;
+    const char *p = NULL;
+    int es_cid = 0;
+    if (nombre[0] == 'g' && nombre[1] >= '0' && nombre[1] <= '9') {
+        p = nombre + 1;
+    } else if (strncmp(nombre, "gid", 3) == 0 && nombre[3] >= '0' && nombre[3] <= '9') {
+        p = nombre + 3;
+    } else if (strncmp(nombre, "CID+", 4) == 0 && nombre[4] >= '0' && nombre[4] <= '9') {
+        p = nombre + 4;
+        es_cid = 1;
+    } else {
+        return 0;
+    }
+    uint64_t val = 0;
+    while (*p) {
+        if (*p < '0' || *p > '9') return 0;
+        if (val > 214748364u) return 0;
+        val = val * 10u + (uint64_t)(*p - '0');
+        p++;
+    }
+    if (val == 0 || val > (uint64_t)INT32_MAX) return 0;
+    if (es_cid_out) *es_cid_out = es_cid;
+    return (int)val;
+}
+
 int fuente_glifo_nombre(Fuente *f, const char *nombre, RutaGlifo *salida, Rect *caja) {
     if (!f || !nombre) return 0;
     int gid = 0;
@@ -4085,6 +4252,14 @@ int fuente_glifo_nombre(Fuente *f, const char *nombre, RutaGlifo *salida, Rect *
         gid = cff_gid_por_nombre(f, nombre);
     }
     if (gid > 0) return fuente_glifo_gid(f, gid, salida, caja);
+    int es_cid_nom = 0;
+    int num_id = parse_gid_numerico(nombre, &es_cid_nom);
+    if (num_id > 0) {
+        if (es_cid_nom && fuente_es_cff_cid(f))
+            return fuente_glifo_cid(f, num_id, salida, caja);
+        if ((f->tipo == TIPO_TTF || f->tipo == TIPO_CFF) && num_id < f->num_glifos)
+            return fuente_glifo_gid(f, num_id, salida, caja);
+    }
     if (f->tipo == TIPO_TTF || f->tipo == TIPO_ESTANDAR14) {
         int u = nombre_glifo_a_unicode(nombre);
         if (u > 0) return fuente_glifo(f, u, salida, caja);

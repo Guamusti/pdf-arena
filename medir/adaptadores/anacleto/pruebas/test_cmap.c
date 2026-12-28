@@ -194,6 +194,114 @@ static void prueba_borde(void) {
     cmap_libre(cm);
 }
 
+static void prueba_predef_cjk_y_1byte(void) {
+    // 1. Flujo OneByteIdentityH (issue10519_reduced): 1-byte <00> <FF> -> CID = byte.
+    static const char *src_1b =
+        "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n"
+        "/CMapName /OneByteIdentityH def\n/WMode 0 def\n"
+        "1 begincodespacerange\n<00> <FF>\nendcodespacerange\n"
+        "1 begincidrange\n<00> <FF> 0\nendcidrange\nendcmap\n";
+    CMap *cm = parse_str(src_1b);
+    comprueba(cm != NULL && cmap_wmode(cm) == 0, "OneByteIdentityH flujo parse");
+    if (cm) {
+        uint32_t cid = 999;
+        size_t cons = 0;
+        const uint8_t s[] = {0x01, 0x02, 0xFF};
+        comprueba(cmap_decodificar(cm, s, sizeof s, &cid, &cons) == 1 && cid == 1 && cons == 1,
+                  "OneByteIdentityH flujo <01>");
+        comprueba(cmap_decodificar(cm, s + 2, 1, &cid, &cons) == 1 && cid == 255 && cons == 1,
+                  "OneByteIdentityH flujo <FF>");
+        cmap_libre(cm);
+    }
+
+    // 2. UniJIS-UTF16-H/V: 2 bytes BMP y par subrogado de 4 bytes.
+    cm = parse_str("UniJIS-UTF16-V");
+    comprueba(cm != NULL && cmap_wmode(cm) == 1, "UniJIS-UTF16-V wmode 1");
+    if (cm) {
+        uint32_t cid = 0;
+        size_t cons = 0;
+        const uint8_t bmp[] = {0x30, 0x42};
+        const uint8_t sur[] = {0xD8, 0x3D, 0xDE, 0x00};
+        comprueba(cmap_decodificar(cm, bmp, sizeof bmp, &cid, &cons) == 1 &&
+                      cid == 0x3042u && cons == 2,
+                  "UniJIS-UTF16-V BMP");
+        comprueba(cmap_decodificar(cm, sur, sizeof sur, &cid, &cons) == 1 &&
+                      cid == 0x1F600u && cons == 4,
+                  "UniJIS-UTF16-V par subrogado");
+        cmap_libre(cm);
+    }
+
+    // 3. UniKS-UCS2-H / UniGB-UCS2-H / UniCNS-UCS2-H: 2 bytes BE.
+    cm = parse_str("/UniKS-UCS2-H");
+    comprueba(cm != NULL && cmap_wmode(cm) == 0, "UniKS-UCS2-H parse");
+    if (cm) {
+        uint32_t cid = 0;
+        size_t cons = 0;
+        const uint8_t kr[] = {0xAC, 0x00};
+        comprueba(cmap_decodificar(cm, kr, sizeof kr, &cid, &cons) == 1 &&
+                      cid == 0xAC00u && cons == 2,
+                  "UniKS-UCS2-H Hangul");
+        cmap_libre(cm);
+    }
+
+    // 4. EUC-H: mezcla 1 byte ASCII y 2 bytes EUC-JP.
+    cm = parse_str("EUC-H");
+    comprueba(cm != NULL && cmap_wmode(cm) == 0, "EUC-H parse");
+    if (cm) {
+        uint32_t cid = 0;
+        size_t cons = 0;
+        const uint8_t mix[] = {'A', 0xA4, 0xA2, 0x8E, 0xB1};
+        comprueba(cmap_decodificar(cm, mix, sizeof mix, &cid, &cons) == 1 &&
+                      cid == 'A' && cons == 1,
+                  "EUC-H ASCII 1 byte");
+        comprueba(cmap_decodificar(cm, mix + 1, sizeof mix - 1, &cid, &cons) == 1 &&
+                      cid == 0xA4A2u && cons == 2,
+                  "EUC-H kanji/kana 2 bytes");
+        comprueba(cmap_decodificar(cm, mix + 3, sizeof mix - 3, &cid, &cons) == 1 &&
+                      cid == 0x8EB1u && cons == 2,
+                  "EUC-H katakana 0x8E 2 bytes");
+        cmap_libre(cm);
+    }
+
+    // 5. 90ms-RKSJ-H (Shift-JIS): 1 byte ASCII, 1 byte halfwidth katakana, 2 bytes SJIS.
+    cm = parse_str("90ms-RKSJ-H");
+    comprueba(cm != NULL && cmap_wmode(cm) == 0, "90ms-RKSJ-H parse");
+    if (cm) {
+        uint32_t cid = 0;
+        size_t cons = 0;
+        const uint8_t sj[] = {'Z', 0xB1, 0x82, 0xA0};
+        comprueba(cmap_decodificar(cm, sj, sizeof sj, &cid, &cons) == 1 &&
+                      cid == 'Z' && cons == 1,
+                  "90ms-RKSJ-H ASCII 1 byte");
+        comprueba(cmap_decodificar(cm, sj + 1, sizeof sj - 1, &cid, &cons) == 1 &&
+                      cid == 0xB1u && cons == 1,
+                  "90ms-RKSJ-H halfwidth katakana 1 byte");
+        comprueba(cmap_decodificar(cm, sj + 2, sizeof sj - 2, &cid, &cons) == 1 &&
+                      cid == 0x82A0u && cons == 2,
+                  "90ms-RKSJ-H 2 bytes");
+        cmap_libre(cm);
+    }
+
+    // 6. KSC-EUC-H, GB-EUC-H, B5pc-H, ETen-B5-H y usecmap.
+    const char *nombres[] = {"KSC-EUC-H", "GB-EUC-H", "B5pc-H", "ETen-B5-H", "UniGB-UTF16-H",
+                             "UniCNS-UTF16-H"};
+    for (size_t i = 0; i < sizeof nombres / sizeof nombres[0]; i++) {
+        cm = parse_str(nombres[i]);
+        comprueba(cm != NULL, "predef CJK reconocido");
+        cmap_libre(cm);
+    }
+    cm = parse_str("begincmap\n/OneByteIdentityH usecmap\nendcmap\n");
+    comprueba(cm != NULL, "usecmap OneByteIdentityH");
+    if (cm) {
+        uint32_t cid = 0;
+        size_t cons = 0;
+        const uint8_t b[] = {0x42};
+        comprueba(cmap_decodificar(cm, b, 1, &cid, &cons) == 1 && cid == 0x42u && cons == 1,
+                  "usecmap OneByteIdentityH decodifica");
+        cmap_libre(cm);
+    }
+}
+
 int main(void) {
     prueba_type0_cmap();
     prueba_espacios_mixtos_y_bytes();
@@ -202,6 +310,7 @@ int main(void) {
     prueba_tounicode_rango();
     prueba_bf_array_y_subrogados();
     prueba_borde();
+    prueba_predef_cjk_y_1byte();
     if (fallos) {
         fprintf(stderr, "%d fallo(s)\n", fallos);
         return 1;

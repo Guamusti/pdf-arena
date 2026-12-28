@@ -1250,6 +1250,148 @@ static void prueba_agl_y_ttc(void) {
     }
 }
 
+static void prueba_g_digits_cff_enc_y_subr_endchar(void) {
+    // 1. /g<digits>, /gid<digits>, /CID+<digits> en TrueType sin post ni cmap.
+    uint8_t buf[1024];
+    size_t n = ttf_sintetico(buf, 0);
+    Fuente *f = fuente_ttf(buf, n);
+    comprueba(f != NULL, "g<digits>: TTF sin cmap carga");
+    if (f) {
+        RutaGlifo g;
+        Rect c = rect_vacio();
+        comprueba(fuente_glifo_nombre(f, "g1", &g, &c) == 1, "g<digits>: g1 resuelve GID 1");
+        casi_igual(c.x1, 0.2, 1e-6, "g<digits>: caja g1");
+        glifo_libre(&g);
+        comprueba(fuente_glifo_nombre(f, "gid1", &g, &c) == 1, "g<digits>: gid1 resuelve GID 1");
+        glifo_libre(&g);
+        comprueba(fuente_glifo_nombre(f, "CID+1", &g, &c) == 1, "g<digits>: CID+1 resuelve GID 1");
+        glifo_libre(&g);
+        comprueba(fuente_glifo_nombre(f, "g999", &g, &c) == 0, "g<digits>: g999 fuera de rango");
+        glifo_libre(&g);
+        comprueba(fuente_glifo_nombre(f, "g", &g, &c) == 0, "g<digits>: 'g' sin dígitos no es GID");
+        glifo_libre(&g);
+        comprueba(fuente_glifo_nombre(f, "g1a", &g, &c) == 0, "g<digits>: 'g1a' no es GID");
+        glifo_libre(&g);
+        fuente_libre(f);
+    }
+
+    // 2. CFF con Encoding = 1 (ExpertEncoding, issue8586): código 'a' (97) -> SID 274 (Asmall).
+    {
+        uint8_t cff[512];
+        memset(cff, 0, sizeof cff);
+        cff[0] = 1; cff[1] = 0; cff[2] = 4; cff[3] = 1;
+        size_t pos = 4;
+        const uint8_t name_obj[] = "E";
+        const uint8_t *names[] = {name_obj};
+        size_t nlens[] = {1};
+        pos += pon_cff_index(cff + pos, names, nlens, 1);
+
+        // Top DICT: Encoding=1 (140, 16), charset (op 15), CharStrings (op 17)
+        size_t top_pos = pos;
+        uint8_t top[6] = {140, 16, 139, 15, 139, 17};
+        const uint8_t *tops[] = {top};
+        size_t tlens[] = {sizeof top};
+        pos += pon_cff_index(cff + pos, tops, tlens, 1);
+
+        pos += pon_cff_index(cff + pos, NULL, NULL, 0);  // String INDEX
+        pos += pon_cff_index(cff + pos, NULL, NULL, 0);  // Global Subr INDEX
+
+        // Charset formato 0: GID1 = Asmall (SID 274)
+        size_t charset_off = pos;
+        cff[pos++] = 0;
+        pon_u16b(cff + pos, 274); pos += 2;
+
+        static const uint8_t cs_nd[] = {14};
+        static const uint8_t cs_as[] = {139, 139, 21, 247, 92, 139, 5, 139, 247, 92, 5, 251, 92, 139, 5, 14};
+        const uint8_t *css[] = {cs_nd, cs_as};
+        size_t cslens[] = {sizeof cs_nd, sizeof cs_as};
+        size_t cs_off = pos;
+        pos += pon_cff_index(cff + pos, css, cslens, 2);
+
+        cff[top_pos + 7] = (uint8_t)(charset_off + 139);
+        cff[top_pos + 9] = (uint8_t)(cs_off + 139);
+
+        Fuente *fe = fuente_cff(cff, pos);
+        comprueba(fe != NULL, "CFF ExpertEncoding carga");
+        if (fe) {
+            RutaGlifo g;
+            Rect c = rect_vacio();
+            comprueba(fuente_glifo_por_cod_simbolico(fe, 'a') == 1,
+                      "CFF ExpertEncoding simbolico 'a' -> GID 1");
+            comprueba(fuente_glifo(fe, 'a', &g, &c) == 1,
+                      "CFF ExpertEncoding respaldo 'a' -> Asmall");
+            casi_igual(c.x1, 0.2, 1e-6, "CFF ExpertEncoding caja Asmall");
+            glifo_libre(&g);
+            fuente_libre(fe);
+        }
+    }
+
+    // 3. CFF con Encoding personalizado formato 0 (código 42 -> GID 1) y subr que acaba en endchar.
+    {
+        uint8_t cff[512];
+        memset(cff, 0, sizeof cff);
+        cff[0] = 1; cff[1] = 0; cff[2] = 4; cff[3] = 1;
+        size_t pos = 4;
+        const uint8_t name_obj[] = "C";
+        const uint8_t *names[] = {name_obj};
+        size_t nlens[] = {1};
+        pos += pon_cff_index(cff + pos, names, nlens, 1);
+
+        size_t top_pos = pos;
+        uint8_t top[6] = {139, 15, 139, 16, 139, 17};
+        const uint8_t *tops[] = {top};
+        size_t tlens[] = {sizeof top};
+        pos += pon_cff_index(cff + pos, tops, tlens, 1);
+
+        // String INDEX: SID 391 = "glifoX"
+        const uint8_t s0[] = "glifoX";
+        const uint8_t *strs[] = {s0};
+        size_t slens[] = {6};
+        pos += pon_cff_index(cff + pos, strs, slens, 1);
+
+        // Global Subr 0: dibuja cuadrado 0..100 y termina en endchar (14)
+        // 100 = 239, -100 = 39
+        static const uint8_t gsub0[] = {139, 139, 21, 239, 139, 5, 139, 239, 5, 39, 139, 5, 14};
+        const uint8_t *gsubrs[] = {gsub0};
+        size_t gslens[] = {sizeof gsub0};
+        pos += pon_cff_index(cff + pos, gsubrs, gslens, 1);
+
+        size_t charset_off = pos;
+        cff[pos++] = 0;
+        pon_u16b(cff + pos, 391); pos += 2;
+
+        // Encoding formato 0: nCodes=1, code[0]=42 -> GID 1
+        size_t enc_off = pos;
+        cff[pos++] = 0;
+        cff[pos++] = 1;
+        cff[pos++] = 42;
+
+        // CharString GID 1: llama gsubr 0 (-107 = 32, callgsubr = 29); si no parase en endchar,
+        // dibujaría otra línea hasta x=500.
+        static const uint8_t cs_nd[] = {14};
+        static const uint8_t cs_g1[] = {32, 29, 248, 136, 139, 5, 14};
+        const uint8_t *css[] = {cs_nd, cs_g1};
+        size_t cslens[] = {sizeof cs_nd, sizeof cs_g1};
+        size_t cs_off = pos;
+        pos += pon_cff_index(cff + pos, css, cslens, 2);
+
+        cff[top_pos + 5] = (uint8_t)(charset_off + 139);
+        cff[top_pos + 7] = (uint8_t)(enc_off + 139);
+        cff[top_pos + 9] = (uint8_t)(cs_off + 139);
+
+        Fuente *fc = fuente_cff(cff, pos);
+        comprueba(fc != NULL, "CFF Encoding fmt 0 + gsubr endchar carga");
+        if (fc) {
+            RutaGlifo g;
+            Rect c = rect_vacio();
+            comprueba(fuente_glifo(fc, 42, &g, &c) == 1, "CFF Encoding fmt 0 código 42");
+            casi_igual(c.x1, 0.1, 1e-6, "CFF endchar en gsubr detiene ejecución del llamante");
+            glifo_libre(&g);
+            fuente_libre(fc);
+        }
+    }
+}
+
 int main(void) {
     prueba_rutas();
     prueba_codificaciones();
@@ -1268,6 +1410,7 @@ int main(void) {
     prueba_cff_cid();
     prueba_post_y_macroman_cmap();
     prueba_agl_y_ttc();
+    prueba_g_digits_cff_enc_y_subr_endchar();
     prueba_incrustada();
     if (fallos) {
         fprintf(stderr, "%d fallo(s)\n", fallos);

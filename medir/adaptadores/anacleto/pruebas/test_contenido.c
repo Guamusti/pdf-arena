@@ -53,6 +53,9 @@ typedef struct {
     int n_textos;
 
     int ultimo_ancho, ultimo_alto, ultimos_componentes, ultimo_bpc;
+    int ultimo_con_mascara;
+    size_t ultimo_n_datos;
+    uint8_t ultimos_datos[32];
     int ultimo_n_filtros;
     char ultimos_filtros[4][32];
     Color ultimo_color_trazo;
@@ -157,6 +160,13 @@ static void cb_imagen(void *ctx, const ImagenPintada *imagen, const Clip *clip) 
     g->ultimo_alto = imagen->alto;
     g->ultimos_componentes = imagen->componentes;
     g->ultimo_bpc = imagen->bpc;
+    g->ultimo_con_mascara = imagen->con_mascara;
+    g->ultimo_n_datos = imagen->n_datos;
+    if (imagen->datos && imagen->n_datos > 0) {
+        size_t cp = imagen->n_datos < sizeof g->ultimos_datos ? imagen->n_datos
+                                                              : sizeof g->ultimos_datos;
+        memcpy(g->ultimos_datos, imagen->datos, cp);
+    }
     g->ultimo_n_filtros = imagen->n_filtros;
     for (int i = 0; i < imagen->n_filtros && i < 4; i++) {
         snprintf(g->ultimos_filtros[i], sizeof g->ultimos_filtros[0], "%s",
@@ -1100,6 +1110,166 @@ static void prueba_wt25b(void) {
               "wt25b: inline filter array");
 }
 
+static void prueba_v060_contenido(void) {
+    // 1. Imagen inline /IM true sin blanco antes de EI y con byte NUL (issue9655_reduced, issue4436r).
+    {
+        Grabador g;
+        memset(&g, 0, sizeof g);
+        static const uint8_t d1[] = "BI /W 8 /H 1 /BPC 1 /IM true /D [1 0]\rID \x00" "EI";
+        int r = ejecuta_datos(&g, d1, sizeof d1 - 1, NULL);
+        comprueba(&g, r == A_OK && g.n_imagen == 1, "inline /IM sin espacio antes de EI");
+        comprueba(&g, g.ultimo_con_mascara == 1 && g.ultimo_bpc == 1 &&
+                          g.ultimos_componentes == 1 && g.ultimo_n_datos == 1 &&
+                          g.ultimos_datos[0] == 0x00,
+                  "inline /IM conserva byte 0x00");
+
+        memset(&g, 0, sizeof g);
+        static const uint8_t d2[] = "BI /W 8 /H 1 /BPC 1 /IM true ID \xAA" "EI Q";
+        r = ejecuta_datos(&g, d2, sizeof d2 - 1, NULL);
+        comprueba(&g, r == A_OK && g.n_imagen == 1 && g.ultimo_n_datos == 1 &&
+                          g.ultimos_datos[0] == 0xAA,
+                  "inline /IM sin espacio antes de EI (0xAA)");
+    }
+
+    // 2. Type 3 con 3 Tr (invisible con avance), d1 sin color, y /DefaultRGB (CalRGB).
+    {
+        Grabador g;
+        memset(&g, 0, sizeof g);
+        Salida s;
+        memset(&s, 0, sizeof s);
+        size_t off[12] = {0};
+        salida_texto(&s, "%%PDF-1.7\n");
+        off[1] = s.n;
+        salida_texto(&s, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+        off[2] = s.n;
+        salida_texto(&s, "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+        off[3] = s.n;
+        salida_texto(&s,
+                     "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 400] "
+                     "/Resources 5 0 R /Contents 4 0 R >>\nendobj\n");
+        // 1) BT /T3 10 Tf 0 0 Td 3 Tr (AA) Tj 0 Tr (A) Tj ET:
+        //    3 Tr no dibuja pero avanza 2 * (500 * 0.001 * 10) = 10 -> el tercer 'A'
+        //    dibuja su rectángulo [0..100] escalado a 0.01 en x = 10..11!
+        // 2) Además el CharProc empieza con d1 y hace "1 1 1 rg" que debe ignorarse:
+        //    el relleno conserva el color previo rojo (1, 0, 0).
+        // 3) 0.5 0.5 0.5 rg con /DefaultRGB CalRGB Gamma [2.2 2.2 2.2] sustituye DeviceRGB.
+        static const char cont[] =
+            "1 0 0 rg BT /T3 10 Tf 0 0 Td 3 Tr (AA) Tj 0 Tr (A) Tj ET "
+            "0.5 0.5 0.5 rg 0 0 10 10 re f";
+        off[4] = s.n;
+        salida_texto(&s, "4 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+                     sizeof cont - 1, cont);
+        off[5] = s.n;
+        salida_texto(&s,
+                     "5 0 obj\n<< /Font << /T3 6 0 R >> "
+                     "/ColorSpace << /DefaultRGB 8 0 R >> >>\nendobj\n");
+        off[6] = s.n;
+        salida_texto(&s,
+                     "6 0 obj\n<< /Type /Font /Subtype /Type3 "
+                     "/FontMatrix [0.001 0 0 0.001 0 0] /FirstChar 65 /LastChar 65 "
+                     "/Encoding << /Type /Encoding /Differences [65 /A] >> "
+                     "/CharProcs << /A 7 0 R >> >>\nendobj\n");
+        static const char cp_a[] = "500 0 0 0 100 100 d1 1 1 1 rg 0 0 100 100 re f";
+        off[7] = s.n;
+        salida_texto(&s, "7 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+                     sizeof cp_a - 1, cp_a);
+        off[8] = s.n;
+        salida_texto(&s,
+                     "8 0 obj\n[/CalRGB << /WhitePoint [0.9505 1 1.089] "
+                     "/Gamma [4.0 4.0 4.0] "
+                     "/Matrix [0.4124 0.2126 0.0193 0.3576 0.7152 0.1192 0.1805 0.0722 0.9505] >>]\nendobj\n");
+        size_t inicio = s.n;
+        salida_texto(&s, "xref\n0 9\n0000000000 65535 f \n");
+        for (int i = 1; i <= 8; i++) salida_texto(&s, "%010zu 00000 n \n", off[i]);
+        salida_texto(&s, "trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n%zu\n%%%%EOF\n",
+                     inicio);
+
+        char ruta[4096];
+        int listo = salida_temporal(&s, ruta, sizeof ruta);
+        comprueba(&g, listo, "v060: pdf temporal");
+        if (!listo) return;
+        PdfDoc *doc = NULL;
+        AEstado e = pdf_abrir(ruta, &doc);
+        unlink(ruta);
+        comprueba(&g, e == A_OK && doc != NULL, "v060: abrir pdf");
+        if (!doc) return;
+        PdfPagina *pag = pdf_pagina(doc, 1);
+        if (pag) {
+            Dispositivo d = dispositivo_grabador();
+            e = contenido_ejecutar(doc, pag, &d, &g);
+            comprueba(&g, e == A_OK, "v060: ejecutar");
+            // 1 relleno del tercer 'A' (3 Tr no dibuja los dos primeros) + 1 del rect final = 2.
+            comprueba(&g, g.n_rellenar == 2, "type3 3Tr: solo 1 glifo visible + rect final");
+            // /DefaultRGB con Gamma 4.0 lleva 0.5 lineal a 0.0625 -> ~0.278 sRGB (sin DefaultRGB sería 0.5).
+            comprueba(&g, g.ultimo_color.r > 0.15f && g.ultimo_color.r < 0.38f,
+                      "DefaultRGB: convierte color via CalRGB");
+            pdf_pagina_libre(pag);
+        }
+        pdf_cerrar(doc);
+    }
+
+    // 3. Verifica avance exacto de Type 3 en 3 Tr sin /Widths (solo d1) y color conservado tras d1.
+    {
+        Grabador g;
+        memset(&g, 0, sizeof g);
+        Salida s;
+        memset(&s, 0, sizeof s);
+        size_t off[10] = {0};
+        salida_texto(&s, "%%PDF-1.7\n");
+        off[1] = s.n;
+        salida_texto(&s, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+        off[2] = s.n;
+        salida_texto(&s, "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+        off[3] = s.n;
+        salida_texto(&s,
+                     "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 400] "
+                     "/Resources << /Font << /T3 5 0 R >> >> /Contents 4 0 R >>\nendobj\n");
+        static const char cont[] = "0.2 0.8 0.1 rg BT /T3 10 Tf 0 0 Td 3 Tr (AA) Tj 0 Tr (A) Tj ET";
+        off[4] = s.n;
+        salida_texto(&s, "4 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+                     sizeof cont - 1, cont);
+        off[5] = s.n;
+        salida_texto(&s,
+                     "5 0 obj\n<< /Type /Font /Subtype /Type3 "
+                     "/FontMatrix [0.001 0 0 0.001 0 0] "
+                     "/Encoding << /Type /Encoding /Differences [65 /A] >> "
+                     "/CharProcs << /A 6 0 R >> >>\nendobj\n");
+        static const char cp_a[] = "500 0 0 0 100 100 d1 1 1 1 rg 0 0 100 100 re f";
+        off[6] = s.n;
+        salida_texto(&s, "6 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+                     sizeof cp_a - 1, cp_a);
+        size_t inicio = s.n;
+        salida_texto(&s, "xref\n0 7\n0000000000 65535 f \n");
+        for (int i = 1; i <= 6; i++) salida_texto(&s, "%010zu 00000 n \n", off[i]);
+        salida_texto(&s, "trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n%zu\n%%%%EOF\n",
+                     inicio);
+
+        char ruta[4096];
+        int listo = salida_temporal(&s, ruta, sizeof ruta);
+        comprueba(&g, listo, "v060_t3: pdf temporal");
+        if (!listo) return;
+        PdfDoc *doc = NULL;
+        AEstado e = pdf_abrir(ruta, &doc);
+        unlink(ruta);
+        comprueba(&g, e == A_OK && doc != NULL, "v060_t3: abrir pdf");
+        if (!doc) return;
+        PdfPagina *pag = pdf_pagina(doc, 1);
+        if (pag) {
+            Dispositivo d = dispositivo_grabador();
+            e = contenido_ejecutar(doc, pag, &d, &g);
+            comprueba(&g, e == A_OK && g.n_rellenar == 1, "v060_t3: 1 glifo dibujado");
+            comprueba(&g, cerca(g.ultima_caja_ruta.x0, 10.0) &&
+                              cerca(g.ultima_caja_ruta.x1, 11.0),
+                      "v060_t3: avance 3 Tr por d1 = 10.0");
+            comprueba(&g, fabs(g.ultimo_color.r - 0.2) < 1e-4 &&
+                              fabs(g.ultimo_color.g - 0.8) < 1e-4,
+                      "v060_t3: d1 ignora 1 1 1 rg interno");
+            pdf_pagina_libre(pag);
+        }
+        pdf_cerrar(doc);
+    }
+}
+
 int main(void) {
     prueba_camino();
     prueba_ctm();
@@ -1132,6 +1302,7 @@ int main(void) {
     prueba_pdf_iso_wave1c();
     prueba_form_cache_pureza();
     prueba_wt25b();
+    prueba_v060_contenido();
     printf("pruebas de contenido: %d fallos\n", fallos_totales);
     return fallos_totales ? 1 : 0;
 }

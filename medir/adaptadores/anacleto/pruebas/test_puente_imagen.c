@@ -428,9 +428,8 @@ static void prueba_smask(void) {
     pdf_cerrar(d);
 }
 
-// /Mask de flujo: máscara dura de 1 bit que multiplica el alfa. Aunque el
-// diccionario no declare /ImageMask, el puente la interpreta como esténcil y
-// respeta su /Decode.
+// /Mask de flujo: máscara dura de 1 bit (esténcil sin /ColorSpace, aunque no
+// declare /ImageMask) que multiplica el alfa y respeta su /Decode.
 static void prueba_mask_flujo(void) {
     static const uint8_t rgb[3] = {0, 255, 0};
     static const uint8_t opaco[1] = {0x80};
@@ -440,8 +439,7 @@ static void prueba_mask_flujo(void) {
                   "/Mask 5 0 R",
                   rgb, sizeof rgb);
     objeto_imagen(&c[1],
-                  "/Width 1 /Height 1 /BitsPerComponent 1 /ColorSpace /DeviceGray "
-                  "/Decode [1 0]",
+                  "/Width 1 /Height 1 /BitsPerComponent 1 /Decode [1 0]",
                   opaco, sizeof opaco);
     PdfDoc *d = abrir_pdf(c, 2);
     b_liberar(&c[0]);
@@ -715,6 +713,73 @@ static void prueba_colores_y_mask_anidada(void) {
     pdf_cerrar(d);
 }
 
+// /Mask con /ColorSpace /DeviceGray 1-bit sin /ImageMask true (issue6621) y
+// /SMask 1-bit (incluso con /ImageMask true espurio): polaridad suave 1=opaco, 0=transparente.
+static void prueba_smask_1bit_y_mask_gray(void) {
+    static const uint8_t rgb[6] = {200, 100, 50, 10, 20, 30};
+    static const uint8_t bits[1] = {0x80};  // píxel 0 = bit 1 (opaco), píxel 1 = bit 0 (transparente)
+    Buf c[4] = {{0}, {0}, {0}, {0}};
+    // Im1: /Mask 5 0 R donde 5 0 obj tiene /ColorSpace /DeviceGray /BitsPerComponent 1 sin /ImageMask.
+    objeto_imagen(&c[0],
+                  "/Width 2 /Height 1 /BitsPerComponent 8 /ColorSpace /DeviceRGB "
+                  "/Mask 5 0 R",
+                  rgb, sizeof rgb);
+    objeto_imagen(&c[1],
+                  "/Width 2 /Height 1 /BitsPerComponent 1 /ColorSpace /DeviceGray",
+                  bits, sizeof bits);
+    // Im3: /SMask 7 0 R donde 7 0 obj es 1-bit y lleva /ImageMask true espurio.
+    objeto_imagen(&c[2],
+                  "/Width 2 /Height 1 /BitsPerComponent 8 /ColorSpace /DeviceRGB "
+                  "/SMask 7 0 R",
+                  rgb, sizeof rgb);
+    objeto_imagen(&c[3],
+                  "/Width 2 /Height 1 /BitsPerComponent 1 /ColorSpace /DeviceGray "
+                  "/ImageMask true",
+                  bits, sizeof bits);
+
+    PdfDoc *d = abrir_pdf(c, 4);
+    for (int i = 0; i < 4; i++) b_liberar(&c[i]);
+    COMPROBAR(d != NULL);
+    if (!d) return;
+
+    FuenteImagen f = {0};
+    COMPROBAR(pdf_imagen_fuente(d, imagen_de(d, 1), &f) == A_OK);
+    COMPROBAR(f.mascara_dura == NULL);
+    COMPROBAR(f.smask != NULL);
+    if (f.smask) {
+        COMPROBAR_IGUAL(f.smask->mascara, 0);
+        COMPROBAR_IGUAL(f.smask->bpc, 1);
+        COMPROBAR_IGUAL(f.smask->componentes, 1);
+        ImagenReducida im = {0};
+        COMPROBAR(imagen_decodificar(&f, 2, 1, &im) == A_OK);
+        COMPROBAR(im.alfa != NULL);
+        if (im.alfa) {
+            COMPROBAR_IGUAL(im.alfa[0], 255);
+            COMPROBAR_IGUAL(im.alfa[1], 0);
+        }
+        imagen_reducida_liberar(&im);
+    }
+    liberar_fuente(&f);
+
+    COMPROBAR(pdf_imagen_fuente(d, imagen_de(d, 3), &f) == A_OK);
+    COMPROBAR(f.smask != NULL);
+    if (f.smask) {
+        COMPROBAR_IGUAL(f.smask->mascara, 0);
+        COMPROBAR_IGUAL(f.smask->bpc, 1);
+        ImagenReducida im = {0};
+        COMPROBAR(imagen_decodificar(&f, 2, 1, &im) == A_OK);
+        COMPROBAR(im.alfa != NULL);
+        if (im.alfa) {
+            COMPROBAR_IGUAL(im.alfa[0], 255);
+            COMPROBAR_IGUAL(im.alfa[1], 0);
+        }
+        imagen_reducida_liberar(&im);
+    }
+    liberar_fuente(&f);
+
+    pdf_cerrar(d);
+}
+
 int main(void) {
     prueba_rgb_decode();
     prueba_indexed();
@@ -727,6 +792,7 @@ int main(void) {
     prueba_longitudes();
     prueba_rechazos();
     prueba_colores_y_mask_anidada();
+    prueba_smask_1bit_y_mask_gray();
     printf("%d comprobaciones, %d fallos\n", comprobaciones, fallos);
     return fallos ? 1 : 0;
 }
