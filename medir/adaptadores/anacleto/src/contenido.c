@@ -1607,8 +1607,37 @@ static void clip_registra_ext(Interprete *it, const RutaContenido *r, int regla,
     it->caja_clip = rect_interseca(it->caja_clip, r->caja);
 }
 
+static int ruta_igual(const RutaContenido *a, const RutaContenido *b) {
+    if (!a || !b || a->n != b->n) return 0;
+    for (size_t i = 0; i < a->n; i++) {
+        const Segmento *sa = &a->seg[i], *sb = &b->seg[i];
+        if (sa->tipo != sb->tipo) return 0;
+        if (sa->tipo == SEG_CERRAR) continue;
+        if (sa->p0.x != sb->p0.x || sa->p0.y != sb->p0.y) return 0;
+        if (sa->tipo == SEG_CURVA) {
+            if (sa->p1.x != sb->p1.x || sa->p1.y != sb->p1.y ||
+                sa->p2.x != sb->p2.x || sa->p2.y != sb->p2.y)
+                return 0;
+        }
+    }
+    return 1;
+}
+
 // Copia la ruta a la arena de recortes (se rebobina al salir del ámbito).
 static void clip_apunta_ext(Interprete *it, const RutaContenido *r, int regla, int de_form) {
+    // Intersecar con un recorte ya activo en el mismo ámbito es idempotente
+    // (A ∩ A = A); evita costes cuadráticos con miles de clips idénticos anidados.
+    if (r && r->n > 0 && r->n <= 256 && it->recortes) {
+        size_t base = it->clip_base <= it->n_recortes ? it->clip_base : it->n_recortes;
+        size_t desde = it->n_recortes - base > 8 ? it->n_recortes - 8 : base;
+        for (size_t i = it->n_recortes; i > desde; i--) {
+            const Recorte *ant = &it->recortes[i - 1];
+            if (ant->regla == regla && ruta_igual(ant->ruta, r)) {
+                if (!de_form && it->recortes_form && it->recortes_form[i - 1]) continue;
+                return;
+            }
+        }
+    }
     RutaContenido *c = (RutaContenido *)arena_toma(&it->arena_clip, sizeof(RutaContenido));
     if (!c) {
         it->error = A_ERR_MEMORIA;
@@ -2840,6 +2869,7 @@ static int abre_grupo_objeto(Interprete *it, double alfa) {
     g.mascara_luminancia = it->estado.smask_lum;
     g.fusion = fusion ? fusion : "Normal";
     g.alfa = alfa;
+    g.aislado = 1;
     g.caja = it->caja_clip;
     if (tiene_mask) {
         g.smask_ctm = it->estado.smask_ctm;

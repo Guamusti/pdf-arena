@@ -1343,6 +1343,33 @@ static void prueba_std14_tj_v070(void) {
     pdf_cerrar(doc);
 }
 
+static void prueba_recortes_duplicados_v070(void) {
+    Grabador g;
+    memset(&g, 0, sizeof g);
+    char buf[8192];
+    size_t pos = 0;
+    static const char paso[] =
+        "q 250 0 m 500 0 500 500 250 500 c 0 500 0 0 250 0 c W n\n";
+    for (int i = 0; i < 64; i++) {
+        memcpy(buf + pos, paso, sizeof paso - 1);
+        pos += sizeof paso - 1;
+    }
+    static const char mid[] = "0 0 5 5 re f\n";
+    memcpy(buf + pos, mid, sizeof mid - 1);
+    pos += sizeof mid - 1;
+    for (int i = 0; i < 64; i++) {
+        buf[pos++] = 'Q';
+        buf[pos++] = ' ';
+    }
+    memcpy(buf + pos, mid, sizeof mid - 1);
+    pos += sizeof mid - 1;
+    int r = ejecuta_datos(&g, (const uint8_t *)buf, pos, NULL);
+    comprueba(&g, r == A_OK && g.n_rellenar == 2,
+              "recortes_dup: 2 rellenos ejecutados");
+    comprueba(&g, g.n_clips >= 2 && g.clips[0] == 1 && g.clips[1] == 0,
+              "recortes_dup: clips dedup 1 luego 0");
+}
+
 int main(void) {
     prueba_camino();
     prueba_ctm();
@@ -1353,6 +1380,7 @@ int main(void) {
     prueba_imagen_inline();
     prueba_inline_ei_v070();
     prueba_std14_tj_v070();
+    prueba_recortes_duplicados_v070();
     prueba_recorte();
     prueba_recorte_q();
     prueba_recorte_anidado();

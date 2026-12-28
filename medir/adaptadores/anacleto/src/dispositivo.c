@@ -11833,8 +11833,8 @@ static void grupo_inicio(void *base, const Grupo *grupo) {
     uint64_t firma = 0;
     unsigned usos = 0;
     Textura *textura = NULL;
-    int cacheable = grupo->aislado && (grupo->objeto || !grupo->mascara) && !grupo->recortado &&
-                    !padre_ko &&
+    int cacheable = grupo->aislado && grupo->objeto != NULL && !grupo->recortado &&
+                    !padre_ko && !rastreo_activo(d) &&
                     !rect_vacio_p(zona) && rect_finito(zona) && !rect_vacio_p(area) &&
                     (area.x1 - area.x0) > 0 && (area.y1 - area.y0) > 0;
     // Un Form aislado con /BBox local se renderiza sin giro (en su propia caja)
@@ -12160,7 +12160,10 @@ static void grupo_inicio(void *base, const Grupo *grupo) {
             d->sucio = g.sucio_anterior;
             d->pincel = g.pincel_anterior;
             d->pincel_lienzo = g.pincel_lienzo_anterior;
-            lienzo_devolver(d, g.lienzo, g.sucio, pincel_grupo);
+            Rect sucio_dev = g.fondo_b0 ? (Rect){0, 0, (double)g.b0_w, (double)g.b0_h}
+                                        : (g.fondo_ko ? (Rect){0, 0, (double)g.ko_w, (double)g.ko_h}
+                                                      : g.sucio);
+            lienzo_devolver(d, g.lienzo, sucio_dev, pincel_grupo);
         }
         if (g.fondo_ko)
             lienzo_devolver(d, g.fondo_ko, (Rect){0, 0, (double)g.ko_w, (double)g.ko_h}, NULL);
@@ -12445,7 +12448,8 @@ static void grupo_fin(void *base) {
         // lienzo: la próxima vez se compone en vez de reinterpretarse.
         if (!tex_guardada && g.cacheable && g.usos >= TEXTURA_USOS_MIN && !rect_vacio_p(sucio_grupo))
             textura_guardar(d, &g);
-        lienzo_devolver(d, g.lienzo, sucio_grupo, pincel_grupo);
+        Rect sucio_dev = g.fondo_b0 ? (Rect){0, 0, (double)g.b0_w, (double)g.b0_h} : sucio_grupo;
+        lienzo_devolver(d, g.lienzo, sucio_dev, pincel_grupo);
     }
     if (g.fondo_ko)
         lienzo_devolver(d, g.fondo_ko, (Rect){0, 0, (double)g.ko_w, (double)g.ko_h}, NULL);

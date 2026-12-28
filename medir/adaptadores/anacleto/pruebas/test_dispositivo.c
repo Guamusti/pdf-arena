@@ -1263,6 +1263,62 @@ static void prueba_cache_textura_multipagina(void) {
     pdf_cerrar(doc);
 }
 
+static void prueba_pool_no_aislado_limpio_v070(void) {
+    Lienzo *lz = lienzo_nuevo(40, 40);
+    Dispositivo *d = lz ? dispositivo_nuevo(lz, NULL) : NULL;
+    COMPROBAR(lz != NULL && d != NULL, "pool_b0: crear lienzo y dispositivo");
+    if (lz && d) {
+        Segmento rf[5] = {
+            {SEG_MOVER, {0, 0}, {0, 0}, {0, 0}},
+            {SEG_LINEA, {40, 0}, {40, 0}, {40, 0}},
+            {SEG_LINEA, {40, 40}, {40, 40}, {40, 40}},
+            {SEG_LINEA, {0, 40}, {0, 40}, {0, 40}},
+            {SEG_CERRAR, {0, 0}, {0, 0}, {0, 0}},
+        };
+        Segmento rb[5] = {
+            {SEG_MOVER, {0, 0}, {0, 0}, {0, 0}},
+            {SEG_LINEA, {5, 0}, {5, 0}, {5, 0}},
+            {SEG_LINEA, {5, 5}, {5, 5}, {5, 5}},
+            {SEG_LINEA, {0, 5}, {0, 5}, {0, 5}},
+            {SEG_CERRAR, {0, 0}, {0, 0}, {0, 0}},
+        };
+        Segmento rg[5] = {
+            {SEG_MOVER, {30, 30}, {0, 0}, {0, 0}},
+            {SEG_LINEA, {35, 30}, {0, 0}, {0, 0}},
+            {SEG_LINEA, {35, 35}, {0, 0}, {0, 0}},
+            {SEG_LINEA, {30, 35}, {0, 0}, {0, 0}},
+            {SEG_CERRAR, {0, 0}, {0, 0}, {0, 0}},
+        };
+        RutaContenido rfull = {rf, 5, 5, {0, 0, 40, 40}};
+        RutaContenido rblue = {rb, 5, 5, {0, 0, 5, 5}};
+        RutaContenido rgreen = {rg, 5, 5, {30, 30, 35, 35}};
+        d->rellenar(d, &rfull, REGLA_NO_CERO, (Color){1, 0, 0, 1}, 1.0, NULL);
+        Grupo g1 = {0};
+        g1.aislado = 0;
+        g1.fusion = "Normal";
+        g1.alfa = 0.5;
+        g1.caja = (Rect){0, 0, 40, 40};
+        d->grupo_inicio(d, &g1);
+        d->rellenar(d, &rblue, REGLA_NO_CERO, (Color){0, 0, 1, 1}, 1.0, NULL);
+        d->grupo_fin(d);
+        d->rellenar(d, &rfull, REGLA_NO_CERO, (Color){1, 1, 1, 1}, 1.0, NULL);
+        Grupo g2 = {0};
+        g2.aislado = 1;
+        g2.fusion = "Normal";
+        g2.alfa = 1.0;
+        g2.caja = (Rect){0, 0, 40, 40};
+        d->grupo_inicio(d, &g2);
+        d->rellenar(d, &rgreen, REGLA_NO_CERO, (Color){0, 1, 0, 1}, 1.0, NULL);
+        d->grupo_fin(d);
+        const uint8_t *px = lienzo_datos_const(lz) +
+                            (size_t)15 * (size_t)lienzo_paso(lz) + (size_t)15 * 4u;
+        COMPROBAR(px[0] == 255 && px[1] == 255 && px[2] == 255,
+                  "pool_b0: (15,15) sigue blanco (%u,%u,%u)", px[0], px[1], px[2]);
+    }
+    if (d) dispositivo_libre(d);
+    if (lz) lienzo_libre(lz);
+}
+
 int main(void) {
     prueba_conversion();
     prueba_mascara_de_grupo();
@@ -1274,6 +1330,7 @@ int main(void) {
     prueba_wt2_060();
     prueba_v070_grupos_y_guion();
     prueba_cache_textura_multipagina();
+    prueba_pool_no_aislado_limpio_v070();
     if (fallos) {
         fprintf(stderr, "%d fallo(s)\n", fallos);
         return 1;
