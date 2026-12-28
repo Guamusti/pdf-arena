@@ -559,7 +559,7 @@
   datos: {
     antepasados: { 'blood-pdf': "Blood's pkg/pdf" },
     parientes: {
-      'azahar:reader-core': "uses Hayro's JBIG2 and JPEG 2000 decoders",
+      'azahar:hayro': "the JBIG2 and JPEG 2000 decoders",
       'pelicanopdf:h1st0ry': "Starts from H1st0ry PDF 0.1.8, with the function shadings and copy groups of 0.1.10 and 0.1.11: the whole engine except the drawing of images, patterns and masks, the letter stamps, what is kept between pages and the splitting across cores",
       'sumatrapdf:mupdf': "a MuPDF 1.27 with changes of its own",
       'sioyek:mupdf': "MuPDF 1.20.0",
@@ -1024,6 +1024,7 @@
     },
 
     notasEst: {
+      azahar: "It survives 209 of the 211 cases and all the fuzzing (150/150). It hangs on 40 layers of a tiling whose cell is much bigger than its step (capas_mosaico), and with resources inherited by many pages (recursos_heredados) it eats all 24 GB, because it copies the whole dictionary into each one. From the review: a function with its range back to front makes it panic. And it has caps that keep quiet: tilings of more than 16,384 cells come out blank, dashes stop at 50,000 and, from the 65th soft mask on, it paints without the mask.",
       pdfcer: "v0.204.0 (PR #158) survives 193 of the 199 cases and the fuzzing (150/150). It crashes on smask_propia (stack exhausted) and hangs on jbig2_exporta_nada, trazos_tenues, smask_ramas, subrs_ramas and type1_subrs, the last two asking for 6 to 12 GB. From the review, verified: /Contents arrays inside other arrays, stitching functions fanning out and huge resources inherited by 5,000 pages eat up 12 GB; and 300,000 xref entries pointing at the same object hang it. When it runs out of its caps it cuts the page short and doesn't say so. With the 211 cases of 2026-12-28 it survives 199. New ones it cannot handle: guiones_minimos, objeto_sin_cerrar, contenidos_ramas, recursos_heredados, xref_al_mismo.",
       cove: "The version of 27-12-2026 (PR #149) survives all 152 cases and the fuzzing (150/150). From the review, verified: if the page has a lot of content and a clip that is not a rectangle crosses its bottom edge, a subtraction overflows and the page comes out blank (clip.rs:77); optional layers with a /VE of 900 conditions, five levels deep, hang it; and a form with a clip of a hundred thousand points and a hundred thousand fills eats up the memory, because it keeps a copy of the clip with every fill. With the 199 cases of 2026-12-27 it survives 198. New ones it cannot handle: mosaico_lejisimos. With the 211 cases of 2026-12-28 it survives 210.",
       sanguina: "v0.1.9 (PR #135) survives 151 of the 152 cases and the fuzzing (150/150): a JBIG2 that quotes one huge symbol a thousand times (jbig2_citado) makes it ask for over 24 GB. From the review, verified: an 80,000 × 80,000 fax that MuPDF and PDFium open without blinking makes it ask for over 9 GB in two seconds, and a badly closed PostScript function hangs it. With the 199 cases of 2026-12-27 it survives 196. New ones it cannot handle: ccitt_ampliado, ps4_if_suelto. With the 211 cases of 2026-12-28 it survives 208.",

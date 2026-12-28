@@ -1,16 +1,16 @@
 {
   "id": "azahar",
   "orden": 99,
-  "nota": "motor propio en Rust puro (#![forbid(unsafe_code)]), paralelo con rayon; JBIG2 vía hayro-jbig2 y JPEG 2000 vía hayro-jpeg2000 (MIT/Apache-2.0)",
+  "nota": "motor propio en Rust (MIT), en paralelo con Rayon",
   "autor": "fgabriel78",
   "repo": "https://github.com/fgabriel78/Azahar-PDF-Reader",
   "comando": "estandar",
   "parientes": [
     {
-      "de": "reader-core",
+      "de": "hayro",
       "tipo": "piezas",
-      "que": "decodificadores JBIG2 y JPEG 2000 de Hayro",
-      "prueba": "https://crates.io/crates/hayro-jpeg2000"
+      "que": "los decodificadores de JBIG2 y JPEG 2000",
+      "prueba": "https://github.com/fgabriel78/Azahar-PDF-Reader/blob/1541224d6d7adeaf8067bafc9d70e54f2c841365/crates/velopdf-engine/Cargo.toml"
     }
   ]
 }

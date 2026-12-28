@@ -559,7 +559,7 @@
   datos: {
     antepasados: { 'blood-pdf': "pkg/pdf von Blood" },
     parientes: {
-      'azahar:reader-core': "nutzt Hayros JBIG2- und JPEG-2000-Decoder",
+      'azahar:hayro': "die Decoder für JBIG2 und JPEG 2000",
       'pelicanopdf:h1st0ry': "Geht von H1st0ry PDF 0.1.8 aus, mit den Funktionsverläufen und Kopiengruppen der 0.1.10 und 0.1.11: die ganze Engine außer dem Zeichnen von Bildern, Mustern und Masken, den Buchstabenstempeln, dem zwischen den Seiten Aufbewahrten und der Verteilung auf die Kerne",
       'sumatrapdf:mupdf': "ein MuPDF 1.27 mit eigenen Änderungen",
       'sioyek:mupdf': "MuPDF 1.20.0",
@@ -1024,6 +1024,7 @@
     },
 
     notasEst: {
+      azahar: "Sie übersteht 209 der 211 Fälle und das ganze Fuzzing (150/150). Bei 40 Schichten eines Musters, dessen Zelle viel größer ist als sein Schritt (capas_mosaico), bleibt sie hängen, und bei Ressourcen, die viele Seiten erben (recursos_heredados), frisst sie die ganzen 24 GB, weil sie das komplette Wörterbuch in jede Seite kopiert. Aus der Prüfung: Eine Funktion mit verkehrt herum angegebenem Wertebereich lässt sie in Panik abstürzen. Und sie hat stille Obergrenzen: Muster mit mehr als 16.384 Zellen bleiben weiß, Striche enden bei 50.000, und ab der 65. weichen Maske malt sie ohne Maske.",
       pdfcer: "Die v0.204.0 (PR Nr. 158) übersteht 193 der 199 Fälle und das Fuzzing (150/150). Sie stürzt bei smask_propia ab (Stack erschöpft) und hängt bei jbig2_exporta_nada, trazos_tenues, smask_ramas, subrs_ramas und type1_subrs, die letzten beiden mit 6 bis 12 GB. Aus der Durchsicht, nachgeprüft: /Contents-Arrays in anderen Arrays, aufgefächerte Stitching-Funktionen und riesige Ressourcen, die 5.000 Seiten erben, fressen 12 GB; und 300.000 xref-Einträge auf dasselbe Objekt hängen sie auf. Sind ihre Grenzen erreicht, schneidet sie die Seite ab und sagt es nicht. Von den 211 Fällen vom 28.12.2026 hält er 199 aus. Von den neuen machen ihm zu schaffen: guiones_minimos, objeto_sin_cerrar, contenidos_ramas, recursos_heredados, xref_al_mismo.",
       cove: "Die Version vom 27.12.2026 (PR Nr. 149) übersteht alle 152 Fälle und das Fuzzing (150/150). Aus der Durchsicht, nachgeprüft: Hat die Seite viel Inhalt und kreuzt eine nicht rechteckige Beschneidung ihren unteren Rand, läuft eine Subtraktion über und die Seite bleibt weiß (clip.rs:77); optionale Ebenen mit einem /VE aus 900 Bedingungen, fünf Stufen tief, hängen sie auf; und ein Formular mit einer Beschneidung aus hunderttausend Punkten und hunderttausend Füllungen frisst den Speicher auf, weil sie zu jeder Füllung eine Kopie der Beschneidung aufhebt. Von den 199 Fällen vom 27.12.2026 hält er 198 aus. Von den neuen machen ihm zu schaffen: mosaico_lejisimos. Von den 211 Fällen vom 28.12.2026 hält er 210 aus.",
       sanguina: "Die v0.1.9 (PR Nr. 135) übersteht 151 der 152 Fälle und das Fuzzing (150/150): Bei einem JBIG2, das ein riesiges Symbol tausendmal zitiert (jbig2_citado), verlangt sie über 24 GB. Aus der Durchsicht, nachgeprüft: Ein Fax mit 80.000 × 80.000, das MuPDF und PDFium ohne Wimpernzucken öffnen, lässt sie in zwei Sekunden über 9 GB anfordern, und an einer schlecht geschlossenen PostScript-Funktion hängt sie sich auf. Von den 199 Fällen vom 27.12.2026 hält er 196 aus. Von den neuen machen ihm zu schaffen: ccitt_ampliado, ps4_if_suelto. Von den 211 Fällen vom 28.12.2026 hält er 208 aus.",

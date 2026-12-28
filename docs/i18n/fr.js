@@ -559,7 +559,7 @@
   datos: {
     antepasados: { 'blood-pdf': "pkg/pdf de Blood" },
     parientes: {
-      'azahar:reader-core': "utilise les décodeurs JBIG2 et JPEG 2000 de Hayro",
+      'azahar:hayro': "les décodeurs JBIG2 et JPEG 2000",
       'pelicanopdf:h1st0ry': "Part de H1st0ry PDF 0.1.8, avec les dégradés par fonction et les groupes de copies de la 0.1.10 et de la 0.1.11 : tout le moteur sauf le dessin des images, des motifs et des masques, les tampons des lettres, ce qui est gardé d’une page à l’autre et la répartition entre les cœurs",
       'sumatrapdf:mupdf': "un MuPDF 1.27 modifié par ses soins",
       'sioyek:mupdf': "MuPDF 1.20.0",
@@ -1024,6 +1024,7 @@
     },
 
     notasEst: {
+      azahar: "Il tient sur 209 des 211 cas et sur tout le fuzzing (150/150). Il se bloque avec 40 couches d'un pavage dont la cellule est bien plus grande que le pas (capas_mosaico), et avec des ressources héritées par beaucoup de pages (recursos_heredados) il engloutit les 24 Go, car il copie le dictionnaire entier dans chacune. À la relecture : une fonction à l'intervalle inversé le fait paniquer. Et il a des plafonds qui se taisent : pavages de plus de 16 384 cellules en blanc, tirets coupés à 50 000 et, dès le 65e masque doux, il peint sans masque.",
       pdfcer: "La v0.204.0 (PR n° 158) tient sur 193 des 199 cas et sur le fuzzing (150/150). Elle plante sur smask_propia (pile épuisée) et se fige sur jbig2_exporta_nada, trazos_tenues, smask_ramas, subrs_ramas et type1_subrs, les deux derniers en demandant de 6 à 12 Go. Vérifié lors de la revue : des tableaux /Contents dans d’autres tableaux, des fonctions cousues en éventail et d’énormes ressources héritées par 5 000 pages dévorent 12 Go ; et 300 000 entrées de la xref vers le même objet la figent. Quand elle atteint ses limites, elle coupe la page sans le dire. Avec les 211 cas du 28-12-2026, il en encaisse 199. Parmi les nouveaux, lui résistent : guiones_minimos, objeto_sin_cerrar, contenidos_ramas, recursos_heredados, xref_al_mismo.",
       cove: "La version du 27-12-2026 (PR n° 149) tient sur les 152 cas et sur le fuzzing (150/150). Vérifié lors de la revue : si la page a beaucoup de contenu et qu’une découpe non rectangulaire traverse son bord inférieur, une soustraction déborde et la page sort blanche (clip.rs:77) ; des calques optionnels avec un /VE de 900 conditions, sur cinq niveaux, la figent ; et un formulaire avec une découpe de cent mille points et cent mille remplissages dévore la mémoire, car elle garde une copie de la découpe avec chaque remplissage. Avec les 199 cas du 27-12-2026, il en encaisse 198. Parmi les nouveaux, lui résistent : mosaico_lejisimos. Avec les 211 cas du 28-12-2026, il en encaisse 210.",
       sanguina: "La v0.1.9 (PR n° 135) tient sur 151 des 152 cas et sur le fuzzing (150/150) : un JBIG2 qui cite mille fois un symbole énorme (jbig2_citado) lui fait demander plus de 24 Go. Vérifié lors de la revue : un fax de 80 000 × 80 000 que MuPDF et PDFium ouvrent sans sourciller lui fait demander plus de 9 Go en deux secondes, et une fonction PostScript mal fermée la fige. Avec les 199 cas du 27-12-2026, il en encaisse 196. Parmi les nouveaux, lui résistent : ccitt_ampliado, ps4_if_suelto. Avec les 211 cas du 28-12-2026, il en encaisse 208.",

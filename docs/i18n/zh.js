@@ -559,7 +559,7 @@
   datos: {
     antepasados: { 'blood-pdf': "Blood 的 pkg/pdf" },
     parientes: {
-      'azahar:reader-core': "使用 Hayro 的 JBIG2 和 JPEG 2000 解码器",
+      'azahar:hayro': "JBIG2 和 JPEG 2000 解码器",
       'pelicanopdf:h1st0ry': "从 H1st0ry PDF 0.1.8 出发，加上 0.1.10 和 0.1.11 的函数渐变和副本组：整个引擎都是它的，除了图像、图案和蒙版的绘制、字母印章、页与页之间保留的内容以及多核分配",
       'sumatrapdf:mupdf': "自带改动的 MuPDF 1.27",
       'sioyek:mupdf': "MuPDF 1.20.0",
@@ -1036,6 +1036,7 @@
     },
 
     notasEst: {
+      azahar: "211 个用例扛住 209 个，模糊测试全过（150/150）。40 层“单元远大于步距”的平铺（capas_mosaico）让它卡死；许多页面继承同一份资源（recursos_heredados）时，它给每一页都复制整个字典，把 24 GB 吃光。审查中发现：函数的值域写反了，它会直接 panic。还有几个不吭声的上限：超过 16,384 个单元的平铺画成空白，虚线画到 50,000 段就停，从第 65 个软遮罩起不带遮罩直接画。",
       pdfcer: "v0.204.0（PR #158）扛住了 199 个用例中的 193 个和模糊测试（150/150）。遇到 smask_propia 会崩溃（栈耗尽），遇到 jbig2_exporta_nada、trazos_tenues、smask_ramas、subrs_ramas 和 type1_subrs 会卡死，最后两个还要 6 到 12 GB 内存。审查中发现并已验证：数组套数组的 /Contents、扇形展开的拼接函数，以及被 5,000 页继承的巨大资源，都会吃掉 12 GB；30 万条 xref 条目指向同一个对象会让它卡死。到达上限时，它会把页面截断，而且不吭声。2026-12-28 的 211 个案例中扛住 199 个。新案例中没扛住的:guiones_minimos、objeto_sin_cerrar、contenidos_ramas、recursos_heredados、xref_al_mismo。",
       cove: "2026-12-27 的版本（PR #149）扛住了全部 152 个用例和模糊测试（150/150）。审查中发现并已验证：如果页面内容很多，而一个非矩形的裁剪跨过页面下边缘，一个减法会溢出，页面一片空白（clip.rs:77）；可选图层的 /VE 带 900 个条件，再这样嵌套五层，会让它卡死；一个表单带十万个点的裁剪和十万次填充，会把内存吃光，因为每次填充都存一份裁剪的副本。2026-12-27 的 199 个案例中扛住 198 个。新案例中没扛住的:mosaico_lejisimos。2026-12-28 的 211 个案例中扛住 210 个。",
       sanguina: "v0.1.9（PR #135）扛住了 152 个用例中的 151 个和模糊测试（150/150）：一个把巨大符号引用一千次的 JBIG2（jbig2_citado）会让它要 24 GB 以上的内存。审查中发现并已验证：一份 80,000 × 80,000 的传真，MuPDF 和 PDFium 打开时面不改色，它却在两秒内要 9 GB 以上；一个没有正确闭合的 PostScript 函数会让它卡死。2026-12-27 的 199 个案例中扛住 196 个。新案例中没扛住的:ccitt_ampliado、ps4_if_suelto。2026-12-28 的 211 个案例中扛住 208 个。",

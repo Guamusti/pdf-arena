@@ -559,7 +559,7 @@
   datos: {
     antepasados: { 'blood-pdf': "pkg/pdf de Blood" },
     parientes: {
-      'azahar:reader-core': "usa os descodificadores JBIG2 e JPEG 2000 do Hayro",
+      'azahar:hayro': "os descodificadores de JBIG2 e JPEG 2000",
       'pelicanopdf:h1st0ry': "Parte do H1st0ry PDF 0.1.8, com os sombreados por função e os grupos de cópias da 0.1.10 e da 0.1.11: todo o motor menos o desenho de imagens, padrões e máscaras, os carimbos das letras, o que se guarda entre páginas e a repartição entre núcleos",
       'sumatrapdf:mupdf': "um MuPDF 1.27 com alterações próprias",
       'sioyek:mupdf': "MuPDF 1.20.0",
@@ -1024,6 +1024,7 @@
     },
 
     notasEst: {
+      azahar: "Aguenta 209 dos 211 casos e o fuzzing inteiro (150/150). Pendura-se com 40 camadas de um mosaico cuja célula é muito maior do que o passo (capas_mosaico), e com os recursos herdados por muitas páginas (recursos_heredados) come os 24 GB, porque copia o dicionário inteiro para cada uma. Da revisão: uma função com o intervalo ao contrário fá-lo rebentar com um pânico. E tem limites que se calam: mosaicos com mais de 16.384 células em branco, tracejados cortados aos 50.000 e, a partir da máscara suave 65, pinta sem máscara.",
       pdfcer: "A v0.204.0 (PR n.º 158) aguenta 193 dos 199 casos e o fuzzing (150/150). Cai com smask_propia (pilha esgotada) e pendura-se com jbig2_exporta_nada, trazos_tenues, smask_ramas, subrs_ramas e type1_subrs, os dois últimos a pedir de 6 a 12 GB. Da revisão, comprovado: arrays de /Contents dentro de outros, funções cosidas em leque e uns recursos enormes herdados por 5.000 páginas comem 12 GB; e 300.000 entradas da xref para o mesmo objeto penduram-na. Ao esgotar os seus limites corta a página e não o diz. Com os 211 casos de 28-12-2026, aguenta 199. Dos novos, resistem-lhe: guiones_minimos, objeto_sin_cerrar, contenidos_ramas, recursos_heredados, xref_al_mismo.",
       cove: "A versão de 27-12-2026 (PR n.º 149) aguenta os 152 casos e o fuzzing (150/150). Da revisão, comprovado: se a página tem muito conteúdo e um recorte que não é um retângulo cruza a sua borda inferior, uma subtração transborda e sai em branco (clip.rs:77); camadas opcionais com uma /VE de 900 condições, e assim cinco níveis, penduram-na; e um formulário com um recorte de cem mil pontos e cem mil preenchimentos come a memória, porque guarda uma cópia do recorte com cada preenchimento. Com os 199 casos de 27-12-2026, aguenta 198. Dos novos, resistem-lhe: mosaico_lejisimos. Com os 211 casos de 28-12-2026, aguenta 210.",
       sanguina: "A v0.1.9 (PR n.º 135) aguenta 151 dos 152 casos e o fuzzing (150/150): com um JBIG2 que cita mil vezes um símbolo enorme (jbig2_citado) pede mais de 24 GB. Da revisão, comprovado: um fax de 80.000 × 80.000 que o MuPDF e o PDFium abrem sem pestanejar fá-la pedir mais de 9 GB em dois segundos, e uma função PostScript mal fechada deixa-a pendurada. Com os 199 casos de 27-12-2026, aguenta 196. Dos novos, resistem-lhe: ccitt_ampliado, ps4_if_suelto. Com os 211 casos de 28-12-2026, aguenta 208.",
