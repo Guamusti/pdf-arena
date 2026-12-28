@@ -309,7 +309,9 @@ static void prueba_colores(void) {
     comprueba(&g, cerca(g.ultimo_color.r, 0.5) && cerca(g.ultimo_color.b, 0.5),
               "color: g gris");
     ejecuta(&g, "0 1 1 0 k 0 0 m f", NULL);
-    comprueba(&g, cerca(g.ultimo_color.r, 1) && cerca(g.ultimo_color.g, 0),
+    comprueba(&g, fabs(g.ultimo_color.r - 0.929) < 1e-3 &&
+                      fabs(g.ultimo_color.g - 0.110) < 1e-3 &&
+                      fabs(g.ultimo_color.b - 0.141) < 1e-3,
               "color: k a rojo");
     ejecuta(&g, "0 0 0 0.5 rg q 0 1 0 rg Q 0 0 m f", NULL);
     comprueba(&g, cerca(g.ultimo_color.r, 0) && cerca(g.ultimo_color.g, 0),

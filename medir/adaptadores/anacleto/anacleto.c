@@ -564,13 +564,15 @@ int main(int argc, char **argv) {
             continue;
         }
 
-        // Fondo blanco opaco (ISO 32000-1 §11.4.2): el lienzo de página es
-        // RGBA8 premultiplicado, así que 0xFF en todos los bytes corresponde a
-        // (255, 255, 255, 255). Los grupos aislados siguen arrancando a 0x00.
+        // Lienzo transparente (ISO 32000-1 §11.4.7): el blanco del papel lo
+        // pone lienzo_a_rgb al volcar, así que los modos de fusión sobre zonas
+        // vacías no mezclan con un blanco pintado. Se reutiliza el lienzo de la
+        // página anterior si coincide en tamaño y es pequeño.
         Lienzo *lienzo = NULL;
         if (lienzo_reuso && reuso_w == wpx && reuso_h == hpx) {
             lienzo = lienzo_reuso;
             lienzo_reuso = NULL;
+            memset(lienzo_datos(lienzo), 0, (size_t)lienzo_paso(lienzo) * (size_t)hpx);
         } else {
             if (lienzo_reuso) {
                 if (disp) dispositivo_reiniciar(disp, NULL);
@@ -585,8 +587,6 @@ int main(int argc, char **argv) {
             fallos++;
             continue;
         }
-        if (lienzo_datos(lienzo) && lienzo_formato(lienzo) == LIENZO_U8)
-            memset(lienzo_datos(lienzo), 0xFF, (size_t)lienzo_paso(lienzo) * (size_t)hpx);
         if (!disp) {
             disp = pool ? dispositivo_nuevo(lienzo, pool) : NULL;
             if (disp) dispositivo_documento(disp, doc);

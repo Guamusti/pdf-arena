@@ -821,13 +821,8 @@ static Color color_de(const Espacio *e, const double *comp, int n) {
         c.g = (float)acota01(v[1]);
         c.b = (float)acota01(v[2]);
         break;
-    case ESP_CMYK: {
-        double k = acota01(v[3]);
-        c.r = (float)((1 - acota01(v[0])) * (1 - k));
-        c.g = (float)((1 - acota01(v[1])) * (1 - k));
-        c.b = (float)((1 - acota01(v[2])) * (1 - k));
-        break;
-    }
+    case ESP_CMYK:
+        return color_de_cmyk(v[0], v[1], v[2], v[3]);
     case ESP_INDEXADO: {
         // ISO 32000-1 §8.6.6.3: los índices fuera de [0, hival] se acotan al
         // extremo más cercano dentro del rango.

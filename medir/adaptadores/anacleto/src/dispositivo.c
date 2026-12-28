@@ -11737,10 +11737,7 @@ static void mascara_llenar_bc(DispositivoAnacleto *d, const PdfObj *smask,
         lee_nums(bc, v, n > 4 ? 4 : n);
         float f[3] = {0, 0, 0};
         if (n >= 4) {
-            double k = v[3];
-            f[0] = (float)((1.0 - v[0]) * (1.0 - k));
-            f[1] = (float)((1.0 - v[1]) * (1.0 - k));
-            f[2] = (float)((1.0 - v[2]) * (1.0 - k));
+            color_cmyk_a_rgb((float)v[0], (float)v[1], (float)v[2], (float)v[3], f);
         } else if (n >= 3) {
             f[0] = (float)v[0];
             f[1] = (float)v[1];
