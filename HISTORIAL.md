@@ -660,10 +660,19 @@ Al revisar los PRs n.º 100 a 160 se escribieron 528 PDFs pequeños para comprob
 - **48 páginas cargadas**, con diez segundos de límite: `sellos`, `recambio`, `copias`, `fotos`, `parches` e `ida`. Nacen de que muchos lectores bordan una página corriente y se atragantan con un plano: el fallo más repetido en los PRs era rehacer el mismo trabajo miles de veces. Los más lentos de los maduros, con el Mac libre: Ghostscript y Poppler en `fotos`, de 4 a 6,5 s.
 - **Los rectángulos contiguos con sentidos alternos** se habían descartado el 24-12-2026. Vuelven como `ajedrez` porque la regla del número de vueltas no deja dudas y seis de los siete maduros los dibujan bien. Quien suma el área con signo dentro de cada píxel (PDFium y unos quince más) deja una rejilla de rayas claras.
 - **Fallos de los maduros que se han comprobado a mano**: PDFium en `ajedrez` y en los mosaicos de `ida`; PDFKit y pdf.js en `lejana`; pdf.js en las funciones de dos entradas de `muestras`; MuPDF y los suyos en las mallas translúcidas de `parches` (dejan una sombra alrededor); PDFium, Poppler, PDFKit y pdf.js en los grupos sin aislar que se multiplican, de `copias` (MuPDF, Xpdf y Ghostscript dan lo que sale de la fórmula de §11.4.8).
-- LaminaPDF, KriptaPDF, El Puntillista y pdfcer se dejan el último parche de una malla de 3.501, y no avisan.
+- LeyendaPDF, KriptaPDF, El Puntillista y pdfcer se dejan el último parche de una malla de 3.501, y no avisan.
 
 ### Estabilidad: de 199 a 211
 
 - `recortes_texto`, `recortes_curvos`, `patrones_sin_color` y `guiones_minimos` (de la revisión de Cove); `objeto_sin_cerrar`, `predictor_vacio`, `contenidos_ramas`, `recursos_heredados` y `xref_al_mismo` (pdfcer); `mosaico_sin_paso` y `jpeg_app` (Centollo), y `mascara_cambiada` (LeyendaPDF).
 - **Los tamaños se ajustaron** hasta que los aguantan cuatro maduros: `recortes_curvos` empezó con veinte mil recortes, y solo podían MuPDF y Xpdf.
 - **`sin_endstream` y `jpx_bloques` iban al filo de los 45 s** en varios lectores. Con semilla, ahora llevan más datos, y el resultado no depende del ruido del reloj.
+
+### La medición (28-12-2026, los 51 lectores, semilla 794311961, 992 px)
+
+- **Lo de antes no se mueve**: las 101 pruebas de Conformidad dan lo mismo en todos salvo en ASSCII (de 44 a 47), que va a su aire, y en las 320 Páginas corrientes nadie cambia más de cinco, salvo BloodPDF (de 108 a 120).
+- **Pleno en los tres ejes**: solo GraimitoPDF y Tizona. En Conformidad, los que tenían 101 de 101 se quedan entre 112 y 124. Las 400 páginas las aciertan diez: GraimitoPDF, Tizona, Centollo, Teseo, emiPDF, Fiuu-Boom, H1st0ry, LectorJavaPHPero, Ghostscript y SumatraPDF. Los 211 casos los aguantan otros diez: GraimitoPDF, Tizona, emiPDF, Fiuu-Boom, H1st0ry, Colibrí, Solstice, LeyendaPDF, PelicanoPDF y ASSCII, que apenas dibuja nada.
+- **Lo que más separa en Páginas corrientes**: `ajedrez` y `copias` (caen 23 lectores en cada una), `parches` (19) y `lejana` (18). En `fotos` solo caen los cuatro que tampoco saben con lo corriente (ASSCII, Thorpedf, Galgo y BloodPDF) y PDFinitivo.
+- **Las cargadas no van al filo**: el maduro más lento es Ghostscript, con 6 s de los 10 (`fotos`).
+- **En Estabilidad**, los casos nuevos que más tiran son `patrones_sin_color` (cinco lectores), `mosaico_sin_paso` y `mascara_cambiada` (cuatro cada uno). `jpeg_app` no tira a nadie. Los que iban al filo se repitieron a solas: tres pasaron a aguantar, por décimas (Centollo en `ps4_larga`, Corchete en `trazos_tenues` y Sioyek en `mosaico_sin_paso`).
+- **Pendiente**: `funcion_enorme` tumba a OrwinkPDF con 53.923 sumas y no con 49.081. El tamaño lo sortea la semilla y no debería decidir un aprobado: en la próxima tanda, fijar el caso difícil. A ZigZagPdf le pasa lo contrario con `forms_diez_nombres`: se cuelga con 15 niveles y no con 17.

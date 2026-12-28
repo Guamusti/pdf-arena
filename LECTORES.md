@@ -186,6 +186,7 @@ Estabilidad, casos nuevos en los que caen: `ocmd_cadena` (SumatraPDF, Sioyek, Ti
 
 ## Historial de mediciones por lector
 
+- **Los 51 lectores, con las pruebas nuevas de Conformidad (124), Páginas corrientes (400) y Estabilidad (211)** (28-12-2026, semilla 794311961, 992 px; los otros ejes, los de su última medición): pleno en los tres ejes, GraimitoPDF y Tizona. Lo que cambia y lo que separa, en «Los fallos de los PRs, para todos» de HISTORIAL.md.
 - **Ronda del 25-12-2026, semilla 525608750 (1008 px), los 41 lectores: la primera con las figuras sueltas** (el resumen, en HISTORIAL.md). Monstruos bien dibujados, de 16, y lo que cambia frente a la medición anterior de cada uno:
   - Con 16: BoquitaPDF, KriptaPDF, Churro, goPDF, Parrocha, Solstice, COBOL PDF, Colibrí, H1st0ry y Sangría. H1st0ry y Sangría dibujan bien el abismo, pero sin su atajo: de 0,27 a 10 s y de 0,26 a 17.
   - PDFinitivo, 15: el ovillo sale con una mancha maciza (21,2; con la semilla 524751867, 0,5), la misma de ZigZagPdf (15) y de Cota PDF (12), que ya la tenía y se había dado por buena.
