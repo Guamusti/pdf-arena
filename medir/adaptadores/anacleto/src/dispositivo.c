@@ -6433,10 +6433,12 @@ static void texto(void *base, const Texto *t, const Clip *clip) {
             if (gn) {
                 // El nombre de /Differences manda: pasa directo (incluye /g<N>)
                 // solo en fuentes propias; en respaldo no se indexan GIDs ajenos.
-                if (!(fg && fg->es_fallback && nombre_glifo_a_unicode(gn) < 0))
+                int u_gn = nombre_glifo_a_unicode(gn);
+                if (!(fg && fg->es_fallback && u_gn < 0))
                     res = fuente_glifo_nombre(f, gn, &g, &caja);
+                else
+                    res = 0;
                 if (res <= 0) {
-                    int u_gn = nombre_glifo_a_unicode(gn);
                     if (u_gn >= 0) {
                         unicode = u_gn;
                         if (!(fg && fg->es_fallback &&
