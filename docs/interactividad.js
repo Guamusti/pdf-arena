@@ -373,7 +373,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "pelicanopdf",
-   "nombre": "PelicanoPDF 0.5.0",
+   "nombre": "PelicanoPDF 0.6.1",
    "nota": "deriva de H1st0ry, en Rust; cada letra una vez, y todo repartido entre núcleos",
    "autor": "byneur",
    "emoji": null
@@ -2642,20 +2642,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "pelicanopdf": {
-   "inter": 0.9978,
+   "inter": 0.9993,
    "ms": {
-    "pasar": 1.84,
-    "abrir": 3.43,
-    "ampliar": 6.26,
-    "scroll": 1.76,
-    "salto": 2.28,
-    "zoom": 5.74,
-    "gigante": 281.03
+    "pasar": 1.83,
+    "abrir": 3.44,
+    "ampliar": 6.33,
+    "scroll": 1.23,
+    "salto": 2.34,
+    "zoom": 5.76,
+    "gigante": 261.41
    },
    "p90": {
-    "pasar": 5.24,
-    "abrir": 10.21,
-    "ampliar": 15.18
+    "pasar": 4.99,
+    "abrir": 10.28,
+    "ampliar": 15.37
    },
    "malas": {
     "pasar": [
@@ -2672,16 +2672,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.9923,
+    "pasar": 0.9985,
     "abrir": 1.0,
-    "ampliar": 0.9988,
+    "ampliar": 0.9986,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
     "gigante": 1.0
    },
-   "abrir": 0.65,
-   "zoom1000": 2.28,
+   "abrir": 0.64,
+   "zoom1000": 2.27,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
