@@ -63,6 +63,8 @@ EXCLUIDAS = {q: por for por, qs in {
     "CMYK sin perfil: cada motor lo convierte a su manera":
         "3309752|1 1811787|2 1051215|1 5233212|1 6347254|1 6347254|2 6972984|1 0297626|1",
     "tiras de imagen cuyos bordes caen a medio píxel: unos los redondean y otros los suavizan": "0297013|1",
+    "CMYK con perfil de salida PDF/X (`/OutputIntents`): usarlo o no en pantalla es una política de color":
+        "4252354|1 4252354|2 4252354|4 4252354|8",
 }.items() for q in qs.split()}
 
 # Las pruebas con reloj: (documentos, lado en píxeles). Cada página cuenta la mediana de sus REPETICIONES.
