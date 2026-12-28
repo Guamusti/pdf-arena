@@ -1,6 +1,6 @@
 // Generado por medir/interactividad.py web: no editar a mano.
 window.ARENA_INTERACTIVIDAD = {
- "generado": "2026-12-27",
+ "generado": "2026-12-28",
  "maquina": "Apple M1 Pro, 32 GB",
  "repo": "https://github.com/devruso-php-caca/pdf-arena",
  "lista": "https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/internet_lista.json",
@@ -2546,20 +2546,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "lince": {
-   "inter": 0.9366,
+   "inter": 0.9773,
    "ms": {
-    "pasar": 1.67,
-    "abrir": 4.15,
-    "ampliar": 8.38,
-    "scroll": 1.33,
-    "salto": 2.57,
-    "zoom": 6.73,
-    "gigante": 4521.18
+    "pasar": 1.69,
+    "abrir": 4.03,
+    "ampliar": 7.84,
+    "scroll": 1.25,
+    "salto": 2.41,
+    "zoom": 6.61,
+    "gigante": 549.39
    },
    "p90": {
-    "pasar": 6.5,
-    "abrir": 12.13,
-    "ampliar": 22.26
+    "pasar": 6.12,
+    "abrir": 11.3,
+    "ampliar": 22.17
    },
    "malas": {
     "pasar": [
@@ -2576,16 +2576,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.9787,
-    "abrir": 0.9873,
-    "ampliar": 0.9536,
+    "pasar": 0.9849,
+    "abrir": 0.9929,
+    "ampliar": 0.97,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.3066
+    "gigante": 0.8453
    },
-   "abrir": 1.7,
-   "zoom1000": 2.49,
+   "abrir": 1.75,
+   "zoom1000": 2.41,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
