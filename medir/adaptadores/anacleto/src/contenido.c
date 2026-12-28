@@ -1625,19 +1625,6 @@ static int ruta_igual(const RutaContenido *a, const RutaContenido *b) {
 
 // Copia la ruta a la arena de recortes (se rebobina al salir del ámbito).
 static void clip_apunta_ext(Interprete *it, const RutaContenido *r, int regla, int de_form) {
-    // Intersecar con un recorte ya activo en el mismo ámbito es idempotente
-    // (A ∩ A = A); evita costes cuadráticos con miles de clips idénticos anidados.
-    if (r && r->n > 0 && r->n <= 256 && it->recortes) {
-        size_t base = it->clip_base <= it->n_recortes ? it->clip_base : it->n_recortes;
-        size_t desde = it->n_recortes - base > 8 ? it->n_recortes - 8 : base;
-        for (size_t i = it->n_recortes; i > desde; i--) {
-            const Recorte *ant = &it->recortes[i - 1];
-            if (ant->regla == regla && ruta_igual(ant->ruta, r)) {
-                if (!de_form && it->recortes_form && it->recortes_form[i - 1]) continue;
-                return;
-            }
-        }
-    }
     RutaContenido *c = (RutaContenido *)arena_toma(&it->arena_clip, sizeof(RutaContenido));
     if (!c) {
         it->error = A_ERR_MEMORIA;
@@ -1661,6 +1648,19 @@ static void clip_apunta_ext(Interprete *it, const RutaContenido *r, int regla, i
 }
 
 static void clip_apunta(Interprete *it, const RutaContenido *r, int regla) {
+    // Intersecar con un recorte ya activo en el mismo ámbito es idempotente
+    // (A ∩ A = A); evita costes cuadráticos con miles de clips idénticos anidados.
+    if (r && r->n > 0 && r->n <= 256 && it->recortes) {
+        size_t base = it->clip_base <= it->n_recortes ? it->clip_base : it->n_recortes;
+        size_t desde = it->n_recortes - base > 8 ? it->n_recortes - 8 : base;
+        for (size_t i = it->n_recortes; i > desde; i--) {
+            const Recorte *ant = &it->recortes[i - 1];
+            if (ant->regla == regla && ruta_igual(ant->ruta, r)) {
+                if (it->recortes_form && it->recortes_form[i - 1]) continue;
+                return;
+            }
+        }
+    }
     clip_apunta_ext(it, r, regla, 0);
 }
 
