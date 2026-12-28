@@ -6167,13 +6167,13 @@ static void texto(void *base, const Texto *t, const Clip *clip) {
     Fuente *f = fg ? fg->fuente : e->fuente;
     if (!f) return;
 
-    const char *codificacion = codificacion_de(t->fuente_obj);
-    if (!codificacion && fg && !fg->simbolica &&
-        (f->tipo == TIPO_TYPE1 || f->tipo == TIPO_ESTANDAR14 || f->tipo == TIPO_CFF))
-        codificacion = "StandardEncoding";
     const PdfObj *subtipo = t->fuente_obj ? pdf_dict_get(t->fuente_obj, "Subtype") : NULL;
     const char *nombre_sub = subtipo ? pdf_nombre(subtipo) : NULL;
     int compuesta = nombre_sub && strcmp(nombre_sub, "Type0") == 0;
+    const char *codificacion = codificacion_de(t->fuente_obj);
+    if (!codificacion && fg && !fg->simbolica && nombre_sub &&
+        (strcmp(nombre_sub, "Type1") == 0 || strcmp(nombre_sub, "MMType1") == 0))
+        codificacion = "StandardEncoding";
     const PdfObj *enc_o =
         (!compuesta && t->fuente_obj) ? pdf_dict_get(t->fuente_obj, "Encoding") : NULL;
     const PdfObj *dif_o =
