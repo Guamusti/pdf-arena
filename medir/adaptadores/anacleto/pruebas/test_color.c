@@ -88,9 +88,9 @@ static void prueba_cmyk(void) {
     ColorEspacio *cs = color_cmyk();
     comprueba(color_componentes(cs) == 4, "DeviceCMYK tiene 4 componentes");
     espera_rgb("DeviceCMYK blanco", cs, blanco, 4, 255, 255, 255, 0);
-    espera_rgb("DeviceCMYK negro", cs, negro, 4, 0, 0, 0, 0);
-    espera_rgb("DeviceCMYK rojo", cs, rojo, 4, 255, 0, 0, 0);
-    espera_rgb("DeviceCMYK cian medio", cs, cian_medio, 4, 128, 255, 255, 0);
+    espera_rgb("DeviceCMYK negro", cs, negro, 4, 35, 31, 32, 0);
+    espera_rgb("DeviceCMYK rojo", cs, rojo, 4, 237, 28, 36, 0);
+    espera_rgb("DeviceCMYK cian medio", cs, cian_medio, 4, 128, 214, 247, 0);
     color_espacio_libre(cs);
 }
 
@@ -173,8 +173,8 @@ static void prueba_separation(void) {
     comprueba(cs != NULL, "color_separation crea el espacio");
     comprueba(color_componentes(cs) == 1, "Separation tiene 1 componente de entrada");
     espera_rgb("Separation 0", cs, cero, 1, 255, 255, 255, 1);
-    espera_rgb("Separation 0.5", cs, medio, 1, 128, 128, 128, 1);
-    espera_rgb("Separation 1", cs, uno, 1, 0, 0, 0, 1);
+    espera_rgb("Separation 0.5", cs, medio, 1, 145, 143, 143, 1);
+    espera_rgb("Separation 1", cs, uno, 1, 35, 31, 32, 1);
     color_espacio_libre(cs);
 }
 
@@ -211,7 +211,7 @@ static void prueba_iccbased(void) {
     cs = color_iccbased(NULL, 4);
     comprueba(color_componentes(cs) == 4, "ICCBased sin alternativo usa /N");
     espera_rgb("ICCBased N=4 blanco", cs, nada, 4, 255, 255, 255, 0);
-    espera_rgb("ICCBased N=4 gris", cs, gris, 4, 102, 77, 51, 0);
+    espera_rgb("ICCBased N=4 gris", cs, gris, 4, 117, 86, 59, 0);
     color_espacio_libre(cs);
 }
 
@@ -577,6 +577,192 @@ static void prueba_funcion_ciclica(void) {
     pdf_cerrar(d);
 }
 
+static int eval_func4_prueba(void *ctx, const PdfObj *funcion, int nin, const float *in,
+                             int nout, float *out) {
+    int i;
+    (void)ctx;
+    (void)funcion;
+    if (nin == 1 && nout == 3) {
+        // Mismo escalón que postscript_type4_stack_depth (/CS1):
+        // x > 0.5 -> rojo (1, 0, 0); x <= 0.5 -> violeta (x, 0, 1).
+        if (in[0] > 0.5f) {
+            out[0] = 1.0f;
+            out[1] = 0.0f;
+            out[2] = 0.0f;
+        } else {
+            out[0] = in[0];
+            out[1] = 0.0f;
+            out[2] = 1.0f;
+        }
+        return 1;
+    }
+    if (nin == 9 && nout == 4) {
+        out[0] = in[0];
+        out[1] = 0.0f;
+        out[2] = 0.0f;
+        out[3] = 0.0f;
+        return 1;
+    }
+    if (nin == 1 && nout == 9) {
+        for (i = 0; i < 9; i++) out[i] = in[0];
+        return 1;
+    }
+    return 0;
+}
+
+static void prueba_devicen_cero_dominio_y_func4(void) {
+    enum { N_OBJ = 13 };
+    static const uint8_t muestras[32] = {
+        0x00, 0x00, 0x00, 0x00, 0xff, 0x33, 0xb8, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0xff, 0x33, 0xb8, 0x00,
+        0x00, 0x00, 0x00, 0xff, 0xff, 0x33, 0xb8, 0xff,
+        0x00, 0x00, 0x00, 0xff, 0xff, 0x33, 0xb8, 0xff,
+    };
+    static const uint8_t pal_stream[6] = {255, 0, 0, 0, 0, 255};
+    size_t off[N_OBJ] = {0};
+    Buf b = {0};
+    char ruta[4096];
+    char linea[128];
+    const char *dir = getenv("TMPDIR");
+    PdfDoc *d = NULL;
+    size_t escrito = 0, inicio;
+    int fd, i, n;
+    if (!dir || !*dir) dir = ".";
+
+    b_texto(&b, "%PDF-1.4\n");
+    b_objeto(&b, off, 1,
+             "<< /Type /Catalog /Pages 2 0 R /CS0 4 0 R /CS1 6 0 R /CS9 8 0 R "
+             "/CS34 10 0 R /CSIdx 12 0 R >>");
+    b_objeto(&b, off, 2, "<< /Type /Pages /Kids [] /Count 0 >>");
+    // 3: FunctionType 0 con dominio [0 0] en la dimensión /None
+    off[3] = b.n;
+    b_texto(&b,
+            "3 0 obj\n<< /FunctionType 0 /Domain [0 1 0 0 0 1] "
+            "/Range [0 1 0 1 0 1 0 1] /Size [2 2 2] /BitsPerSample 8 /Length 32 >>\n"
+            "stream\n");
+    b_datos(&b, (const char *)muestras, sizeof muestras);
+    b_texto(&b, "\nendstream\nendobj\n");
+    b_objeto(&b, off, 4, "[/DeviceN [/Spot /None /Black] /DeviceCMYK 3 0 R]");
+    // 5: FunctionType 4 discontinua en x = 0.5
+    b_objeto(&b, off, 5,
+             "<< /FunctionType 4 /Domain [0 1] /Range [0 1 0 1 0 1] /Length 2 >>\n"
+             "stream\n{}\nendstream");
+    b_objeto(&b, off, 6, "[/Separation /Spot1 /DeviceRGB 5 0 R]");
+    // 7: FunctionType 4 con 9 entradas -> 4 salidas CMYK
+    b_objeto(&b, off, 7,
+             "<< /FunctionType 4 "
+             "/Domain [0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1] "
+             "/Range [0 1 0 1 0 1 0 1] /Length 2 >>\n"
+             "stream\n{}\nendstream");
+    b_objeto(&b, off, 8,
+             "[/DeviceN [/C1 /C2 /C3 /C4 /C5 /C6 /C7 /C8 /C9] /DeviceCMYK 7 0 R]");
+    // 9: FunctionType 3 que envuelve la FunctionType 4 (5 0 R)
+    b_objeto(&b, off, 9,
+             "<< /FunctionType 3 /Domain [0 1] /Functions [5 0 R] /Bounds [] /Encode [0 1] >>");
+    b_objeto(&b, off, 10, "[/Separation /Stitched4 /DeviceRGB 9 0 R]");
+    // 11-12: Indexed con paleta en flujo (comprueba liberación sin fugas)
+    off[11] = b.n;
+    b_texto(&b, "11 0 obj\n<< /Length 6 >>\nstream\n");
+    b_datos(&b, (const char *)pal_stream, sizeof pal_stream);
+    b_texto(&b, "\nendstream\nendobj\n");
+    b_objeto(&b, off, 12, "[/Indexed /DeviceRGB 1 11 0 R]");
+
+    inicio = b.n;
+    b_texto(&b, "xref\n0 13\n0000000000 65535 f \n");
+    for (i = 1; i < N_OBJ; i++) {
+        n = snprintf(linea, sizeof linea, "%010zu 00000 n \n", off[i]);
+        b_datos(&b, linea, (size_t)n);
+    }
+    n = snprintf(linea, sizeof linea,
+                 "trailer\n<< /Size 13 /Root 1 0 R >>\nstartxref\n%zu\n%%%%EOF\n", inicio);
+    b_datos(&b, linea, (size_t)n);
+    snprintf(ruta, sizeof ruta, "%s/anacleto_color_dn_XXXXXX", dir);
+    fd = mkstemp(ruta);
+    comprueba(fd >= 0, "temporal para PDF DeviceN/Func4");
+    if (fd >= 0) {
+        while (escrito < b.n) {
+            ssize_t r = write(fd, b.p + escrito, b.n - escrito);
+            if (r <= 0) break;
+            escrito += (size_t)r;
+        }
+        close(fd);
+        comprueba(escrito == b.n, "escritura PDF DeviceN/Func4");
+        comprueba(pdf_abrir(ruta, &d) == A_OK && d != NULL, "abre PDF DeviceN/Func4");
+        unlink(ruta);
+    }
+    free(b.p);
+    if (!d) return;
+
+    color_funcion4(eval_func4_prueba, NULL);
+
+    // 1. DeviceN con Domain [0 0] en /None: (0.5, 0, 0) -> CMYK(0.5, 0.1, 0.36, 0) -> SWOP RGB(129, 193, 166)
+    {
+        ColorEspacio *cs0 = color_espacio(d, pdf_dict_get(pdf_catalogo(d), "CS0"));
+        const float spot_medio[3] = {0.5f, 0.0f, 0.0f};
+        const float negro[3] = {0.0f, 0.0f, 1.0f};
+        comprueba(cs0 != NULL && color_componentes(cs0) == 3, "DeviceN dominio cero se crea");
+        if (cs0) {
+            espera_rgb("DeviceN dominio [0 0] spot 0.5", cs0, spot_medio, 3, 129, 193, 166, 1);
+            espera_rgb("DeviceN dominio [0 0] black 1.0", cs0, negro, 3, 35, 31, 32, 0);
+            color_espacio_libre(cs0);
+        }
+    }
+
+    // 2. Separation con FunctionType 4 discontinua en 0.5: tabla1 se desactiva y 0.5 da violeta.
+    {
+        ColorEspacio *cs1 = color_espacio(d, pdf_dict_get(pdf_catalogo(d), "CS1"));
+        const float t25[1] = {0.25f};
+        const float t50[1] = {0.5f};
+        const float t75[1] = {0.75f};
+        comprueba(cs1 != NULL, "Separation discontinua se crea");
+        if (cs1) {
+            comprueba(cs1->tabla1 == NULL, "Separation discontinua evita tabla1 cuantizada");
+            espera_rgb("Separation discontinua 0.25", cs1, t25, 1, 64, 0, 255, 0);
+            espera_rgb("Separation discontinua 0.50", cs1, t50, 1, 128, 0, 255, 0);
+            espera_rgb("Separation discontinua 0.75", cs1, t75, 1, 255, 0, 0, 0);
+            color_espacio_libre(cs1);
+        }
+    }
+
+    // 3. DeviceN de 9 componentes con FunctionType 4 -> CMYK
+    {
+        ColorEspacio *cs9 = color_espacio(d, pdf_dict_get(pdf_catalogo(d), "CS9"));
+        const float v9[9] = {0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f, 0.6f};
+        comprueba(cs9 != NULL && color_componentes(cs9) == 9, "DeviceN 9 componentes se crea");
+        if (cs9) {
+            espera_rgb("DeviceN 9 componentes cian 0.6", cs9, v9, 9, 102, 206, 245, 1);
+            color_espacio_libre(cs9);
+        }
+    }
+
+    // 4. FunctionType 3 envolviendo FunctionType 4 (no debe pedir COLOR_MAX salidas)
+    {
+        ColorEspacio *cs34 = color_espacio(d, pdf_dict_get(pdf_catalogo(d), "CS34"));
+        const float t50[1] = {0.5f};
+        comprueba(cs34 != NULL, "Separation Tipo 3 -> Tipo 4 se crea");
+        if (cs34) {
+            espera_rgb("Separation Tipo 3 -> Tipo 4 en 0.5", cs34, t50, 1, 128, 0, 255, 0);
+            color_espacio_libre(cs34);
+        }
+    }
+
+    // 5. Indexed con paleta en stream
+    {
+        ColorEspacio *csi = color_espacio(d, pdf_dict_get(pdf_catalogo(d), "CSIdx"));
+        const float idx0[1] = {0.0f};
+        const float idx1[1] = {1.0f};
+        comprueba(csi != NULL, "Indexed con stream se crea");
+        if (csi) {
+            espera_rgb("Indexed stream 0", csi, idx0, 1, 255, 0, 0, 0);
+            espera_rgb("Indexed stream 1", csi, idx1, 1, 0, 0, 255, 0);
+            color_espacio_libre(csi);
+        }
+    }
+
+    color_funcion4(NULL, NULL);
+    pdf_cerrar(d);
+}
+
 int main(void) {
     prueba_gray();
     prueba_rgb();
@@ -599,6 +785,7 @@ int main(void) {
     prueba_componentes_que_faltan();
     prueba_sin_espacio();
     prueba_funcion_ciclica();
+    prueba_devicen_cero_dominio_y_func4();
     if (fallos == 0) {
         printf("color: %d comprobaciones, todo correcto\n", comprobaciones);
         return 0;

@@ -367,18 +367,18 @@ static void prueba_cmyk(void) {
     f = fuente(1, 1, 8, IM_ESPACIO_CMYK, 4, negro, 4);
     COMPROBAR(imagen_decodificar(&f, 1, 1, &im) == A_OK);
     if (im.rgb) {
-        COMPROBAR_IGUAL(im.rgb[0], 0);
-        COMPROBAR_IGUAL(im.rgb[1], 0);
-        COMPROBAR_IGUAL(im.rgb[2], 0);
+        COMPROBAR_IGUAL(im.rgb[0], 35);
+        COMPROBAR_IGUAL(im.rgb[1], 31);
+        COMPROBAR_IGUAL(im.rgb[2], 32);
     }
     imagen_reducida_liberar(&im);
 
     f = fuente(1, 1, 8, IM_ESPACIO_CMYK, 4, rojo, 4);
     COMPROBAR(imagen_decodificar(&f, 1, 1, &im) == A_OK);
     if (im.rgb) {
-        COMPROBAR_IGUAL(im.rgb[0], 255);
-        COMPROBAR_IGUAL(im.rgb[1], 0);
-        COMPROBAR_IGUAL(im.rgb[2], 0);
+        COMPROBAR_IGUAL(im.rgb[0], 237);
+        COMPROBAR_IGUAL(im.rgb[1], 28);
+        COMPROBAR_IGUAL(im.rgb[2], 36);
     }
     imagen_reducida_liberar(&im);
 }
@@ -1235,6 +1235,101 @@ static void prueba_color_callback(void) {
     imagen_reducida_liberar(&im);
 }
 
+static void prueba_borde_fraccional_y_caja(void) {
+    // 1. Cobertura fraccional exacta en bordes [2.4, 6.4] x [2.4, 6.4].
+    uint8_t rojo[12] = {255, 0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0};
+    ImagenReducida im = {2, 2, rojo, NULL};
+    Lienzo *l = lienzo_nuevo(10, 10);
+    COMPROBAR(l != NULL);
+    if (!l) return;
+    Matriz m = {4.0, 0.0, 0.0, -4.0, 2.4, 6.4};
+    COMPROBAR(imagen_dibujar_reducida(&im, l, m, rect_vacio()) == A_OK);
+    const uint8_t *d = lienzo_datos(l);
+    int paso = lienzo_paso(l);
+    // Borde izquierdo (2, 4): cov_x = 0.6 -> alfa ~ 153.
+    int a_izq = d[4 * paso + 2 * 4 + 3];
+    COMPROBAR(a_izq >= 152 && a_izq <= 154);
+    // Borde derecho (6, 4): cov_x = 0.4 -> alfa ~ 102.
+    int a_der = d[4 * paso + 6 * 4 + 3];
+    COMPROBAR(a_der >= 101 && a_der <= 103);
+    // Esquina (2, 2): cov = 0.6 * 0.6 = 0.36 -> alfa ~ 92.
+    int a_esq = d[2 * paso + 2 * 4 + 3];
+    COMPROBAR(a_esq >= 91 && a_esq <= 93);
+    // Interior (4, 4): opaco.
+    COMPROBAR_IGUAL(d[4 * paso + 4 * 4 + 0], 255);
+    COMPROBAR_IGUAL(d[4 * paso + 4 * 4 + 3], 255);
+    // Fuera (1, 4) y (7, 4): transparentes.
+    COMPROBAR_IGUAL(d[4 * paso + 1 * 4 + 3], 0);
+    COMPROBAR_IGUAL(d[4 * paso + 7 * 4 + 3], 0);
+    lienzo_libre(l);
+
+    // 2. Reducción 2D por caja exacta (8x8 tablero 0/255 -> 2x2) + matriz invertida.
+    uint8_t tab[8 * 8 * 3];
+    for (int y = 0; y < 8; y++) {
+        for (int x = 0; x < 8; x++) {
+            uint8_t v = ((x ^ y) & 1) ? 255 : 0;
+            tab[(y * 8 + x) * 3 + 0] = v;
+            tab[(y * 8 + x) * 3 + 1] = (x < 4) ? 200 : 40;
+            tab[(y * 8 + x) * 3 + 2] = (y < 4) ? 220 : 20;
+        }
+    }
+    ImagenReducida im8 = {8, 8, tab, NULL};
+    Lienzo *l2 = lienzo_nuevo(4, 4);
+    COMPROBAR(l2 != NULL);
+    if (!l2) return;
+    // Invertida en X (m.a < 0) y orientada en Y (m.d < 0): [1, 3] x [1, 3].
+    Matriz mf = {-2.0, 0.0, 0.0, -2.0, 3.0, 3.0};
+    COMPROBAR(imagen_dibujar_reducida(&im8, l2, mf, rect_vacio()) == A_OK);
+    const uint8_t *d2 = lienzo_datos(l2);
+    int p2 = lienzo_paso(l2);
+    // (1, 1) corresponde a la mitad derecha (G=40) y mitad superior (B=220), R=128.
+    int r11 = d2[1 * p2 + 1 * 4 + 0];
+    int g11 = d2[1 * p2 + 1 * 4 + 1];
+    int b11 = d2[1 * p2 + 1 * 4 + 2];
+    COMPROBAR(r11 >= 127 && r11 <= 128);
+    COMPROBAR_IGUAL(g11, 40);
+    COMPROBAR_IGUAL(b11, 220);
+    // (2, 2) corresponde a la mitad izquierda (G=200) y mitad inferior (B=20).
+    COMPROBAR_IGUAL(d2[2 * p2 + 2 * 4 + 1], 200);
+    COMPROBAR_IGUAL(d2[2 * p2 + 2 * 4 + 2], 20);
+    lienzo_libre(l2);
+
+    // 3. Determinismo del camino paralelo (>= 262144 px) en caja y en bilineal Q15.
+    const int dw = 600, dh = 600;
+    const int sw_box = 800, sh_box = 800;
+    uint8_t *pix_box = a_malloc((size_t)sw_box * (size_t)sh_box * 3u);
+    Lienzo *la = lienzo_nuevo(dw, dh);
+    Lienzo *lb = lienzo_nuevo(dw, dh);
+    COMPROBAR(pix_box && la && lb);
+    if (pix_box && la && lb) {
+        for (int y = 0; y < sh_box; y++)
+            for (int x = 0; x < sw_box; x++) {
+                size_t i = ((size_t)y * (size_t)sw_box + (size_t)x) * 3u;
+                pix_box[i + 0] = (uint8_t)((x * 3 + y) & 0xFF);
+                pix_box[i + 1] = (uint8_t)((x + y * 5) & 0xFF);
+                pix_box[i + 2] = (uint8_t)((x ^ y) & 0xFF);
+            }
+        ImagenReducida imb = {sw_box, sh_box, pix_box, NULL};
+        Matriz mb = {(double)dw - 0.8, 0.0, 0.0, -((double)dh - 0.8), 0.4, (double)dh - 0.4};
+        COMPROBAR(imagen_dibujar_reducida(&imb, la, mb, rect_vacio()) == A_OK);
+        COMPROBAR(imagen_dibujar_reducida(&imb, lb, mb, rect_vacio()) == A_OK);
+        COMPROBAR(memcmp(lienzo_datos(la), lienzo_datos(lb),
+                         (size_t)lienzo_paso(la) * (size_t)dh) == 0);
+
+        // Camino bilineal Q15 paralelo (512x512 -> 600x600).
+        ImagenReducida imu = {512, 512, pix_box, NULL};
+        lienzo_borrar(la);
+        lienzo_borrar(lb);
+        COMPROBAR(imagen_dibujar_reducida(&imu, la, mb, rect_vacio()) == A_OK);
+        COMPROBAR(imagen_dibujar_reducida(&imu, lb, mb, rect_vacio()) == A_OK);
+        COMPROBAR(memcmp(lienzo_datos(la), lienzo_datos(lb),
+                         (size_t)lienzo_paso(la) * (size_t)dh) == 0);
+    }
+    free(pix_box);
+    lienzo_libre(la);
+    lienzo_libre(lb);
+}
+
 int main(void) {
     prueba_gris();
     prueba_bpc();
@@ -1263,6 +1358,7 @@ int main(void) {
     prueba_dibujo();
     prueba_dibujo_alfa();
     prueba_dibujo_repetido();
+    prueba_borde_fraccional_y_caja();
 #ifdef ANACLETO_PRUEBAS
     prueba_neon_escalar();
 #endif

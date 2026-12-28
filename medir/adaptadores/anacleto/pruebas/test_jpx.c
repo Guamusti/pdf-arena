@@ -844,6 +844,72 @@ static void test_multitesela(void) {
     free(out);
 }
 
+static void test_paralelo_cblks(void) {
+    // 16x16 RGB con bloques de código 4x4 y precintos 4x4 -> 4x4x3 = 48 bloques
+    // en una sola tesela (>= 16): ejercita el reparto paralelo de Tier-1 y IDWT.
+    const int w = 16, h = 16, nc = 3;
+    uint8_t img[16 * 16 * 3];
+    for (int y = 0; y < h; y++) {
+        for (int x = 0; x < w; x++) {
+            size_t i = ((size_t)y * (size_t)w + (size_t)x) * 3u;
+            img[i + 0] = (uint8_t)((x * 13 + y * 7 + 11) & 0xFF);
+            img[i + 1] = (uint8_t)((x * 5 + y * 19 + 43) & 0xFF);
+            img[i + 2] = (uint8_t)((x * 23 ^ y * 17) & 0xFF);
+        }
+    }
+    Buf cs = {0};
+    buf_u16(&cs, 0xFF4F);
+    emit_siz(&cs, (uint32_t)w, (uint32_t)h, 0, 0, (uint32_t)w, (uint32_t)h, (uint16_t)nc,
+             NULL, NULL, 8);
+    // COD: SCOD=0x01 (precintos), prog=LRCP, 1 capa, sin MCT, 0 niveles, cb 4x4 (0,0), 5-3.
+    buf_u16(&cs, 0xFF52);
+    buf_u16(&cs, 13);
+    buf_u8(&cs, 0x01);  // precintos explícitos
+    buf_u8(&cs, 0);     // LRCP
+    buf_u16(&cs, 1);    // nlayers
+    buf_u8(&cs, 0);     // mct
+    buf_u8(&cs, 0);     // nlevels
+    buf_u8(&cs, 0);     // cbw_exp = 0 -> 4
+    buf_u8(&cs, 0);     // cbh_exp = 0 -> 4
+    buf_u8(&cs, 0);     // cbsty
+    buf_u8(&cs, 1);     // 5-3
+    buf_u8(&cs, 0x22);  // ppx=2, ppy=2 -> precinto 4x4
+    emit_qcd_none(&cs, 2, 8);
+
+    Buf body = {0};
+    for (int c = 0; c < nc; c++) {
+        for (int py = 0; py < 4; py++) {
+            for (int px = 0; px < 4; px++) {
+                int32_t blk[16];
+                for (int y = 0; y < 4; y++) {
+                    for (int x = 0; x < 4; x++) {
+                        int gx = px * 4 + x;
+                        int gy = py * 4 + y;
+                        blk[y * 4 + x] = (int32_t)img[(gy * w + gx) * 3 + c] - 128;
+                    }
+                }
+                int zbp = 0, passes = 0;
+                Buf cb = encode_ll_cblk(blk, 4, 4, 9, 0, &zbp, &passes);
+                Buf pkt = build_single_cblk_pkt(&cb, zbp, passes, 0);
+                buf_bytes(&body, pkt.p, pkt.n);
+                buf_free(&pkt);
+                buf_free(&cb);
+            }
+        }
+    }
+    emit_sot_sod(&cs, 0, 0, 1, body.p, body.n);
+    buf_u16(&cs, 0xFFD9);
+    buf_free(&body);
+
+    uint8_t *out = NULL;
+    int ow = 0, oh = 0, oc = 0;
+    AEstado st = jpx_decodificar(cs.p, cs.n, &out, &ow, &oh, &oc);
+    buf_free(&cs);
+    EXIGIR(st == A_OK && ow == w && oh == h && oc == nc, "paralelo 48 cblks ok");
+    EXIGIR(memcmp(out, img, sizeof img) == 0, "paralelo 48 cblks exacto bit a bit");
+    free(out);
+}
+
 int main(void) {
     test_entradas_invalidas();
     test_hostiles();
@@ -852,8 +918,9 @@ int main(void) {
     test_paleta_pclr_cmap();
     test_cmyk_y_cdef();
     test_multitesela();
+    test_paralelo_cblks();
     if (fallos == 0) {
-        printf("test_jpx: OK (7 grupos)\n");
+        printf("test_jpx: OK (8 grupos)\n");
         return 0;
     }
     fprintf(stderr, "test_jpx: %d fallo(s)\n", fallos);

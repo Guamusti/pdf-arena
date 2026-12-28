@@ -21,8 +21,8 @@ los nueve monstruos, dibujarlos bien y ser el más rápido en cada prueba.
 | `src/imagen.c` | imágenes en streaming, reducción por cajas |
 | `src/inflar.c` | DEFLATE propio con decodificación paralela de un único stream |
 | `src/jit.c` | compilador de funciones tipo 4 a ARM64 y x86-64 |
-| `src/fuente.c` | TrueType, CFF, Type 1, CID, colecciones TTC, fuentes estándar, respaldo CJK y glifos |
-| `src/cmap.c` | parser de CMap (1–4 bytes), `OneByteIdentityH` y modo vertical `WMode` |
+| `src/fuente.c` | TrueType, CFF (incl. `Encoding` nativo y `/gNNNN`), Type 1, CID, colecciones TTC, fuentes estándar, respaldo CJK y glifos |
+| `src/cmap.c` | parser de CMap (1–4 bytes), `OneByteIdentityH`, CMaps CJK predefinidos y modo vertical `WMode` |
 | `src/jbig2.c` | decodificador JBIG2 (ITU-T T.88) autónomo |
 | `src/jpx.c` | decodificador JPEG 2000 (ISO/IEC 15444-1) autónomo |
 | `src/trans.c` | grupos de transparencia, modos de fusión y máscaras suaves |
@@ -48,6 +48,12 @@ El protocolo del adaptador es el de `medir/adaptadores/comun.h`.
 - Unitarias de los módulos: `sh medir/adaptadores/anacleto/pruebas/ejecutar.sh`
 - Dibujo contra MuPDF en variantes pequeñas de los monstruos: `python3 medir/test_anacleto.py --generar`
   (en CI; genera los PDFs, no en local)
+
+## Novedades en 0.6.0
+
+- **Contenido (`contenido.c`)**: soporte de modo invisible `3 Tr` en fuentes Type 3 con avance por `/Widths` o lectura directa de `d0`/`d1`; supresión de operadores de color tras `d1` (ISO 32000-1 §9.6.5.3); sustitución de `/DefaultGray`, `/DefaultRGB` y `/DefaultCMYK` desde `/Resources /ColorSpace`; detección exacta de `EI` en imágenes inline sin comprimir (sin recortar bytes `0x00` válidos ni exigir espacio previo a `EI`); caché de CMaps en el intérprete para avances Type 0 de 1 byte y CJK; hasta 32 componentes en espacios de color y funciones tipo 4.
+- **Fuentes y CMaps (`fuente.c`, `cmap.c`)**: soporte de nombres `/g<dígitos>`, `/gid<dígitos>` y `/CID+<dígitos>` en `fuente_glifo_nombre`; lectura de `Encoding` del Top DICT CFF (Standard, Expert, formatos 0 y 1 con suplementarios) como respaldo cuando `/Differences` está vacío; parada limpia de `endchar` dentro de subrutinas Type 1/Type 2; CMaps CJK predefinidos (`UniJIS`/`UniKS`/`UniGB`/`UniCNS` UCS2/UTF16 con pares sustitutos, `EUC`, `RKSJ`, `GBK`, `Big5`) y `usecmap`.
+- **Imágenes (`puente_imagen.c`)**: soporte de máscaras suaves de 1 bit (`/SMask` y `/Mask` gris con `/ColorSpace` sin `/ImageMask true`) preservando la polaridad `0=transparente, 1=opaco`.
 
 ## Límites conocidos
 

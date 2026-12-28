@@ -789,6 +789,253 @@ static void prueba_wt25b_regresiones(void) {
     }
 }
 
+static void prueba_wt2_060(void) {
+    // 1. grupo_fin con sucio_grupo vacío y pequeño sobre lienzo grande.
+    {
+        Buf b = {0};
+        const char *f_vacio = " ";
+        const char *f_chico = "1 0 0 rg 10 10 10 10 re f";
+        char obj5[256], obj6[256];
+        snprintf(obj5, sizeof obj5,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 100 100] "
+                 "/Group << /S /Transparency /CS /DeviceRGB /I true >> "
+                 "/Length %zu >>\nstream\n%s\nendstream",
+                 strlen(f_vacio), f_vacio);
+        snprintf(obj6, sizeof obj6,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 100 100] "
+                 "/Group << /S /Transparency /CS /DeviceRGB /I true >> "
+                 "/Length %zu >>\nstream\n%s\nendstream",
+                 strlen(f_chico), f_chico);
+        const char *extras[] = {obj5, obj6};
+        const char *cont = "0 0 1 rg 0 0 100 100 re f /Fv Do /Fc Do";
+        pdf_con_objetos(&b, "0 0 100 100",
+                        "/XObject << /Fv 5 0 R /Fc 6 0 R >>", cont, extras, 2);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "wt2 grupo_fin sucio: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            // (15, 85) en píxeles (y invertida): dentro de [10,20]x[10,20] -> rojo
+            const uint8_t *pin = px + ((size_t)85 * 100 + 15) * 4;
+            // (75, 25): fuera del sucio_grupo -> azul intacto
+            const uint8_t *pout = px + ((size_t)25 * 100 + 75) * 4;
+            COMPROBAR(pin[0] > 240 && pin[2] < 10,
+                      "wt2 grupo_fin sucio dentro: %d %d %d", pin[0], pin[1], pin[2]);
+            COMPROBAR(pout[2] > 240 && pout[0] < 10,
+                      "wt2 grupo_fin sucio fuera: %d %d %d", pout[0], pout[1], pout[2]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 2. Guardia de ciclos en Form XObject y Patrón recursivo (no cuelga).
+    {
+        Buf b = {0};
+        const char *f_cyc = "1 0 0 rg 10 10 20 20 re f /Fm Do";
+        const char *p_cyc = "/Pattern cs /P0 scn 0 0 10 10 re f";
+        char obj5[384], obj6[384];
+        snprintf(obj5, sizeof obj5,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 100 100] "
+                 "/Group << /S /Transparency /I true >> "
+                 "/Resources << /XObject << /Fm 5 0 R >> >> "
+                 "/Length %zu >>\nstream\n%s\nendstream",
+                 strlen(f_cyc), f_cyc);
+        snprintf(obj6, sizeof obj6,
+                 "<< /Type /Pattern /PatternType 1 /PaintType 1 /TilingType 1 "
+                 "/BBox [0 0 10 10] /XStep 10 /YStep 10 "
+                 "/Resources << /Pattern << /P0 6 0 R >> >> "
+                 "/Length %zu >>\nstream\n%s\nendstream",
+                 strlen(p_cyc), p_cyc);
+        const char *extras[] = {obj5, obj6};
+        const char *cont = "/Fm Do /Pattern cs /P0 scn 0 0 50 50 re f";
+        pdf_con_objetos(&b, "0 0 100 100",
+                        "/XObject << /Fm 5 0 R >> /Pattern << /P0 6 0 R >>",
+                        cont, extras, 2);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "wt2 ciclo: termina sin colgarse");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            const uint8_t *p = px + ((size_t)80 * 100 + 20) * 4;
+            COMPROBAR(p[0] > 240 && p[3] > 240, "wt2 ciclo: p=%d %d %d %d",
+                      p[0], p[1], p[2], p[3]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 3. Trazo con patrón de mosaico PatternType 1 (scorecard_reduced).
+    {
+        Buf b = {0};
+        const char *pat_s = "1 0 0 rg 0 0 10 10 re f";
+        char obj5[384];
+        snprintf(obj5, sizeof obj5,
+                 "<< /Type /Pattern /PatternType 1 /PaintType 1 /TilingType 1 "
+                 "/BBox [0 0 10 10] /XStep 10 /YStep 10 /Resources << >> "
+                 "/Length %zu >>\nstream\n%s\nendstream",
+                 strlen(pat_s), pat_s);
+        const char *extras[] = {obj5};
+        const char *cont = "/Pattern CS /P0 SCN 12 w 10 50 m 90 50 l S";
+        pdf_con_objetos(&b, "0 0 100 100", "/Pattern << /P0 5 0 R >>",
+                        cont, extras, 1);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "wt2 trazar_patron tiling: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            const uint8_t *pon = px + ((size_t)50 * 100 + 50) * 4;
+            const uint8_t *poff = px + ((size_t)10 * 100 + 50) * 4;
+            COMPROBAR(pon[0] > 230 && pon[3] > 230,
+                      "wt2 trazar_patron tiling en linea: %d %d %d %d",
+                      pon[0], pon[1], pon[2], pon[3]);
+            COMPROBAR(poff[3] == 0,
+                      "wt2 trazar_patron tiling fuera: a=%d", poff[3]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 4. Micro-guion con recorte arbitrario W* con agujero (guiones).
+    {
+        Buf b = {0};
+        const char *cont =
+            "q 0 0 100 100 re 30 30 40 40 re W* n "
+            "0 0 1 RG 20 w [0.1 0.1] 0 d 0 50 m 100 50 l S Q";
+        pdf_con_objetos(&b, "0 0 100 100", "", cont, NULL, 0);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "wt2 guion hueco: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            const uint8_t *pfuera = px + ((size_t)50 * 100 + 15) * 4;
+            const uint8_t *phueco = px + ((size_t)50 * 100 + 50) * 4;
+            COMPROBAR(pfuera[2] > 100 && pfuera[3] > 100,
+                      "wt2 guion fuera del hueco: %d %d %d %d",
+                      pfuera[0], pfuera[1], pfuera[2], pfuera[3]);
+            COMPROBAR(phueco[3] == 0,
+                      "wt2 guion dentro del hueco vacio: a=%d", phueco[3]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 5. PatDag con círculo (4 Bézier), triángulo (3 vértices) y trazo S (babel).
+    {
+        Buf b = {0};
+        const char *pat_s =
+            "1 1 1 rg 0 0 100 100 re f "
+            "0 0 1 rg 60 80 m 60 85.5228 55.5228 90 50 90 c "
+            "44.4772 90 40 85.5228 40 80 c "
+            "40 74.4772 44.4772 70 50 70 c "
+            "55.5228 70 60 74.4772 60 80 c h f "
+            "0 1 0 rg 10 10 m 50 10 l 30 50 l f "
+            "1 0 0 RG 4 w 2 2 96 96 re S";
+        char obj5[640];
+        snprintf(obj5, sizeof obj5,
+                 "<< /Type /Pattern /PatternType 1 /PaintType 1 /TilingType 1 "
+                 "/BBox [0 0 100 100] /XStep 100 /YStep 100 /Resources << >> "
+                 "/Length %zu >>\nstream\n%s\nendstream",
+                 strlen(pat_s), pat_s);
+        const char *extras[] = {obj5};
+        const char *cont = "/Pattern cs /P0 scn 0 0 100 100 re f";
+        pdf_con_objetos(&b, "0 0 100 100", "/Pattern << /P0 5 0 R >>",
+                        cont, extras, 1);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "wt2 babel PatDag: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            // Centro del círculo (50, 80) -> y_px = 100 - 80 = 20 -> azul
+            const uint8_t *pc = px + ((size_t)20 * 100 + 50) * 4;
+            // Centro del triángulo (30, 20) -> y_px = 100 - 20 = 80 -> verde
+            const uint8_t *pt = px + ((size_t)80 * 100 + 30) * 4;
+            // Borde izquierdo (2, 50) -> y_px = 50, x = 2 -> rojo
+            const uint8_t *pb = px + ((size_t)50 * 100 + 2) * 4;
+            COMPROBAR(pc[2] > 230 && pc[0] < 20,
+                      "wt2 babel circulo azul: %d %d %d", pc[0], pc[1], pc[2]);
+            COMPROBAR(pt[1] > 230 && pt[0] < 20,
+                      "wt2 babel triangulo verde: %d %d %d", pt[0], pt[1], pt[2]);
+            COMPROBAR(pb[0] > 230 && pb[2] < 20,
+                      "wt2 babel marco rojo: %d %d %d", pb[0], pb[1], pb[2]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 6. Recorte W* de 5 segmentos cerrado con SEG_LINEA (issue16500).
+    {
+        Buf b = {0};
+        const char *cont =
+            "q 10 90 m 90 90 l 90 10 l 10 10 l 10 90 l W* n "
+            "0 1 0 rg 0 0 100 100 re f Q";
+        pdf_con_objetos(&b, "0 0 100 100", "", cont, NULL, 0);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "wt2 W* 5seg: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            const uint8_t *pin = px + ((size_t)50 * 100 + 50) * 4;
+            const uint8_t *pout = px + ((size_t)2 * 100 + 2) * 4;
+            COMPROBAR(pin[1] > 240 && pin[3] > 240,
+                      "wt2 W* 5seg dentro: %d %d %d %d", pin[0], pin[1], pin[2], pin[3]);
+            COMPROBAR(pout[3] == 0, "wt2 W* 5seg fuera: a=%d", pout[3]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 7. Standard 14 AFM + negrita/cursiva sintética + caché de glifos.
+    {
+        Buf b = {0};
+        const char *cont =
+            "0 0 0 rg BT /F1 24 Tf 5 60 Td (Hello Hello) Tj ET "
+            "BT /F2 24 Tf 5 20 Td (World World) Tj ET";
+        const char *extras[] = {
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Times-BoldItalic >>",
+        };
+        pdf_con_objetos(&b, "0 0 160 100",
+                        "/Font << /F1 5 0 R /F2 6 0 R >>", cont, extras, 2);
+        Lienzo *lz = renderizar_pdf(&b, 160, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "wt2 std14/cache: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            int pintados = 0;
+            for (int i = 0; i < 160 * 100; i++)
+                if (px[i * 4 + 3] > 32) pintados++;
+            COMPROBAR(pintados > 100, "wt2 std14/cache pixeles=%d", pintados);
+            lienzo_libre(lz);
+        }
+    }
+    // 5. ImageMask rellenado con PatternType 2 (sombreado axial): solo pinta bits 0.
+    {
+        Buf b = {0};
+        const char *cont =
+            "/Pattern cs /P1 scn q 80 0 0 80 10 10 cm /IM1 Do Q";
+        const char *extras[3] = {
+            "<< /Type /Pattern /PatternType 2 /Shading 6 0 R >>",
+            "<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [0 0 100 0] "
+            "/Extend [true true] /Function << /FunctionType 2 /Domain [0 1] "
+            "/C0 [1 0 0] /C1 [0 0 1] /N 1 >> >>",
+            "<< /Type /XObject /Subtype /Image /Width 2 /Height 1 "
+            "/BitsPerComponent 1 /ImageMask true /Length 1 >>\nstream\n\x40\nendstream",
+        };
+        pdf_con_objetos(&b, "0 0 100 100",
+                        "/Pattern << /P1 5 0 R >> /XObject << /IM1 7 0 R >>",
+                        cont, extras, 3);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "imagemask patron: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            // Mitad izquierda (bit 0 = pinta): rojo-azulado del gradiente.
+            const uint8_t *izq = px + (50 * 100 + 25) * 4;
+            // Mitad derecha (bit 1 = oculta): transparente (sin pintar).
+            const uint8_t *der = px + (50 * 100 + 75) * 4;
+            COMPROBAR(izq[3] > 200 && izq[0] > izq[2],
+                      "imagemask patron izq rgba=(%u,%u,%u,%u)",
+                      izq[0], izq[1], izq[2], izq[3]);
+            COMPROBAR(der[3] < 20, "imagemask patron der a=%u", der[3]);
+            lienzo_libre(lz);
+        }
+    }
+}
+
 int main(void) {
     prueba_conversion();
     prueba_mascara_de_grupo();
@@ -797,6 +1044,7 @@ int main(void) {
     prueba_punto_guion_y_dominio_ancho();
     prueba_fondo_inglete_smask_knockout();
     prueba_wt25b_regresiones();
+    prueba_wt2_060();
     if (fallos) {
         fprintf(stderr, "%d fallo(s)\n", fallos);
         return 1;

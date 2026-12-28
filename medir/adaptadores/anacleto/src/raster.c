@@ -1622,12 +1622,13 @@ static void ordena_cruces(Cruce *c, int n) {
 // Prepara los cruces de la fila y los ordena por x.
 static void prepara_cruces(Relleno *rz, const Arista *aristas, int n_act, int64_t ytop,
                           int64_t ybot) {
+    const double inv_uno = 1.0 / (double)UNO;
     for (int i = 0; i < n_act; i++) {
         const Arista *a = &aristas[rz->memoria->activos[i]];
         int64_t ya = a->y0 > ytop ? a->y0 : ytop;
         int64_t yb = a->y1 < ybot ? a->y1 : ybot;
-        double xa = a->x0 + a->dxdy * ((double)(ya - a->y0) / (double)UNO);
-        double xb = a->x0 + a->dxdy * ((double)(yb - a->y0) / (double)UNO);
+        double xa = (ya == a->y0) ? a->x0 : (a->x0 + a->dxdy * ((double)(ya - a->y0) * inv_uno));
+        double xb = a->x0 + a->dxdy * ((double)(yb - a->y0) * inv_uno);
         Cruce *c = &rz->memoria->cruces[i];
         c->xa = x_a_fijo(xa);
         c->xb = x_a_fijo(xb);
@@ -1812,6 +1813,7 @@ static void ordena_int32(int32_t *v, int n) {
 }
 
 static int64_t interp_x_en_y(const Cruce *c, int32_t y) {
+    if (c->xa == c->xb) return c->xa;
     int32_t dy = c->yb - c->ya;
     if (dy <= 0) return c->xa;
     if (y <= c->ya) return c->xa;
@@ -1853,9 +1855,11 @@ static void barre_fila(Relleno *rz, ReglaRelleno regla, int fila, int c0, int c1
 #endif
     // No nula: se separan los tramos de devanado positivo y negativo. Par-impar:
     // solo cuentan los tramos de paridad impar, todos con signo positivo.
+    int lim_col = c1 + 1;
+    if (lim_col > rz->lienzo->ancho) lim_col = rz->lienzo->ancho;
     Acumulador ac = {rz->memoria->dif,
                      regla == REGLA_NO_NULA ? rz->memoria->dif_neg : NULL,
-                     rz->lienzo->ancho, rz->lienzo->ancho, -1};
+                     lim_col, lim_col, -1};
     const Cruce *cruces = rz->memoria->cruces;
 
     // Camino rápido: todas las aristas cruzan la fila entera [0, UNO].
@@ -1938,8 +1942,8 @@ static void barre_fila(Relleno *rz, ReglaRelleno regla, int fila, int c0, int c1
             const Cruce *c = &cruces[i];
             if (c->ya <= sy0 && c->yb >= sy1) {
                 Cruce sc;
-                sc.xa = interp_x_en_y(c, sy0);
-                sc.xb = interp_x_en_y(c, sy1);
+                sc.xa = (c->ya == sy0) ? c->xa : interp_x_en_y(c, sy0);
+                sc.xb = (c->yb == sy1) ? c->xb : interp_x_en_y(c, sy1);
                 sc.ya = sy0;
                 sc.yb = sy1;
                 sc.dir = c->dir;
@@ -1947,8 +1951,17 @@ static void barre_fila(Relleno *rz, ReglaRelleno regla, int fila, int c0, int c1
             }
         }
         if (ns < 2) continue;
-        if (ns > 128) qsort(sub, (size_t)ns, sizeof(Cruce), cmp_cruce);
-        else ordena_cruces(sub, ns);
+        if (ns == 2) {
+            if (sub[0].xa + sub[0].xb > sub[1].xa + sub[1].xb) {
+                Cruce tmp = sub[0];
+                sub[0] = sub[1];
+                sub[1] = tmp;
+            }
+        } else if (ns > 128) {
+            qsort(sub, (size_t)ns, sizeof(Cruce), cmp_cruce);
+        } else {
+            ordena_cruces(sub, ns);
+        }
         barre_franja(&ac, regla, sub, ns, ytop, sy0, sy1);
     }
 
@@ -3422,40 +3435,46 @@ static int puentes_scan_franja(const TareaPuentesScan *t, int by0, int by1) {
     int c0 = t->c0, c1 = t->c1;
     if (rows <= 0 || ancho <= 0) return 1;
 
-    // Subdivisión exacta en B subcolumnas por píxel: reduce O(k log k) dentro
-    // de cada píxel denso y permite saltar subcolumnas trivialmente 0 o 1 sin
-    // perder precisión exacta ni cobertura de agujas subpíxel.
-    int B = ancho <= 1024 ? 64
-          : (ancho <= 2048 ? 32 : (ancho <= 4096 ? 16 : (ancho <= 8192 ? 8 : 1)));
+    // Sobremuestreo vertical SY=4 con subdivisión exacta en B subcolumnas por
+    // píxel: elimina el aliasing vertical de una sola línea por fila (ovillo) y
+    // mantiene la cobertura X continua exacta reduciendo 8x los cubos por subfila.
+    const int SY = 4;
+    if (rows > INT_MAX / (SY * 2)) return 0;
+    int sub_rows = rows * SY;
+    int B = ancho <= 1024 ? 8
+          : (ancho <= 2048 ? 4 : (ancho <= 4096 ? 2 : 1));
+    if (ancho > (INT_MAX / 2) / B - 1 || c1 > (INT_MAX / 2) / B - 2) B = 1;
+    if (ancho > INT_MAX / 2 - 1 || c1 > INT_MAX / 2 - 2) return 0;
     int nsub = ancho * B;
     int sub_c0 = c0 * B;
     double dB = (double)B;
-    double inv_B = 1.0 / dB;
+    double dSY = (double)SY;
+    double inv_B_SY = 1.0 / (dB * dSY);
 
-    int32_t *cabeza = a_malloc((size_t)rows * sizeof *cabeza);
-    int32_t *left_diff = a_calloc((size_t)rows, sizeof *left_diff);
+    int32_t *cabeza = a_malloc((size_t)sub_rows * sizeof *cabeza);
+    int32_t *left_diff = a_calloc((size_t)sub_rows, sizeof *left_diff);
     int32_t *w_diff = a_calloc((size_t)(nsub + 1), sizeof *w_diff);
     uint32_t *n_pos = a_calloc((size_t)nsub, sizeof *n_pos);
     uint32_t *n_neg = a_calloc((size_t)nsub, sizeof *n_neg);
     int32_t *off = a_malloc((size_t)nsub * sizeof *off);
-    uint8_t *alfas = a_malloc((size_t)ancho);
-    if (!cabeza || !left_diff || !w_diff || !n_pos || !n_neg || !off || !alfas) {
+    double *cov_row = a_malloc((size_t)ancho * sizeof *cov_row);
+    if (!cabeza || !left_diff || !w_diff || !n_pos || !n_neg || !off || !cov_row) {
         free(cabeza); free(left_diff); free(w_diff);
-        free(n_pos); free(n_neg); free(off); free(alfas);
+        free(n_pos); free(n_neg); free(off); free(cov_row);
         return 0;
     }
-    for (int i = 0; i < rows; i++) cabeza[i] = -1;
+    for (int i = 0; i < sub_rows; i++) cabeza[i] = -1;
 
-    // 1. Recolectar aristas que cruzan [by0, by1).
+    // 1. Recolectar aristas que cruzan las subfilas [0, sub_rows) de [by0, by1).
     size_t cap_e = 4096, ne = 0;
     PuenteAct *pool_e = a_malloc(cap_e * sizeof *pool_e);
     if (!pool_e) {
         free(cabeza); free(left_diff); free(w_diff);
-        free(n_pos); free(n_neg); free(off); free(alfas);
+        free(n_pos); free(n_neg); free(off); free(cov_row);
         return 0;
     }
-    double lo_s = (double)by0 + 0.5;
-    double hi_s = (double)(by1 - 1) + 0.5;
+    double lo_s = (double)by0 + 0.5 / dSY;
+    double hi_s = (double)by0 + ((double)(sub_rows - 1) + 0.5) / dSY;
     double dc0 = (double)c0;
     double dc1_p1 = (double)(c1 + 1);
     for (size_t i = 0; i < t->ns; i++) {
@@ -3474,25 +3493,26 @@ static int puentes_scan_franja(const TareaPuentesScan *t, int by0, int by1) {
         double xmin = x0 < x1 ? x0 : x1;
         double xmax = x0 > x1 ? x0 : x1;
         if (xmin >= dc1_p1) continue;
-        double dy0 = y0 - 0.5;
-        double dy1 = y1 - 0.5;
-        int iy0 = dy0 <= (double)by0 ? by0 : (dy0 >= (double)by1 ? by1 : (int)ceil(dy0));
-        int iy1 = dy1 <= (double)by0 ? by0 : (dy1 >= (double)by1 ? by1 : (int)ceil(dy1));
+        double dy0 = (y0 - (double)by0) * dSY - 0.5;
+        double dy1 = (y1 - (double)by0) * dSY - 0.5;
+        int iy0 = dy0 <= 0.0 ? 0 : (dy0 >= (double)sub_rows ? sub_rows : (int)ceil(dy0));
+        int iy1 = dy1 <= 0.0 ? 0 : (dy1 >= (double)sub_rows ? sub_rows : (int)ceil(dy1));
         if (iy0 >= iy1) continue;
         if (xmax < dc0) {
-            left_diff[iy0 - by0] += dir;
-            if (iy1 < by1) left_diff[iy1 - by0] -= dir;
+            left_diff[iy0] += dir;
+            if (iy1 < sub_rows) left_diff[iy1] -= dir;
             continue;
         }
         double dxdy = (x1 - x0) / (y1 - y0);
         if (!isfinite(dxdy)) continue;
-        double x_init = x0 + ((double)iy0 + 0.5 - y0) * dxdy;
-        if (!isfinite(x_init)) continue;
+        double dxdy_sub = dxdy / dSY;
+        double x_init = x0 + ((double)by0 + ((double)iy0 + 0.5) / dSY - y0) * dxdy;
+        if (!isfinite(x_init) || !isfinite(dxdy_sub)) continue;
         if (ne == cap_e) {
             if (ne >= (size_t)INT_MAX) {
                 free(pool_e);
                 free(cabeza); free(left_diff); free(w_diff);
-                free(n_pos); free(n_neg); free(off); free(alfas);
+                free(n_pos); free(n_neg); free(off); free(cov_row);
                 return 0;
             }
             size_t ncap = cap_e * 2;
@@ -3501,22 +3521,22 @@ static int puentes_scan_franja(const TareaPuentesScan *t, int by0, int by1) {
             if (!nb) {
                 free(pool_e);
                 free(cabeza); free(left_diff); free(w_diff);
-                free(n_pos); free(n_neg); free(off); free(alfas);
+                free(n_pos); free(n_neg); free(off); free(cov_row);
                 return 0;
             }
             pool_e = nb;
             cap_e = ncap;
         }
-        int r_rel = iy0 - by0;
         pool_e[ne].x = x_init;
-        pool_e[ne].dxdy = dxdy;
+        pool_e[ne].dxdy = dxdy_sub;
         pool_e[ne].y_end_dir = (int32_t)(((uint32_t)iy1 << 1) | (uint32_t)(dir > 0));
-        pool_e[ne].next = cabeza[r_rel];
-        cabeza[r_rel] = (int32_t)ne;
+        pool_e[ne].next = cabeza[iy0];
+        cabeza[iy0] = (int32_t)ne;
         ne++;
     }
 
-    // 2. Barrido de filas con lista activa compacta y subcolumnas exactas.
+    // 2. Barrido de subfilas (SY=4 por fila de píxel) con lista activa compacta
+    // y promediado exacto de las 4 coberturas X antes de opacidad y máscara.
     size_t cap_act = 0, n_act = 0;
     PuenteAct *act = NULL;
     size_t cap_rev = 0;
@@ -3526,172 +3546,179 @@ static int puentes_scan_franja(const TareaPuentesScan *t, int by0, int by1) {
     int32_t w_left_run = 0;
     int ok = 1;
 
-    for (int y = by0; y < by1; y++) {
-        w_left_run += left_diff[y - by0];
-        size_t k_act = 0;
-        for (size_t i = 0; i < n_act; i++) {
-            if ((act[i].y_end_dir >> 1) > y) act[k_act++] = act[i];
-        }
-        n_act = k_act;
-        for (int32_t idx = cabeza[y - by0]; idx >= 0; idx = pool_e[idx].next) {
-            if (n_act == cap_act) {
-                size_t ncap = cap_act ? cap_act * 2 : 1024;
-                PuenteAct *nb = a_realloc(act, ncap * sizeof *nb);
+    for (int row = 0; row < rows; row++) {
+        int y = by0 + row;
+        int row_inited = 0;
+        int row_hay_tinta = 0;
+
+        for (int sy = 0; sy < SY; sy++) {
+            int s = row * SY + sy;
+            w_left_run += left_diff[s];
+            size_t k_act = 0;
+            for (size_t i = 0; i < n_act; i++) {
+                if ((act[i].y_end_dir >> 1) > s) act[k_act++] = act[i];
+            }
+            n_act = k_act;
+            for (int32_t idx = cabeza[s]; idx >= 0; idx = pool_e[idx].next) {
+                if (n_act == cap_act) {
+                    size_t ncap = cap_act ? cap_act * 2 : 1024;
+                    PuenteAct *nb = a_realloc(act, ncap * sizeof *nb);
+                    if (!nb) { ok = 0; break; }
+                    act = nb;
+                    cap_act = ncap;
+                }
+                act[n_act++] = pool_e[idx];
+            }
+            if (!ok) break;
+            if (n_act == 0 && w_left_run == 0) continue;
+
+            if (!row_inited) {
+                memset(cov_row, 0, (size_t)ancho * sizeof *cov_row);
+                row_inited = 1;
+            }
+
+            int32_t w_left = w_left_run;
+            size_t n_rev = 0;
+            if (n_act > cap_rev) {
+                size_t ncap = cap_rev ? cap_rev * 2 : 1024;
+                while (ncap < n_act) ncap *= 2;
+                PuenteRowEv *nb = a_realloc(rev, ncap * sizeof *nb);
                 if (!nb) { ok = 0; break; }
-                act = nb;
-                cap_act = ncap;
+                rev = nb;
+                cap_rev = ncap;
             }
-            act[n_act++] = pool_e[idx];
-        }
-        if (!ok) break;
-        if (n_act == 0 && w_left_run == 0) continue;
-
-        int32_t w_left = w_left_run;
-        size_t n_rev = 0;
-        if (n_act > cap_rev) {
-            size_t ncap = cap_rev ? cap_rev * 2 : 1024;
-            while (ncap < n_act) ncap *= 2;
-            PuenteRowEv *nb = a_realloc(rev, ncap * sizeof *nb);
-            if (!nb) { ok = 0; break; }
-            rev = nb;
-            cap_rev = ncap;
-        }
-        for (size_t i = 0; i < n_act; i++) {
-            double x = act[i].x;
-            act[i].x = x + act[i].dxdy;
-            int dir = (act[i].y_end_dir & 1) ? 1 : -1;
-            if (x < dc0) {
-                w_left += dir;
-            } else if (x < dc1_p1) {
-                double sx = x * dB;
-                int sc = (int)floor(sx) - sub_c0;
-                if ((unsigned)sc < (unsigned)nsub) {
-                    w_diff[sc + 1] += dir;
-                    if (dir > 0) n_pos[sc]++;
-                    else n_neg[sc]++;
-                    double fx = sx - (double)(sc + sub_c0);
-                    rev[n_rev].fx = (float)fx;
-                    rev[n_rev].col_dir = (int32_t)(((uint32_t)sc << 1) | (uint32_t)(dir > 0));
-                    n_rev++;
-                }
-            }
-        }
-
-        // Prefijo de devanado y detección exacta de subcolumnas triviales.
-        int32_t w_in = w_left;
-        size_t total_sort = 0;
-        int hay_tinta = 0;
-        for (int sc = 0; sc < nsub; sc++) {
-            w_in += w_diff[sc];
-            w_diff[sc] = 0;
-            uint32_t np = n_pos[sc];
-            uint32_t nn = n_neg[sc];
-            uint32_t cnt = np + nn;
-            if (t->regla == REGLA_NO_NULA) {
-                if (w_in == 0 && cnt == 0) {
-                    off[sc] = -1;
-                } else if ((w_in > 0 && (uint32_t)w_in > nn) ||
-                           (w_in < 0 && (uint32_t)(-w_in) > np)) {
-                    off[sc] = -2;
-                    hay_tinta = 1;
-                } else {
-                    off[sc] = (int32_t)total_sort;
-                    total_sort += cnt;
-                }
-            } else {
-                if (cnt == 0) {
-                    if (w_in & 1) {
-                        off[sc] = -2;
-                        hay_tinta = 1;
-                    } else {
-                        off[sc] = -1;
+            for (size_t i = 0; i < n_act; i++) {
+                double x = act[i].x;
+                act[i].x = x + act[i].dxdy;
+                int dir = (act[i].y_end_dir & 1) ? 1 : -1;
+                if (x < dc0) {
+                    w_left += dir;
+                } else if (x < dc1_p1) {
+                    double sx = x * dB;
+                    int sc = (int)floor(sx) - sub_c0;
+                    if ((unsigned)sc < (unsigned)nsub) {
+                        w_diff[sc + 1] += dir;
+                        if (dir > 0) n_pos[sc]++;
+                        else n_neg[sc]++;
+                        double fx = sx - (double)(sc + sub_c0);
+                        rev[n_rev].fx = (float)fx;
+                        rev[n_rev].col_dir = (int32_t)(((uint32_t)sc << 1) | (uint32_t)(dir > 0));
+                        n_rev++;
                     }
-                } else {
-                    off[sc] = (int32_t)total_sort;
-                    total_sort += cnt;
                 }
             }
-        }
-        w_diff[nsub] = 0;
 
-        if (total_sort > 0) {
-            if (total_sort > cap_ev) {
-                size_t ncap = cap_ev ? cap_ev * 2 : 1024;
-                while (ncap < total_sort) ncap *= 2;
-                PuenteEv *nb = a_realloc(ev_pool, ncap * sizeof *nb);
-                if (!nb) { ok = 0; break; }
-                ev_pool = nb;
-                cap_ev = ncap;
-            }
-            for (size_t i = 0; i < n_rev; i++) {
-                int sc = rev[i].col_dir >> 1;
-                int32_t p = off[sc];
-                if (p >= 0) {
-                    ev_pool[p].fx = rev[i].fx;
-                    ev_pool[p].dir = (rev[i].col_dir & 1) ? 1 : -1;
-                    off[sc] = p + 1;
-                }
-            }
-        }
-
-        w_in = w_left;
-        int32_t cur = 0;
-        for (int col = 0; col < ancho; col++) {
-            double col_cov = 0.0;
-            int sc0 = col * B;
-            for (int sb = 0; sb < B; sb++) {
-                int sc = sc0 + sb;
+            // Prefijo de devanado y detección exacta de subcolumnas triviales.
+            int32_t w_in = w_left;
+            size_t total_sort = 0;
+            for (int sc = 0; sc < nsub; sc++) {
+                w_in += w_diff[sc];
+                w_diff[sc] = 0;
                 uint32_t np = n_pos[sc];
                 uint32_t nn = n_neg[sc];
                 uint32_t cnt = np + nn;
-                n_pos[sc] = 0;
-                n_neg[sc] = 0;
-                int32_t o = off[sc];
-                if (o == -1) {
-                    w_in += (int32_t)np - (int32_t)nn;
-                } else if (o == -2) {
-                    col_cov += 1.0;
-                    w_in += (int32_t)np - (int32_t)nn;
+                if (t->regla == REGLA_NO_NULA) {
+                    if (w_in == 0 && cnt == 0) {
+                        off[sc] = -1;
+                    } else if ((w_in > 0 && (uint32_t)w_in > nn) ||
+                               (w_in < 0 && (uint32_t)(-w_in) > np)) {
+                        off[sc] = -2;
+                    } else {
+                        off[sc] = (int32_t)total_sort;
+                        total_sort += cnt;
+                    }
                 } else {
-                    PuenteEv *ev = ev_pool + cur;
-                    if (cnt > 1) ordenar_puente_ev(ev, cnt);
-                    double cov = 0.0;
-                    int w = w_in;
-                    double prev_x = 0.0;
-                    for (uint32_t j = 0; j < cnt; j++) {
-                        double fx = (double)ev[j].fx;
-                        if (fx < 0.0) fx = 0.0;
-                        if (fx > 1.0) fx = 1.0;
-                        if (fx > prev_x) {
-                            int inside = (t->regla == REGLA_NO_NULA) ? (w != 0) : ((w & 1) != 0);
-                            if (inside) cov += fx - prev_x;
-                            prev_x = fx;
-                        }
-                        w += ev[j].dir;
+                    if (cnt == 0) {
+                        off[sc] = (w_in & 1) ? -2 : -1;
+                    } else {
+                        off[sc] = (int32_t)total_sort;
+                        total_sort += cnt;
                     }
-                    if (prev_x < 1.0) {
-                        int inside = (t->regla == REGLA_NO_NULA) ? (w != 0) : ((w & 1) != 0);
-                        if (inside) cov += 1.0 - prev_x;
-                    }
-                    if (cov < 0.0) cov = 0.0;
-                    if (cov > 1.0) cov = 1.0;
-                    col_cov += cov;
-                    w_in = w;
-                    cur += (int32_t)cnt;
                 }
             }
-            int a = (int)(col_cov * inv_B * 255.0 + 0.5);
-            if (a > 255) a = 255;
-            alfas[col] = (uint8_t)a;
-            if (a) hay_tinta = 1;
-        }
+            w_diff[nsub] = 0;
 
-        if (!hay_tinta) continue;
+            if (total_sort > 0) {
+                if (total_sort > cap_ev) {
+                    size_t ncap = cap_ev ? cap_ev * 2 : 1024;
+                    while (ncap < total_sort) ncap *= 2;
+                    PuenteEv *nb = a_realloc(ev_pool, ncap * sizeof *nb);
+                    if (!nb) { ok = 0; break; }
+                    ev_pool = nb;
+                    cap_ev = ncap;
+                }
+                for (size_t i = 0; i < n_rev; i++) {
+                    int sc = rev[i].col_dir >> 1;
+                    int32_t p = off[sc];
+                    if (p >= 0) {
+                        ev_pool[p].fx = rev[i].fx;
+                        ev_pool[p].dir = (rev[i].col_dir & 1) ? 1 : -1;
+                        off[sc] = p + 1;
+                    }
+                }
+            }
+
+            w_in = w_left;
+            int32_t cur = 0;
+            for (int col = 0; col < ancho; col++) {
+                double col_cov = 0.0;
+                int sc0 = col * B;
+                for (int sb = 0; sb < B; sb++) {
+                    int sc = sc0 + sb;
+                    uint32_t np = n_pos[sc];
+                    uint32_t nn = n_neg[sc];
+                    uint32_t cnt = np + nn;
+                    n_pos[sc] = 0;
+                    n_neg[sc] = 0;
+                    int32_t o = off[sc];
+                    if (o == -1) {
+                        w_in += (int32_t)np - (int32_t)nn;
+                    } else if (o == -2) {
+                        col_cov += 1.0;
+                        w_in += (int32_t)np - (int32_t)nn;
+                    } else {
+                        PuenteEv *ev = ev_pool + cur;
+                        if (cnt > 1) ordenar_puente_ev(ev, cnt);
+                        double cov = 0.0;
+                        int w = w_in;
+                        double prev_x = 0.0;
+                        for (uint32_t j = 0; j < cnt; j++) {
+                            double fx = (double)ev[j].fx;
+                            if (fx < 0.0) fx = 0.0;
+                            if (fx > 1.0) fx = 1.0;
+                            if (fx > prev_x) {
+                                int inside = (t->regla == REGLA_NO_NULA) ? (w != 0) : ((w & 1) != 0);
+                                if (inside) cov += fx - prev_x;
+                                prev_x = fx;
+                            }
+                            w += ev[j].dir;
+                        }
+                        if (prev_x < 1.0) {
+                            int inside = (t->regla == REGLA_NO_NULA) ? (w != 0) : ((w & 1) != 0);
+                            if (inside) cov += 1.0 - prev_x;
+                        }
+                        if (cov < 0.0) cov = 0.0;
+                        if (cov > 1.0) cov = 1.0;
+                        col_cov += cov;
+                        w_in = w;
+                        cur += (int32_t)cnt;
+                    }
+                }
+                if (col_cov > 0.0) {
+                    cov_row[col] += col_cov;
+                    row_hay_tinta = 1;
+                }
+            }
+        }
+        if (!ok) break;
+        if (!row_hay_tinta) continue;
+
         int op_uno = fabsf(t->opacidad - 1.0f) <= 1e-6f;
         uint8_t racha[256];
         int nr = 0, racha0 = 0;
         for (int col = 0; col < ancho; col++) {
-            int a = alfas[col];
+            int a = (int)(cov_row[col] * inv_B_SY * 255.0 + 0.5);
+            if (a > 255) a = 255;
             if (a && !op_uno) {
                 a = (int)((float)a * t->opacidad + 0.5f);
                 if (a > 255) a = 255;
@@ -3725,7 +3752,7 @@ static int puentes_scan_franja(const TareaPuentesScan *t, int by0, int by1) {
     free(n_pos);
     free(n_neg);
     free(off);
-    free(alfas);
+    free(cov_row);
     return ok;
 }
 
@@ -4212,7 +4239,7 @@ static void rellenar_banda(Pintor *p, const Ruta *r, ReglaRelleno regla, int y0,
         if (c) {
             int estado = c->estado;
             if (estado == CACHE_LISTO &&
-                crece_dif(rz.memoria, l->ancho + 1, regla == REGLA_NO_NULA))
+                crece_dif(rz.memoria, c1 + 2, regla == REGLA_NO_NULA))
                 barre_rango(&rz, regla, r0, r1, c0, c1, c->aristas, c->cabeza, c->siguiente,
                             c->fila0, c->fila1 - c->fila0, 1);
             cache_suelta(rc, c);
@@ -4230,8 +4257,25 @@ static void rellenar_banda(Pintor *p, const Ruta *r, ReglaRelleno regla, int y0,
     if (rz.truncado || rz.n_aristas == 0) return;
 
     int filas = r1 - r0;
+    int dif_need = c1 + 2;
+    if (dif_need > l->ancho + 1) dif_need = l->ancho + 1;
+    if (filas <= 32) {
+        int cabeza_pila[32];
+        if (!crece_siguiente(rz.memoria, rz.n_aristas) ||
+            !crece_dif(rz.memoria, dif_need, regla == REGLA_NO_NULA))
+            return;
+        for (int i = 0; i < filas; i++) cabeza_pila[i] = -1;
+        for (int i = 0; i < rz.n_aristas; i++) {
+            int f = rz.memoria->aristas[i].fila - r0;
+            rz.memoria->siguiente[i] = cabeza_pila[f];
+            cabeza_pila[f] = i;
+        }
+        barre_rango(&rz, regla, r0, r1, c0, c1, rz.memoria->aristas, cabeza_pila,
+                    rz.memoria->siguiente, r0, filas, 0);
+        return;
+    }
     if (!crece_cabeza(rz.memoria, filas) || !crece_siguiente(rz.memoria, rz.n_aristas) ||
-        !crece_dif(rz.memoria, l->ancho + 1, regla == REGLA_NO_NULA))
+        !crece_dif(rz.memoria, dif_need, regla == REGLA_NO_NULA))
         return;
     for (int i = 0; i < filas; i++) rz.memoria->cabeza[i] = -1;
     for (int i = 0; i < rz.n_aristas; i++) {

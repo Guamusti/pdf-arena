@@ -141,7 +141,7 @@ for fuente in "$raiz"/pruebas/test_*.c; do
         # módulo no contamina el resultado de la prueba. Si no basta (la prueba
         # usa varios módulos), se enlaza con todos.
         extra=""
-        [ "$nombre" = "test_imagen" ] && extra="$trabajo/jpeg.o"
+        [ "$nombre" = "test_imagen" ] && extra="$trabajo/jpeg.o $trabajo/hilos.o"
         if [ -f "$trabajo/$modulo.o" ] &&
            $cc $banderas -I "$raiz/include" -I "$raiz/src" "$fuente" \
                "$trabajo/$modulo.o" $extra -o "$binario" -lm \

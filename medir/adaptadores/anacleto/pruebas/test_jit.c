@@ -1283,6 +1283,84 @@ static void prueba_feistel_multisegmento(void) {
     probar_feistel_mixto(4096, 80, 3001, 81, 0, "feistel 4096->3001 xor/add");
 }
 
+static void prueba_stack_desbalanceado_y_muchas_salidas(void) {
+    // Ramas if/ifelse con deltas de pila distintos (postscript_type4_stack_depth):
+    // jit_compilar() rechaza la profundidad no uniforme (devuelve NULL) y
+    // jit_interpretar() la ejecuta dinámicamente.
+    const char *cs1 =
+        "{ dup 0.5 gt { pop 1 0 0 -1 } { } ifelse dup 0 lt { pop } { 0 1 } ifelse }";
+    const char *cs0 =
+        "{ dup 0 ge { dup 1 sub abs 0.005 lt { pop 0.934 0.1935 0.1406 -5 } if } if "
+        "0 ge { 1 0 0 } if }";
+    JitFunc *f1 = jit_compilar((const uint8_t *)cs1, strlen(cs1));
+    EXIGIR(f1 == NULL, "ifelse desbalanceado no compila en JIT y cae a intérprete");
+    if (f1) jit_libre(f1);
+    JitFunc *f0 = jit_compilar((const uint8_t *)cs0, strlen(cs0));
+    EXIGIR(f0 == NULL, "if desbalanceado no compila en JIT y cae a intérprete");
+    if (f0) jit_libre(f0);
+
+    static const double xs[4] = {0.25, 0.5, 0.75, 1.0};
+    static const double esp1[4][3] = {
+        {0.25, 0.0, 1.0}, {0.5, 0.0, 1.0}, {1.0, 0.0, 0.0}, {1.0, 0.0, 0.0},
+    };
+    for (int i = 0; i < 4; i++) {
+        double out[3] = {0};
+        EXIGIR(jit_interpretar((const uint8_t *)cs1, strlen(cs1), &xs[i], 1, out, 3) == 0,
+               "intérprete ejecuta ifelse desbalanceado");
+        EXIGIR(igual(out[0], esp1[i][0]) && igual(out[1], esp1[i][1]) &&
+                   igual(out[2], esp1[i][2]),
+               "resultado de ifelse desbalanceado");
+    }
+    {
+        double out[3] = {0};
+        double x = 0.5;
+        EXIGIR(jit_interpretar((const uint8_t *)cs0, strlen(cs0), &x, 1, out, 3) == 0 &&
+                   igual(out[0], 1.0) && igual(out[1], 0.0) && igual(out[2], 0.0),
+               "if desbalanceado x=0.5");
+        x = 1.0;
+        EXIGIR(jit_interpretar((const uint8_t *)cs0, strlen(cs0), &x, 1, out, 3) == 0 &&
+                   igual(out[0], 0.934) && igual(out[1], 0.1935) && igual(out[2], 0.1406),
+               "if desbalanceado x=1.0");
+    }
+
+    // 9 salidas, 9 entradas y 32 salidas (postscript_type4_many_outputs).
+    const char *dup9 = "{ dup dup dup dup dup dup dup dup }";
+    const char *pop9 = "{ pop pop pop pop pop pop pop pop 0 0 0 }";
+    double x9 = 0.7;
+    double out9[9] = {0};
+    EXIGIR(jit_interpretar((const uint8_t *)dup9, strlen(dup9), &x9, 1, out9, 9) == 0,
+           "intérprete 9 salidas");
+    for (int i = 0; i < 9; i++) EXIGIR(igual(out9[i], 0.7), "9 salidas iguales");
+    double out4[4] = {0};
+    EXIGIR(jit_interpretar((const uint8_t *)pop9, strlen(pop9), out9, 9, out4, 4) == 0 &&
+               igual(out4[0], 0.7) && igual(out4[1], 0.0) && igual(out4[2], 0.0) &&
+               igual(out4[3], 0.0),
+           "intérprete 9 entradas -> 4 salidas");
+    if (jit_disponible()) {
+        double j9[9] = {0}, j4[4] = {0};
+        EXIGIR(evaluar(dup9, &x9, 1, j9, 9) == 0, "JIT 9 salidas");
+        for (int i = 0; i < 9; i++) EXIGIR(igual(j9[i], 0.7), "JIT 9 salidas valor");
+        EXIGIR(evaluar(pop9, j9, 9, j4, 4) == 0 && igual(j4[0], 0.7) && igual(j4[3], 0.0),
+               "JIT 9 entradas -> 4 salidas");
+    }
+
+    char dup32[256];
+    size_t pos = 0;
+    anexar(dup32, sizeof dup32, &pos, "{ ");
+    for (int i = 0; i < 31; i++) anexar(dup32, sizeof dup32, &pos, "dup ");
+    anexar(dup32, sizeof dup32, &pos, "}");
+    double out32[32] = {0};
+    double x32 = 0.42;
+    EXIGIR(jit_interpretar((const uint8_t *)dup32, strlen(dup32), &x32, 1, out32, 32) == 0,
+           "intérprete 32 salidas");
+    for (int i = 0; i < 32; i++) EXIGIR(igual(out32[i], 0.42), "32 salidas iguales");
+    if (jit_disponible()) {
+        double j32[32] = {0};
+        EXIGIR(evaluar(dup32, &x32, 1, j32, 32) == 0, "JIT 32 salidas");
+        for (int i = 0; i < 32; i++) EXIGIR(igual(j32[i], 0.42), "JIT 32 salidas valor");
+    }
+}
+
 // ------------------------------------------------------------------ main
 
 int main(void) {
@@ -1307,6 +1385,7 @@ int main(void) {
     prueba_quad_trig_modo2();
     prueba_quad_puro();
     prueba_quad_abs_variantes();
+    prueba_stack_desbalanceado_y_muchas_salidas();
     if (jit_disponible()) prueba_aleatorias();
     if (fallos) {
         printf("%d fallo(s)\n", fallos);

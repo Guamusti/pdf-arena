@@ -138,10 +138,10 @@ static Matriz matriz_pagina(Rect caja, int rotacion, double escala, double useru
 static void dimensiones_lienzo(double w, double h, int lado, int *wpx, int *hpx) {
     if (w >= h) {
         *wpx = lado;
-        *hpx = (int)ceil(lado * h / w);
+        *hpx = (int)ceil((double)lado * h / w - 1e-9);
     } else {
         *hpx = lado;
-        *wpx = (int)ceil(lado * w / h);
+        *wpx = (int)ceil((double)lado * w / h - 1e-9);
     }
     if (*wpx < 1) *wpx = 1;
     if (*hpx < 1) *hpx = 1;
@@ -564,9 +564,10 @@ int main(int argc, char **argv) {
             continue;
         }
 
-        // Lienzo transparente: el blanco del papel lo pone lienzo_a_rgb al
-        // volcar, así que una página sin contenido sale blanca. Se reutiliza el
-        // lienzo de la página anterior si coincide en tamaño y es pequeño.
+        // Lienzo transparente (ISO 32000-1 §11.4.7): el blanco del papel lo
+        // pone lienzo_a_rgb al volcar, así que los modos de fusión sobre zonas
+        // vacías no mezclan con un blanco pintado. Se reutiliza el lienzo de la
+        // página anterior si coincide en tamaño y es pequeño.
         Lienzo *lienzo = NULL;
         if (lienzo_reuso && reuso_w == wpx && reuso_h == hpx) {
             lienzo = lienzo_reuso;

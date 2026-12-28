@@ -35,8 +35,22 @@ typedef struct {
     uint16_t dst_len;  // 0 = escalar único, >0 = longitud en bytes UTF-16BE en pool
 } CMapBfRango;
 
+typedef enum {
+    CMAP_PREDEF_NINGUNO = 0,
+    CMAP_PREDEF_ID2,     // Identity-H/V, Uni*-UCS2-* (2 bytes BE)
+    CMAP_PREDEF_ID1,     // OneByteIdentityH/V (1 byte)
+    CMAP_PREDEF_UTF16,   // Uni*-UTF16-* (UTF-16BE con pares subrogados)
+    CMAP_PREDEF_UTF32,   // Uni*-UTF32-* (4 bytes BE)
+    CMAP_PREDEF_EUC_JP,  // EUC-H/V (1 byte ASCII, 2 bytes 8E/A1..FE, 3 bytes 8F)
+    CMAP_PREDEF_EUC,     // KSC-EUC-H/V, GB-EUC-H/V (1 byte ASCII, 2 bytes A1..FE)
+    CMAP_PREDEF_RKSJ,    // 90ms-RKSJ-H/V, 90pv-RKSJ-H/V... (Shift-JIS)
+    CMAP_PREDEF_GBK,     // GBK-EUC-H/V, KSCms-UHC-H/V (1 byte ASCII, 2 bytes 81..FE)
+    CMAP_PREDEF_BIG5,    // B5pc-H/V, ETen-B5-H/V, HKscs-B5-H/V
+} CMapPredef;
+
 struct CMap {
     int identidad;
+    CMapPredef predef;
     int wmode;
 
     CMapEspacio *espacios;
@@ -596,6 +610,7 @@ CMap *cmap_identidad(int wmode) {
     CMap *cm = (CMap *)calloc(1, sizeof *cm);
     if (!cm) return NULL;
     cm->identidad = 1;
+    cm->predef = CMAP_PREDEF_ID2;
     cm->wmode = wmode ? 1 : 0;
     return cm;
 }
@@ -604,13 +619,119 @@ CMap *cmap_identidad_1byte(int wmode) {
     CMap *cm = (CMap *)calloc(1, sizeof *cm);
     if (!cm) return NULL;
     cm->identidad = 2;
+    cm->predef = CMAP_PREDEF_ID1;
     cm->wmode = wmode ? 1 : 0;
     return cm;
 }
 
-static int coincide_nombre(const uint8_t *s, size_t n, const char *lit) {
-    size_t l = strlen(lit);
-    return n == l && memcmp(s, lit, l) == 0;
+// ponytail: los CMap CJK predefinidos decodifican las fronteras multibyte y
+// los códigos UTF-16/UCS-2/brutos sin incrustar las tablas Adobe CID (~MiB);
+// si hace falta fidelidad CID->Unicode en fuentes no incrustadas sin ToUnicode,
+// añadir tablas compactas por ordenación (Japan1/Korea1/GB1/CNS1).
+static int cmap_clasificar_nombre(const char *s, size_t n, CMapPredef *predef_out,
+                                  int *wmode_out) {
+    if (!s || n == 0) return 0;
+    if (s[0] == '/') {
+        s++;
+        n--;
+    }
+    if (n == 0 || n >= 64) return 0;
+    char nom[64];
+    memcpy(nom, s, n);
+    nom[n] = '\0';
+
+    if (strcmp(nom, "Identity-H") == 0) {
+        *predef_out = CMAP_PREDEF_ID2;
+        *wmode_out = 0;
+        return 1;
+    }
+    if (strcmp(nom, "Identity-V") == 0) {
+        *predef_out = CMAP_PREDEF_ID2;
+        *wmode_out = 1;
+        return 1;
+    }
+    if (strcmp(nom, "OneByteIdentityH") == 0) {
+        *predef_out = CMAP_PREDEF_ID1;
+        *wmode_out = 0;
+        return 1;
+    }
+    if (strcmp(nom, "OneByteIdentityV") == 0) {
+        *predef_out = CMAP_PREDEF_ID1;
+        *wmode_out = 1;
+        return 1;
+    }
+
+    int wm = 0;
+    size_t base_n = n;
+    if (n >= 2 && nom[n - 2] == '-' && (nom[n - 1] == 'H' || nom[n - 1] == 'V')) {
+        wm = (nom[n - 1] == 'V') ? 1 : 0;
+        base_n = n - 2;
+    } else {
+        return 0;
+    }
+    nom[base_n] = '\0';
+
+    if (strncmp(nom, "UniJIS", 6) == 0 || strncmp(nom, "UniKS", 5) == 0 ||
+        strncmp(nom, "UniGB", 5) == 0 || strncmp(nom, "UniCNS", 6) == 0) {
+        if (strstr(nom, "UTF32") != NULL) {
+            *predef_out = CMAP_PREDEF_UTF32;
+            *wmode_out = wm;
+            return 1;
+        }
+        if (strstr(nom, "UTF16") != NULL) {
+            *predef_out = CMAP_PREDEF_UTF16;
+            *wmode_out = wm;
+            return 1;
+        }
+        if (strstr(nom, "UCS2") != NULL) {
+            *predef_out = CMAP_PREDEF_ID2;
+            *wmode_out = wm;
+            return 1;
+        }
+    }
+    if (strcmp(nom, "EUC") == 0) {
+        *predef_out = CMAP_PREDEF_EUC_JP;
+        *wmode_out = wm;
+        return 1;
+    }
+    if (strcmp(nom, "KSC-EUC") == 0 || strcmp(nom, "KSCpc-EUC") == 0 ||
+        strcmp(nom, "GB-EUC") == 0 || strcmp(nom, "GBpc-EUC") == 0) {
+        *predef_out = CMAP_PREDEF_EUC;
+        *wmode_out = wm;
+        return 1;
+    }
+    if (strcmp(nom, "90ms-RKSJ") == 0 || strcmp(nom, "90msp-RKSJ") == 0 ||
+        strcmp(nom, "90pv-RKSJ") == 0 || strcmp(nom, "83pv-RKSJ") == 0 ||
+        strcmp(nom, "Add-RKSJ") == 0 || strcmp(nom, "Ext-RKSJ") == 0 ||
+        strcmp(nom, "RKSJ") == 0) {
+        *predef_out = CMAP_PREDEF_RKSJ;
+        *wmode_out = wm;
+        return 1;
+    }
+    if (strcmp(nom, "GBK-EUC") == 0 || strcmp(nom, "GBKp-EUC") == 0 ||
+        strcmp(nom, "GBK2K") == 0 || strcmp(nom, "KSCms-UHC") == 0 ||
+        strcmp(nom, "KSCms-UHC-HW") == 0) {
+        *predef_out = CMAP_PREDEF_GBK;
+        *wmode_out = wm;
+        return 1;
+    }
+    if (strcmp(nom, "B5pc") == 0 || strcmp(nom, "ETen-B5") == 0 ||
+        strcmp(nom, "ETenms-B5") == 0 || strcmp(nom, "HKscs-B5") == 0) {
+        *predef_out = CMAP_PREDEF_BIG5;
+        *wmode_out = wm;
+        return 1;
+    }
+    return 0;
+}
+
+static CMap *cmap_crear_predef(CMapPredef predef, int wmode) {
+    CMap *cm = (CMap *)calloc(1, sizeof *cm);
+    if (!cm) return NULL;
+    cm->predef = predef;
+    if (predef == CMAP_PREDEF_ID2) cm->identidad = 1;
+    else if (predef == CMAP_PREDEF_ID1) cm->identidad = 2;
+    cm->wmode = wmode ? 1 : 0;
+    return cm;
 }
 
 CMap *cmap_parse(const uint8_t *datos, size_t n) {
@@ -620,20 +741,21 @@ CMap *cmap_parse(const uint8_t *datos, size_t n) {
     while (p < fin && es_blanco(*p)) p++;
     while (fin > p && es_blanco(fin[-1])) fin--;
     size_t tn = (size_t)(fin - p);
-    if (coincide_nombre(p, tn, "Identity-H") || coincide_nombre(p, tn, "/Identity-H"))
-        return cmap_identidad(0);
-    if (coincide_nombre(p, tn, "Identity-V") || coincide_nombre(p, tn, "/Identity-V"))
-        return cmap_identidad(1);
-    if (coincide_nombre(p, tn, "OneByteIdentityH") || coincide_nombre(p, tn, "/OneByteIdentityH"))
-        return cmap_identidad_1byte(0);
+    CMapPredef predef = CMAP_PREDEF_NINGUNO;
+    int predef_wm = 0;
+    if (cmap_clasificar_nombre((const char *)p, tn, &predef, &predef_wm))
+        return cmap_crear_predef(predef, predef_wm);
 
     CMap *cm = (CMap *)calloc(1, sizeof *cm);
     if (!cm) return NULL;
     int es_cmap = 0;
+    char ult_nombre[64] = {0};
+    int tiene_ult_nombre = 0;
     while (p < fin) {
         Token tok = siguiente_token(&p, fin);
         if (tok.tipo == TOK_EOF) break;
         if (tok.tipo == TOK_NOMBRE && strcmp(tok.nombre, "WMode") == 0) {
+            tiene_ult_nombre = 0;
             const uint8_t *g = p;
             Token val = siguiente_token(&p, fin);
             if (val.tipo == TOK_NUM) {
@@ -644,7 +766,29 @@ CMap *cmap_parse(const uint8_t *datos, size_t n) {
             }
             continue;
         }
-        if (tok.tipo != TOK_KW) continue;
+        if (tok.tipo == TOK_NOMBRE) {
+            memcpy(ult_nombre, tok.nombre, sizeof ult_nombre);
+            tiene_ult_nombre = 1;
+            continue;
+        }
+        if (tok.tipo != TOK_KW) {
+            tiene_ult_nombre = 0;
+            continue;
+        }
+        if (strcmp(tok.nombre, "usecmap") == 0 && tiene_ult_nombre) {
+            CMapPredef up = CMAP_PREDEF_NINGUNO;
+            int uw = 0;
+            if (cmap_clasificar_nombre(ult_nombre, strlen(ult_nombre), &up, &uw)) {
+                cm->predef = up;
+                if (up == CMAP_PREDEF_ID2) cm->identidad = 1;
+                else if (up == CMAP_PREDEF_ID1) cm->identidad = 2;
+                if (!cm->wmode) cm->wmode = uw;
+                es_cmap = 1;
+            }
+            tiene_ult_nombre = 0;
+            continue;
+        }
+        tiene_ult_nombre = 0;
         if (strcmp(tok.nombre, "begincmap") == 0) {
             es_cmap = 1;
         } else if (strcmp(tok.nombre, "begincodespacerange") == 0) {
@@ -730,24 +874,145 @@ static int cmap_busca_cid(const CMap *cm, uint32_t cod, uint8_t len, uint32_t *c
     return 0;
 }
 
-int cmap_decodificar(const CMap *cm, const uint8_t *s, size_t n, uint32_t *cid_out,
-                     size_t *consumidos) {
-    if (cid_out) *cid_out = 0;
-    if (consumidos) *consumidos = 0;
-    if (!cm || !s || n == 0) return 0;
-    if (cm->identidad == 2) {
-        if (cid_out) *cid_out = (uint32_t)s[0];
+static int cmap_decodificar_predef(CMapPredef predef, const uint8_t *s, size_t n,
+                                   uint32_t *cid_out, size_t *consumidos) {
+    uint8_t b0 = s[0];
+    switch (predef) {
+    case CMAP_PREDEF_ID1:
+        if (cid_out) *cid_out = (uint32_t)b0;
         if (consumidos) *consumidos = 1;
         return 1;
-    }
-    if (cm->identidad) {
+    case CMAP_PREDEF_ID2:
         if (n >= 2) {
-            if (cid_out) *cid_out = ((uint32_t)s[0] << 8) | s[1];
+            if (cid_out) *cid_out = ((uint32_t)b0 << 8) | s[1];
             if (consumidos) *consumidos = 2;
             return 1;
         }
         if (consumidos) *consumidos = 1;
         return 0;
+    case CMAP_PREDEF_UTF16:
+        if (n >= 2) {
+            uint32_t w1 = ((uint32_t)b0 << 8) | s[1];
+            if (w1 >= 0xD800u && w1 <= 0xDBFFu && n >= 4) {
+                uint32_t w2 = ((uint32_t)s[2] << 8) | s[3];
+                if (w2 >= 0xDC00u && w2 <= 0xDFFFu) {
+                    if (cid_out)
+                        *cid_out = 0x10000u + ((w1 - 0xD800u) << 10) + (w2 - 0xDC00u);
+                    if (consumidos) *consumidos = 4;
+                    return 1;
+                }
+            }
+            if (cid_out) *cid_out = w1;
+            if (consumidos) *consumidos = 2;
+            return 1;
+        }
+        if (consumidos) *consumidos = 1;
+        return 0;
+    case CMAP_PREDEF_UTF32:
+        if (n >= 4) {
+            if (cid_out) *cid_out = bytes_a_u32(s, 4);
+            if (consumidos) *consumidos = 4;
+            return 1;
+        }
+        if (consumidos) *consumidos = 1;
+        return 0;
+    case CMAP_PREDEF_EUC_JP:
+        if (b0 < 0x80u) {
+            if (cid_out) *cid_out = b0;
+            if (consumidos) *consumidos = 1;
+            return 1;
+        }
+        if (b0 == 0x8Eu && n >= 2 && s[1] >= 0xA1u && s[1] <= 0xDFu) {
+            if (cid_out) *cid_out = ((uint32_t)b0 << 8) | s[1];
+            if (consumidos) *consumidos = 2;
+            return 1;
+        }
+        if (b0 == 0x8Fu && n >= 3 && s[1] >= 0xA1u && s[1] <= 0xFEu &&
+            s[2] >= 0xA1u && s[2] <= 0xFEu) {
+            if (cid_out) *cid_out = ((uint32_t)b0 << 16) | ((uint32_t)s[1] << 8) | s[2];
+            if (consumidos) *consumidos = 3;
+            return 1;
+        }
+        if (b0 >= 0xA1u && b0 <= 0xFEu && n >= 2 && s[1] >= 0xA1u && s[1] <= 0xFEu) {
+            if (cid_out) *cid_out = ((uint32_t)b0 << 8) | s[1];
+            if (consumidos) *consumidos = 2;
+            return 1;
+        }
+        if (consumidos) *consumidos = 1;
+        return 0;
+    case CMAP_PREDEF_EUC:
+        if (b0 < 0x80u) {
+            if (cid_out) *cid_out = b0;
+            if (consumidos) *consumidos = 1;
+            return 1;
+        }
+        if (b0 >= 0xA1u && b0 <= 0xFEu && n >= 2 && s[1] >= 0xA1u && s[1] <= 0xFEu) {
+            if (cid_out) *cid_out = ((uint32_t)b0 << 8) | s[1];
+            if (consumidos) *consumidos = 2;
+            return 1;
+        }
+        if (consumidos) *consumidos = 1;
+        return 0;
+    case CMAP_PREDEF_RKSJ:
+        if (b0 < 0x80u || (b0 >= 0xA1u && b0 <= 0xDFu)) {
+            if (cid_out) *cid_out = b0;
+            if (consumidos) *consumidos = 1;
+            return 1;
+        }
+        if (((b0 >= 0x81u && b0 <= 0x9Fu) || (b0 >= 0xE0u && b0 <= 0xFCu)) && n >= 2 &&
+            ((s[1] >= 0x40u && s[1] <= 0x7Eu) || (s[1] >= 0x80u && s[1] <= 0xFCu))) {
+            if (cid_out) *cid_out = ((uint32_t)b0 << 8) | s[1];
+            if (consumidos) *consumidos = 2;
+            return 1;
+        }
+        if (consumidos) *consumidos = 1;
+        return 0;
+    case CMAP_PREDEF_GBK:
+        if (b0 < 0x80u) {
+            if (cid_out) *cid_out = b0;
+            if (consumidos) *consumidos = 1;
+            return 1;
+        }
+        if (b0 >= 0x81u && b0 <= 0xFEu && n >= 2 && s[1] >= 0x40u && s[1] <= 0xFEu &&
+            s[1] != 0x7Fu) {
+            if (cid_out) *cid_out = ((uint32_t)b0 << 8) | s[1];
+            if (consumidos) *consumidos = 2;
+            return 1;
+        }
+        if (consumidos) *consumidos = 1;
+        return 0;
+    case CMAP_PREDEF_BIG5:
+        if (b0 < 0x80u) {
+            if (cid_out) *cid_out = b0;
+            if (consumidos) *consumidos = 1;
+            return 1;
+        }
+        if (b0 >= 0x81u && b0 <= 0xFEu && n >= 2 &&
+            ((s[1] >= 0x40u && s[1] <= 0x7Eu) || (s[1] >= 0xA1u && s[1] <= 0xFEu))) {
+            if (cid_out) *cid_out = ((uint32_t)b0 << 8) | s[1];
+            if (consumidos) *consumidos = 2;
+            return 1;
+        }
+        if (consumidos) *consumidos = 1;
+        return 0;
+    default:
+        if (consumidos) *consumidos = 1;
+        return 0;
+    }
+}
+
+int cmap_decodificar(const CMap *cm, const uint8_t *s, size_t n, uint32_t *cid_out,
+                     size_t *consumidos) {
+    if (cid_out) *cid_out = 0;
+    if (consumidos) *consumidos = 0;
+    if (!cm || !s || n == 0) return 0;
+    if (cm->n_espacios == 0 && cm->n_cid_chars == 0 && cm->n_cid_rangos == 0) {
+        if (cm->predef != CMAP_PREDEF_NINGUNO)
+            return cmap_decodificar_predef(cm->predef, s, n, cid_out, consumidos);
+        if (cm->identidad == 2)
+            return cmap_decodificar_predef(CMAP_PREDEF_ID1, s, n, cid_out, consumidos);
+        if (cm->identidad)
+            return cmap_decodificar_predef(CMAP_PREDEF_ID2, s, n, cid_out, consumidos);
     }
 
     uint8_t mejor_len = 0;
@@ -769,12 +1034,26 @@ int cmap_decodificar(const CMap *cm, const uint8_t *s, size_t n, uint32_t *cid_o
         }
     }
     if (mejor_len == 0) {
+        if (cm->n_espacios == 0) {
+            for (uint8_t l = 1; l <= 4 && l <= n; l++) {
+                uint32_t cod = bytes_a_u32(s, l);
+                if (cmap_busca_cid(cm, cod, l, cid_out)) {
+                    if (consumidos) *consumidos = l;
+                    return 1;
+                }
+            }
+            if (cm->predef != CMAP_PREDEF_NINGUNO)
+                return cmap_decodificar_predef(cm->predef, s, n, cid_out, consumidos);
+        }
         if (consumidos) *consumidos = 1;
         return 0;
     }
     if (consumidos) *consumidos = mejor_len;
     uint32_t cod = bytes_a_u32(s, mejor_len);
-    return cmap_busca_cid(cm, cod, mejor_len, cid_out);
+    if (cmap_busca_cid(cm, cod, mejor_len, cid_out)) return 1;
+    if (cm->predef != CMAP_PREDEF_NINGUNO)
+        return cmap_decodificar_predef(cm->predef, s, n, cid_out, consumidos);
+    return 0;
 }
 
 static int cmap_bf_resuelve(const CMap *cm, const CMapBfRango *r, uint32_t cod,

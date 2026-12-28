@@ -10,7 +10,9 @@
 // flujo de 6 GB; los filtros ASCIIHex, ASCII85, RunLength y LZW también se
 // resuelven por tramos con estado propio.
 
+#include "color.h"
 #include "imagen.h"
+#include "hilos.h"
 #include "jpeg.h"
 
 #if defined(__ARM_NEON) || defined(__ARM_NEON__)
@@ -995,10 +997,11 @@ static void a_rgb(ImEspacio esp, const double *c, uint8_t *rgb) {
         rgb[2] = canal(c[2]);
         break;
     case IM_ESPACIO_CMYK: {
-        double k = c[3];
-        rgb[0] = canal((1.0 - c[0]) * (1.0 - k));
-        rgb[1] = canal((1.0 - c[1]) * (1.0 - k));
-        rgb[2] = canal((1.0 - c[2]) * (1.0 - k));
+        float crgb[3];
+        color_cmyk_a_rgb((float)c[0], (float)c[1], (float)c[2], (float)c[3], crgb);
+        rgb[0] = canal((double)crgb[0]);
+        rgb[1] = canal((double)crgb[1]);
+        rgb[2] = canal((double)crgb[2]);
         break;
     }
     }
@@ -2147,6 +2150,394 @@ static inline void componer_pixel(uint8_t *datos8, float *datosf, int paso, int 
     }
 }
 
+// Tramo 1D exacto para promediado por cajas con pesos de área.
+typedef struct {
+    int i0, i1;
+    float w0, w1;
+    float inv_sum;
+    float cov;
+} BoxSpan;
+
+static BoxSpan calcula_box_span(double s0, double s1, int dim, double cov) {
+    BoxSpan sp;
+    sp.cov = (float)cov;
+    if (s0 > s1) {
+        double tmp = s0;
+        s0 = s1;
+        s1 = tmp;
+    }
+    if (s0 < 0.0) s0 = 0.0;
+    if (s1 > (double)dim) s1 = (double)dim;
+    if (!(s1 > s0)) {
+        int ix = (int)floor(s0);
+        if (ix < 0) ix = 0;
+        if (ix >= dim) ix = dim - 1;
+        sp.i0 = ix;
+        sp.i1 = ix;
+        sp.w0 = 1.0f;
+        sp.w1 = 0.0f;
+        sp.inv_sum = 1.0f;
+        return sp;
+    }
+    int i0 = (int)floor(s0);
+    int i1 = (int)ceil(s1) - 1;
+    if (i0 < 0) i0 = 0;
+    if (i0 >= dim) i0 = dim - 1;
+    if (i1 < i0) i1 = i0;
+    if (i1 >= dim) i1 = dim - 1;
+    sp.i0 = i0;
+    sp.i1 = i1;
+    if (i0 == i1) {
+        sp.w0 = 1.0f;
+        sp.w1 = 0.0f;
+        sp.inv_sum = 1.0f;
+    } else {
+        double w0 = (double)(i0 + 1) - s0;
+        double w1 = s1 - (double)i1;
+        if (w0 < 0.0) w0 = 0.0;
+        if (w0 > 1.0) w0 = 1.0;
+        if (w1 < 0.0) w1 = 0.0;
+        if (w1 > 1.0) w1 = 1.0;
+        double sum = w0 + w1 + (double)(i1 - i0 - 1);
+        if (!(sum > 0.0)) {
+            sp.i1 = i0;
+            sp.w0 = 1.0f;
+            sp.w1 = 0.0f;
+            sp.inv_sum = 1.0f;
+        } else {
+            sp.w0 = (float)w0;
+            sp.w1 = (float)w1;
+            sp.inv_sum = (float)(1.0 / sum);
+        }
+    }
+    return sp;
+}
+
+typedef struct {
+    const ImagenReducida *im;
+    const BoxSpan *xspans;
+    uint8_t *datos8;
+    float *datosf;
+    int paso;
+    int px0, py0, rw, rh;
+    double y0, y1;
+    double inv_d, inv_f;
+    int con_alfa;
+    _Atomic int err_mem;
+} TareaBox;
+
+static void box_franja(void *vctx, int idx, int partes) {
+    TareaBox *t = vctx;
+    Franja fr = franja_de(idx, partes, t->rh);
+    int r_ini = t->py0 + (int)fr.inicio;
+    int r_fin = t->py0 + (int)fr.fin;
+    if (r_ini >= r_fin) return;
+
+    const ImagenReducida *im = t->im;
+    const BoxSpan *xs = t->xspans;
+    int rw = t->rw;
+    int sw = im->ancho;
+    int sh = im->alto;
+    int con_alfa = t->con_alfa;
+    size_t n_acc = (size_t)rw * (con_alfa ? 4u : 3u);
+
+    float stack_acc[2048];
+    float *acc = (n_acc <= 2048u) ? stack_acc : a_malloc(n_acc * sizeof(float));
+    if (!acc) {
+        atomic_store_explicit(&t->err_mem, 1, memory_order_relaxed);
+        return;
+    }
+
+    for (int py = r_ini; py < r_fin; py++) {
+        double dy0 = (double)py > t->y0 ? (double)py : t->y0;
+        double dy1 = (double)(py + 1) < t->y1 ? (double)(py + 1) : t->y1;
+        double cov_y = dy1 > dy0 ? dy1 - dy0 : 0.0;
+        if (cov_y <= 0.0) continue;
+        if (cov_y > 1.0) cov_y = 1.0;
+
+        double sya = (1.0 - (t->inv_d * dy0 + t->inv_f)) * (double)sh;
+        double syb = (1.0 - (t->inv_d * dy1 + t->inv_f)) * (double)sh;
+        BoxSpan ys = calcula_box_span(sya, syb, sh, cov_y);
+
+        memset(acc, 0, n_acc * sizeof(float));
+        if (!con_alfa) {
+            for (int jy = ys.i0; jy <= ys.i1; jy++) {
+                float wy = (jy == ys.i0) ? ys.w0 : ((jy == ys.i1) ? ys.w1 : 1.0f);
+                const uint8_t *row_rgb = im->rgb + (size_t)jy * (size_t)sw * 3u;
+                for (int px = 0; px < rw; px++) {
+                    const BoxSpan *x = &xs[px];
+                    float sr, sg, sb;
+                    if (x->i0 == x->i1) {
+                        const uint8_t *p = row_rgb + (size_t)x->i0 * 3u;
+                        sr = (float)p[0];
+                        sg = (float)p[1];
+                        sb = (float)p[2];
+                    } else {
+                        const uint8_t *p0 = row_rgb + (size_t)x->i0 * 3u;
+                        const uint8_t *p1 = row_rgb + (size_t)x->i1 * 3u;
+                        uint32_t mr = 0, mg = 0, mb = 0;
+                        for (int ix = x->i0 + 1; ix < x->i1; ix++) {
+                            const uint8_t *pm = row_rgb + (size_t)ix * 3u;
+                            mr += pm[0];
+                            mg += pm[1];
+                            mb += pm[2];
+                        }
+                        sr = x->w0 * (float)p0[0] + (float)mr + x->w1 * (float)p1[0];
+                        sg = x->w0 * (float)p0[1] + (float)mg + x->w1 * (float)p1[1];
+                        sb = x->w0 * (float)p0[2] + (float)mb + x->w1 * (float)p1[2];
+                    }
+                    float *dst = acc + (size_t)px * 3u;
+                    dst[0] += wy * sr;
+                    dst[1] += wy * sg;
+                    dst[2] += wy * sb;
+                }
+            }
+            uint8_t *fila8 = t->datos8
+                                 ? (t->datos8 + (size_t)py * (size_t)t->paso + (size_t)t->px0 * 4u)
+                                 : NULL;
+            for (int px = 0; px < rw; px++) {
+                float cov = ys.cov * xs[px].cov;
+                if (cov <= 0.0f) continue;
+                float inv_area = ys.inv_sum * xs[px].inv_sum;
+                const float *s = acc + (size_t)px * 3u;
+                uint8_t src[3] = {
+                    redondo255((double)(s[0] * inv_area)),
+                    redondo255((double)(s[1] * inv_area)),
+                    redondo255((double)(s[2] * inv_area)),
+                };
+                int a = (cov >= 1.0f - 1e-6f) ? 255 : (int)redondo255((double)(cov * 255.0f));
+                if (fila8 && a == 255) {
+                    uint8_t *d = fila8 + (size_t)px * 4u;
+                    d[0] = src[0];
+                    d[1] = src[1];
+                    d[2] = src[2];
+                    d[3] = 255;
+                } else {
+                    componer_pixel(t->datos8, t->datosf, t->paso, t->px0 + px, py, src, a);
+                }
+            }
+        } else {
+            for (int jy = ys.i0; jy <= ys.i1; jy++) {
+                float wy = (jy == ys.i0) ? ys.w0 : ((jy == ys.i1) ? ys.w1 : 1.0f);
+                const uint8_t *row_rgb = im->rgb + (size_t)jy * (size_t)sw * 3u;
+                const uint8_t *row_a = im->alfa + (size_t)jy * (size_t)sw;
+                for (int px = 0; px < rw; px++) {
+                    const BoxSpan *x = &xs[px];
+                    float sr, sg, sb, sa;
+                    if (x->i0 == x->i1) {
+                        const uint8_t *p = row_rgb + (size_t)x->i0 * 3u;
+                        float a0 = (float)row_a[x->i0];
+                        sr = (float)p[0] * a0;
+                        sg = (float)p[1] * a0;
+                        sb = (float)p[2] * a0;
+                        sa = a0;
+                    } else {
+                        const uint8_t *p0 = row_rgb + (size_t)x->i0 * 3u;
+                        const uint8_t *p1 = row_rgb + (size_t)x->i1 * 3u;
+                        float a0 = x->w0 * (float)row_a[x->i0];
+                        float a1 = x->w1 * (float)row_a[x->i1];
+                        uint64_t mr = 0, mg = 0, mb = 0, ma = 0;
+                        for (int ix = x->i0 + 1; ix < x->i1; ix++) {
+                            const uint8_t *pm = row_rgb + (size_t)ix * 3u;
+                            uint64_t am = row_a[ix];
+                            mr += (uint64_t)pm[0] * am;
+                            mg += (uint64_t)pm[1] * am;
+                            mb += (uint64_t)pm[2] * am;
+                            ma += am;
+                        }
+                        sr = a0 * (float)p0[0] + (float)mr + a1 * (float)p1[0];
+                        sg = a0 * (float)p0[1] + (float)mg + a1 * (float)p1[1];
+                        sb = a0 * (float)p0[2] + (float)mb + a1 * (float)p1[2];
+                        sa = a0 + (float)ma + a1;
+                    }
+                    float *dst = acc + (size_t)px * 4u;
+                    dst[0] += wy * sr;
+                    dst[1] += wy * sg;
+                    dst[2] += wy * sb;
+                    dst[3] += wy * sa;
+                }
+            }
+            for (int px = 0; px < rw; px++) {
+                float cov = ys.cov * xs[px].cov;
+                if (cov <= 0.0f) continue;
+                const float *s = acc + (size_t)px * 4u;
+                double sum_a = (double)s[3];
+                if (sum_a <= 0.0) continue;
+                double inv_area = (double)ys.inv_sum * (double)xs[px].inv_sum;
+                double avg_a = sum_a * inv_area;
+                int a = (int)redondo255(avg_a * (double)cov);
+                if (a <= 0 || avg_a < 0.5) continue;
+                double inv_s = 1.0 / sum_a;
+                uint8_t src[3] = {
+                    redondo255((double)s[0] * inv_s),
+                    redondo255((double)s[1] * inv_s),
+                    redondo255((double)s[2] * inv_s),
+                };
+                componer_pixel(t->datos8, t->datosf, t->paso, t->px0 + px, py, src, a);
+            }
+        }
+    }
+    if (acc != stack_acc) free(acc);
+}
+
+// Parámetros horizontales precalculados en punto fijo Q15 para bilineal alineado.
+typedef struct {
+    int x0, x1;
+    uint16_t fx;   // 0..32768
+    uint16_t cov;  // 0..32768
+} BilinCol;
+
+typedef struct {
+    const ImagenReducida *im;
+    const BilinCol *cols;
+    uint8_t *datos8;
+    float *datosf;
+    int paso;
+    int px0, py0, rw, rh;
+    double y0, y1;
+    double inv_d, inv_f;
+    int con_alfa;
+} TareaBilin;
+
+static void bilin_franja(void *vctx, int idx, int partes) {
+    TareaBilin *t = vctx;
+    Franja fr = franja_de(idx, partes, t->rh);
+    int r_ini = t->py0 + (int)fr.inicio;
+    int r_fin = t->py0 + (int)fr.fin;
+    if (r_ini >= r_fin) return;
+
+    const ImagenReducida *im = t->im;
+    const BilinCol *cols = t->cols;
+    int rw = t->rw;
+    int sw = im->ancho;
+    int sh = im->alto;
+    int con_alfa = t->con_alfa;
+
+    for (int py = r_ini; py < r_fin; py++) {
+        double dy0 = (double)py > t->y0 ? (double)py : t->y0;
+        double dy1 = (double)(py + 1) < t->y1 ? (double)(py + 1) : t->y1;
+        double cov_y = dy1 > dy0 ? dy1 - dy0 : 0.0;
+        if (cov_y <= 0.0) continue;
+        if (cov_y > 1.0) cov_y = 1.0;
+        uint32_t cy = (uint32_t)(cov_y * 32768.0 + 0.5);
+        if (cy > 32768u) cy = 32768u;
+        if (cy == 0u) continue;
+
+        double vy = t->inv_d * (0.5 * (dy0 + dy1)) + t->inv_f;
+        double sy = (1.0 - vy) * (double)sh - 0.5;
+        double fyf = floor(sy);
+        int iy0 = (int)fyf, iy1 = iy0 + 1;
+        uint32_t fy = (uint32_t)((sy - fyf) * 32768.0 + 0.5);
+        if (fy > 32768u) fy = 32768u;
+        uint32_t iy = 32768u - fy;
+        if (iy0 < 0) iy0 = 0;
+        if (iy0 >= sh) iy0 = sh - 1;
+        if (iy1 < 0) iy1 = 0;
+        if (iy1 >= sh) iy1 = sh - 1;
+
+        const uint8_t *row0 = im->rgb + (size_t)iy0 * (size_t)sw * 3u;
+        const uint8_t *row1 = im->rgb + (size_t)iy1 * (size_t)sw * 3u;
+
+        if (!con_alfa) {
+            uint8_t *fila8 = t->datos8
+                                 ? (t->datos8 + (size_t)py * (size_t)t->paso + (size_t)t->px0 * 4u)
+                                 : NULL;
+            if (fila8 && cy == 32768u) {
+                for (int px = 0; px < rw; px++) {
+                    const BilinCol *c = &cols[px];
+                    uint32_t cx = c->cov;
+                    if (cx == 0u) continue;
+                    uint32_t fx = c->fx;
+                    uint32_t ix = 32768u - fx;
+                    const uint8_t *p00 = row0 + (size_t)c->x0 * 3u;
+                    const uint8_t *p10 = row0 + (size_t)c->x1 * 3u;
+                    const uint8_t *p01 = row1 + (size_t)c->x0 * 3u;
+                    const uint8_t *p11 = row1 + (size_t)c->x1 * 3u;
+                    uint32_t r0 = (uint32_t)p00[0] * ix + (uint32_t)p10[0] * fx;
+                    uint32_t r1 = (uint32_t)p01[0] * ix + (uint32_t)p11[0] * fx;
+                    uint32_t g0 = (uint32_t)p00[1] * ix + (uint32_t)p10[1] * fx;
+                    uint32_t g1 = (uint32_t)p01[1] * ix + (uint32_t)p11[1] * fx;
+                    uint32_t b0 = (uint32_t)p00[2] * ix + (uint32_t)p10[2] * fx;
+                    uint32_t b1 = (uint32_t)p01[2] * ix + (uint32_t)p11[2] * fx;
+                    uint8_t sr = (uint8_t)(((uint64_t)r0 * iy + (uint64_t)r1 * fy + (1ULL << 29)) >> 30);
+                    uint8_t sg = (uint8_t)(((uint64_t)g0 * iy + (uint64_t)g1 * fy + (1ULL << 29)) >> 30);
+                    uint8_t sb = (uint8_t)(((uint64_t)b0 * iy + (uint64_t)b1 * fy + (1ULL << 29)) >> 30);
+                    if (cx == 32768u) {
+                        uint8_t *d = fila8 + (size_t)px * 4u;
+                        d[0] = sr;
+                        d[1] = sg;
+                        d[2] = sb;
+                        d[3] = 255;
+                    } else {
+                        uint8_t src[3] = {sr, sg, sb};
+                        int a = (int)((cx * 255u + 16384u) >> 15);
+                        componer_pixel(t->datos8, t->datosf, t->paso, t->px0 + px, py, src, a);
+                    }
+                }
+            } else {
+                for (int px = 0; px < rw; px++) {
+                    const BilinCol *c = &cols[px];
+                    uint32_t cx = c->cov;
+                    if (cx == 0u) continue;
+                    uint32_t fx = c->fx;
+                    uint32_t ix = 32768u - fx;
+                    const uint8_t *p00 = row0 + (size_t)c->x0 * 3u;
+                    const uint8_t *p10 = row0 + (size_t)c->x1 * 3u;
+                    const uint8_t *p01 = row1 + (size_t)c->x0 * 3u;
+                    const uint8_t *p11 = row1 + (size_t)c->x1 * 3u;
+                    uint32_t r0 = (uint32_t)p00[0] * ix + (uint32_t)p10[0] * fx;
+                    uint32_t r1 = (uint32_t)p01[0] * ix + (uint32_t)p11[0] * fx;
+                    uint32_t g0 = (uint32_t)p00[1] * ix + (uint32_t)p10[1] * fx;
+                    uint32_t g1 = (uint32_t)p01[1] * ix + (uint32_t)p11[1] * fx;
+                    uint32_t b0 = (uint32_t)p00[2] * ix + (uint32_t)p10[2] * fx;
+                    uint32_t b1 = (uint32_t)p01[2] * ix + (uint32_t)p11[2] * fx;
+                    uint8_t src[3] = {
+                        (uint8_t)(((uint64_t)r0 * iy + (uint64_t)r1 * fy + (1ULL << 29)) >> 30),
+                        (uint8_t)(((uint64_t)g0 * iy + (uint64_t)g1 * fy + (1ULL << 29)) >> 30),
+                        (uint8_t)(((uint64_t)b0 * iy + (uint64_t)b1 * fy + (1ULL << 29)) >> 30),
+                    };
+                    uint32_t cov = (uint32_t)(((uint64_t)cx * cy + 16384u) >> 15);
+                    int a = (int)((cov * 255u + 16384u) >> 15);
+                    componer_pixel(t->datos8, t->datosf, t->paso, t->px0 + px, py, src, a);
+                }
+            }
+        } else {
+            const uint8_t *arow0 = im->alfa + (size_t)iy0 * (size_t)sw;
+            const uint8_t *arow1 = im->alfa + (size_t)iy1 * (size_t)sw;
+            for (int px = 0; px < rw; px++) {
+                const BilinCol *c = &cols[px];
+                uint32_t cx = c->cov;
+                if (cx == 0u) continue;
+                uint32_t fx = c->fx;
+                uint32_t ix = 32768u - fx;
+                uint64_t wa00 = (uint64_t)ix * iy * arow0[c->x0];
+                uint64_t wa10 = (uint64_t)fx * iy * arow0[c->x1];
+                uint64_t wa01 = (uint64_t)ix * fy * arow1[c->x0];
+                uint64_t wa11 = (uint64_t)fx * fy * arow1[c->x1];
+                uint64_t sum_a = wa00 + wa10 + wa01 + wa11;
+                if (sum_a < (1ULL << 29)) continue;
+                uint32_t cov = (uint32_t)(((uint64_t)cx * cy + 16384u) >> 15);
+                int a = (cov == 32768u)
+                            ? (int)((sum_a + (1ULL << 29)) >> 30)
+                            : (int)((sum_a * (uint64_t)cov + (1ULL << 44)) >> 45);
+                if (a <= 0) continue;
+                if (a > 255) a = 255;
+                const uint8_t *p00 = row0 + (size_t)c->x0 * 3u;
+                const uint8_t *p10 = row0 + (size_t)c->x1 * 3u;
+                const uint8_t *p01 = row1 + (size_t)c->x0 * 3u;
+                const uint8_t *p11 = row1 + (size_t)c->x1 * 3u;
+                uint64_t half_a = sum_a >> 1;
+                uint8_t src[3] = {
+                    (uint8_t)((wa00 * p00[0] + wa10 * p10[0] + wa01 * p01[0] + wa11 * p11[0] + half_a) / sum_a),
+                    (uint8_t)((wa00 * p00[1] + wa10 * p10[1] + wa01 * p01[1] + wa11 * p11[1] + half_a) / sum_a),
+                    (uint8_t)((wa00 * p00[2] + wa10 * p10[2] + wa01 * p01[2] + wa11 * p11[2] + half_a) / sum_a),
+                };
+                componer_pixel(t->datos8, t->datosf, t->paso, t->px0 + px, py, src, a);
+            }
+        }
+    }
+}
+
 AEstado imagen_dibujar_reducida(const ImagenReducida *im, Lienzo *l, Matriz m, Rect clip) {
     if (!im || !im->rgb || im->ancho < 1 || im->alto < 1) return A_ERR_FORMATO;
     if (!l) return A_ERR_FORMATO;
@@ -2176,6 +2567,7 @@ AEstado imagen_dibujar_reducida(const ImagenReducida *im, Lienzo *l, Matriz m, R
     if (py0 < 0) py0 = 0;
     if (px1 > destino_ancho) px1 = destino_ancho;
     if (py1 > destino_alto) py1 = destino_alto;
+    if (px0 >= px1 || py0 >= py1) return A_OK;
 
     LienzoFormato formato = lienzo_formato(l);
     int paso = lienzo_paso(l);
@@ -2184,6 +2576,122 @@ AEstado imagen_dibujar_reducida(const ImagenReducida *im, Lienzo *l, Matriz m, R
     if (!datos8 && !datosf) return A_ERR_FORMATO;
 
     int con_alfa = im->alfa != NULL;
+
+    // Camino rápido alineado con los ejes: cobertura fraccional exacta en los
+    // bordes, integral de caja 2D exacta al reducir, bilineal Q15 en enteros
+    // al ampliar o escalar cerca de 1:1, y reparto por franjas en paralelo.
+    if (inv.b == 0.0 && inv.c == 0.0 && m.b == 0.0 && m.c == 0.0 && x1 > x0 && y1 > y0) {
+        int rw = px1 - px0;
+        int rh = py1 - py0;
+        int n_nucleos = hilos_nucleos_entorno(0);
+        int usar_par = ((int64_t)rw * (int64_t)rh >= 262144 && rh >= 64 && n_nucleos >= 2);
+        int n_franjas = 1;
+        if (usar_par) {
+            n_franjas = n_nucleos * 2;
+            if (rh / 16 < n_franjas) n_franjas = rh / 16;
+            if (n_franjas > 32) n_franjas = 32;
+            if (n_franjas < 2) usar_par = 0;
+        }
+
+        if ((double)im->ancho > (x1 - x0) * 1.15 || (double)im->alto > (y1 - y0) * 1.15) {
+            BoxSpan *xspans = a_malloc((size_t)rw * sizeof *xspans);
+            if (!xspans) return A_ERR_MEMORIA;
+            for (int i = 0; i < rw; i++) {
+                int px = px0 + i;
+                double dx0 = (double)px > x0 ? (double)px : x0;
+                double dx1 = (double)(px + 1) < x1 ? (double)(px + 1) : x1;
+                double cov_x = dx1 > dx0 ? dx1 - dx0 : 0.0;
+                if (cov_x > 1.0) cov_x = 1.0;
+                double sxa = (inv.a * dx0 + inv.e) * (double)im->ancho;
+                double sxb = (inv.a * dx1 + inv.e) * (double)im->ancho;
+                xspans[i] = calcula_box_span(sxa, sxb, im->ancho, cov_x);
+            }
+            TareaBox tb;
+            tb.im = im;
+            tb.xspans = xspans;
+            tb.datos8 = datos8;
+            tb.datosf = datosf;
+            tb.paso = paso;
+            tb.px0 = px0;
+            tb.py0 = py0;
+            tb.rw = rw;
+            tb.rh = rh;
+            tb.y0 = y0;
+            tb.y1 = y1;
+            tb.inv_d = inv.d;
+            tb.inv_f = inv.f;
+            tb.con_alfa = con_alfa;
+            atomic_init(&tb.err_mem, 0);
+            if (usar_par) {
+                Pool *pool = pool_nuevo(n_nucleos);
+                if (pool) {
+                    pool_paralelo(pool, box_franja, &tb, n_franjas);
+                    pool_libre(pool);
+                } else {
+                    box_franja(&tb, 0, 1);
+                }
+            } else {
+                box_franja(&tb, 0, 1);
+            }
+            free(xspans);
+            return atomic_load_explicit(&tb.err_mem, memory_order_relaxed) ? A_ERR_MEMORIA : A_OK;
+        }
+
+        BilinCol *cols = a_malloc((size_t)rw * sizeof *cols);
+        if (!cols) return A_ERR_MEMORIA;
+        for (int i = 0; i < rw; i++) {
+            int px = px0 + i;
+            double dx0 = (double)px > x0 ? (double)px : x0;
+            double dx1 = (double)(px + 1) < x1 ? (double)(px + 1) : x1;
+            double cov_x = dx1 > dx0 ? dx1 - dx0 : 0.0;
+            if (cov_x > 1.0) cov_x = 1.0;
+            uint32_t cx = (uint32_t)(cov_x * 32768.0 + 0.5);
+            if (cx > 32768u) cx = 32768u;
+            double vx = inv.a * (0.5 * (dx0 + dx1)) + inv.e;
+            double sx = vx * (double)im->ancho - 0.5;
+            double fxf = floor(sx);
+            int ix0 = (int)fxf, ix1 = ix0 + 1;
+            uint32_t fx = (uint32_t)((sx - fxf) * 32768.0 + 0.5);
+            if (fx > 32768u) fx = 32768u;
+            if (ix0 < 0) ix0 = 0;
+            if (ix0 >= im->ancho) ix0 = im->ancho - 1;
+            if (ix1 < 0) ix1 = 0;
+            if (ix1 >= im->ancho) ix1 = im->ancho - 1;
+            cols[i].x0 = ix0;
+            cols[i].x1 = ix1;
+            cols[i].fx = (uint16_t)fx;
+            cols[i].cov = (uint16_t)cx;
+        }
+        TareaBilin tb;
+        tb.im = im;
+        tb.cols = cols;
+        tb.datos8 = datos8;
+        tb.datosf = datosf;
+        tb.paso = paso;
+        tb.px0 = px0;
+        tb.py0 = py0;
+        tb.rw = rw;
+        tb.rh = rh;
+        tb.y0 = y0;
+        tb.y1 = y1;
+        tb.inv_d = inv.d;
+        tb.inv_f = inv.f;
+        tb.con_alfa = con_alfa;
+        if (usar_par) {
+            Pool *pool = pool_nuevo(n_nucleos);
+            if (pool) {
+                pool_paralelo(pool, bilin_franja, &tb, n_franjas);
+                pool_libre(pool);
+            } else {
+                bilin_franja(&tb, 0, 1);
+            }
+        } else {
+            bilin_franja(&tb, 0, 1);
+        }
+        free(cols);
+        return A_OK;
+    }
+
     int fila_fija = inv.b == 0.0;  // sin giro: la parte y es constante por fila
     for (int py = py0; py < py1; py++) {
         double vx = inv.a * (px0 + 0.5) + inv.c * (py + 0.5) + inv.e;

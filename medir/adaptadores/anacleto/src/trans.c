@@ -9,6 +9,7 @@
 #endif
 
 #include "trans.h"
+#include "hilos.h"
 
 #include <math.h>
 #include <pthread.h>
@@ -794,6 +795,48 @@ static void tramo_mascara(const MascaraSuave *m, ptrdiff_t mx, ptrdiff_t my, int
 
 // ------------------------------------------------------------------ composición 8 bits
 
+typedef struct {
+    LienzoTrans *destino;
+    const LienzoTrans *fuente;
+    const MascaraSuave *mascara;
+    int x, y;
+    int x0, y0, ancho_fila, alto_fila;
+    unsigned k;
+    ModoFusion modo;
+    int necesita_tmp;
+} TareaMezcla8;
+
+static void mezcla8_franja(void *vctx, int idx, int partes) {
+    TareaMezcla8 *t = vctx;
+    Franja fr = franja_de(idx, partes, t->alto_fila);
+    int r_ini = t->y0 + (int)fr.inicio;
+    int r_fin = t->y0 + (int)fr.fin;
+    if (r_ini >= r_fin) return;
+
+    uint8_t stack_tmp[4096];
+    uint8_t *tmp = NULL;
+    if (t->necesita_tmp) {
+        size_t bytes = (size_t)t->ancho_fila * 4u;
+        tmp = (bytes <= sizeof stack_tmp) ? stack_tmp : a_malloc(bytes);
+        if (!tmp) return;
+    }
+
+    for (int fy = r_ini; fy < r_fin; fy++) {
+        uint8_t *df = t->destino->datos + (ptrdiff_t)fy * t->destino->zancada +
+                      (ptrdiff_t)t->x0 * 4;
+        const uint8_t *sf = t->fuente->datos + ((ptrdiff_t)fy - t->y) * t->fuente->zancada +
+                            ((ptrdiff_t)t->x0 - t->x) * 4;
+        int i0, i1;
+        const uint8_t *mf;
+        tramo_mascara(t->mascara, (ptrdiff_t)t->x0 - t->x, (ptrdiff_t)fy - t->y,
+                      t->ancho_fila, &i0, &i1, &mf);
+        if (i0 >= i1) continue;
+        procesa_fila_8(df + (size_t)i0 * 4, sf + (size_t)i0 * 4, i1 - i0, t->k, mf,
+                       t->modo, tmp);
+    }
+    if (tmp && tmp != stack_tmp) free(tmp);
+}
+
 void trans_mezcla(LienzoTrans *destino, const LienzoTrans *fuente, int x, int y,
                   ModoFusion modo, float alfa, const MascaraSuave *mascara) {
     if (!lienzo_valido(destino) || !lienzo_valido(fuente)) return;
@@ -815,9 +858,30 @@ void trans_mezcla(LienzoTrans *destino, const LienzoTrans *fuente, int x, int y,
     if (k == 0) return;
 
     int ancho_fila = x1 - x0;
+    int alto_fila = y1 - y0;
     int hay_mascara = mascara != NULL && mascara->datos != NULL;
+    int necesita_tmp = (modo == TRANS_NORMAL && (k != 255 || hay_mascara));
+
+    int n_nucleos = hilos_nucleos_entorno(0);
+    if ((int64_t)ancho_fila * (int64_t)alto_fila >= 524288 && alto_fila >= 64 &&
+        n_nucleos >= 2) {
+        int n_franjas = n_nucleos * 2;
+        if (alto_fila / 16 < n_franjas) n_franjas = alto_fila / 16;
+        if (n_franjas > 32) n_franjas = 32;
+        if (n_franjas >= 2) {
+            Pool *pool = pool_nuevo(n_nucleos);
+            if (pool) {
+                TareaMezcla8 tm = {destino, fuente, mascara, x, y, x0, y0,
+                                   ancho_fila, alto_fila, k, modo, necesita_tmp};
+                pool_paralelo(pool, mezcla8_franja, &tm, n_franjas);
+                pool_libre(pool);
+                return;
+            }
+        }
+    }
+
     uint8_t *tmp = NULL;
-    if (modo == TRANS_NORMAL && (k != 255 || hay_mascara)) {
+    if (necesita_tmp) {
         tmp = pide_temporal_8((size_t)ancho_fila * 4);
         if (tmp == NULL) return;
     }
