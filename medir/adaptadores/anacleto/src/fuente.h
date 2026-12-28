@@ -102,6 +102,13 @@ double fuente_avance_cid(Fuente *f, int cid);
 // equivalentes (misma familia y estilo) comparten la sustituta cargada.
 Fuente *fuente_estandar14(const char *nombre_base);
 
+// Índice de fuente estándar 14 (0..13) según BaseFont (admite prefijo ABCDEF+
+// y alias comunes como Arial/TimesNewRoman), o -1 si no corresponde.
+int fuente_std14_indice(const char *nombre_base);
+// Ancho AFM en em (unidades/1000) de una fuente estándar 14 para (codigo, unicode),
+// o < 0 si no está definido en la tabla.
+double fuente_std14_ancho(int std14_idx, int codigo, int unicode);
+
 // Carga una fuente CJK del sistema (macOS o Linux) adecuada para el /Ordering
 // del CIDFont ("Japan1", "Korea1", "GB1", "CNS1"...), o NULL si no hay ninguna.
 Fuente *fuente_sistema_cjk(const char *ordering);

@@ -1281,7 +1281,7 @@ static void prueba_inline_ei_v070(void) {
         "\x00\x00 EI \x00\x00\nEI Q";
     int r = ejecuta_datos(&g, d1, sizeof d1 - 1, NULL);
     comprueba(&g, r == A_OK && g.n_imagen == 1 && g.ultimo_n_datos == 8,
-              "inline_ei sin comprimir n_datos=%zu", g.ultimo_n_datos);
+              "inline_ei sin comprimir n_datos=8");
     comprueba(&g, g.ultimos_componentes == 1, "inline_ei indexada comp=1");
 
     // Imagen inline /RL con ' EI ' dentro del payload literal.
@@ -1291,7 +1291,56 @@ static void prueba_inline_ei_v070(void) {
         "\x07\x10\x20 EI \x30\x40\x80\nEI Q";
     r = ejecuta_datos(&g, d2, sizeof d2 - 1, NULL);
     comprueba(&g, r == A_OK && g.n_imagen == 1 && g.ultimo_n_datos == 10,
-              "inline_ei RL n_datos=%zu", g.ultimo_n_datos);
+              "inline_ei RL n_datos=10");
+}
+
+static void prueba_std14_tj_v070(void) {
+    // Fuente estándar 14 (/Helvetica) sin /Widths: TJ debe avanzar con anchos
+    // AFM (i=222, no 500) -> tras 'i' a 10 pt, 'W' arranca en x=2.22.
+    Grabador g;
+    memset(&g, 0, sizeof g);
+    Salida s;
+    memset(&s, 0, sizeof s);
+    size_t off[6] = {0};
+    salida_texto(&s, "%%PDF-1.7\n");
+    off[1] = s.n;
+    salida_texto(&s, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    off[2] = s.n;
+    salida_texto(&s, "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+    off[3] = s.n;
+    salida_texto(&s,
+                 "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] "
+                 "/Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>\nendobj\n");
+    static const char cont[] = "BT /F1 10 Tf [(i) 0 (W)] TJ ET";
+    off[4] = s.n;
+    salida_texto(&s, "4 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+                 sizeof cont - 1, cont);
+    off[5] = s.n;
+    salida_texto(&s,
+                 "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n");
+    size_t inicio = s.n;
+    salida_texto(&s, "xref\n0 6\n0000000000 65535 f \n");
+    for (int i = 1; i <= 5; i++) salida_texto(&s, "%010zu 00000 n \n", off[i]);
+    salida_texto(&s, "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n%zu\n%%%%EOF\n", inicio);
+
+    char ruta[4096];
+    int listo = salida_temporal(&s, ruta, sizeof ruta);
+    comprueba(&g, listo, "std14_tj: pdf temporal");
+    if (!listo) return;
+    PdfDoc *doc = NULL;
+    AEstado e = pdf_abrir(ruta, &doc);
+    unlink(ruta);
+    comprueba(&g, e == A_OK && doc != NULL, "std14_tj: abrir pdf");
+    if (!doc) return;
+    PdfPagina *pag = pdf_pagina(doc, 1);
+    if (pag) {
+        Dispositivo d = dispositivo_grabador();
+        e = contenido_ejecutar(doc, pag, &d, &g);
+        comprueba(&g, e == A_OK && g.n_texto == 2 && fabs(g.ultima_matriz.e - 2.22) < 1e-4,
+                  "std14_tj: avance AFM de Helvetica 'i' = 2.22");
+        pdf_pagina_libre(pag);
+    }
+    pdf_cerrar(doc);
 }
 
 int main(void) {
@@ -1303,6 +1352,7 @@ int main(void) {
     prueba_cadenas();
     prueba_imagen_inline();
     prueba_inline_ei_v070();
+    prueba_std14_tj_v070();
     prueba_recorte();
     prueba_recorte_q();
     prueba_recorte_anidado();

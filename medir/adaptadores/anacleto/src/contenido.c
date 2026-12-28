@@ -2043,23 +2043,47 @@ static const CMap *cmap_de_enc(Interprete *it, const PdfObj *enc) {
 // Se define tras bucle(): ejecuta los CharProcs de una fuente Type3.
 static void mostrar_type3(Interprete *it, const unsigned char *s, size_t n);
 
+static const char *codificacion_de(const PdfObj *fuente_obj);
+static int codigo_unicode(const char *codificacion, int codigo);
+static const char *diferencia_nombre_c(const PdfObj *fuente_obj, int codigo);
+static FuenteTexto *fuente_texto_info(Interprete *it, const Estado *e);
+
 static double ancho_simple(Interprete *it, const PdfObj *f, unsigned code) {
     // Los 256 anchos de una fuente simple se resuelven una sola vez: mostrar un
     // rótulo consulta /Widths por cada carácter y el mismo objeto se repite.
     if (!it->cache_ancho_valido || it->cache_ancho_obj != f) {
         const PdfObj *first = dget(it, f, "FirstChar");
         const PdfObj *widths = dget(it, f, "Widths");
+        const PdfObj *fd = dget(it, f, "FontDescriptor");
         const PdfObj *miss = dget(it, f, "MissingWidth");
-        if (!miss) {
-            const PdfObj *fd = dget(it, f, "FontDescriptor");
-            if (fd) miss = dget(it, fd, "MissingWidth");
-        }
+        if (!miss && fd) miss = dget(it, fd, "MissingWidth");
         double falta = num_de(miss, 0);
         int primero = 0, nw = 0;
         if (widths && pdf_tipo(widths) == PDF_ARRAY && first && pdf_tipo(first) == PDF_NUM) {
             // FirstChar es un código de 8 bits; fuera de [0,255] no hay anchura.
             primero = entero_acotado(pdf_num(first, 0), 0, 255);
             nw = pdf_array_len(widths);
+        }
+        int emb = fd && (dget(it, fd, "FontFile") || dget(it, fd, "FontFile2") ||
+                         dget(it, fd, "FontFile3"));
+        const char *bf = nombre_de(dget(it, f, "BaseFont"));
+        int std14 = (!emb && bf) ? fuente_std14_indice(bf) : -1;
+        const char *cod = NULL;
+        const PdfObj *dif_o = NULL;
+        FuenteTexto *ft = NULL;
+        if (nw < 256 && (std14 >= 0 || emb)) {
+            cod = codificacion_de(f);
+            int sim = fd && (((int)num_de(dget(it, fd, "Flags"), 0)) & 4) != 0;
+            const char *sub = nombre_de(dget(it, f, "Subtype"));
+            if (!cod && !sim && sub &&
+                (strcmp(sub, "Type1") == 0 || strcmp(sub, "MMType1") == 0))
+                cod = "StandardEncoding";
+            const PdfObj *enc_o = dget(it, f, "Encoding");
+            dif_o = (enc_o && pdf_tipo(enc_o) == PDF_DIC)
+                        ? dget(it, enc_o, "Differences")
+                        : NULL;
+            if (emb && nw == 0 && it->estado.fuente_obj == f)
+                ft = fuente_texto_info(it, &it->estado);
         }
         for (int i = 0; i < 256; i++) {
             double w = 0;
@@ -2073,8 +2097,35 @@ static double ancho_simple(Interprete *it, const PdfObj *f, unsigned code) {
                 }
             }
             if (!hay_w) {
-                if (falta != 0) w = falta;
-                else w = 500;
+                if (nw > 0 && falta != 0) {
+                    w = falta;
+                } else if (std14 >= 0) {
+                    int uc = codigo_unicode(cod, i);
+                    int um = uc;
+                    if (dif_o) {
+                        const char *gn = diferencia_nombre_c(f, i);
+                        if (gn) {
+                            int ugn = nombre_glifo_a_unicode(gn);
+                            if (ugn >= 0) um = ugn;
+                        }
+                    }
+                    double w14 = fuente_std14_ancho(std14, i, um);
+                    w = w14 > 0.0 ? w14 * 1000.0 : (falta != 0 ? falta : 500.0);
+                } else if (emb && ft && ft->fuente) {
+                    int uc = codigo_unicode(cod, i);
+                    int um = uc;
+                    if (dif_o) {
+                        const char *gn = diferencia_nombre_c(f, i);
+                        if (gn) {
+                            int ugn = nombre_glifo_a_unicode(gn);
+                            if (ugn >= 0) um = ugn;
+                        }
+                    }
+                    double we = fuente_avance(ft->fuente, um);
+                    w = we > 0.0 ? we * 1000.0 : (falta != 0 ? falta : 500.0);
+                } else {
+                    w = falta != 0 ? falta : 500.0;
+                }
             }
             it->cache_ancho[i] = w;
         }
@@ -3732,6 +3783,7 @@ static void hacer_xobject(Interprete *it, const char *nombre) {
             gr.knockout = bool_de(dget(it, g, "K"), 0);
             gr.caja = hay_caja ? rect_transforma(e->ctm, caja) : it->caja_clip;
             gr.objeto = xo;
+            gr.recursos_form = rec;
             gr.bbox_local = caja;
             gr.hay_bbox_local = hay_caja;
             gr.ctm_local = e->ctm;
@@ -3787,6 +3839,7 @@ static void hacer_xobject(Interprete *it, const char *nombre) {
                 memset(&gr, 0, sizeof gr);
                 gr.aislado = 1;
                 gr.objeto = xo;
+                gr.recursos_form = rec_propio;
                 gr.bbox_local = caja;
                 gr.hay_bbox_local = 1;
                 gr.ctm_local = e->ctm;

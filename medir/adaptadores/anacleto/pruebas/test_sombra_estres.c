@@ -466,8 +466,7 @@ static void prueba_tipo2_extend(void) {
     comprobar_pixel(v, 50, 110, 255, 0, 0, 0);
     lienzo_libre(v);
 
-    // Eje degenerado: los dos extremos coinciden y t vale 0 en todas partes,
-    // con o sin /Extend.
+    // Eje degenerado: longitud cero no pinta nada (ISO 32000-1 §8.7.4.5.4).
     SombraDef deg = {0};
     deg.tipo = SOMBRA_AXIAL;
     deg.coords[0] = 50;
@@ -478,8 +477,8 @@ static void prueba_tipo2_extend(void) {
     rellenar(l, 9);
     est = sombra_dibujar(l, &deg, matriz_identidad(), (Rect){0, 0, 120, 20}, fn_rampa, NULL);
     COMPROBAR(est == A_OK, "tipo2 eje degenerado: devolvió %d", (int)est);
-    comprobar_pixel(l, 0, 0, 0, 0, 255, 0);
-    comprobar_pixel(l, 119, 19, 0, 0, 255, 0);
+    comprobar_pixel(l, 0, 0, 9, 9, 9, 0);
+    comprobar_pixel(l, 119, 19, 9, 9, 9, 0);
     lienzo_libre(l);
 }
 

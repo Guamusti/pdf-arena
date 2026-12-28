@@ -1173,6 +1173,96 @@ static void prueba_v070_grupos_y_guion(void) {
     }
 }
 
+static void prueba_cache_textura_multipagina(void) {
+    // Form 100x100 compartido entre 3 páginas (sin_rotar=0 por ser >64 eje-alineado):
+    //   p1 y p2 con la misma CTM deben reutilizar la textura cacheada;
+    //   p3 con giro de 180° NO debe reutilizarla (mitades roja/azul invertidas).
+    Buf b = {0};
+    size_t off[10] = {0};
+    static const char c12[] = "q 1 0 0 1 0 0 cm /Fr Do Q";
+    static const char c3[] = "q -1 0 0 -1 100 100 cm /Fr Do Q";
+    static const char form[] =
+        "1 0 0 rg 0 0 50 100 re f 0 0 1 rg 50 0 50 100 re f";
+    b_texto(&b, "%PDF-1.4\n");
+    off[1] = b.n;
+    b_texto(&b, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    off[2] = b.n;
+    b_texto(&b, "2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R] /Count 3 >>\nendobj\n");
+    off[3] = b.n;
+    b_texto(&b, "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] "
+                "/Resources << /XObject << /Fr 9 0 R >> >> /Contents 6 0 R >>\nendobj\n");
+    off[4] = b.n;
+    b_texto(&b, "4 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] "
+                "/Resources << /XObject << /Fr 9 0 R >> >> /Contents 7 0 R >>\nendobj\n");
+    off[5] = b.n;
+    b_texto(&b, "5 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] "
+                "/Resources << /XObject << /Fr 9 0 R >> >> /Contents 8 0 R >>\nendobj\n");
+    off[6] = b.n;
+    b_printf(&b, "6 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+             sizeof c12 - 1, c12);
+    off[7] = b.n;
+    b_printf(&b, "7 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+             sizeof c12 - 1, c12);
+    off[8] = b.n;
+    b_printf(&b, "8 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+             sizeof c3 - 1, c3);
+    off[9] = b.n;
+    b_printf(&b, "9 0 obj\n<< /Type /XObject /Subtype /Form /BBox [0 0 100 100] "
+                 "/Group << /S /Transparency /I true >> /Resources << >> "
+                 "/Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+             sizeof form - 1, form);
+    size_t inicio = b.n;
+    b_texto(&b, "xref\n0 10\n0000000000 65535 f \n");
+    for (int i = 1; i <= 9; i++) b_printf(&b, "%010zu 00000 n \n", off[i]);
+    b_printf(&b, "trailer\n<< /Size 10 /Root 1 0 R >>\nstartxref\n%zu\n%%%%EOF\n", inicio);
+
+    char ruta[4096];
+    int listo = escribe_temporal(&b, ruta, sizeof ruta);
+    free(b.p);
+    COMPROBAR(listo == 0, "cache_multipag: temporal");
+    if (listo != 0) return;
+    PdfDoc *doc = NULL;
+    AEstado e = pdf_abrir(ruta, &doc);
+    unlink(ruta);
+    COMPROBAR(e == A_OK && doc != NULL, "cache_multipag: abrir pdf");
+    if (!doc) return;
+    Lienzo *lz[3] = {lienzo_nuevo(100, 100), lienzo_nuevo(100, 100), lienzo_nuevo(100, 100)};
+    Dispositivo *disp = lz[0] ? dispositivo_nuevo(lz[0], NULL) : NULL;
+    if (lz[0] && lz[1] && lz[2] && disp) {
+        dispositivo_documento(disp, doc);
+        unsigned long reu[3] = {0, 0, 0};
+        for (int p = 0; p < 3; p++) {
+            if (p > 0) dispositivo_reiniciar(disp, lz[p]);
+            dispositivo_matriz(disp, (Matriz){1, 0, 0, -1, 0, 100});
+            PdfPagina *pag = pdf_pagina(doc, p + 1);
+            COMPROBAR(pag != NULL, "cache_multipag: abrir pag %d", p + 1);
+            if (pag) {
+                e = contenido_ejecutar(doc, pag, disp, disp);
+                dispositivo_reiniciar(disp, NULL);
+                COMPROBAR(e == A_OK, "cache_multipag: ejecutar pag %d", p + 1);
+                pdf_pagina_libre(pag);
+            }
+            reu[p] = dispositivo_texturas_reutilizadas(disp);
+        }
+        COMPROBAR(reu[0] == 0 && reu[1] == 1 && reu[2] == 1,
+                  "cache_multipag: reuso=(%lu,%lu,%lu) esp=(0,1,1)",
+                  reu[0], reu[1], reu[2]);
+        const uint8_t *p2l = lienzo_datos_const(lz[1]) + (50 * 100 + 25) * 4;
+        const uint8_t *p2r = lienzo_datos_const(lz[1]) + (50 * 100 + 75) * 4;
+        const uint8_t *p3l = lienzo_datos_const(lz[2]) + (50 * 100 + 25) * 4;
+        const uint8_t *p3r = lienzo_datos_const(lz[2]) + (50 * 100 + 75) * 4;
+        COMPROBAR(p2l[0] > 240 && p2l[2] < 10 && p2r[2] > 240 && p2r[0] < 10,
+                  "cache_multipag: p2 colores izq=(%u,%u,%u) der=(%u,%u,%u)",
+                  p2l[0], p2l[1], p2l[2], p2r[0], p2r[1], p2r[2]);
+        COMPROBAR(p3l[2] > 240 && p3l[0] < 10 && p3r[0] > 240 && p3r[2] < 10,
+                  "cache_multipag: p3 rot180 izq=(%u,%u,%u) der=(%u,%u,%u)",
+                  p3l[0], p3l[1], p3l[2], p3r[0], p3r[1], p3r[2]);
+    }
+    if (disp) dispositivo_libre(disp);
+    for (int p = 0; p < 3; p++) if (lz[p]) lienzo_libre(lz[p]);
+    pdf_cerrar(doc);
+}
+
 int main(void) {
     prueba_conversion();
     prueba_mascara_de_grupo();
@@ -1183,6 +1273,7 @@ int main(void) {
     prueba_wt25b_regresiones();
     prueba_wt2_060();
     prueba_v070_grupos_y_guion();
+    prueba_cache_textura_multipagina();
     if (fallos) {
         fprintf(stderr, "%d fallo(s)\n", fallos);
         return 1;

@@ -155,6 +155,7 @@ typedef struct {
     int knockout;             // /K
     Rect caja;                // /BBox del grupo, en espacio de página
     const PdfObj *objeto;     // Form XObject si el grupo proviene de Do, o NULL
+    const PdfObj *recursos_form;
     Rect bbox_local;          // /BBox del Form en su espacio local
     int hay_bbox_local;
     Matriz ctm_local;         // espacio local del Form -> espacio de página

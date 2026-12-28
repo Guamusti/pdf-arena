@@ -932,6 +932,23 @@ static uint64_t firma_textura(const DispositivoAnacleto *d, const Estado *e,
     uint64_t h = UINT64_C(1469598103934665603);
     if (!grupo->objeto) h = clave_mezcla(h, (uint64_t)d->profundidad_mascara);
     h = clave_mezcla(h, (uint64_t)(uintptr_t)grupo->objeto);
+    h = clave_mezcla(h, (uint64_t)(uintptr_t)grupo->recursos_form);
+    if (grupo->hay_bbox_local) {
+        h = clave_mezcla(h, bits_double(grupo->bbox_local.x0));
+        h = clave_mezcla(h, bits_double(grupo->bbox_local.y0));
+        h = clave_mezcla(h, bits_double(grupo->bbox_local.x1));
+        h = clave_mezcla(h, bits_double(grupo->bbox_local.y1));
+    }
+    if (!sin_rotar) {
+        Matriz mt = grupo->hay_bbox_local ? matriz_mul(grupo->ctm_local, e->ctm) : e->ctm;
+        double sx = hypot(mt.a, mt.b), sy = hypot(mt.c, mt.d);
+        if (sx > 1e-12 && sy > 1e-12) {
+            h = clave_mezcla(h, clave_escala(mt.a / sx, 1024.0));
+            h = clave_mezcla(h, clave_escala(mt.b / sx, 1024.0));
+            h = clave_mezcla(h, clave_escala(mt.c / sy, 1024.0));
+            h = clave_mezcla(h, clave_escala(mt.d / sy, 1024.0));
+        }
+    }
     if (!(grupo->objeto && grupo->aislado))
         h = clave_mezcla(h, (uint64_t)(uintptr_t)grupo->mascara);
     h = clave_mezcla(h, (uint64_t)(sin_rotar != 0));
@@ -1449,41 +1466,54 @@ static void textura_componer_afin(DispositivoAnacleto *d, const uint8_t *datos,
                     continue;
                 int x0 = tx_fp < 0 ? -1 : (int)((uint64_t)tx_fp >> 16);
                 int y0 = ty_fp < 0 ? -1 : (int)((uint64_t)ty_fp >> 16);
-                unsigned fxf, fyf;
-                if (x0 < 0) {
-                    x0 = 0;
-                    fxf = 0;
-                } else {
-                    int64_t frac = tx_fp - ((int64_t)x0 << 16) + 128;
-                    fxf = frac < 0 ? 0u : (unsigned)((uint64_t)frac >> 8);
-                    if (fxf > 256u) fxf = 256u;
-                }
-                if (y0 < 0) {
-                    y0 = 0;
-                    fyf = 0;
-                } else {
-                    int64_t frac = ty_fp - ((int64_t)y0 << 16) + 128;
-                    fyf = frac < 0 ? 0u : (unsigned)((uint64_t)frac >> 8);
-                    if (fyf > 256u) fyf = 256u;
-                }
-                if (x0 >= tw) x0 = tw - 1;
-                if (y0 >= th) y0 = th - 1;
-                int x1 = x0 + 1, y1 = y0 + 1;
-                if (x1 < 0) x1 = 0;
-                if (x1 >= tw) x1 = tw - 1;
-                if (y1 < 0) y1 = 0;
-                if (y1 >= th) y1 = th - 1;
-                const uint8_t *p00 = datos + (size_t)y0 * (size_t)tpaso + (size_t)x0 * 4;
-                const uint8_t *p10 = datos + (size_t)y0 * (size_t)tpaso + (size_t)x1 * 4;
-                const uint8_t *p01 = datos + (size_t)y1 * (size_t)tpaso + (size_t)x0 * 4;
-                const uint8_t *p11 = datos + (size_t)y1 * (size_t)tpaso + (size_t)x1 * 4;
+                int64_t frac_x = tx_fp - ((int64_t)x0 << 16) + 128;
+                int64_t frac_y = ty_fp - ((int64_t)y0 << 16) + 128;
+                unsigned fxf = frac_x < 0 ? 0u : (unsigned)((uint64_t)frac_x >> 8);
+                unsigned fyf = frac_y < 0 ? 0u : (unsigned)((uint64_t)frac_y >> 8);
+                if (fxf > 256u) fxf = 256u;
+                if (fyf > 256u) fyf = 256u;
                 unsigned w00 = (256u - fxf) * (256u - fyf);
                 unsigned w10 = fxf * (256u - fyf);
                 unsigned w01 = (256u - fxf) * fyf;
                 unsigned w11 = fxf * fyf;
-                for (int c = 0; c < 4; c++) {
-                    out[c] = (uint8_t)((p00[c] * w00 + p10[c] * w10 + p01[c] * w01 +
-                                        p11[c] * w11 + 32768u) >> 16);
+                if (x0 >= 0 && x0 + 1 < tw && y0 >= 0 && y0 + 1 < th) {
+                    const uint8_t *p00 = datos + (size_t)y0 * (size_t)tpaso + (size_t)x0 * 4;
+                    const uint8_t *p10 = p00 + 4;
+                    const uint8_t *p01 = p00 + (size_t)tpaso;
+                    const uint8_t *p11 = p01 + 4;
+                    for (int c = 0; c < 4; c++) {
+                        out[c] = (uint8_t)((p00[c] * w00 + p10[c] * w10 + p01[c] * w01 +
+                                            p11[c] * w11 + 32768u) >> 16);
+                    }
+                } else {
+                    int ok_x0 = (x0 >= 0 && x0 < tw);
+                    int ok_x1 = (x0 + 1 >= 0 && x0 + 1 < tw);
+                    int ok_y0 = (y0 >= 0 && y0 < th);
+                    int ok_y1 = (y0 + 1 >= 0 && y0 + 1 < th);
+                    unsigned acc[4] = {32768u, 32768u, 32768u, 32768u};
+                    if (ok_y0) {
+                        const uint8_t *row0 = datos + (size_t)y0 * (size_t)tpaso;
+                        if (ok_x0) {
+                            const uint8_t *p00 = row0 + (size_t)x0 * 4;
+                            for (int c = 0; c < 4; c++) acc[c] += (unsigned)p00[c] * w00;
+                        }
+                        if (ok_x1) {
+                            const uint8_t *p10 = row0 + (size_t)(x0 + 1) * 4;
+                            for (int c = 0; c < 4; c++) acc[c] += (unsigned)p10[c] * w10;
+                        }
+                    }
+                    if (ok_y1) {
+                        const uint8_t *row1 = datos + (size_t)(y0 + 1) * (size_t)tpaso;
+                        if (ok_x0) {
+                            const uint8_t *p01 = row1 + (size_t)x0 * 4;
+                            for (int c = 0; c < 4; c++) acc[c] += (unsigned)p01[c] * w01;
+                        }
+                        if (ok_x1) {
+                            const uint8_t *p11 = row1 + (size_t)(x0 + 1) * 4;
+                            for (int c = 0; c < 4; c++) acc[c] += (unsigned)p11[c] * w11;
+                        }
+                    }
+                    for (int c = 0; c < 4; c++) out[c] = (uint8_t)(acc[c] >> 16);
                 }
             }
         } else {
@@ -1492,24 +1522,49 @@ static void textura_componer_afin(DispositivoAnacleto *d, const uint8_t *datos,
                     continue;
                 int x0 = (int)floor(tx), y0 = (int)floor(ty);
                 float fxf = (float)(tx - x0), fyf = (float)(ty - y0);
-                int x1 = x0 + 1, y1 = y0 + 1;
-                if (x0 < 0) { x0 = 0; fxf = 0.0f; }
-                if (x0 >= tw) x0 = tw - 1;
-                if (x1 < 0) x1 = 0;
-                if (x1 >= tw) x1 = tw - 1;
-                if (y0 < 0) { y0 = 0; fyf = 0.0f; }
-                if (y0 >= th) y0 = th - 1;
-                if (y1 < 0) y1 = 0;
-                if (y1 >= th) y1 = th - 1;
-                const uint8_t *p00 = datos + (size_t)y0 * (size_t)tpaso + (size_t)x0 * 4;
-                const uint8_t *p10 = datos + (size_t)y0 * (size_t)tpaso + (size_t)x1 * 4;
-                const uint8_t *p01 = datos + (size_t)y1 * (size_t)tpaso + (size_t)x0 * 4;
-                const uint8_t *p11 = datos + (size_t)y1 * (size_t)tpaso + (size_t)x1 * 4;
-                for (int c = 0; c < 4; c++) {
-                    float arriba = (float)p00[c] + (float)(p10[c] - p00[c]) * fxf;
-                    float abajo = (float)p01[c] + (float)(p11[c] - p01[c]) * fxf;
-                    float v = arriba + (abajo - arriba) * fyf;
-                    out[c] = (uint8_t)(v + 0.5f);
+                float w00 = (1.0f - fxf) * (1.0f - fyf);
+                float w10 = fxf * (1.0f - fyf);
+                float w01 = (1.0f - fxf) * fyf;
+                float w11 = fxf * fyf;
+                if (x0 >= 0 && x0 + 1 < tw && y0 >= 0 && y0 + 1 < th) {
+                    const uint8_t *p00 = datos + (size_t)y0 * (size_t)tpaso + (size_t)x0 * 4;
+                    const uint8_t *p10 = p00 + 4;
+                    const uint8_t *p01 = p00 + (size_t)tpaso;
+                    const uint8_t *p11 = p01 + 4;
+                    for (int c = 0; c < 4; c++) {
+                        float v = (float)p00[c] * w00 + (float)p10[c] * w10 +
+                                  (float)p01[c] * w01 + (float)p11[c] * w11;
+                        out[c] = (uint8_t)(v + 0.5f);
+                    }
+                } else {
+                    int ok_x0 = (x0 >= 0 && x0 < tw);
+                    int ok_x1 = (x0 + 1 >= 0 && x0 + 1 < tw);
+                    int ok_y0 = (y0 >= 0 && y0 < th);
+                    int ok_y1 = (y0 + 1 >= 0 && y0 + 1 < th);
+                    float acc[4] = {0.5f, 0.5f, 0.5f, 0.5f};
+                    if (ok_y0) {
+                        const uint8_t *row0 = datos + (size_t)y0 * (size_t)tpaso;
+                        if (ok_x0) {
+                            const uint8_t *p00 = row0 + (size_t)x0 * 4;
+                            for (int c = 0; c < 4; c++) acc[c] += (float)p00[c] * w00;
+                        }
+                        if (ok_x1) {
+                            const uint8_t *p10 = row0 + (size_t)(x0 + 1) * 4;
+                            for (int c = 0; c < 4; c++) acc[c] += (float)p10[c] * w10;
+                        }
+                    }
+                    if (ok_y1) {
+                        const uint8_t *row1 = datos + (size_t)(y0 + 1) * (size_t)tpaso;
+                        if (ok_x0) {
+                            const uint8_t *p01 = row1 + (size_t)x0 * 4;
+                            for (int c = 0; c < 4; c++) acc[c] += (float)p01[c] * w01;
+                        }
+                        if (ok_x1) {
+                            const uint8_t *p11 = row1 + (size_t)(x0 + 1) * 4;
+                            for (int c = 0; c < 4; c++) acc[c] += (float)p11[c] * w11;
+                        }
+                    }
+                    for (int c = 0; c < 4; c++) out[c] = (uint8_t)acc[c];
                 }
             }
         }
@@ -4996,178 +5051,6 @@ static void fuente_guardada_libre(FuenteGuardada *g) {
     g->n_rangos_w = 0;
 }
 
-// ------------------------------------------------------------------ AFM Standard 14
-
-enum {
-    STD14_HELV = 0,
-    STD14_HELV_B = 1,
-    STD14_HELV_O = 2,
-    STD14_HELV_BO = 3,
-    STD14_TIMES_R = 4,
-    STD14_TIMES_B = 5,
-    STD14_TIMES_I = 6,
-    STD14_TIMES_BI = 7,
-    STD14_COURIER = 8,
-    STD14_COURIER_B = 9,
-    STD14_COURIER_O = 10,
-    STD14_COURIER_BO = 11,
-    STD14_SYMBOL = 12,
-    STD14_ZAPF = 13,
-};
-
-// Anchos exactos Adobe AFM (1000 u/em) en orden WinAnsi (0..255).
-static const uint16_t STD14_W_HELV[256] = {
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
-    556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
-   1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778,
-    667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
-    333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556,
-    556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584,   0,
-    556,   0, 222, 556, 333,1000, 556, 556, 333,1000, 667, 333,1000,   0, 611,   0,
-      0, 222, 222, 333, 333, 350, 556,1000, 333,1000, 500, 333, 944,   0, 500, 667,
-    278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333,
-    400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611,
-    667, 667, 667, 667, 667, 667,1000, 722, 667, 667, 667, 667, 278, 278, 278, 278,
-    722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611,
-    556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278,
-    556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500,
-};
-
-static const uint16_t STD14_W_HELV_B[256] = {
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278,
-    556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611,
-    975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778,
-    667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556,
-    333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611,
-    611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584,   0,
-    556,   0, 278, 556, 500,1000, 556, 556, 333,1000, 667, 333,1000,   0, 611,   0,
-      0, 278, 278, 500, 500, 350, 556,1000, 333,1000, 556, 333, 944,   0, 500, 667,
-    278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333,
-    400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611,
-    722, 722, 722, 722, 722, 722,1000, 722, 667, 667, 667, 667, 278, 278, 278, 278,
-    722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611,
-    556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278,
-    611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556,
-};
-
-static const uint16_t STD14_W_TIMES_R[256] = {
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    250, 333, 408, 500, 500, 833, 778, 180, 333, 333, 500, 564, 250, 333, 250, 278,
-    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 564, 564, 564, 444,
-    921, 722, 667, 667, 722, 611, 556, 722, 722, 333, 389, 722, 611, 889, 722, 722,
-    556, 722, 667, 556, 611, 722, 722, 944, 722, 722, 611, 333, 278, 333, 469, 500,
-    333, 444, 500, 444, 500, 444, 333, 500, 500, 278, 278, 500, 278, 778, 500, 500,
-    500, 500, 333, 389, 278, 500, 500, 722, 500, 500, 444, 480, 200, 480, 541,   0,
-    500,   0, 333, 500, 444,1000, 500, 500, 333,1000, 556, 333, 889,   0, 611,   0,
-      0, 333, 333, 444, 444, 350, 500,1000, 333, 980, 389, 333, 722,   0, 444, 722,
-    250, 333, 500, 500, 500, 500, 200, 500, 333, 760, 276, 500, 564, 333, 760, 333,
-    400, 564, 300, 300, 333, 500, 453, 250, 333, 300, 310, 500, 750, 750, 750, 444,
-    722, 722, 722, 722, 722, 722, 889, 667, 611, 611, 611, 611, 333, 333, 333, 333,
-    722, 722, 722, 722, 722, 722, 722, 564, 722, 722, 722, 722, 722, 722, 556, 500,
-    444, 444, 444, 444, 444, 444, 667, 444, 444, 444, 444, 444, 278, 278, 278, 278,
-    500, 500, 500, 500, 500, 500, 500, 564, 500, 500, 500, 500, 500, 500, 500, 500,
-};
-
-static const uint16_t STD14_W_TIMES_B[256] = {
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    250, 333, 555, 500, 500,1000, 833, 278, 333, 333, 500, 570, 250, 333, 250, 278,
-    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 333, 333, 570, 570, 570, 500,
-    930, 722, 667, 722, 722, 667, 611, 778, 778, 389, 500, 778, 667, 944, 722, 778,
-    611, 778, 722, 556, 667, 722, 722,1000, 722, 722, 667, 333, 278, 333, 581, 500,
-    333, 500, 556, 444, 556, 444, 333, 500, 556, 278, 333, 556, 278, 833, 556, 500,
-    556, 556, 444, 389, 333, 556, 500, 722, 500, 500, 444, 394, 220, 394, 520,   0,
-    500,   0, 333, 500, 500,1000, 500, 500, 333,1000, 556, 333,1000,   0, 667,   0,
-      0, 333, 333, 500, 500, 350, 500,1000, 333,1000, 389, 333, 722,   0, 444, 722,
-    250, 333, 500, 500, 500, 500, 220, 500, 333, 747, 300, 500, 570, 333, 747, 333,
-    400, 570, 300, 300, 333, 556, 540, 250, 333, 300, 330, 500, 750, 750, 750, 500,
-    722, 722, 722, 722, 722, 722,1000, 722, 667, 667, 667, 667, 389, 389, 389, 389,
-    722, 722, 778, 778, 778, 778, 778, 570, 778, 722, 722, 722, 722, 722, 611, 556,
-    500, 500, 500, 500, 500, 500, 722, 444, 444, 444, 444, 444, 278, 278, 278, 278,
-    500, 556, 500, 500, 500, 500, 500, 570, 500, 556, 556, 556, 556, 500, 556, 500,
-};
-
-static const uint16_t STD14_W_TIMES_I[256] = {
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    250, 333, 420, 500, 500, 833, 778, 214, 333, 333, 500, 675, 250, 333, 250, 278,
-    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 333, 333, 675, 675, 675, 500,
-    920, 611, 611, 667, 722, 611, 611, 722, 722, 333, 444, 667, 556, 833, 667, 722,
-    611, 722, 611, 500, 556, 722, 611, 833, 611, 556, 556, 389, 278, 389, 422, 500,
-    333, 500, 500, 444, 500, 444, 278, 500, 500, 278, 278, 444, 278, 722, 500, 500,
-    500, 500, 389, 389, 278, 500, 444, 667, 444, 444, 389, 400, 275, 400, 541,   0,
-    500,   0, 333, 500, 556, 889, 500, 500, 333,1000, 500, 333, 944,   0, 556,   0,
-      0, 333, 333, 556, 556, 350, 500, 889, 333, 980, 389, 333, 667,   0, 389, 556,
-    250, 389, 500, 500, 500, 500, 275, 500, 333, 760, 276, 500, 675, 333, 760, 333,
-    400, 675, 300, 300, 333, 500, 523, 250, 333, 300, 310, 500, 750, 750, 750, 500,
-    611, 611, 611, 611, 611, 611, 889, 667, 611, 611, 611, 611, 333, 333, 333, 333,
-    722, 667, 722, 722, 722, 722, 722, 675, 722, 722, 722, 722, 722, 556, 611, 500,
-    500, 500, 500, 500, 500, 500, 667, 444, 444, 444, 444, 444, 278, 278, 278, 278,
-    500, 500, 500, 500, 500, 500, 500, 675, 500, 500, 500, 500, 500, 444, 500, 444,
-};
-
-static const uint16_t STD14_W_TIMES_BI[256] = {
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    250, 389, 555, 500, 500, 833, 778, 278, 333, 333, 500, 570, 250, 333, 250, 278,
-    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 333, 333, 570, 570, 570, 500,
-    832, 667, 667, 667, 722, 667, 667, 722, 778, 389, 500, 667, 611, 889, 722, 722,
-    611, 722, 667, 556, 611, 722, 667, 889, 667, 611, 611, 333, 278, 333, 570, 500,
-    333, 500, 500, 444, 500, 444, 333, 500, 556, 278, 278, 500, 278, 778, 556, 500,
-    500, 500, 389, 389, 278, 556, 444, 667, 500, 444, 389, 348, 220, 348, 570,   0,
-    500,   0, 333, 500, 500,1000, 500, 500, 333,1000, 556, 333, 944,   0, 611,   0,
-      0, 333, 333, 500, 500, 350, 500,1000, 333,1000, 389, 333, 722,   0, 389, 611,
-    250, 389, 500, 500, 500, 500, 220, 500, 333, 747, 266, 500, 606, 333, 747, 333,
-    400, 570, 300, 300, 333, 576, 500, 250, 333, 300, 300, 500, 750, 750, 750, 500,
-    667, 667, 667, 667, 667, 667, 944, 667, 667, 667, 667, 667, 389, 389, 389, 389,
-    722, 722, 722, 722, 722, 722, 722, 570, 722, 722, 722, 722, 722, 611, 611, 500,
-    500, 500, 500, 500, 500, 500, 722, 444, 444, 444, 444, 444, 278, 278, 278, 278,
-    500, 556, 500, 500, 500, 500, 500, 570, 500, 556, 556, 556, 556, 444, 500, 444,
-};
-
-static const uint16_t STD14_W_SYMBOL[256] = {
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    250, 333, 713, 500, 549, 833, 778, 439, 333, 333, 500, 549, 250, 549, 250, 278,
-    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 549, 549, 549, 444,
-    549, 722, 667, 722, 612, 611, 763, 603, 722, 333, 631, 722, 686, 889, 722, 722,
-    768, 741, 556, 592, 611, 690, 439, 768, 645, 795, 611, 333, 863, 333, 658, 500,
-    500, 631, 549, 549, 494, 439, 521, 411, 603, 329, 603, 549, 549, 576, 521, 549,
-    549, 521, 549, 603, 439, 576, 713, 686, 493, 686, 494, 480, 200, 480, 549,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    750, 620, 247, 549, 167, 713, 500, 753, 753, 753, 753,1042, 987, 603, 987, 603,
-    400, 549, 411, 549, 549, 713, 494, 460, 549, 549, 549, 549,1000, 603,1000, 658,
-    823, 686, 795, 987, 768, 768, 823, 768, 768, 713, 713, 713, 713, 713, 713, 713,
-    768, 713, 790, 790, 890, 823, 549, 250, 713, 603, 603,1042, 987, 603, 987, 603,
-    494, 329, 790, 790, 786, 713, 384, 384, 384, 384, 384, 384, 494, 494, 494, 494,
-      0, 329, 274, 686, 686, 686, 384, 384, 384, 384, 384, 384, 494, 494, 494,   0,
-};
-
-static const uint16_t STD14_W_ZAPF[256] = {
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    278, 974, 961, 974, 980, 719, 789, 790, 791, 690, 960, 939, 549, 855, 911, 933,
-    911, 945, 974, 755, 846, 762, 761, 571, 677, 763, 760, 759, 754, 494, 552, 537,
-    577, 692, 786, 788, 788, 790, 793, 794, 816, 823, 789, 841, 823, 833, 816, 831,
-    923, 744, 723, 749, 790, 792, 695, 776, 768, 792, 759, 707, 708, 682, 701, 826,
-    815, 789, 789, 707, 687, 696, 689, 786, 787, 713, 791, 785, 791, 873, 761, 762,
-    762, 759, 759, 892, 892, 788, 784, 438, 138, 277, 415, 392, 392, 668, 668,   0,
-    390, 390, 317, 317, 276, 276, 509, 509, 410, 410, 234, 234, 334, 334,   0,   0,
-      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-      0, 732, 544, 544, 910, 667, 760, 760, 776, 595, 694, 626, 788, 788, 788, 788,
-    788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788,
-    788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788,
-    788, 788, 788, 788, 894, 838,1016, 458, 748, 924, 748, 918, 927, 928, 928, 834,
-    873, 828, 924, 924, 917, 930, 931, 463, 883, 836, 836, 867, 867, 696, 696, 874,
-      0, 874, 760, 946, 771, 865, 771, 888, 967, 888, 831, 873, 927, 970, 918,   0,
-};
-
 static int str_contiene_ci(const char *s, const char *sub) {
     if (!s || !sub || !*sub) return 0;
     for (const char *p = s; *p; p++) {
@@ -5185,109 +5068,9 @@ static int str_contiene_ci(const char *s, const char *sub) {
     return 0;
 }
 
-static int std14_indice_de(const char *base_font) {
-    if (!base_font) return -1;
-    const char *p = strchr(base_font, '+');
-    const char *s = p ? p + 1 : base_font;
-    if (str_contiene_ci(s, "symbol")) return STD14_SYMBOL;
-    if (str_contiene_ci(s, "zapfdingbats") || str_contiene_ci(s, "dingbats"))
-        return STD14_ZAPF;
-    int bold = str_contiene_ci(s, "bold") || str_contiene_ci(s, "black") ||
-               str_contiene_ci(s, "heavy") || str_contiene_ci(s, "demi");
-    int ital = str_contiene_ci(s, "italic") || str_contiene_ci(s, "oblique") ||
-               str_contiene_ci(s, "slant");
-    if (str_contiene_ci(s, "courier")) {
-        if (bold && ital) return STD14_COURIER_BO;
-        if (bold) return STD14_COURIER_B;
-        if (ital) return STD14_COURIER_O;
-        return STD14_COURIER;
-    }
-    if (str_contiene_ci(s, "times")) {
-        if (bold && ital) return STD14_TIMES_BI;
-        if (bold) return STD14_TIMES_B;
-        if (ital) return STD14_TIMES_I;
-        return STD14_TIMES_R;
-    }
-    if (str_contiene_ci(s, "helvetica") || str_contiene_ci(s, "arial")) {
-        if (bold && ital) return STD14_HELV_BO;
-        if (bold) return STD14_HELV_B;
-        if (ital) return STD14_HELV_O;
-        return STD14_HELV;
-    }
-    return -1;
-}
-
-static int unicode_a_winansi_cod(int u) {
-    if (u >= 0x20 && u <= 0x7E) return u;
-    if (u >= 0xA0 && u <= 0xFF) return u;
-    switch (u) {
-        case 0x20AC: return 0x80;
-        case 0x201A: return 0x82;
-        case 0x0192: return 0x83;
-        case 0x201E: return 0x84;
-        case 0x2026: return 0x85;
-        case 0x2020: return 0x86;
-        case 0x2021: return 0x87;
-        case 0x02C6: return 0x88;
-        case 0x2030: return 0x89;
-        case 0x0160: return 0x8A;
-        case 0x2039: return 0x8B;
-        case 0x0152: return 0x8C;
-        case 0x017D: return 0x8E;
-        case 0x2018: return 0x91;
-        case 0x2019: return 0x92;
-        case 0x201C: return 0x93;
-        case 0x201D: return 0x94;
-        case 0x2022: return 0x95;
-        case 0x2013: return 0x96;
-        case 0x2014: return 0x97;
-        case 0x02DC: return 0x98;
-        case 0x2122: return 0x99;
-        case 0x0161: return 0x9A;
-        case 0x203A: return 0x9B;
-        case 0x0153: return 0x9C;
-        case 0x017E: return 0x9E;
-        case 0x0178: return 0x9F;
-        default: return -1;
-    }
-}
-
-static double std14_ancho_de(int std14_idx, int codigo, int unicode) {
-    if (std14_idx < 0) return -1.0;
-    if (std14_idx >= STD14_COURIER && std14_idx <= STD14_COURIER_BO)
-        return (codigo >= 32 || unicode >= 32) ? 0.6 : -1.0;
-    if (std14_idx == STD14_SYMBOL) {
-        if (codigo >= 0 && codigo < 256 && STD14_W_SYMBOL[codigo] > 0)
-            return (double)STD14_W_SYMBOL[codigo] / 1000.0;
-        return -1.0;
-    }
-    if (std14_idx == STD14_ZAPF) {
-        if (codigo >= 0 && codigo < 256 && STD14_W_ZAPF[codigo] > 0)
-            return (double)STD14_W_ZAPF[codigo] / 1000.0;
-        return -1.0;
-    }
-    const uint16_t *tab = NULL;
-    switch (std14_idx) {
-        case STD14_HELV:
-        case STD14_HELV_O:    tab = STD14_W_HELV; break;
-        case STD14_HELV_B:
-        case STD14_HELV_BO:   tab = STD14_W_HELV_B; break;
-        case STD14_TIMES_R:   tab = STD14_W_TIMES_R; break;
-        case STD14_TIMES_B:   tab = STD14_W_TIMES_B; break;
-        case STD14_TIMES_I:   tab = STD14_W_TIMES_I; break;
-        case STD14_TIMES_BI:  tab = STD14_W_TIMES_BI; break;
-        default: return -1.0;
-    }
-    int wa = unicode_a_winansi_cod(unicode);
-    if (wa >= 0 && tab[wa] > 0) return (double)tab[wa] / 1000.0;
-    if (codigo >= 0 && codigo < 256 && tab[codigo] > 0)
-        return (double)tab[codigo] / 1000.0;
-    return -1.0;
-}
-
 static int nombre_parece_latino(const char *s) {
     if (!s) return 0;
-    if (std14_indice_de(s) >= 0) return 1;
+    if (fuente_std14_indice(s) >= 0) return 1;
     return str_contiene_ci(s, "calibri") || str_contiene_ci(s, "cambria") ||
            str_contiene_ci(s, "verdana") || str_contiene_ci(s, "georgia") ||
            str_contiene_ci(s, "tahoma") || str_contiene_ci(s, "segoe") ||
@@ -5470,7 +5253,7 @@ static FuenteGuardada *fuente_guardada_de_objeto(DispositivoAnacleto *d, const P
     int es_utf16_be = 0;
     const PdfObj *base_font_obj = pdf_dict_get(obj, "BaseFont");
     const char *base_font_nombre = base_font_obj ? pdf_nombre(base_font_obj) : NULL;
-    int std14_idx = es_fallback ? std14_indice_de(base_font_nombre) : -1;
+    int std14_idx = es_fallback ? fuente_std14_indice(base_font_nombre) : -1;
     int es_negrita = 0, es_cursiva = 0;
     if (es_fallback) {
         const char *bf = base_font_nombre;
@@ -6178,6 +5961,10 @@ static void texto(void *base, const Texto *t, const Clip *clip) {
         (!compuesta && t->fuente_obj) ? pdf_dict_get(t->fuente_obj, "Encoding") : NULL;
     const PdfObj *dif_o =
         (enc_o && pdf_tipo(enc_o) == PDF_DIC) ? pdf_dict_get(enc_o, "Differences") : NULL;
+    int sin_base_enc = (enc_o == NULL) ||
+                       (pdf_tipo(enc_o) == PDF_DIC && !pdf_dict_get(enc_o, "BaseEncoding"));
+    int es_tipo1_o_mm = nombre_sub &&
+                        (strcmp(nombre_sub, "Type1") == 0 || strcmp(nombre_sub, "MMType1") == 0);
     int texto_subpx =
         (!compuesta && !dif_o && fg && !recorta && (rellena || traza) && s1 < 1.0 && s2 < 1.0);
 
@@ -6282,7 +6069,7 @@ static void texto(void *base, const Texto *t, const Clip *clip) {
                     SubpxGlifo *sg = &fg->subpx[uc];
                     if (sg->estado == 0) {
                         double av_afm = (fg->es_fallback && fg->std14_idx >= 0)
-                                            ? std14_ancho_de(fg->std14_idx, codigo, uc)
+                                            ? fuente_std14_ancho(fg->std14_idx, codigo, uc)
                                             : -1.0;
                         sg->avance = av_afm > 0.0 ? av_afm : fuente_avance(f, uc);
                         if (fg->es_fallback &&
@@ -6381,7 +6168,7 @@ static void texto(void *base, const Texto *t, const Clip *clip) {
                 if (fg->rangos_w || fg->dw != 1000.0) {
                     av = ancho_cid_de(fg, cid_val) / 1000.0;
                 } else if (fg->std14_idx >= 0 && u_fb >= 0) {
-                    double av_afm = std14_ancho_de(fg->std14_idx, u_fb, u_fb);
+                    double av_afm = fuente_std14_ancho(fg->std14_idx, u_fb, u_fb);
                     av = av_afm > 0.0 ? av_afm : (fg->es_cjk_fallback ? 1.0 : fuente_avance(f, u_fb));
                 } else {
                     av = fg->es_cjk_fallback ? 1.0 : (u_fb >= 0 ? fuente_avance(f, u_fb) : 1.0);
@@ -6497,7 +6284,7 @@ static void texto(void *base, const Texto *t, const Clip *clip) {
             if (fg && fg->tiene_anchos_simple && fg->tiene_ancho[codigo & 255]) {
                 av = fg->anchos[codigo & 255] / 1000.0;
             } else if (fg && fg->es_fallback && fg->std14_idx >= 0) {
-                double av_afm = std14_ancho_de(fg->std14_idx, codigo, u_metric);
+                double av_afm = fuente_std14_ancho(fg->std14_idx, codigo, u_metric);
                 av = av_afm > 0.0 ? av_afm : w_nat;
             } else {
                 av = w_nat;
@@ -6529,7 +6316,8 @@ static void texto(void *base, const Texto *t, const Clip *clip) {
                         res = fuente_glifo(f, unicode, &g, &caja);
                     }
                 }
-            } else if (fg && fg->simbolica && !enc_o) {
+            } else if (fg && !fg->es_fallback && sin_base_enc &&
+                       (fg->simbolica || es_tipo1_o_mm)) {
                 int gid = fuente_glifo_por_cod_simbolico(f, codigo);
                 res = gid > 0 ? fuente_glifo_gid(f, gid, &g, &caja) : 0;
                 if (res <= 0) res = fuente_glifo(f, unicode, &g, &caja);
@@ -12072,36 +11860,44 @@ static void grupo_inicio(void *base, const Grupo *grupo) {
             Matriz mt = matriz_mul(grupo->ctm_local, e->ctm);
             double sx = hypot(mt.a, mt.b);
             double sy = hypot(mt.c, mt.d);
-            int cbw = pixeles_de(lw * sx);
-            int cbh = pixeles_de(lh * sy);
-            if (cbw < 1) cbw = 1;
-            if (cbh < 1) cbh = 1;
-            if (cbw < 64 && cbh < 64) {
-                if (cbw >= cbh) {
-                    cbh = (int)lround((double)cbh * 64.0 / (double)cbw);
-                    cbw = 64;
-                } else {
-                    cbw = (int)lround((double)cbw * 64.0 / (double)cbh);
-                    cbh = 64;
-                }
-                if (cbw < 1) cbw = 1;
-                else if (cbw > 128) cbw = 128;
-                if (cbh < 1) cbh = 1;
-                else if (cbh > 128) cbh = 128;
-            }
+            int cbw_orig = pixeles_de(lw * sx);
+            int cbh_orig = pixeles_de(lh * sy);
+            if (cbw_orig < 1) cbw_orig = 1;
+            if (cbh_orig < 1) cbh_orig = 1;
             // Solo cuando la caja entera cabe razonablemente (no un zoom gigante
             // donde solo se ve una esquina).
             int area_w = pixeles_de(area.x1 - area.x0);
             int area_h = pixeles_de(area.y1 - area.y0);
-            if (cbw <= 1024 && cbh <= 1024 &&
-                (fabs(mt.b) > 1e-6 || fabs(mt.c) > 1e-6 || (cbw <= 64 && cbh <= 64)) &&
-                (int64_t)cbw * cbh <= 16 * (int64_t)(area_w + 64) * (area_h + 64) &&
+            if (cbw_orig <= 1024 && cbh_orig <= 1024 &&
+                (fabs(mt.b) > 1e-6 || fabs(mt.c) > 1e-6 || (cbw_orig <= 64 && cbh_orig <= 64)) &&
+                (int64_t)cbw_orig * cbh_orig <= 16 * (int64_t)(area_w + 64) * (area_h + 64) &&
                 matriz_inversa_d(grupo->ctm_local, &inv_local)) {
-                sin_rotar = 1;
-                bbox_local = grupo->bbox_local;
-                m_local_dev = mt;
-                bw = cbw;
-                bh = cbh;
+                int cbw, cbh;
+                if (abs(cbw_orig - cbh_orig) <= 1 && fabs(lw - lh) <= 1e-3 * fmax(lw, lh)) {
+                    int req = (cbw_orig > cbh_orig ? cbw_orig : cbh_orig) * 2;
+                    int p2 = 128;
+                    while (p2 < req && p2 < 1024) p2 <<= 1;
+                    cbw = p2;
+                    cbh = p2;
+                } else {
+                    int max_orig = cbw_orig > cbh_orig ? cbw_orig : cbh_orig;
+                    double scale = 2.0;
+                    if (max_orig * scale > 1024.0) scale = 1024.0 / (double)max_orig;
+                    else if (max_orig * scale < 128.0) scale = 128.0 / (double)max_orig;
+                    cbw = (int)lround((double)cbw_orig * scale);
+                    cbh = (int)lround((double)cbh_orig * scale);
+                    if (cbw < 1) cbw = 1;
+                    else if (cbw > 1024) cbw = 1024;
+                    if (cbh < 1) cbh = 1;
+                    else if (cbh > 1024) cbh = 1024;
+                }
+                if ((int64_t)cbw * cbh <= 1024 * 1024) {
+                    sin_rotar = 1;
+                    bbox_local = grupo->bbox_local;
+                    m_local_dev = mt;
+                    bw = cbw;
+                    bh = cbh;
+                }
             }
         }
     }
@@ -12432,6 +12228,7 @@ static void grupo_fin(void *base) {
         d->pincel_lienzo = g.pincel_lienzo_anterior;
         Rect en_padre = rect_vacio();
         Rect sucio_en_padre = rect_vacio();
+        int tex_guardada = 0;
         if (d->destino) {
             en_padre = rect_interseca(
                 rect_trasladar(g.area, -g.origen_anterior.x, -g.origen_anterior.y),
@@ -12497,8 +12294,29 @@ static void grupo_fin(void *base) {
                     sucio_en_padre = en_padre;
                 } else if (g.sin_rotar) {
                     if (!rect_vacio_p(sucio_grupo)) {
-                        textura_componer_afin(d, fuente.datos, g.bw, g.bh,
-                                              fuente.zancada, g.bbox_local, g.m_local_dev, g.area,
+                        const uint8_t *comp_datos = fuente.datos;
+                        int comp_w = g.bw, comp_h = g.bh;
+                        ptrdiff_t comp_paso = fuente.zancada;
+                        if (g.cacheable && g.usos >= TEXTURA_USOS_MIN) {
+                            int prev_n = d->n_texturas;
+                            textura_guardar(d, &g);
+                            tex_guardada = 1;
+                            if (d->n_texturas > 0) {
+                                const Textura *gt = &d->texturas[d->n_texturas - 1];
+                                if (d->n_texturas > prev_n ||
+                                    (gt->objeto == g.objeto && gt->firma == g.firma &&
+                                     gt->ancho == g.bw && gt->alto == g.bh)) {
+                                    double bw_loc = g.bbox_local.x1 - g.bbox_local.x0;
+                                    double bh_loc = g.bbox_local.y1 - g.bbox_local.y0;
+                                    double dev_w = bw_loc * hypot(g.m_local_dev.a, g.m_local_dev.b);
+                                    double dev_h = bh_loc * hypot(g.m_local_dev.c, g.m_local_dev.d);
+                                    textura_elegir_mip(gt, dev_w, dev_h, &comp_datos, &comp_w, &comp_h);
+                                    comp_paso = (ptrdiff_t)comp_w * 4;
+                                }
+                            }
+                        }
+                        textura_componer_afin(d, comp_datos, comp_w, comp_h,
+                                              comp_paso, g.bbox_local, g.m_local_dev, g.area,
                                               g.modo, g.alfa,
                                               g.tiene_mascara ? &g.mascara : NULL);
                         sucio_en_padre = en_padre;
@@ -12625,7 +12443,7 @@ static void grupo_fin(void *base) {
         d->sucio = rect_union(g.sucio_anterior, sucio_en_padre);
         // Lo que se repite mucho se guarda como textura antes de reciclar el
         // lienzo: la próxima vez se compone en vez de reinterpretarse.
-        if (g.cacheable && g.usos >= TEXTURA_USOS_MIN && !rect_vacio_p(sucio_grupo))
+        if (!tex_guardada && g.cacheable && g.usos >= TEXTURA_USOS_MIN && !rect_vacio_p(sucio_grupo))
             textura_guardar(d, &g);
         lienzo_devolver(d, g.lienzo, sucio_grupo, pincel_grupo);
     }
@@ -13034,16 +12852,12 @@ void dispositivo_reiniciar(Dispositivo *base, Lienzo *lienzo) {
     d->ciclo_prof = 0;
     clip_mascara_unref(d->clip_mask);
     d->clip_mask = NULL;
-    // Limpiar texturas de grupo y celdas de patrón cacheadas al cambiar de página
-    // para evitar contaminación entre páginas (p. ej. infinito p100 / p199).
-    for (int i = 0; i < d->n_texturas; i++) {
-        free(d->texturas[i].datos);
-        textura_mip_liberar(&d->texturas[i]);
+    // Conserva texturas de Form XObjects con objeto PDF entre páginas del
+    // mismo documento (p. ej. cenefa compartida de pergamino); descarta las
+    // anónimas que no pueden casar en otra página.
+    for (int i = d->n_texturas - 1; i >= 0; i--) {
+        if (!d->texturas[i].objeto) textura_soltar(d, i);
     }
-    d->n_texturas = 0;
-    d->textura_bytes = 0;
-    d->textura_orden = 0;
-    memset(d->pendientes, 0, sizeof d->pendientes);
     pat_cell_cache_limpiar(d);
     d->ultimo_error = A_OK;
     // Los pintores de banda y el pincel están ligados a un lienzo concreto: si
@@ -13175,7 +12989,19 @@ unsigned long dispositivo_texturas_reutilizadas(const Dispositivo *base) {
 
 void dispositivo_documento(Dispositivo *base, PdfDoc *doc) {
     DispositivoAnacleto *d = (DispositivoAnacleto *)base;
-    if (d) d->doc = doc;
+    if (!d) return;
+    if (d->doc != doc) {
+        for (int i = 0; i < d->n_texturas; i++) {
+            free(d->texturas[i].datos);
+            textura_mip_liberar(&d->texturas[i]);
+        }
+        d->n_texturas = 0;
+        d->textura_bytes = 0;
+        d->textura_orden = 0;
+        memset(d->pendientes, 0, sizeof d->pendientes);
+        pat_cell_cache_limpiar(d);
+        d->doc = doc;
+    }
 }
 
 void dispositivo_matriz(Dispositivo *base, Matriz m) {
