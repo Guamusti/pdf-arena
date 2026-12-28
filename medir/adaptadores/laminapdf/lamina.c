@@ -46,12 +46,13 @@ int main(int argc, char **argv) {
         if (caja.rotate == 90 || caja.rotate == 270) { double x = w; w = h; h = x; }
         int wpx, hpx;
         encajar(w, h, lado, &wpx, &hpx);
-        hpx = lp_fit_height(&caja, wpx);
         unsigned char *px = malloc((size_t)wpx * hpx * 4);
         lp_render_params rp;
         lp_render_params_init(&rp);
         rp.thin_lines = 1;  /* las líneas más finas que un píxel, por el área que cubren */
-        lp_fit_matrix(&caja, wpx, 1.0, rp.matrix);
+        /* la misma escala en los dos ejes, la del lado mayor, en el tamaño que da encajar() */
+        lp_fit_matrix(&caja, lado, 1.0, rp.matrix);
+        if (h > w) for (int k = 0; k < 6; k++) rp.matrix[k] *= w / h;
         lp_bitmap bm = {px, wpx, hpx, (size_t)wpx * 4, LP_RGBA8};
         lp_status st = px ? lp_page_render(page, &rp, &bm) : LP_ERR_MEMORY;
         if (st != LP_OK) {
