@@ -181,8 +181,8 @@ window.ARENA_PARIENTES = {
    {
     "de": "h1st0ry",
     "tipo": "deriva",
-    "que": "Parte de H1st0ry PDF 0.1.8: casi todo el motor; cambian el dibujo de imágenes, patrones y máscaras y el reparto de los JPEG",
-    "prueba": "https://github.com/byneur/pelicanopdf/blob/8aff06d0d3f4c95ef18005fd7d140754d6a6bd3f/NOTICE"
+    "que": "Parte de H1st0ry PDF 0.1.8, con los sombreados por función y los grupos de copias de la 0.1.10 y la 0.1.11: todo el motor menos el dibujo de imágenes, patrones y máscaras, los sellos de las letras, lo que se guarda entre páginas y el reparto entre núcleos",
+    "prueba": "https://github.com/byneur/pelicanopdf/blob/c1f38eeb10f3d38ce6524d80667b564d47d432f4/NOTICE"
    }
   ],
   "tizona": [
