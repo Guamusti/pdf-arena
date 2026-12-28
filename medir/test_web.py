@@ -103,6 +103,46 @@ addEventListener('load', async () => {
       hechas.push(a);
     } catch (e) { fallos.push(a + ': ' + e.message); }
   }
+  // Las tablas largas: sin desplazamiento propio en vertical, y con la cabecera a la vista y en su sitio al bajar,
+  // también después de reordenar desde ella. Los avisos de scroll se mandan a mano: sin ventana no siempre llegan.
+  const baja = y => { window.scrollTo({ top: y, behavior: 'instant' }); window.dispatchEvent(new Event('scroll')); };
+  for (const a of ['rendimiento', 'conformidad', 'corrientes', 'dibujos']) {
+    try {
+      history.replaceState(null, '', DISCO ? '#' + a : enlace(a));
+      pintar(true);
+      const caja = () => document.querySelector('#contenido .desliza'), copia = () => document.querySelector('.cab-pegada');
+      const mira = cuando => {
+        if (!copia() || copia().hidden) return fallos.push(`${a}: ${cuando}, la cabecera no se queda a la vista`);
+        const xs = d => [...d.querySelectorAll('thead th')].map(e => e.getBoundingClientRect().left), de = xs(caja());
+        if (xs(copia()).some((x, i) => Math.abs(x - de[i]) > 1.5)) fallos.push(`${a}: ${cuando}, la cabecera no cuadra con sus columnas`);
+      };
+      if (caja().scrollHeight > caja().clientHeight + 1 && getComputedStyle(caja()).maxHeight !== 'none') fallos.push(a + ': la tabla se desplaza en vertical');
+      caja().scrollLeft = 150;
+      baja(caja().getBoundingClientRect().top + window.scrollY + 600);
+      mira('al bajar');
+      const b = copia() && copia().querySelectorAll('button.ordena')[2];
+      if (b) {
+        b.click();
+        if (![...caja().querySelectorAll('[aria-sort]')].some(x => x.getAttribute('aria-sort') !== 'none' && (x.querySelector('.ordena') || {}).dataset?.col === b.dataset.col)) fallos.push(a + ': la cabecera pegada no ordena');
+        mira('al reordenar');
+      }
+      baja(0);
+      if (copia() && !copia().hidden) fallos.push(a + ': la cabecera pegada no se quita al subir');
+    } catch (e) { fallos.push(a + ', cabecera: ' + e.message); }
+  }
+  // Las muestras de Páginas corrientes: con cada lector, todas las páginas, una vez.
+  try {
+    history.replaceState(null, '', DISCO ? '#corrientes' : enlace('corrientes'));
+    pintar(true);
+    const s = document.querySelector('#corr-lector');
+    for (const o of [...s.options]) {
+      s.value = o.value;
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+      const n = document.querySelectorAll('.pags-mal > li, .pags-bien > li').length;
+      if (n !== P.muestra.length) fallos.push(`corrientes: ${o.value} enseña ${n} páginas de ${P.muestra.length}`);
+      raroEn('corrientes, ' + o.value, document.querySelector('#corr-muestra').innerHTML);
+    }
+  } catch (e) { fallos.push('corrientes, muestras: ' + e.message); }
   // La navegación de verdad: el ancla, atrás y el foco en el título.
   try {
     history.replaceState(null, '', DISCO ? '#resumen' : enlace('resumen'));

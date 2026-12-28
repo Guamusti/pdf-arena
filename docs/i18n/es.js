@@ -276,7 +276,9 @@
     corrIntro2: (n, s) => `La respuesta se calcula a partir de la misma escena, sin ningún motor, y se compara la página entera. El suavizado de los bordes no cuenta, pero cada página está sorteada para que se note si falta cualquiera de sus tres elementos. La velocidad tampoco cuenta, salvo en las ${n} últimas, las páginas cargadas: llevan miles de sellos, máscaras o mallas, como un plano o un mapa, y hay ${s} segundos para dar cada una.`,
     leyCorr: 'Cada columna es un elemento: en cuántas de las páginas que lo llevan acierta el lector (✓, en todas). Una página que falla cuenta en sus tres columnas, así que lo que un motor no sabe hacer es lo que tiene la columna más baja.',
     corrMuestraTitulo: 'Unas cuantas, para que lo veas',
-    corrMuestraIntro: n => `Las mismas ${n} páginas en todos. Entre ellas están todos los elementos.`,
+    corrMuestraIntro: n => `Las mismas ${n} páginas para todos, y entre ellas están todos los elementos. Elige un lector y mira qué ha hecho con ellas.`,
+    corrFalla: n => n === 1 ? 'Falla una' : `Falla ${n}`,
+    corrAcierta: (n, m) => n === m ? `Las ${m}, clavadas` : n === 1 ? 'Acierta una' : `Acierta ${n}`,
     corrTipos: {
       relleno: "formas",
       trazo: "trazos",

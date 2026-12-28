@@ -691,3 +691,11 @@ El usuario se dio cuenta de que las tablas (`#panorama`, `#corrientes`, `#rendim
 - **A la vista.** Una tira con las diez tablas debajo de la cabecera, en todas las páginas; el bloque «Todos los resultados» tras la clasificación, con lo mejor de cada tabla (si hay empate, se nombra al que va mejor en la clasificación), y un mapa de la web en el pie. En la cabecera quedan cuatro enlaces de la portada.
 - **Por si se repite.** `RAIZ` es una dirección entera: con una relativa, al cambiar de carpeta sin recargar se perderían las imágenes. `medir/compartir/imagenes.js` ejecuta `visor.js` sin navegador y quita sus dos últimas líneas: lo que se haga al arrancar va dentro de `pintarCabecera`. `test_web.py` sirve la web en local, sigue los enlaces y comprueba que ninguno vaya a donde no hay nada.
 - **Para más adelante**: una página por lector (más de 400), si las de los monstruos traen visitas.
+
+### Las muestras de Páginas corrientes y el desplazamiento de las tablas (29-12-2026)
+
+El usuario, al ver `/corrientes/` recién puesta a la vista: el listado de lo que dibuja cada lector era «infumable», con más de cincuenta tiras de 40 páginas una detrás de otra, y los ✓ junto a cada nombre no caían encima de la página a la que se referían. Tampoco entendía que las tablas se desplazaran en vertical dentro de su caja.
+
+- **Un lector cada vez**, elegido en un desplegable que dice cuántas acierta. Primero, las que falla, cada una junto a su respuesta y con los tres elementos que lleva; debajo y más pequeñas, las que acierta. Sin marcas: lo dice el grupo. De entrada sale el primero de la tabla que falle alguna. Las imágenes son las tiras de siempre, recortadas con CSS (`muestraCorrientes`), y `corrientes.js` lleva además qué elementos tiene cada página (`muestra_tipos`).
+- **Las tablas ya solo se desplazan a lo ancho**, y a lo alto lo hace la página. El tope de altura estaba para que la cabecera se quedara a la vista, y sin ella una tabla de 54 filas y 53 columnas de ✓ no se entiende: ahora se queda una copia de la cabecera debajo de la de la web (`cabeceraPegada`), que se mueve a lo ancho con la tabla y también ordena.
+- La clase `.tira` del menú de las tablas chocaba con la de las tiras de muestra, que ya no existen.

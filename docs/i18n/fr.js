@@ -210,7 +210,9 @@
     corrIntro2: (n, s) => `La réponse est calculée à partir de la même scène, sans aucun moteur, et la page est comparée en entier. Le lissage des bords ne compte pas, mais chaque page est tirée de façon que l'absence de n'importe lequel de ses trois éléments se remarque. La vitesse ne compte pas non plus, sauf dans les ${n} dernières, les pages chargées : elles portent des milliers de tampons, de masques ou de maillages, comme un plan ou une carte, et il y a ${s} secondes pour rendre chacune.`,
     leyCorr: "Chaque colonne est un élément : sur combien des pages qui en contiennent le lecteur réussit (✓, toutes). Une page ratée compte dans ses trois colonnes, donc ce qu'un moteur ne sait pas faire, c'est ce qui a la colonne la plus basse.",
     corrMuestraTitulo: 'Quelques-unes, pour voir',
-    corrMuestraIntro: n => `Les mêmes ${n} pages pour tous. À elles toutes, elles contiennent tous les éléments.`,
+    corrMuestraIntro: n => `Les mêmes ${n} pages pour tous, et à elles toutes, elles contiennent tous les éléments. Choisissez un lecteur et voyez ce qu’il en a fait.`,
+    corrFalla: n => n === 1 ? 'Une page ratée' : `${n} pages ratées`,
+    corrAcierta: (n, m) => n === m ? `Les ${m}, sans une faute` : n === 1 ? 'Une page réussie' : `${n} pages réussies`,
     corrTipos: {
       relleno: "formes",
       trazo: "traits",

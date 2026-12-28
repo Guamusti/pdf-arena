@@ -210,7 +210,9 @@
     corrIntro2: (n, s) => `La risposta si calcola dalla stessa scena, senza alcun motore, e si confronta la pagina intera. L'ammorbidimento dei bordi non conta, ma ogni pagina è estratta in modo che si noti se manca uno qualsiasi dei suoi tre elementi. Nemmeno la velocità conta, tranne nelle ultime ${n}, le pagine cariche: portano migliaia di timbri, maschere o mesh, come una planimetria o una mappa, e ci sono ${s} secondi per consegnarne ognuna.`,
     leyCorr: 'Ogni colonna è un elemento: in quante delle pagine che lo contengono il lettore ci azzecca (✓, in tutte). Una pagina sbagliata conta nelle sue tre colonne, quindi quello che un motore non sa fare è ciò che ha la colonna più bassa.',
     corrMuestraTitulo: 'Qualcuna, per farti un\'idea',
-    corrMuestraIntro: n => `Le stesse ${n} pagine per tutti. Insieme contengono tutti gli elementi.`,
+    corrMuestraIntro: n => `Le stesse ${n} pagine per tutti, e insieme contengono tutti gli elementi. Scegli un lettore e guarda che cosa ne ha fatto.`,
+    corrFalla: n => n === 1 ? 'Ne sbaglia una' : `Ne sbaglia ${n}`,
+    corrAcierta: (n, m) => n === m ? `Tutte e ${m}, perfette` : n === 1 ? 'Ne azzecca una' : `Ne azzecca ${n}`,
     corrTipos: {
       relleno: "forme",
       trazo: "tratti",
