@@ -1466,8 +1466,8 @@ static void textura_componer_afin(DispositivoAnacleto *d, const uint8_t *datos,
                     continue;
                 int x0 = tx_fp < 0 ? -1 : (int)((uint64_t)tx_fp >> 16);
                 int y0 = ty_fp < 0 ? -1 : (int)((uint64_t)ty_fp >> 16);
-                int64_t frac_x = tx_fp - ((int64_t)x0 << 16) + 128;
-                int64_t frac_y = ty_fp - ((int64_t)y0 << 16) + 128;
+                int64_t frac_x = tx_fp - (int64_t)x0 * 65536 + 128;
+                int64_t frac_y = ty_fp - (int64_t)y0 * 65536 + 128;
                 unsigned fxf = frac_x < 0 ? 0u : (unsigned)((uint64_t)frac_x >> 8);
                 unsigned fyf = frac_y < 0 ? 0u : (unsigned)((uint64_t)frac_y >> 8);
                 if (fxf > 256u) fxf = 256u;
