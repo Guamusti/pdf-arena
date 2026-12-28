@@ -1036,6 +1036,289 @@ static void prueba_wt2_060(void) {
     }
 }
 
+static void prueba_v070_grupos_y_guion(void) {
+    // 1. knockout_anidado (/I false dentro de /I false /K true), con /ca 0.5 y /BM /Multiply.
+    {
+        Buf b = {0};
+        const char *fA = "0.2353 0.6667 0.8235 rg 0 0 100 100 re f /B Do";
+        const char *fB = "/H gs 0.6667 0.3529 0.9020 rg 0 0 100 100 re f";
+        const char *fM = "0.2353 0.6667 0.8235 rg 100 0 100 100 re f /BM Do";
+        const char *fBM = "/HM gs 0.6667 0.3529 0.9020 rg 100 0 100 100 re f";
+        char o5[320], o6[256], o7[320], o8[256];
+        snprintf(o5, sizeof o5,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 200 100] "
+                 "/Group << /S /Transparency /K true >> "
+                 "/Resources << /XObject << /B 6 0 R >> >> /Length %zu >>\nstream\n%s\nendstream",
+                 strlen(fA), fA);
+        snprintf(o6, sizeof o6,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 200 100] "
+                 "/Group << /S /Transparency >> "
+                 "/Resources << /ExtGState << /H << /ca 0.5 >> >> >> /Length %zu >>\nstream\n%s\nendstream",
+                 strlen(fB), fB);
+        snprintf(o7, sizeof o7,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 200 100] "
+                 "/Group << /S /Transparency /K true >> "
+                 "/Resources << /XObject << /BM 8 0 R >> >> /Length %zu >>\nstream\n%s\nendstream",
+                 strlen(fM), fM);
+        snprintf(o8, sizeof o8,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 200 100] "
+                 "/Group << /S /Transparency >> "
+                 "/Resources << /ExtGState << /HM << /BM /Multiply >> >> >> /Length %zu >>\nstream\n%s\nendstream",
+                 strlen(fBM), fBM);
+        const char *extras[] = {o5, o6, o7, o8};
+        const char *cont = "0.9412 0.7843 0.4314 rg 0 0 200 100 re f /A Do /M Do";
+        pdf_con_objetos(&b, "0 0 200 100", "/XObject << /A 5 0 R /M 7 0 R >>",
+                        cont, extras, 4);
+        Lienzo *lz = renderizar_pdf(&b, 200, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "knockout_anidado: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            // Izq: 0.5 * (240,200,110) + 0.5 * (170,90,230) = (205,145,170).
+            const uint8_t *izq = px + (50 * 200 + 50) * 4;
+            // Der: Multiply((240,200,110), (170,90,230)) = (160,71,99).
+            const uint8_t *der = px + (50 * 200 + 150) * 4;
+            COMPROBAR(abs((int)izq[0] - 205) <= 4 && abs((int)izq[1] - 145) <= 4 &&
+                          abs((int)izq[2] - 170) <= 4,
+                      "knockout_anidado izq=(%u,%u,%u) esp (205,145,170)",
+                      izq[0], izq[1], izq[2]);
+            COMPROBAR(abs((int)der[0] - 160) <= 4 && abs((int)der[1] - 71) <= 4 &&
+                          abs((int)der[2] - 99) <= 4,
+                      "knockout_anidado der=(%u,%u,%u) esp (160,71,99)",
+                      der[0], der[1], der[2]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 2. copias clase 2: 8 grupos /I false con /BM /Multiply /ca 0.98 sobre papel claro.
+    {
+        Buf b = {0};
+        const char *leaf = "0.2 0.4 0.8 rg 0 0 100 100 re f";
+        char objs[9][280];
+        snprintf(objs[0], sizeof objs[0],
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 100 100] "
+                 "/Length %zu >>\nstream\n%s\nendstream",
+                 strlen(leaf), leaf);
+        for (int k = 1; k <= 8; k++) {
+            char body[64];
+            snprintf(body, sizeof body, "/G gs /F Do");
+            snprintf(objs[k], sizeof objs[k],
+                     "<< /Type /XObject /Subtype /Form /BBox [0 0 100 100] "
+                     "/Group << /S /Transparency /I false >> "
+                     "/Resources << /ExtGState << /G << /BM /Multiply /ca 0.98 >> >> "
+                     "/XObject << /F %d 0 R >> >> /Length %zu >>\nstream\n%s\nendstream",
+                     4 + k, strlen(body), body);
+        }
+        const char *extras[9];
+        for (int k = 0; k < 9; k++) extras[k] = objs[k];
+        const char *cont =
+            "0.85 0.9 0.8 rg 0 0 100 100 re f /GM gs /Top Do";
+        pdf_con_objetos(&b, "0 0 100 100",
+                        "/ExtGState << /GM << /BM /Multiply >> >> "
+                        "/XObject << /Top 13 0 R >>",
+                        cont, extras, 9);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "copias clase 2: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz) + (50 * 100 + 50) * 4;
+            // papel=0.85^9*0.2 = 0.046 -> R mucho menor que 0.85*0.2*255 = 43.
+            // (con a=0.98^8=0.851, R ≈ 0.149*0.85 + 0.851*0.046 ≈ 0.166 -> ~42,
+            //  pero B: papel=0.8^9*0.8=0.107 -> ~53 vs sin retirada ~163).
+            COMPROBAR(px[2] < 100 && px[1] < 130,
+                      "copias clase 2 rgba=(%u,%u,%u,%u)", px[0], px[1], px[2], px[3]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 3. Guion micro de longitud impar ([0.1 0.05 0.05] -> duty 0.5, no 0.75).
+    {
+        Buf b = {0};
+        const char *cont =
+            "1 1 1 rg 0 0 100 100 re f 0 0 0 RG 2 w [0.1 0.05 0.05] 0 d "
+            "0 50 m 100 50 l S";
+        pdf_con_objetos(&b, "0 0 100 100", "", cont, NULL, 0);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "guion micro impar: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz) + (50 * 100 + 50) * 4;
+            // duty=0.5 sobre blanco -> gris ~128 (si usara 0.75 sería ~64).
+            COMPROBAR(abs((int)px[0] - 128) <= 8, "guion impar r=%u esp ~128", px[0]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 4. /Differences con nombre desconocido cae al código base en vez de desaparecer.
+    {
+        Buf b = {0};
+        const char *f5 =
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "
+            "/Encoding << /Type /Encoding /BaseEncoding /WinAnsiEncoding "
+            "/Differences [65 /NombreInexistenteV070] >> >>";
+        const char *extras[] = {f5};
+        const char *cont = "0 0 0 rg BT /F1 48 Tf 10 20 Td (A) Tj ET";
+        pdf_con_objetos(&b, "0 0 100 100", "/Font << /F1 5 0 R >>", cont, extras, 1);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "differences fallback: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            int pintados = 0;
+            for (int i = 0; i < 100 * 100; i++)
+                if (px[i * 4 + 3] > 32) pintados++;
+            COMPROBAR(pintados > 50, "differences fallback pintados=%d", pintados);
+            lienzo_libre(lz);
+        }
+    }
+}
+
+static void prueba_cache_textura_multipagina(void) {
+    // Form 100x100 compartido entre 3 páginas (sin_rotar=0 por ser >64 eje-alineado):
+    //   p1 y p2 con la misma CTM deben reutilizar la textura cacheada;
+    //   p3 con giro de 180° NO debe reutilizarla (mitades roja/azul invertidas).
+    Buf b = {0};
+    size_t off[10] = {0};
+    static const char c12[] = "q 1 0 0 1 0 0 cm /Fr Do Q";
+    static const char c3[] = "q -1 0 0 -1 100 100 cm /Fr Do Q";
+    static const char form[] =
+        "1 0 0 rg 0 0 50 100 re f 0 0 1 rg 50 0 50 100 re f";
+    b_texto(&b, "%PDF-1.4\n");
+    off[1] = b.n;
+    b_texto(&b, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    off[2] = b.n;
+    b_texto(&b, "2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R] /Count 3 >>\nendobj\n");
+    off[3] = b.n;
+    b_texto(&b, "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] "
+                "/Resources << /XObject << /Fr 9 0 R >> >> /Contents 6 0 R >>\nendobj\n");
+    off[4] = b.n;
+    b_texto(&b, "4 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] "
+                "/Resources << /XObject << /Fr 9 0 R >> >> /Contents 7 0 R >>\nendobj\n");
+    off[5] = b.n;
+    b_texto(&b, "5 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] "
+                "/Resources << /XObject << /Fr 9 0 R >> >> /Contents 8 0 R >>\nendobj\n");
+    off[6] = b.n;
+    b_printf(&b, "6 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+             sizeof c12 - 1, c12);
+    off[7] = b.n;
+    b_printf(&b, "7 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+             sizeof c12 - 1, c12);
+    off[8] = b.n;
+    b_printf(&b, "8 0 obj\n<< /Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+             sizeof c3 - 1, c3);
+    off[9] = b.n;
+    b_printf(&b, "9 0 obj\n<< /Type /XObject /Subtype /Form /BBox [0 0 100 100] "
+                 "/Group << /S /Transparency /I true >> /Resources << >> "
+                 "/Length %zu >>\nstream\n%s\nendstream\nendobj\n",
+             sizeof form - 1, form);
+    size_t inicio = b.n;
+    b_texto(&b, "xref\n0 10\n0000000000 65535 f \n");
+    for (int i = 1; i <= 9; i++) b_printf(&b, "%010zu 00000 n \n", off[i]);
+    b_printf(&b, "trailer\n<< /Size 10 /Root 1 0 R >>\nstartxref\n%zu\n%%%%EOF\n", inicio);
+
+    char ruta[4096];
+    int listo = escribe_temporal(&b, ruta, sizeof ruta);
+    free(b.p);
+    COMPROBAR(listo == 0, "cache_multipag: temporal");
+    if (listo != 0) return;
+    PdfDoc *doc = NULL;
+    AEstado e = pdf_abrir(ruta, &doc);
+    unlink(ruta);
+    COMPROBAR(e == A_OK && doc != NULL, "cache_multipag: abrir pdf");
+    if (!doc) return;
+    Lienzo *lz[3] = {lienzo_nuevo(100, 100), lienzo_nuevo(100, 100), lienzo_nuevo(100, 100)};
+    Dispositivo *disp = lz[0] ? dispositivo_nuevo(lz[0], NULL) : NULL;
+    if (lz[0] && lz[1] && lz[2] && disp) {
+        dispositivo_documento(disp, doc);
+        unsigned long reu[3] = {0, 0, 0};
+        for (int p = 0; p < 3; p++) {
+            if (p > 0) dispositivo_reiniciar(disp, lz[p]);
+            dispositivo_matriz(disp, (Matriz){1, 0, 0, -1, 0, 100});
+            PdfPagina *pag = pdf_pagina(doc, p + 1);
+            COMPROBAR(pag != NULL, "cache_multipag: abrir pag %d", p + 1);
+            if (pag) {
+                e = contenido_ejecutar(doc, pag, disp, disp);
+                dispositivo_reiniciar(disp, NULL);
+                COMPROBAR(e == A_OK, "cache_multipag: ejecutar pag %d", p + 1);
+                pdf_pagina_libre(pag);
+            }
+            reu[p] = dispositivo_texturas_reutilizadas(disp);
+        }
+        COMPROBAR(reu[0] == 0 && reu[1] == 1 && reu[2] == 1,
+                  "cache_multipag: reuso=(%lu,%lu,%lu) esp=(0,1,1)",
+                  reu[0], reu[1], reu[2]);
+        const uint8_t *p2l = lienzo_datos_const(lz[1]) + (50 * 100 + 25) * 4;
+        const uint8_t *p2r = lienzo_datos_const(lz[1]) + (50 * 100 + 75) * 4;
+        const uint8_t *p3l = lienzo_datos_const(lz[2]) + (50 * 100 + 25) * 4;
+        const uint8_t *p3r = lienzo_datos_const(lz[2]) + (50 * 100 + 75) * 4;
+        COMPROBAR(p2l[0] > 240 && p2l[2] < 10 && p2r[2] > 240 && p2r[0] < 10,
+                  "cache_multipag: p2 colores izq=(%u,%u,%u) der=(%u,%u,%u)",
+                  p2l[0], p2l[1], p2l[2], p2r[0], p2r[1], p2r[2]);
+        COMPROBAR(p3l[2] > 240 && p3l[0] < 10 && p3r[0] > 240 && p3r[2] < 10,
+                  "cache_multipag: p3 rot180 izq=(%u,%u,%u) der=(%u,%u,%u)",
+                  p3l[0], p3l[1], p3l[2], p3r[0], p3r[1], p3r[2]);
+    }
+    if (disp) dispositivo_libre(disp);
+    for (int p = 0; p < 3; p++) if (lz[p]) lienzo_libre(lz[p]);
+    pdf_cerrar(doc);
+}
+
+static void prueba_pool_no_aislado_limpio_v070(void) {
+    Lienzo *lz = lienzo_nuevo(40, 40);
+    Dispositivo *d = lz ? dispositivo_nuevo(lz, NULL) : NULL;
+    COMPROBAR(lz != NULL && d != NULL, "pool_b0: crear lienzo y dispositivo");
+    if (lz && d) {
+        Segmento rf[5] = {
+            {SEG_MOVER, {0, 0}, {0, 0}, {0, 0}},
+            {SEG_LINEA, {40, 0}, {40, 0}, {40, 0}},
+            {SEG_LINEA, {40, 40}, {40, 40}, {40, 40}},
+            {SEG_LINEA, {0, 40}, {0, 40}, {0, 40}},
+            {SEG_CERRAR, {0, 0}, {0, 0}, {0, 0}},
+        };
+        Segmento rb[5] = {
+            {SEG_MOVER, {0, 0}, {0, 0}, {0, 0}},
+            {SEG_LINEA, {5, 0}, {5, 0}, {5, 0}},
+            {SEG_LINEA, {5, 5}, {5, 5}, {5, 5}},
+            {SEG_LINEA, {0, 5}, {0, 5}, {0, 5}},
+            {SEG_CERRAR, {0, 0}, {0, 0}, {0, 0}},
+        };
+        Segmento rg[5] = {
+            {SEG_MOVER, {30, 30}, {0, 0}, {0, 0}},
+            {SEG_LINEA, {35, 30}, {0, 0}, {0, 0}},
+            {SEG_LINEA, {35, 35}, {0, 0}, {0, 0}},
+            {SEG_LINEA, {30, 35}, {0, 0}, {0, 0}},
+            {SEG_CERRAR, {0, 0}, {0, 0}, {0, 0}},
+        };
+        RutaContenido rfull = {rf, 5, 5, {0, 0, 40, 40}};
+        RutaContenido rblue = {rb, 5, 5, {0, 0, 5, 5}};
+        RutaContenido rgreen = {rg, 5, 5, {30, 30, 35, 35}};
+        d->rellenar(d, &rfull, REGLA_NO_CERO, (Color){1, 0, 0, 1}, 1.0, NULL);
+        Grupo g1 = {0};
+        g1.aislado = 0;
+        g1.fusion = "Normal";
+        g1.alfa = 0.5;
+        g1.caja = (Rect){0, 0, 40, 40};
+        d->grupo_inicio(d, &g1);
+        d->rellenar(d, &rblue, REGLA_NO_CERO, (Color){0, 0, 1, 1}, 1.0, NULL);
+        d->grupo_fin(d);
+        d->rellenar(d, &rfull, REGLA_NO_CERO, (Color){1, 1, 1, 1}, 1.0, NULL);
+        Grupo g2 = {0};
+        g2.aislado = 1;
+        g2.fusion = "Normal";
+        g2.alfa = 1.0;
+        g2.caja = (Rect){0, 0, 40, 40};
+        d->grupo_inicio(d, &g2);
+        d->rellenar(d, &rgreen, REGLA_NO_CERO, (Color){0, 1, 0, 1}, 1.0, NULL);
+        d->grupo_fin(d);
+        const uint8_t *px = lienzo_datos_const(lz) +
+                            (size_t)15 * (size_t)lienzo_paso(lz) + (size_t)15 * 4u;
+        COMPROBAR(px[0] == 255 && px[1] == 255 && px[2] == 255,
+                  "pool_b0: (15,15) sigue blanco (%u,%u,%u)", px[0], px[1], px[2]);
+    }
+    if (d) dispositivo_libre(d);
+    if (lz) lienzo_libre(lz);
+}
+
 int main(void) {
     prueba_conversion();
     prueba_mascara_de_grupo();
@@ -1045,6 +1328,9 @@ int main(void) {
     prueba_fondo_inglete_smask_knockout();
     prueba_wt25b_regresiones();
     prueba_wt2_060();
+    prueba_v070_grupos_y_guion();
+    prueba_cache_textura_multipagina();
+    prueba_pool_no_aislado_limpio_v070();
     if (fallos) {
         fprintf(stderr, "%d fallo(s)\n", fallos);
         return 1;

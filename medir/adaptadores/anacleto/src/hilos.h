@@ -54,6 +54,11 @@ void pool_paralelo(Pool *p, void (*f)(void *ctx, int i, int n), void *ctx, int n
 // Sirve de ranura para el Acumulador o para estado por hilo.
 int pool_hilo(void);
 
+// Ejecuta f(ctx, i, n) sobre un pool compartido persistente (se crea una sola
+// vez y se libera al salir del proceso). Si ya está ocupado por otra llamada o
+// se invoca dentro de una tarea, ejecuta en serie sin bloquearse.
+void pool_compartido_paralelo(void (*f)(void *ctx, int i, int n), void *ctx, int n);
+
 // Cierra y junta los hilos creados y libera el pool. Admite NULL. Solo se llama
 // cuando no hay ninguna tarea en curso.
 void pool_libre(Pool *p);

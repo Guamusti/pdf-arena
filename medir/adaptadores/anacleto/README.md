@@ -49,11 +49,12 @@ El protocolo del adaptador es el de `medir/adaptadores/comun.h`.
 - Dibujo contra MuPDF en variantes pequeñas de los monstruos: `python3 medir/test_anacleto.py --generar`
   (en CI; genera los PDFs, no en local)
 
-## Novedades en 0.6.0
+## Novedades en 0.7.0
 
-- **Contenido (`contenido.c`)**: soporte de modo invisible `3 Tr` en fuentes Type 3 con avance por `/Widths` o lectura directa de `d0`/`d1`; supresión de operadores de color tras `d1` (ISO 32000-1 §9.6.5.3); sustitución de `/DefaultGray`, `/DefaultRGB` y `/DefaultCMYK` desde `/Resources /ColorSpace`; detección exacta de `EI` en imágenes inline sin comprimir (sin recortar bytes `0x00` válidos ni exigir espacio previo a `EI`); caché de CMaps en el intérprete para avances Type 0 de 1 byte y CJK; hasta 32 componentes en espacios de color y funciones tipo 4.
-- **Fuentes y CMaps (`fuente.c`, `cmap.c`)**: soporte de nombres `/g<dígitos>`, `/gid<dígitos>` y `/CID+<dígitos>` en `fuente_glifo_nombre`; lectura de `Encoding` del Top DICT CFF (Standard, Expert, formatos 0 y 1 con suplementarios) como respaldo cuando `/Differences` está vacío; parada limpia de `endchar` dentro de subrutinas Type 1/Type 2; CMaps CJK predefinidos (`UniJIS`/`UniKS`/`UniGB`/`UniCNS` UCS2/UTF16 con pares sustitutos, `EUC`, `RKSJ`, `GBK`, `Big5`) y `usecmap`.
-- **Imágenes (`puente_imagen.c`)**: soporte de máscaras suaves de 1 bit (`/SMask` y `/Mask` gris con `/ColorSpace` sin `/ImageMask true`) preservando la polaridad `0=transparente, 1=opaco`.
+- **Conformidad ISO**: correcciones en `funcion_trece` (`color.c`), `axial_nulo` y `malla_relleno` (`sombra.c`), `jpeg_colortransform` (`jpeg.c`), `imagen_matte` y `smask_manda` (`imagen.c`, `puente_imagen.c`), `inline_ei` (`contenido.c`, `dispositivo.c`) y `knockout_anidado` (`trans.c`, `dispositivo.c`).
+- **Páginas corrientes**: correcciones en `lejana` (`patron.c`), `ida` y guiones impares microscópicos (`dispositivo.c`), y `copias` con grupos knockout no aislados (`trans.c`, `dispositivo.c`).
+- **Fuentes y texto (`fuente.c`, `contenido.c`, `dispositivo.c`)**: tablas compartidas de anchos AFM Standard-14 aplicadas en `TJ` cuando faltan `/Widths`, soporte de `/Differences` con respaldo `StandardEncoding` para Type 1/MMType1, y respaldo a `Encoding` nativo en Type 1/CFF sin codificación base.
+- **Rendimiento y fidelidad**: pool de hilos compartido (`hilos.c`, `imagen.c`, `trans.c`), caché de texturas de Forms entre páginas (invalidada al cambiar de documento o rotación), texturas `sin_rotar` a 2× en potencia de dos con mipmap desde el primer dibujado y degradado transparente en el borde (sin desplazamiento con signo UB en punto fijo), `GLIFO_CACHE_SLOTS` ampliado a 4096 y conversión CMYK de 4 etapas (`color.h`).
 
 ## Límites conocidos
 

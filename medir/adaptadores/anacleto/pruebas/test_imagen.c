@@ -1330,6 +1330,36 @@ static void prueba_borde_fraccional_y_caja(void) {
     lienzo_libre(lb);
 }
 
+static void conv_tinta_matte(void *ctx, const float *in, int n, uint8_t rgb[3]) {
+    (void)ctx;
+    (void)n;
+    float t = in[0] < 0.0f ? 0.0f : (in[0] > 1.0f ? 1.0f : in[0]);
+    // Mezcla entre amarillo (230,220,60) en t=0 y morado (120,40,170) en t=1.
+    rgb[0] = (uint8_t)(230.0f + t * (120.0f - 230.0f) + 0.5f);
+    rgb[1] = (uint8_t)(220.0f + t * (40.0f - 220.0f) + 0.5f);
+    rgb[2] = (uint8_t)(60.0f + t * (170.0f - 60.0f) + 0.5f);
+}
+
+static void prueba_matte_callback(void) {
+    static const uint8_t datos[1] = {128};
+    static const uint8_t sm_datos[1] = {128};
+    static const float matte[1] = {0.0f};
+    FuenteImagen sm = fuente(1, 1, 8, IM_ESPACIO_GRAY, 1, sm_datos, sizeof sm_datos);
+    sm.matte = matte;
+    sm.n_matte = 1;
+    FuenteImagen f = fuente(1, 1, 8, IM_ESPACIO_GRAY, 1, datos, sizeof datos);
+    f.smask = &sm;
+    f.color_convertir_fn = conv_tinta_matte;
+    ImagenReducida im = {0};
+    COMPROBAR(imagen_decodificar(&f, 1, 1, &im) == A_OK);
+    // Des-matte con a=128/255 y Matte=0 da t=1.0 exacto -> morado (120,40,170).
+    COMPROBAR(abs((int)im.rgb[0] - 120) <= 1);
+    COMPROBAR(abs((int)im.rgb[1] - 40) <= 1);
+    COMPROBAR(abs((int)im.rgb[2] - 170) <= 1);
+    COMPROBAR(im.alfa != NULL && im.alfa[0] == 128);
+    imagen_reducida_liberar(&im);
+}
+
 int main(void) {
     prueba_gris();
     prueba_bpc();
@@ -1339,6 +1369,7 @@ int main(void) {
     prueba_decode();
     prueba_indexed();
     prueba_color_callback();
+    prueba_matte_callback();
     prueba_mascara();
     prueba_smask();
     prueba_mask_clave();

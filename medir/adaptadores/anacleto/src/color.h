@@ -96,46 +96,37 @@ static inline uint8_t color_byte(float x) {
 }
 
 // DeviceCMYK a sRGB mediante interpolación cuatrilineal sobre las 16 esquinas
-// de tintas de U.S. Web Coated (SWOP) v2.
+// de tintas de U.S. Web Coated (SWOP) v2 (desenrollada en 4 etapas).
 static inline void color_cmyk_a_rgb(float c, float m, float y, float k, float rgb[3]) {
-    static const float swop[16][3] = {
-        {1.000f, 1.000f, 1.000f}, // 0000 W    (255,255,255)
-        {0.000f, 0.682f, 0.937f}, // 1000 C    (  0,174,239)
-        {0.925f, 0.000f, 0.549f}, // 0100 M    (236,  0,140)
-        {0.180f, 0.192f, 0.573f}, // 1100 CM   ( 46, 49,146)
-        {1.000f, 0.949f, 0.000f}, // 0010 Y    (255,242,  0)
-        {0.000f, 0.651f, 0.318f}, // 1010 CY   (  0,166, 81)
-        {0.929f, 0.110f, 0.141f}, // 0110 MY   (237, 28, 36)
-        {0.212f, 0.212f, 0.224f}, // 1110 CMY  ( 54, 54, 57)
-        {0.137f, 0.122f, 0.125f}, // 0001 K    ( 35, 31, 32)
-        {0.000f, 0.129f, 0.165f}, // 1001 CK   (  0, 33, 42)
-        {0.161f, 0.039f, 0.090f}, // 0101 MK   ( 41, 10, 23)
-        {0.055f, 0.059f, 0.106f}, // 1101 CMK  ( 14, 15, 27)
-        {0.149f, 0.125f, 0.043f}, // 0011 YK   ( 38, 32, 11)
-        {0.039f, 0.106f, 0.075f}, // 1011 CYK  ( 10, 27, 19)
-        {0.145f, 0.047f, 0.047f}, // 0111 MYK  ( 37, 12, 12)
-        {0.000f, 0.000f, 0.000f}, // 1111 CMYK (  0,  0,  0)
-    };
     if (!(c > 0.0f)) c = 0.0f; else if (c > 1.0f) c = 1.0f;
     if (!(m > 0.0f)) m = 0.0f; else if (m > 1.0f) m = 1.0f;
     if (!(y > 0.0f)) y = 0.0f; else if (y > 1.0f) y = 1.0f;
     if (!(k > 0.0f)) k = 0.0f; else if (k > 1.0f) k = 1.0f;
     float wc = 1.0f - c, wm = 1.0f - m, wy = 1.0f - y, wk = 1.0f - k;
-    float w[4] = {wc * wm, c * wm, wc * m, c * m};
-    float z[4] = {wy * wk, y * wk, wy * k, y * k};
-    float r = 0.0f, g = 0.0f, b = 0.0f;
-    for (int j = 0; j < 4; j++) {
-        for (int i = 0; i < 4; i++) {
-            float wt = w[i] * z[j];
-            int idx = i | (j << 2);
-            r += wt * swop[idx][0];
-            g += wt * swop[idx][1];
-            b += wt * swop[idx][2];
-        }
-    }
-    rgb[0] = r;
-    rgb[1] = g;
-    rgb[2] = b;
+    // R
+    float r00 = wc * 1.000f + c * 0.000f, r10 = wc * 0.925f + c * 0.180f;
+    float r01 = wc * 1.000f + c * 0.000f, r11 = wc * 0.929f + c * 0.212f;
+    float r0 = wy * (wm * r00 + m * r10) + y * (wm * r01 + m * r11);
+    float r20 = wc * 0.137f + c * 0.000f, r30 = wc * 0.161f + c * 0.055f;
+    float r21 = wc * 0.149f + c * 0.039f, r31 = wc * 0.145f + c * 0.000f;
+    float r1 = wy * (wm * r20 + m * r30) + y * (wm * r21 + m * r31);
+    // G
+    float g00 = wc * 1.000f + c * 0.682f, g10 = wc * 0.000f + c * 0.192f;
+    float g01 = wc * 0.949f + c * 0.651f, g11 = wc * 0.110f + c * 0.212f;
+    float g0 = wy * (wm * g00 + m * g10) + y * (wm * g01 + m * g11);
+    float g20 = wc * 0.122f + c * 0.129f, g30 = wc * 0.039f + c * 0.059f;
+    float g21 = wc * 0.125f + c * 0.106f, g31 = wc * 0.047f + c * 0.000f;
+    float g1 = wy * (wm * g20 + m * g30) + y * (wm * g21 + m * g31);
+    // B
+    float b00 = wc * 1.000f + c * 0.937f, b10 = wc * 0.549f + c * 0.573f;
+    float b01 = wc * 0.000f + c * 0.318f, b11 = wc * 0.141f + c * 0.224f;
+    float b0 = wy * (wm * b00 + m * b10) + y * (wm * b01 + m * b11);
+    float b20 = wc * 0.125f + c * 0.165f, b30 = wc * 0.090f + c * 0.106f;
+    float b21 = wc * 0.043f + c * 0.075f, b31 = wc * 0.047f + c * 0.000f;
+    float b1 = wy * (wm * b20 + m * b30) + y * (wm * b21 + m * b31);
+    rgb[0] = wk * r0 + k * r1;
+    rgb[1] = wk * g0 + k * g1;
+    rgb[2] = wk * b0 + k * b1;
 }
 
 // Ruta rápida por píxel: usa la tabla precalculada si la hay y, si no, los

@@ -624,6 +624,19 @@ static void prueba_degenerados(void) {
     patron_libre(q);
 }
 
+static void prueba_bbox_lejana(void) {
+    Patron *p = patron_nuevo();
+    patron_bbox(p, (Rect){0, 0, 120, 120});
+    patron_paso(p, 10, 10);
+    Registro r = {0};
+    PintorPatron *pp = pintor_patron_nuevo(8);
+    patron_pintar(pp, p, matriz_identidad(), (Rect){0, 0, 10, 10}, anota_celda, &r);
+    // BBox = 12x paso (dentro del límite de 64x): debe emitir celdas que cubren [0,10]^2.
+    COMPRUEBA(r.nceldas > 10);
+    pintor_patron_libre(pp);
+    patron_libre(p);
+}
+
 // ------------------------------------------------------------------ main
 
 int main(void) {
@@ -631,6 +644,7 @@ int main(void) {
     prueba_celdas_basicas();
     prueba_bbox_menor_que_paso();
     prueba_bbox_mayor_que_paso();
+    prueba_bbox_lejana();
     prueba_bbox_desplazada();
     prueba_paso_negativo();
     prueba_matriz_del_patron();

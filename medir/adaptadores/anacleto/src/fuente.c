@@ -3019,6 +3019,16 @@ static void carga_sustituta(Fuente *f) {
         case FAM_HELVETICA:
             candidatas[k++] = "/System/Library/Fonts/Helvetica.ttc";
             if (mac) candidatas[k++] = mac;
+            if ((f->estilo & 3) == 3) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf";
+            } else if (f->estilo & 1) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf";
+            } else if (f->estilo & 2) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf";
+            }
             candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/freefont/FreeSans.ttf";
@@ -3026,6 +3036,16 @@ static void carga_sustituta(Fuente *f) {
         case FAM_TIMES:
             candidatas[k++] = "/System/Library/Fonts/Times.ttc";
             if (mac) candidatas[k++] = mac;
+            if ((f->estilo & 3) == 3) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf";
+            } else if (f->estilo & 1) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf";
+            } else if (f->estilo & 2) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf";
+            }
             candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/freefont/FreeSerif.ttf";
@@ -3033,6 +3053,14 @@ static void carga_sustituta(Fuente *f) {
         case FAM_COURIER:
             candidatas[k++] = "/System/Library/Fonts/Courier.ttc";
             if (mac) candidatas[k++] = mac;
+            if ((f->estilo & 3) == 3) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationMono-BoldItalic.ttf";
+            } else if (f->estilo & 1) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf";
+            } else if (f->estilo & 2) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationMono-Italic.ttf";
+            }
             candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/freefont/FreeMono.ttf";
@@ -4214,11 +4242,30 @@ double fuente_avance_cid(Fuente *f, int cid) {
     return fuente_avance_gid(f, gid);
 }
 
-// Parsea nombres Adobe de GID/CID numéricos: "g<digits>", "gid<digits>", "CID+<digits>".
+// Parsea nombres Adobe de GID/CID numéricos: "g<digits>", "gid<digits>",
+// "CID+<digits>" y "G<2..4 hex digits>" (Cairo/Skia/Word).
 static int parse_gid_numerico(const char *nombre, int *es_cid_out) {
     if (!nombre) return 0;
     const char *p = NULL;
     int es_cid = 0;
+    if (nombre[0] == 'G' && nombre[1] != '\0') {
+        p = nombre + 1;
+        size_t len = strlen(p);
+        if (len < 2 || len > 4) return 0;
+        uint32_t val = 0;
+        for (size_t i = 0; i < len; i++) {
+            char ch = p[i];
+            uint32_t d;
+            if (ch >= '0' && ch <= '9') d = (uint32_t)(ch - '0');
+            else if (ch >= 'A' && ch <= 'F') d = (uint32_t)(ch - 'A' + 10);
+            else if (ch >= 'a' && ch <= 'f') d = (uint32_t)(ch - 'a' + 10);
+            else return 0;
+            val = (val << 4) | d;
+        }
+        if (val == 0) return 0;
+        if (es_cid_out) *es_cid_out = 0;
+        return (int)val;
+    }
     if (nombre[0] == 'g' && nombre[1] >= '0' && nombre[1] <= '9') {
         p = nombre + 1;
     } else if (strncmp(nombre, "gid", 3) == 0 && nombre[3] >= '0' && nombre[3] <= '9') {
@@ -4339,6 +4386,295 @@ double fuente_area_tinta(Fuente *f, int unicode, double tam) {
     if (abierto) area += xa * y0 - ya * x0;
     glifo_libre(&r);
     return fabs(area) / 2;
+}
+
+// ------------------------------------------------------------------ AFM Standard 14
+
+enum {
+    STD14_HELV = 0,
+    STD14_HELV_B = 1,
+    STD14_HELV_O = 2,
+    STD14_HELV_BO = 3,
+    STD14_TIMES_R = 4,
+    STD14_TIMES_B = 5,
+    STD14_TIMES_I = 6,
+    STD14_TIMES_BI = 7,
+    STD14_COURIER = 8,
+    STD14_COURIER_B = 9,
+    STD14_COURIER_O = 10,
+    STD14_COURIER_BO = 11,
+    STD14_SYMBOL = 12,
+    STD14_ZAPF = 13,
+};
+
+// Anchos exactos Adobe AFM (1000 u/em) en orden WinAnsi (0..255).
+static const uint16_t STD14_W_HELV[256] = {
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
+    556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
+   1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778,
+    667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
+    333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556,
+    556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584,   0,
+    556,   0, 222, 556, 333,1000, 556, 556, 333,1000, 667, 333,1000,   0, 611,   0,
+      0, 222, 222, 333, 333, 350, 556,1000, 333,1000, 500, 333, 944,   0, 500, 667,
+    278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333,
+    400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611,
+    667, 667, 667, 667, 667, 667,1000, 722, 667, 667, 667, 667, 278, 278, 278, 278,
+    722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611,
+    556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278,
+    556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500,
+};
+
+static const uint16_t STD14_W_HELV_B[256] = {
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278,
+    556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611,
+    975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778,
+    667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556,
+    333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611,
+    611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584,   0,
+    556,   0, 278, 556, 500,1000, 556, 556, 333,1000, 667, 333,1000,   0, 611,   0,
+      0, 278, 278, 500, 500, 350, 556,1000, 333,1000, 556, 333, 944,   0, 500, 667,
+    278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333,
+    400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611,
+    722, 722, 722, 722, 722, 722,1000, 722, 667, 667, 667, 667, 278, 278, 278, 278,
+    722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611,
+    556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278,
+    611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556,
+};
+
+static const uint16_t STD14_W_TIMES_R[256] = {
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    250, 333, 408, 500, 500, 833, 778, 180, 333, 333, 500, 564, 250, 333, 250, 278,
+    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 564, 564, 564, 444,
+    921, 722, 667, 667, 722, 611, 556, 722, 722, 333, 389, 722, 611, 889, 722, 722,
+    556, 722, 667, 556, 611, 722, 722, 944, 722, 722, 611, 333, 278, 333, 469, 500,
+    333, 444, 500, 444, 500, 444, 333, 500, 500, 278, 278, 500, 278, 778, 500, 500,
+    500, 500, 333, 389, 278, 500, 500, 722, 500, 500, 444, 480, 200, 480, 541,   0,
+    500,   0, 333, 500, 444,1000, 500, 500, 333,1000, 556, 333, 889,   0, 611,   0,
+      0, 333, 333, 444, 444, 350, 500,1000, 333, 980, 389, 333, 722,   0, 444, 722,
+    250, 333, 500, 500, 500, 500, 200, 500, 333, 760, 276, 500, 564, 333, 760, 333,
+    400, 564, 300, 300, 333, 500, 453, 250, 333, 300, 310, 500, 750, 750, 750, 444,
+    722, 722, 722, 722, 722, 722, 889, 667, 611, 611, 611, 611, 333, 333, 333, 333,
+    722, 722, 722, 722, 722, 722, 722, 564, 722, 722, 722, 722, 722, 722, 556, 500,
+    444, 444, 444, 444, 444, 444, 667, 444, 444, 444, 444, 444, 278, 278, 278, 278,
+    500, 500, 500, 500, 500, 500, 500, 564, 500, 500, 500, 500, 500, 500, 500, 500,
+};
+
+static const uint16_t STD14_W_TIMES_B[256] = {
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    250, 333, 555, 500, 500,1000, 833, 278, 333, 333, 500, 570, 250, 333, 250, 278,
+    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 333, 333, 570, 570, 570, 500,
+    930, 722, 667, 722, 722, 667, 611, 778, 778, 389, 500, 778, 667, 944, 722, 778,
+    611, 778, 722, 556, 667, 722, 722,1000, 722, 722, 667, 333, 278, 333, 581, 500,
+    333, 500, 556, 444, 556, 444, 333, 500, 556, 278, 333, 556, 278, 833, 556, 500,
+    556, 556, 444, 389, 333, 556, 500, 722, 500, 500, 444, 394, 220, 394, 520,   0,
+    500,   0, 333, 500, 500,1000, 500, 500, 333,1000, 556, 333,1000,   0, 667,   0,
+      0, 333, 333, 500, 500, 350, 500,1000, 333,1000, 389, 333, 722,   0, 444, 722,
+    250, 333, 500, 500, 500, 500, 220, 500, 333, 747, 300, 500, 570, 333, 747, 333,
+    400, 570, 300, 300, 333, 556, 540, 250, 333, 300, 330, 500, 750, 750, 750, 500,
+    722, 722, 722, 722, 722, 722,1000, 722, 667, 667, 667, 667, 389, 389, 389, 389,
+    722, 722, 778, 778, 778, 778, 778, 570, 778, 722, 722, 722, 722, 722, 611, 556,
+    500, 500, 500, 500, 500, 500, 722, 444, 444, 444, 444, 444, 278, 278, 278, 278,
+    500, 556, 500, 500, 500, 500, 500, 570, 500, 556, 556, 556, 556, 500, 556, 500,
+};
+
+static const uint16_t STD14_W_TIMES_I[256] = {
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    250, 333, 420, 500, 500, 833, 778, 214, 333, 333, 500, 675, 250, 333, 250, 278,
+    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 333, 333, 675, 675, 675, 500,
+    920, 611, 611, 667, 722, 611, 611, 722, 722, 333, 444, 667, 556, 833, 667, 722,
+    611, 722, 611, 500, 556, 722, 611, 833, 611, 556, 556, 389, 278, 389, 422, 500,
+    333, 500, 500, 444, 500, 444, 278, 500, 500, 278, 278, 444, 278, 722, 500, 500,
+    500, 500, 389, 389, 278, 500, 444, 667, 444, 444, 389, 400, 275, 400, 541,   0,
+    500,   0, 333, 500, 556, 889, 500, 500, 333,1000, 500, 333, 944,   0, 556,   0,
+      0, 333, 333, 556, 556, 350, 500, 889, 333, 980, 389, 333, 667,   0, 389, 556,
+    250, 389, 500, 500, 500, 500, 275, 500, 333, 760, 276, 500, 675, 333, 760, 333,
+    400, 675, 300, 300, 333, 500, 523, 250, 333, 300, 310, 500, 750, 750, 750, 500,
+    611, 611, 611, 611, 611, 611, 889, 667, 611, 611, 611, 611, 333, 333, 333, 333,
+    722, 667, 722, 722, 722, 722, 722, 675, 722, 722, 722, 722, 722, 556, 611, 500,
+    500, 500, 500, 500, 500, 500, 667, 444, 444, 444, 444, 444, 278, 278, 278, 278,
+    500, 500, 500, 500, 500, 500, 500, 675, 500, 500, 500, 500, 500, 444, 500, 444,
+};
+
+static const uint16_t STD14_W_TIMES_BI[256] = {
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    250, 389, 555, 500, 500, 833, 778, 278, 333, 333, 500, 570, 250, 333, 250, 278,
+    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 333, 333, 570, 570, 570, 500,
+    832, 667, 667, 667, 722, 667, 667, 722, 778, 389, 500, 667, 611, 889, 722, 722,
+    611, 722, 667, 556, 611, 722, 667, 889, 667, 611, 611, 333, 278, 333, 570, 500,
+    333, 500, 500, 444, 500, 444, 333, 500, 556, 278, 278, 500, 278, 778, 556, 500,
+    500, 500, 389, 389, 278, 556, 444, 667, 500, 444, 389, 348, 220, 348, 570,   0,
+    500,   0, 333, 500, 500,1000, 500, 500, 333,1000, 556, 333, 944,   0, 611,   0,
+      0, 333, 333, 500, 500, 350, 500,1000, 333,1000, 389, 333, 722,   0, 389, 611,
+    250, 389, 500, 500, 500, 500, 220, 500, 333, 747, 266, 500, 606, 333, 747, 333,
+    400, 570, 300, 300, 333, 576, 500, 250, 333, 300, 300, 500, 750, 750, 750, 500,
+    667, 667, 667, 667, 667, 667, 944, 667, 667, 667, 667, 667, 389, 389, 389, 389,
+    722, 722, 722, 722, 722, 722, 722, 570, 722, 722, 722, 722, 722, 611, 611, 500,
+    500, 500, 500, 500, 500, 500, 722, 444, 444, 444, 444, 444, 278, 278, 278, 278,
+    500, 556, 500, 500, 500, 500, 500, 570, 500, 556, 556, 556, 556, 444, 500, 444,
+};
+
+static const uint16_t STD14_W_SYMBOL[256] = {
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    250, 333, 713, 500, 549, 833, 778, 439, 333, 333, 500, 549, 250, 549, 250, 278,
+    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 549, 549, 549, 444,
+    549, 722, 667, 722, 612, 611, 763, 603, 722, 333, 631, 722, 686, 889, 722, 722,
+    768, 741, 556, 592, 611, 690, 439, 768, 645, 795, 611, 333, 863, 333, 658, 500,
+    500, 631, 549, 549, 494, 439, 521, 411, 603, 329, 603, 549, 549, 576, 521, 549,
+    549, 521, 549, 603, 439, 576, 713, 686, 493, 686, 494, 480, 200, 480, 549,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    750, 620, 247, 549, 167, 713, 500, 753, 753, 753, 753,1042, 987, 603, 987, 603,
+    400, 549, 411, 549, 549, 713, 494, 460, 549, 549, 549, 549,1000, 603,1000, 658,
+    823, 686, 795, 987, 768, 768, 823, 768, 768, 713, 713, 713, 713, 713, 713, 713,
+    768, 713, 790, 790, 890, 823, 549, 250, 713, 603, 603,1042, 987, 603, 987, 603,
+    494, 329, 790, 790, 786, 713, 384, 384, 384, 384, 384, 384, 494, 494, 494, 494,
+      0, 329, 274, 686, 686, 686, 384, 384, 384, 384, 384, 384, 494, 494, 494,   0,
+};
+
+static const uint16_t STD14_W_ZAPF[256] = {
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+    278, 974, 961, 974, 980, 719, 789, 790, 791, 690, 960, 939, 549, 855, 911, 933,
+    911, 945, 974, 755, 846, 762, 761, 571, 677, 763, 760, 759, 754, 494, 552, 537,
+    577, 692, 786, 788, 788, 790, 793, 794, 816, 823, 789, 841, 823, 833, 816, 831,
+    923, 744, 723, 749, 790, 792, 695, 776, 768, 792, 759, 707, 708, 682, 701, 826,
+    815, 789, 789, 707, 687, 696, 689, 786, 787, 713, 791, 785, 791, 873, 761, 762,
+    762, 759, 759, 892, 892, 788, 784, 438, 138, 277, 415, 392, 392, 668, 668,   0,
+    390, 390, 317, 317, 276, 276, 509, 509, 410, 410, 234, 234, 334, 334,   0,   0,
+      0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+      0, 732, 544, 544, 910, 667, 760, 760, 776, 595, 694, 626, 788, 788, 788, 788,
+    788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788,
+    788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788, 788,
+    788, 788, 788, 788, 894, 838,1016, 458, 748, 924, 748, 918, 927, 928, 928, 834,
+    873, 828, 924, 924, 917, 930, 931, 463, 883, 836, 836, 867, 867, 696, 696, 874,
+      0, 874, 760, 946, 771, 865, 771, 888, 967, 888, 831, 873, 927, 970, 918,   0,
+};
+
+static int std14_contiene_ci(const char *s, const char *sub) {
+    if (!s || !sub || !*sub) return 0;
+    for (const char *p = s; *p; p++) {
+        const char *a = p, *b = sub;
+        while (*a && *b) {
+            unsigned char ca = (unsigned char)*a, cb = (unsigned char)*b;
+            if (ca >= 'A' && ca <= 'Z') ca = (unsigned char)(ca + ('a' - 'A'));
+            if (cb >= 'A' && cb <= 'Z') cb = (unsigned char)(cb + ('a' - 'A'));
+            if (ca != cb) break;
+            a++;
+            b++;
+        }
+        if (!*b) return 1;
+    }
+    return 0;
+}
+
+int fuente_std14_indice(const char *base_font) {
+    if (!base_font) return -1;
+    const char *p = strchr(base_font, '+');
+    const char *s = p ? p + 1 : base_font;
+    if (std14_contiene_ci(s, "symbol")) return STD14_SYMBOL;
+    if (std14_contiene_ci(s, "zapfdingbats") || std14_contiene_ci(s, "dingbats"))
+        return STD14_ZAPF;
+    int bold = std14_contiene_ci(s, "bold") || std14_contiene_ci(s, "black") ||
+               std14_contiene_ci(s, "heavy") || std14_contiene_ci(s, "demi");
+    int ital = std14_contiene_ci(s, "italic") || std14_contiene_ci(s, "oblique") ||
+               std14_contiene_ci(s, "slant");
+    if (std14_contiene_ci(s, "courier")) {
+        if (bold && ital) return STD14_COURIER_BO;
+        if (bold) return STD14_COURIER_B;
+        if (ital) return STD14_COURIER_O;
+        return STD14_COURIER;
+    }
+    if (std14_contiene_ci(s, "times")) {
+        if (bold && ital) return STD14_TIMES_BI;
+        if (bold) return STD14_TIMES_B;
+        if (ital) return STD14_TIMES_I;
+        return STD14_TIMES_R;
+    }
+    if (std14_contiene_ci(s, "helvetica") || std14_contiene_ci(s, "arial")) {
+        if (bold && ital) return STD14_HELV_BO;
+        if (bold) return STD14_HELV_B;
+        if (ital) return STD14_HELV_O;
+        return STD14_HELV;
+    }
+    return -1;
+}
+
+static int unicode_a_winansi_cod(int u) {
+    if (u >= 0x20 && u <= 0x7E) return u;
+    if (u >= 0xA0 && u <= 0xFF) return u;
+    switch (u) {
+        case 0x20AC: return 0x80;
+        case 0x201A: return 0x82;
+        case 0x0192: return 0x83;
+        case 0x201E: return 0x84;
+        case 0x2026: return 0x85;
+        case 0x2020: return 0x86;
+        case 0x2021: return 0x87;
+        case 0x02C6: return 0x88;
+        case 0x2030: return 0x89;
+        case 0x0160: return 0x8A;
+        case 0x2039: return 0x8B;
+        case 0x0152: return 0x8C;
+        case 0x017D: return 0x8E;
+        case 0x2018: return 0x91;
+        case 0x2019: return 0x92;
+        case 0x201C: return 0x93;
+        case 0x201D: return 0x94;
+        case 0x2022: return 0x95;
+        case 0x2013: return 0x96;
+        case 0x2014: return 0x97;
+        case 0x02DC: return 0x98;
+        case 0x2122: return 0x99;
+        case 0x0161: return 0x9A;
+        case 0x203A: return 0x9B;
+        case 0x0153: return 0x9C;
+        case 0x017E: return 0x9E;
+        case 0x0178: return 0x9F;
+        default: return -1;
+    }
+}
+
+double fuente_std14_ancho(int std14_idx, int codigo, int unicode) {
+    if (std14_idx < 0) return -1.0;
+    if (std14_idx >= STD14_COURIER && std14_idx <= STD14_COURIER_BO)
+        return (codigo >= 32 || unicode >= 32) ? 0.6 : -1.0;
+    if (std14_idx == STD14_SYMBOL) {
+        if (codigo >= 0 && codigo < 256 && STD14_W_SYMBOL[codigo] > 0)
+            return (double)STD14_W_SYMBOL[codigo] / 1000.0;
+        return -1.0;
+    }
+    if (std14_idx == STD14_ZAPF) {
+        if (codigo >= 0 && codigo < 256 && STD14_W_ZAPF[codigo] > 0)
+            return (double)STD14_W_ZAPF[codigo] / 1000.0;
+        return -1.0;
+    }
+    const uint16_t *tab = NULL;
+    switch (std14_idx) {
+        case STD14_HELV:
+        case STD14_HELV_O:    tab = STD14_W_HELV; break;
+        case STD14_HELV_B:
+        case STD14_HELV_BO:   tab = STD14_W_HELV_B; break;
+        case STD14_TIMES_R:   tab = STD14_W_TIMES_R; break;
+        case STD14_TIMES_B:   tab = STD14_W_TIMES_B; break;
+        case STD14_TIMES_I:   tab = STD14_W_TIMES_I; break;
+        case STD14_TIMES_BI:  tab = STD14_W_TIMES_BI; break;
+        default: return -1.0;
+    }
+    int wa = unicode_a_winansi_cod(unicode);
+    if (wa >= 0 && tab[wa] > 0) return (double)tab[wa] / 1000.0;
+    if (codigo >= 0 && codigo < 256 && tab[codigo] > 0)
+        return (double)tab[codigo] / 1000.0;
+    return -1.0;
 }
 
 // ------------------------------------------------------------------ pruebas

@@ -763,6 +763,83 @@ static void prueba_devicen_cero_dominio_y_func4(void) {
     pdf_cerrar(d);
 }
 
+static void prueba_funcion_trece(void) {
+    // Función muestreada de 13 entradas con 2 muestras por eje (8192 entradas RGB).
+    uint8_t muestras[8192 * 3];
+    for (int idx = 0; idx < 8192; idx++) {
+        int bits = 0;
+        for (int b = 0; b < 13; b++) bits += (idx >> b) & 1;
+        float t = (float)bits / 13.0f;
+        muestras[idx * 3 + 0] = (uint8_t)(t * 255.0f + 0.5f);
+        muestras[idx * 3 + 1] = (uint8_t)((1.0f - t) * 255.0f + 0.5f);
+        muestras[idx * 3 + 2] = 0;
+    }
+    size_t off[6] = {0};
+    Buf b = {0};
+    char ruta[4096];
+    char linea[128];
+    const char *dir = getenv("TMPDIR");
+    if (!dir || !*dir) dir = ".";
+
+    b_texto(&b, "%PDF-1.4\n");
+    b_objeto(&b, off, 1, "<< /Type /Catalog /Pages 2 0 R /CS13 4 0 R >>");
+    b_objeto(&b, off, 2, "<< /Type /Pages /Kids [] /Count 0 >>");
+    off[3] = b.n;
+    b_texto(&b,
+            "3 0 obj\n<< /FunctionType 0 "
+            "/Domain [0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1] "
+            "/Range [0 1 0 1 0 1] "
+            "/Size [2 2 2 2 2 2 2 2 2 2 2 2 2] "
+            "/BitsPerSample 8 /Length 24576 >>\nstream\n");
+    b_datos(&b, (const char *)muestras, sizeof muestras);
+    b_texto(&b, "\nendstream\nendobj\n");
+    b_objeto(&b, off, 4,
+             "[/DeviceN [/T0 /T1 /T2 /T3 /T4 /T5 /T6 /T7 /T8 /T9 /T10 /T11 /T12] "
+             "/DeviceRGB 3 0 R]");
+    size_t inicio = b.n;
+    b_texto(&b, "xref\n0 5\n0000000000 65535 f \n");
+    for (int i = 1; i <= 4; i++) {
+        int n = snprintf(linea, sizeof linea, "%010zu 00000 n \n", off[i]);
+        b_datos(&b, linea, (size_t)n);
+    }
+    int n = snprintf(linea, sizeof linea,
+                     "trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n%zu\n%%%%EOF\n", inicio);
+    b_datos(&b, linea, (size_t)n);
+    snprintf(ruta, sizeof ruta, "%s/anacleto_color_f13_XXXXXX", dir);
+    int fd = mkstemp(ruta);
+    comprueba(fd >= 0, "temporal para PDF funcion_trece");
+    if (fd >= 0) {
+        size_t escrito = 0;
+        while (escrito < b.n) {
+            ssize_t r = write(fd, b.p + escrito, b.n - escrito);
+            if (r <= 0) break;
+            escrito += (size_t)r;
+        }
+        close(fd);
+        PdfDoc *d = NULL;
+        if (escrito == b.n && pdf_abrir(ruta, &d) == A_OK && d != NULL) {
+            ColorEspacio *cs = color_espacio(d, pdf_dict_get(pdf_catalogo(d), "CS13"));
+            comprueba(cs != NULL, "DeviceN 13 tintas se crea");
+            if (cs) {
+                float tintas[13];
+                for (int i = 0; i < 13; i++) tintas[i] = 0.5f;
+                // Todas las tintas a 0.5 -> media exacta 0.5 (128, 128, 0).
+                espera_rgb("funcion_trece media 0.5", cs, tintas, 13, 128, 128, 0, 2);
+                // 3 tintas en 1.0 y 10 en 0.0 -> media 3/13 (~59, ~196, 0).
+                for (int i = 0; i < 13; i++) tintas[i] = (i < 3) ? 1.0f : 0.0f;
+                espera_rgb("funcion_trece 3/13", cs, tintas, 13, 59, 196, 0, 2);
+                // 1 tinta en 0.6 en la dim 12 (más allá de la 4ª) -> media 0.6/13 (~12, ~243, 0).
+                for (int i = 0; i < 13; i++) tintas[i] = (i == 12) ? 0.6f : 0.0f;
+                espera_rgb("funcion_trece dim 12", cs, tintas, 13, 12, 243, 0, 2);
+                color_espacio_libre(cs);
+            }
+            pdf_cerrar(d);
+        }
+        unlink(ruta);
+    }
+    free(b.p);
+}
+
 int main(void) {
     prueba_gray();
     prueba_rgb();
@@ -786,6 +863,7 @@ int main(void) {
     prueba_sin_espacio();
     prueba_funcion_ciclica();
     prueba_devicen_cero_dominio_y_func4();
+    prueba_funcion_trece();
     if (fallos == 0) {
         printf("color: %d comprobaciones, todo correcto\n", comprobaciones);
         return 0;

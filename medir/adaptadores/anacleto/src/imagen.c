@@ -1045,15 +1045,55 @@ static int clave_apaga(const FuenteImagen *f, const unsigned *v, int n) {
     return 1;
 }
 
+// Deshace el pre-mezclado contra /Matte en el espacio nativo de la imagen
+// antes de convertir a RGB (ISO 32000-1 §11.6.5.3).
+static void unmatte_muestra(const FuenteImagen *f, double *c, int n,
+                            const uint8_t *matte_alfa, int matte_w, int matte_h,
+                            int64_t x, int64_t y, int64_t ancho, int64_t alto) {
+    if (!matte_alfa || matte_w <= 0 || matte_h <= 0 || !f->smask || !f->smask->matte)
+        return;
+    if (f->smask->n_matte < n) return;
+    int64_t my = (alto > 0) ? (y * (int64_t)matte_h / alto) : 0;
+    int64_t mx = (ancho > 0) ? (x * (int64_t)matte_w / ancho) : 0;
+    if (my < 0) my = 0;
+    else if (my >= matte_h) my = matte_h - 1;
+    if (mx < 0) mx = 0;
+    else if (mx >= matte_w) mx = matte_w - 1;
+    uint8_t au = matte_alfa[(size_t)my * (size_t)matte_w + (size_t)mx];
+    if (au == 255u) return;
+    double a = (double)au * (1.0 / 255.0);
+    for (int k = 0; k < n; k++) {
+        double m = (double)f->smask->matte[k];
+        if (au == 0u) {
+            c[k] = m;
+            continue;
+        }
+        double u = m + (c[k] - m) / a;
+        double lo = 0.0, hi = 1.0;
+        if (f->decodifica && f->n_decodifica >= 2 * (k + 1)) {
+            double d0 = f->decodifica[2 * k], d1 = f->decodifica[2 * k + 1];
+            lo = d0 < d1 ? d0 : d1;
+            hi = d0 > d1 ? d0 : d1;
+        }
+        if (u < lo) u = lo;
+        else if (u > hi) u = hi;
+        c[k] = u;
+    }
+}
+
 // Convierte una fila de muestras empaquetadas a RGB y, si hace falta, alfa.
 // paleta_rgb son las entradas de Indexed ya convertidas.
-static void fila_a_rgb(const FuenteImagen *f, const uint8_t *fila, int64_t ancho,
-                       uint8_t *rgb, uint8_t *alfa, int como_alfa,
-                       const uint8_t (*paleta_rgb)[3]) {
+static void fila_a_rgb_m(const FuenteImagen *f, const uint8_t *fila, int64_t ancho,
+                         uint8_t *rgb, uint8_t *alfa, int como_alfa,
+                         const uint8_t (*paleta_rgb)[3],
+                         const uint8_t *matte_alfa, int matte_w, int matte_h,
+                         int64_t y, int64_t alto) {
+    int con_matte = matte_alfa && f->smask && f->smask->matte &&
+                    f->smask->n_matte >= (f->componentes > 0 ? f->componentes : 1);
     // Ruta rápida: muestras RGB de 8 bits que ya son el color final.
     if (rgb && !f->mascara && !f->indexed && f->bpc == 8 && f->componentes == 3 &&
         f->espacio == IM_ESPACIO_RGB && decodifica_identidad(f) && !f->clave_color &&
-        !f->color_convertir_fn) {
+        !f->color_convertir_fn && !con_matte) {
         memcpy(rgb, fila, (size_t)ancho * 3);
         if (alfa) memset(alfa, 255, (size_t)ancho);
         return;
@@ -1134,6 +1174,7 @@ static void fila_a_rgb(const FuenteImagen *f, const uint8_t *fila, int64_t ancho
             if (alfa) alfa[x] = apagado ? 0 : v;
             continue;
         }
+        if (con_matte) unmatte_muestra(f, c, n, matte_alfa, matte_w, matte_h, x, y, ancho, alto);
         if (rgb) {
             if (f->color_convertir_fn) {
                 float cf[IM_MAX_COMP] = {0.0f};
@@ -1385,49 +1426,61 @@ static AEstado flujo_volcar(Flujo *fl, uint8_t **out, size_t *n_out) {
 // el canal R como cobertura (SMask). CMYK ya viene convertido: un /Decode de
 // 8 valores no se puede reaplicar aquí.
 static void jpeg_ajustar_fila(const FuenteImagen *f, uint8_t *fila, int64_t ancho,
-                              uint8_t *alfa, int como_alfa) {
-    int ident = decodifica_identidad(f);
-    if (ident && !f->clave_color && !como_alfa && !f->color_convertir_fn) {
-        if (alfa) memset(alfa, 255, (size_t)ancho);
-        return;
-    }
+                              uint8_t *alfa, int como_alfa,
+                              const uint8_t *matte_alfa, int matte_w, int matte_h,
+                              int64_t y, int64_t alto) {
     int nc = f->componentes;
     if (nc < 1) nc = 1;
     if (nc > 4) nc = 4;
+    int con_matte = matte_alfa && f->smask && f->smask->matte && f->smask->n_matte >= nc;
+    int ident = decodifica_identidad(f);
+    if (ident && !f->clave_color && !como_alfa && !f->color_convertir_fn && !con_matte) {
+        if (alfa) memset(alfa, 255, (size_t)ancho);
+        return;
+    }
     for (int64_t x = 0; x < ancho; x++) {
         uint8_t *p = fila + x * 3;
         unsigned crudo[4] = {p[0], p[1], p[2], 0};
         int nclave = nc == 1 ? 1 : (nc == 3 ? 3 : 0);
         int apagado = nclave ? clave_apaga(f, crudo, nclave) : 0;
-        double c0 = p[0] / 255.0, c1 = p[1] / 255.0, c2 = p[2] / 255.0;
+        double c[3] = {p[0] / 255.0, p[1] / 255.0, p[2] / 255.0};
         if (!ident && f->decodifica) {
             if (nc == 1) {
-                c0 = c1 = c2 = decodificar(f, 0, p[0], 8);
+                c[0] = c[1] = c[2] = decodificar(f, 0, p[0], 8);
             } else if (nc == 3 && f->n_decodifica >= 6) {
-                c0 = decodificar(f, 0, p[0], 8);
-                c1 = decodificar(f, 1, p[1], 8);
-                c2 = decodificar(f, 2, p[2], 8);
+                c[0] = decodificar(f, 0, p[0], 8);
+                c[1] = decodificar(f, 1, p[1], 8);
+                c[2] = decodificar(f, 2, p[2], 8);
             }
         }
         if (como_alfa) {
-            uint8_t v = canal(c0);
+            uint8_t v = canal(c[0]);
             p[0] = p[1] = p[2] = v;
             if (alfa) alfa[x] = apagado ? 0 : v;
-        } else if (f->color_convertir_fn && (nc == 1 || nc == 3)) {
-            float cf[3] = {(float)c0, (float)c1, (float)c2};
-            f->color_convertir_fn(f->color_ctx, cf, nc, p);
-            if (alfa) alfa[x] = apagado ? 0 : 255;
         } else {
-            p[0] = canal(c0);
-            p[1] = canal(c1);
-            p[2] = canal(c2);
-            if (alfa) alfa[x] = apagado ? 0 : 255;
+            if (con_matte && (nc == 1 || nc == 3))
+                unmatte_muestra(f, c, nc, matte_alfa, matte_w, matte_h, x, y, ancho, alto);
+            if (f->color_convertir_fn && (nc == 1 || nc == 3)) {
+                float cf[3] = {(float)c[0], (float)c[1], (float)c[2]};
+                f->color_convertir_fn(f->color_ctx, cf, nc, p);
+                if (alfa) alfa[x] = apagado ? 0 : 255;
+            } else if (nc == 1) {
+                uint8_t v = canal(c[0]);
+                p[0] = p[1] = p[2] = v;
+                if (alfa) alfa[x] = apagado ? 0 : 255;
+            } else {
+                p[0] = canal(c[0]);
+                p[1] = canal(c[1]);
+                p[2] = canal(c[2]);
+                if (alfa) alfa[x] = apagado ? 0 : 255;
+            }
         }
     }
 }
 
 static AEstado reducir_dct(const FuenteImagen *f, int64_t ancho_dst, int64_t alto_dst,
-                           uint8_t *rgb, uint8_t *alfa, int como_alfa, CuentaImagen *cuenta) {
+                           uint8_t *rgb, uint8_t *alfa, int como_alfa, CuentaImagen *cuenta,
+                           const uint8_t *matte_alfa, int matte_w, int matte_h) {
     if (f->mascara || f->indexed) return A_ERR_FORMATO;
     for (int i = 0; i < f->n_filtros - 1; i++) {
         ImFiltro t = f->filtros[i];
@@ -1471,6 +1524,8 @@ static AEstado reducir_dct(const FuenteImagen *f, int64_t ancho_dst, int64_t alt
         res = A_ERR_FORMATO;
         goto fin_dct;
     }
+    if (f->dct_color_transform == 1) jpeg_color_transform(j, 0);
+    else if (f->dct_color_transform == 2) jpeg_color_transform(j, 1);
     int cmyk_crudo = jpeg_componentes(j) == 4 && f->componentes == 4;
     int jw = jpeg_ancho(j), jh = jpeg_alto(j);
     if (jw <= 0 || jh <= 0 || (uint64_t)jw * (cmyk_crudo ? 4u : 3u) > IMAGEN_MAX_FILA) {
@@ -1487,8 +1542,10 @@ static AEstado reducir_dct(const FuenteImagen *f, int64_t ancho_dst, int64_t alt
     }
 
     int con_alfa = alfa != NULL;
+    int con_matte = matte_alfa && f->smask && f->smask->matte &&
+                    f->smask->n_matte >= (f->componentes > 0 ? f->componentes : 1);
     int comun = !cmyk_crudo && decodifica_identidad(f) && !f->clave_color && !como_alfa &&
-                !f->color_convertir_fn;
+                !f->color_convertir_fn && !con_matte;
     FuenteImagen fc = *f;
     if (cmyk_crudo) {
         fc.espacio = IM_ESPACIO_CMYK;
@@ -1531,13 +1588,16 @@ static AEstado reducir_dct(const FuenteImagen *f, int64_t ancho_dst, int64_t alt
                 res = A_ERR_FORMATO;
                 break;
             }
-            fila_a_rgb(&fc, fila_cmyk, jw, fila, fila_alfa, como_alfa, NULL);
+            fila_a_rgb_m(&fc, fila_cmyk, jw, fila, fila_alfa, como_alfa, NULL,
+                         matte_alfa, matte_w, matte_h, y, jh);
         } else {
             if (jpeg_filas(j, y, y + 1, fila) != 1) {
                 res = A_ERR_FORMATO;
                 break;
             }
-            if (!comun) jpeg_ajustar_fila(f, fila, jw, fila_alfa, como_alfa);
+            if (!comun)
+                jpeg_ajustar_fila(f, fila, jw, fila_alfa, como_alfa,
+                                  matte_alfa, matte_w, matte_h, y, jh);
         }
         if (comun) {
             for (int64_t tx = 0; tx < ancho_dst; tx++) {
@@ -1616,8 +1676,9 @@ fin_dct:
 // fuente (división entera) y se suman en 64 bits. Los acumuladores son
 // privados de cada fila destino, así que no hay estado compartido: se podrían
 // repartir tramos entre hilos sin atómicos y juntarlos al final en orden.
-static AEstado reducir_fuente(const FuenteImagen *f, int64_t ancho_dst, int64_t alto_dst,
-                              uint8_t *rgb, uint8_t *alfa, int como_alfa, CuentaImagen *cuenta) {
+static AEstado reducir_fuente_m(const FuenteImagen *f, int64_t ancho_dst, int64_t alto_dst,
+                                uint8_t *rgb, uint8_t *alfa, int como_alfa, CuentaImagen *cuenta,
+                                const uint8_t *matte_alfa, int matte_w, int matte_h) {
     AEstado e = fuente_validar(f);
     if (e != A_OK) return e;
     if (ancho_dst < 1) ancho_dst = 1;
@@ -1630,7 +1691,8 @@ static AEstado reducir_fuente(const FuenteImagen *f, int64_t ancho_dst, int64_t 
     if (e != A_OK) return e;
     if (cuenta) *cuenta = c;
     if (filtro_dct_final(f))
-        return reducir_dct(f, ancho_dst, alto_dst, rgb, alfa, como_alfa, cuenta);
+        return reducir_dct(f, ancho_dst, alto_dst, rgb, alfa, como_alfa, cuenta,
+                           matte_alfa, matte_w, matte_h);
     for (int i = 0; i < f->n_filtros; i++)
         if (f->filtros[i] == IM_FILTRO_DCT) return A_ERR_LIMITE;
 
@@ -1660,12 +1722,14 @@ static AEstado reducir_fuente(const FuenteImagen *f, int64_t ancho_dst, int64_t 
 
     AEstado res = A_ERR_MEMORIA;
     int con_alfa = alfa != NULL;
+    int con_matte = matte_alfa && f->smask && f->smask->matte &&
+                    f->smask->n_matte >= (f->componentes > 0 ? f->componentes : 1);
     // Formato común (RGB de 8 bits, sin máscara, índice, /Decode efectivo ni
     // clave de color): las muestras se suman tal cual, sin materializar una
     // fila RGB intermedia.
     int comun = !f->mascara && !f->indexed && f->bpc == 8 && decodifica_identidad(f) &&
                 f->componentes == 3 && f->espacio == IM_ESPACIO_RGB && !f->clave_color &&
-                !f->color_convertir_fn;
+                !f->color_convertir_fn && !con_matte;
     uint8_t *fila_rgb = NULL;
     uint8_t *fila_alfa = NULL;
     if (!comun) {
@@ -1737,7 +1801,8 @@ static AEstado reducir_fuente(const FuenteImagen *f, int64_t ancho_dst, int64_t 
             }
             continue;
         }
-        fila_a_rgb(f, lf.fila, f->ancho, fila_rgb, fila_alfa, como_alfa, paleta_rgb);
+        fila_a_rgb_m(f, lf.fila, f->ancho, fila_rgb, fila_alfa, como_alfa, paleta_rgb,
+                     matte_alfa, matte_w, matte_h, y, f->alto);
         if (con_alfa && rgb) {
             // Color premultiplicado por el alfa de la muestra; se
             // des-premultiplica al volcar.
@@ -1797,6 +1862,12 @@ fin:
     lf_liberar(&lf);
     free(flujos);
     return res;
+}
+
+static AEstado reducir_fuente(const FuenteImagen *f, int64_t ancho_dst, int64_t alto_dst,
+                              uint8_t *rgb, uint8_t *alfa, int como_alfa, CuentaImagen *cuenta) {
+    return reducir_fuente_m(f, ancho_dst, alto_dst, rgb, alfa, como_alfa, cuenta,
+                            NULL, 0, 0);
 }
 
 // alfa *= m / 255, redondeado, para cada píxel.
@@ -1916,6 +1987,9 @@ AEstado imagen_decodificar_con(const FuenteImagen *f, int ancho, int alto,
         }
         if (e != A_OK) goto fin;
     }
+    const uint8_t *matte_alfa = (f->smask && f->smask->matte && f->smask->n_matte > 0)
+                                    ? alfa
+                                    : NULL;
     if (f->mascara || f->clave_color) {
         size_t bpix = (size_t)bw * (size_t)bh;
         if (bw == ow && bh == oh) {
@@ -1924,7 +1998,7 @@ AEstado imagen_decodificar_con(const FuenteImagen *f, int ancho, int alto,
                 e = A_ERR_MEMORIA;
                 goto fin;
             }
-            e = reducir_fuente(f, ow, oh, rgb, propia, 0, &c);
+            e = reducir_fuente_m(f, ow, oh, rgb, propia, 0, &c, matte_alfa, ow, oh);
             if (e == A_OK) multiplicar_alfa(alfa, propia, npix);
             free(propia);
         } else {
@@ -1938,7 +2012,7 @@ AEstado imagen_decodificar_con(const FuenteImagen *f, int ancho, int alto,
                 e = A_ERR_MEMORIA;
                 goto fin;
             }
-            e = reducir_fuente(f, bw, bh, brgb, balfa, 0, &c);
+            e = reducir_fuente_m(f, bw, bh, brgb, balfa, 0, &c, matte_alfa, ow, oh);
             if (e == A_OK) {
                 remuestrear_plano(brgb, bw, bh, rgb, ow, oh, 3, 1);
                 remuestrear_plano(balfa, bw, bh, propia, ow, oh, 1, !f->mascara);
@@ -1950,7 +2024,7 @@ AEstado imagen_decodificar_con(const FuenteImagen *f, int ancho, int alto,
         }
         if (e != A_OK) goto fin;
     } else if (bw == ow && bh == oh) {
-        e = reducir_fuente(f, ow, oh, rgb, NULL, 0, &c);
+        e = reducir_fuente_m(f, ow, oh, rgb, NULL, 0, &c, matte_alfa, ow, oh);
         if (e != A_OK) goto fin;
     } else {
         uint8_t *brgb = a_malloc((size_t)bw * (size_t)bh * 3);
@@ -1958,7 +2032,7 @@ AEstado imagen_decodificar_con(const FuenteImagen *f, int ancho, int alto,
             e = A_ERR_MEMORIA;
             goto fin;
         }
-        e = reducir_fuente(f, bw, bh, brgb, NULL, 0, &c);
+        e = reducir_fuente_m(f, bw, bh, brgb, NULL, 0, &c, matte_alfa, ow, oh);
         if (e == A_OK) remuestrear_plano(brgb, bw, bh, rgb, ow, oh, 3, 1);
         free(brgb);
         if (e != A_OK) goto fin;
@@ -2623,13 +2697,7 @@ AEstado imagen_dibujar_reducida(const ImagenReducida *im, Lienzo *l, Matriz m, R
             tb.con_alfa = con_alfa;
             atomic_init(&tb.err_mem, 0);
             if (usar_par) {
-                Pool *pool = pool_nuevo(n_nucleos);
-                if (pool) {
-                    pool_paralelo(pool, box_franja, &tb, n_franjas);
-                    pool_libre(pool);
-                } else {
-                    box_franja(&tb, 0, 1);
-                }
+                pool_compartido_paralelo(box_franja, &tb, n_franjas);
             } else {
                 box_franja(&tb, 0, 1);
             }
@@ -2678,13 +2746,7 @@ AEstado imagen_dibujar_reducida(const ImagenReducida *im, Lienzo *l, Matriz m, R
         tb.inv_f = inv.f;
         tb.con_alfa = con_alfa;
         if (usar_par) {
-            Pool *pool = pool_nuevo(n_nucleos);
-            if (pool) {
-                pool_paralelo(pool, bilin_franja, &tb, n_franjas);
-                pool_libre(pool);
-            } else {
-                bilin_franja(&tb, 0, 1);
-            }
+            pool_compartido_paralelo(bilin_franja, &tb, n_franjas);
         } else {
             bilin_franja(&tb, 0, 1);
         }

@@ -128,6 +128,12 @@ typedef struct {
     int dp_colors;
     int dp_bpc;
     int dp_cols;
+    int dct_color_transform;  // 0 = sin especificar, 1 = CT 0, 2 = CT 1
+    int es_indexada;
+    int hival;
+    int base_comp;
+    const uint8_t *paleta;
+    size_t n_paleta;
     Matriz matriz;            // cuadrado unidad -> página
     Color color;              // color de relleno para /ImageMask
     double opacidad;          // opacidad de relleno (/ca) para /ImageMask
@@ -149,6 +155,7 @@ typedef struct {
     int knockout;             // /K
     Rect caja;                // /BBox del grupo, en espacio de página
     const PdfObj *objeto;     // Form XObject si el grupo proviene de Do, o NULL
+    const PdfObj *recursos_form;
     Rect bbox_local;          // /BBox del Form en su espacio local
     int hay_bbox_local;
     Matriz ctm_local;         // espacio local del Form -> espacio de página

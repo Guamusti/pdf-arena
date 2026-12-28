@@ -44,6 +44,7 @@
 #include "color.h"
 #include "cmap.h"
 #include "fuente.h"
+#include "inflar.h"
 #include "jit.h"
 #include "trans.h"
 
@@ -1606,6 +1607,22 @@ static void clip_registra_ext(Interprete *it, const RutaContenido *r, int regla,
     it->caja_clip = rect_interseca(it->caja_clip, r->caja);
 }
 
+static int ruta_igual(const RutaContenido *a, const RutaContenido *b) {
+    if (!a || !b || a->n != b->n) return 0;
+    for (size_t i = 0; i < a->n; i++) {
+        const Segmento *sa = &a->seg[i], *sb = &b->seg[i];
+        if (sa->tipo != sb->tipo) return 0;
+        if (sa->tipo == SEG_CERRAR) continue;
+        if (sa->p0.x != sb->p0.x || sa->p0.y != sb->p0.y) return 0;
+        if (sa->tipo == SEG_CURVA) {
+            if (sa->p1.x != sb->p1.x || sa->p1.y != sb->p1.y ||
+                sa->p2.x != sb->p2.x || sa->p2.y != sb->p2.y)
+                return 0;
+        }
+    }
+    return 1;
+}
+
 // Copia la ruta a la arena de recortes (se rebobina al salir del ámbito).
 static void clip_apunta_ext(Interprete *it, const RutaContenido *r, int regla, int de_form) {
     RutaContenido *c = (RutaContenido *)arena_toma(&it->arena_clip, sizeof(RutaContenido));
@@ -1631,6 +1648,19 @@ static void clip_apunta_ext(Interprete *it, const RutaContenido *r, int regla, i
 }
 
 static void clip_apunta(Interprete *it, const RutaContenido *r, int regla) {
+    // Intersecar con un recorte ya activo en el mismo ámbito es idempotente
+    // (A ∩ A = A); evita costes cuadráticos con miles de clips idénticos anidados.
+    if (r && r->n > 0 && r->n <= 256 && it->recortes) {
+        size_t base = it->clip_base <= it->n_recortes ? it->clip_base : it->n_recortes;
+        size_t desde = it->n_recortes - base > 8 ? it->n_recortes - 8 : base;
+        for (size_t i = it->n_recortes; i > desde; i--) {
+            const Recorte *ant = &it->recortes[i - 1];
+            if (ant->regla == regla && ruta_igual(ant->ruta, r)) {
+                if (it->recortes_form && it->recortes_form[i - 1]) continue;
+                return;
+            }
+        }
+    }
     clip_apunta_ext(it, r, regla, 0);
 }
 
@@ -2042,23 +2072,47 @@ static const CMap *cmap_de_enc(Interprete *it, const PdfObj *enc) {
 // Se define tras bucle(): ejecuta los CharProcs de una fuente Type3.
 static void mostrar_type3(Interprete *it, const unsigned char *s, size_t n);
 
+static const char *codificacion_de(const PdfObj *fuente_obj);
+static int codigo_unicode(const char *codificacion, int codigo);
+static const char *diferencia_nombre_c(const PdfObj *fuente_obj, int codigo);
+static FuenteTexto *fuente_texto_info(Interprete *it, const Estado *e);
+
 static double ancho_simple(Interprete *it, const PdfObj *f, unsigned code) {
     // Los 256 anchos de una fuente simple se resuelven una sola vez: mostrar un
     // rótulo consulta /Widths por cada carácter y el mismo objeto se repite.
     if (!it->cache_ancho_valido || it->cache_ancho_obj != f) {
         const PdfObj *first = dget(it, f, "FirstChar");
         const PdfObj *widths = dget(it, f, "Widths");
+        const PdfObj *fd = dget(it, f, "FontDescriptor");
         const PdfObj *miss = dget(it, f, "MissingWidth");
-        if (!miss) {
-            const PdfObj *fd = dget(it, f, "FontDescriptor");
-            if (fd) miss = dget(it, fd, "MissingWidth");
-        }
+        if (!miss && fd) miss = dget(it, fd, "MissingWidth");
         double falta = num_de(miss, 0);
         int primero = 0, nw = 0;
         if (widths && pdf_tipo(widths) == PDF_ARRAY && first && pdf_tipo(first) == PDF_NUM) {
             // FirstChar es un código de 8 bits; fuera de [0,255] no hay anchura.
             primero = entero_acotado(pdf_num(first, 0), 0, 255);
             nw = pdf_array_len(widths);
+        }
+        int emb = fd && (dget(it, fd, "FontFile") || dget(it, fd, "FontFile2") ||
+                         dget(it, fd, "FontFile3"));
+        const char *bf = nombre_de(dget(it, f, "BaseFont"));
+        int std14 = (!emb && bf) ? fuente_std14_indice(bf) : -1;
+        const char *cod = NULL;
+        const PdfObj *dif_o = NULL;
+        FuenteTexto *ft = NULL;
+        if (nw < 256 && (std14 >= 0 || emb)) {
+            cod = codificacion_de(f);
+            int sim = fd && (((int)num_de(dget(it, fd, "Flags"), 0)) & 4) != 0;
+            const char *sub = nombre_de(dget(it, f, "Subtype"));
+            if (!cod && !sim && sub &&
+                (strcmp(sub, "Type1") == 0 || strcmp(sub, "MMType1") == 0))
+                cod = "StandardEncoding";
+            const PdfObj *enc_o = dget(it, f, "Encoding");
+            dif_o = (enc_o && pdf_tipo(enc_o) == PDF_DIC)
+                        ? dget(it, enc_o, "Differences")
+                        : NULL;
+            if (emb && nw == 0 && it->estado.fuente_obj == f)
+                ft = fuente_texto_info(it, &it->estado);
         }
         for (int i = 0; i < 256; i++) {
             double w = 0;
@@ -2072,8 +2126,35 @@ static double ancho_simple(Interprete *it, const PdfObj *f, unsigned code) {
                 }
             }
             if (!hay_w) {
-                if (falta != 0) w = falta;
-                else w = 500;
+                if (nw > 0 && falta != 0) {
+                    w = falta;
+                } else if (std14 >= 0) {
+                    int uc = codigo_unicode(cod, i);
+                    int um = uc;
+                    if (dif_o) {
+                        const char *gn = diferencia_nombre_c(f, i);
+                        if (gn) {
+                            int ugn = nombre_glifo_a_unicode(gn);
+                            if (ugn >= 0) um = ugn;
+                        }
+                    }
+                    double w14 = fuente_std14_ancho(std14, i, um);
+                    w = w14 > 0.0 ? w14 * 1000.0 : (falta != 0 ? falta : 500.0);
+                } else if (emb && ft && ft->fuente) {
+                    int uc = codigo_unicode(cod, i);
+                    int um = uc;
+                    if (dif_o) {
+                        const char *gn = diferencia_nombre_c(f, i);
+                        if (gn) {
+                            int ugn = nombre_glifo_a_unicode(gn);
+                            if (ugn >= 0) um = ugn;
+                        }
+                    }
+                    double we = fuente_avance(ft->fuente, um);
+                    w = we > 0.0 ? we * 1000.0 : (falta != 0 ? falta : 500.0);
+                } else {
+                    w = falta != 0 ? falta : 500.0;
+                }
             }
             it->cache_ancho[i] = w;
         }
@@ -2788,6 +2869,7 @@ static int abre_grupo_objeto(Interprete *it, double alfa) {
     g.mascara_luminancia = it->estado.smask_lum;
     g.fusion = fusion ? fusion : "Normal";
     g.alfa = alfa;
+    g.aislado = 1;
     g.caja = it->caja_clip;
     if (tiene_mask) {
         g.smask_ctm = it->estado.smask_ctm;
@@ -3731,6 +3813,7 @@ static void hacer_xobject(Interprete *it, const char *nombre) {
             gr.knockout = bool_de(dget(it, g, "K"), 0);
             gr.caja = hay_caja ? rect_transforma(e->ctm, caja) : it->caja_clip;
             gr.objeto = xo;
+            gr.recursos_form = rec;
             gr.bbox_local = caja;
             gr.hay_bbox_local = hay_caja;
             gr.ctm_local = e->ctm;
@@ -3786,6 +3869,7 @@ static void hacer_xobject(Interprete *it, const char *nombre) {
                 memset(&gr, 0, sizeof gr);
                 gr.aislado = 1;
                 gr.objeto = xo;
+                gr.recursos_form = rec_propio;
                 gr.bbox_local = caja;
                 gr.hay_bbox_local = 1;
                 gr.ctm_local = e->ctm;
@@ -3929,7 +4013,135 @@ static void parse_dp_inline(Lexico *l, int en_array, ImagenPintada *im) {
             im->dp_colors = entero_acotado(t.num, 0, 16);
         else if (!strcmp(dk, "BitsPerComponent") && t.tipo == T_NUM)
             im->dp_bpc = entero_acotado(t.num, 0, 16);
+        else if (!strcmp(dk, "ColorTransform") && t.tipo == T_NUM) {
+            int ct = entero_acotado(t.num, -1, 2);
+            if (ct == 0) im->dct_color_transform = 1;
+            else if (ct == 1) im->dct_color_transform = 2;
+        }
     }
+}
+
+static int es_fin_ei(const uint8_t *datos, size_t n, size_t i, size_t base, int exigir_sep) {
+    if (i + 1 >= n || datos[i] != 'E' || datos[i + 1] != 'I') return 0;
+    if (exigir_sep && i > base && !es_espacio(datos[i - 1])) return 0;
+    if (i + 2 < n && !es_espacio(datos[i + 2]) && !es_delimitador(datos[i + 2])) return 0;
+    return 1;
+}
+
+static size_t fin_filtro_inline(const uint8_t *datos, size_t n, size_t ini,
+                                const char *f0, int n_filtros, int ancho, int alto,
+                                int comp, int bpc, int predictor) {
+    if (!f0 || n_filtros <= 0) return ini;
+    if (n_filtros == 1 && (!strcmp(f0, "RL") || !strcmp(f0, "RunLengthDecode"))) {
+        size_t p = ini;
+        int eod = 0;
+        while (p < n) {
+            unsigned char b = datos[p];
+            if (b < 128u) {
+                size_t adv = 2u + (size_t)b;
+                if (adv > n - p) return ini;
+                p += adv;
+            } else if (b > 128u) {
+                if (2u > n - p) return ini;
+                p += 2u;
+            } else {
+                p += 1u;
+                eod = 1;
+                break;
+            }
+        }
+        return eod ? p : ini;
+    }
+    if (!strcmp(f0, "AHx") || !strcmp(f0, "ASCIIHexDecode")) {
+        for (size_t p = ini; p < n; p++)
+            if (datos[p] == '>') return p + 1;
+        return ini;
+    }
+    if (!strcmp(f0, "A85") || !strcmp(f0, "ASCII85Decode")) {
+        for (size_t p = ini; p + 1 < n; p++)
+            if (datos[p] == '~' && datos[p + 1] == '>') return p + 2;
+        return ini;
+    }
+    if (n_filtros == 1 && (!strcmp(f0, "DCT") || !strcmp(f0, "DCTDecode"))) {
+        if (ini + 2 <= n && datos[ini] == 0xFF && datos[ini + 1] == 0xD8) {
+            size_t p = ini + 2;
+            int en_scan = 0;
+            while (p + 1 < n) {
+                if (datos[p] != 0xFF) { p++; continue; }
+                while (p < n && datos[p] == 0xFF) p++;
+                if (p >= n) break;
+                unsigned char m = datos[p++];
+                if (m == 0x00 || (m >= 0xD0 && m <= 0xD7)) continue;
+                if (m == 0xD9) return p;
+                if (m == 0xDA) { en_scan = 1; }
+                if (!en_scan && m != 0xD8 && m != 0x01) {
+                    if (p + 2 > n) break;
+                    size_t seg = ((size_t)datos[p] << 8) | (size_t)datos[p + 1];
+                    if (seg < 2 || p + seg > n) break;
+                    p += seg;
+                } else if (m == 0xDA) {
+                    if (p + 2 > n) break;
+                    size_t seg = ((size_t)datos[p] << 8) | (size_t)datos[p + 1];
+                    if (seg < 2 || p + seg > n) break;
+                    p += seg;
+                    while (p + 1 < n) {
+                        if (datos[p] != 0xFF) { p++; continue; }
+                        size_t q = p;
+                        while (q < n && datos[q] == 0xFF) q++;
+                        if (q >= n) return ini;
+                        unsigned char m2 = datos[q];
+                        if (m2 == 0x00 || (m2 >= 0xD0 && m2 <= 0xD7)) {
+                            p = q + 1;
+                            continue;
+                        }
+                        if (m2 == 0xD9) return q + 1;
+                        p = q + 1;
+                        if (m2 == 0xDA) {
+                            if (p + 2 > n) return ini;
+                            size_t s2 = ((size_t)datos[p] << 8) | (size_t)datos[p + 1];
+                            if (s2 < 2 || p + s2 > n) return ini;
+                            p += s2;
+                        }
+                    }
+                    return ini;
+                }
+            }
+        }
+        return ini;
+    }
+    if (n_filtros == 1 && (!strcmp(f0, "Fl") || !strcmp(f0, "FlateDecode")) &&
+        ancho > 0 && alto > 0) {
+        uint64_t row = ((uint64_t)ancho * (uint64_t)comp * (uint64_t)bpc + 7u) / 8u;
+        if (predictor >= 10) row += 1u;
+        if (row > 0 && (uint64_t)alto <= (16u << 20) / row) {
+            size_t cap = (size_t)(row * (uint64_t)alto);
+            if (cap < 4096u) cap = 4096u;
+            uint8_t *tmp = malloc(cap);
+            if (tmp) {
+                size_t hallado = ini;
+                for (size_t i = ini + 1; i + 1 < n; i++) {
+                    if (!es_fin_ei(datos, n, i, ini, 1)) continue;
+                    size_t len = i - ini;
+                    if (inflar(datos + ini, len, tmp, cap, 0) >= 0) {
+                        hallado = i;
+                        break;
+                    }
+                    if (len > 0 && (datos[i - 1] == '\n' || datos[i - 1] == '\r' ||
+                                    datos[i - 1] == ' ' || datos[i - 1] == '\t')) {
+                        size_t len2 = len - 1;
+                        if (datos[i - 1] == '\n' && len2 > 0 && datos[i - 2] == '\r') len2--;
+                        if (inflar(datos + ini, len2, tmp, cap, 0) >= 0) {
+                            hallado = i;
+                            break;
+                        }
+                    }
+                }
+                free(tmp);
+                return hallado;
+            }
+        }
+    }
+    return ini;
 }
 
 static int imagen_inline(Interprete *it, Lexico *l) {
@@ -3940,6 +4152,9 @@ static int imagen_inline(Interprete *it, Lexico *l) {
     dp_info.ccitt_cols = 1728;
     dp_info.ccitt_eob = 1;
     dp_info.predictor = 1;
+    int es_indexada = 0, hival = 0, base_comp = 3;
+    const uint8_t *paleta = NULL;
+    size_t n_paleta = 0;
     Token t;
     for (;;) {
         if (lexico_siguiente(l, &t) != 1) return 0;
@@ -3954,6 +4169,39 @@ static int imagen_inline(Interprete *it, Lexico *l) {
             if (n < 24) {
                 memset(&ent[n], 0, sizeof ent[n]);
                 memcpy(ent[n].clave, clave, cn + 1);
+            }
+            if (t.tipo == T_ARRAY_INI &&
+                (!strcmp(clave, "CS") || !strcmp(clave, "ColorSpace"))) {
+                int nivel = 1, pos_arr = 0, es_idx = 0;
+                while (nivel > 0 && lexico_siguiente(l, &t) == 1) {
+                    if (t.tipo == T_ARRAY_INI) nivel++;
+                    else if (t.tipo == T_ARRAY_FIN) nivel--;
+                    else if (nivel == 1) {
+                        if (pos_arr == 0 && t.tipo == T_NOMBRE) {
+                            char fn[16];
+                            size_t fl = t.n < 15 ? t.n : 15;
+                            memcpy(fn, t.texto, fl);
+                            fn[fl] = 0;
+                            if (!strcmp(fn, "I") || !strcmp(fn, "Indexed")) es_idx = 1;
+                        } else if (es_idx && pos_arr == 1 && t.tipo == T_NOMBRE) {
+                            char bn[16];
+                            size_t bl = t.n < 15 ? t.n : 15;
+                            memcpy(bn, t.texto, bl);
+                            bn[bl] = 0;
+                            if (!strcmp(bn, "G") || !strcmp(bn, "DeviceGray")) base_comp = 1;
+                            else if (!strcmp(bn, "CMYK") || !strcmp(bn, "DeviceCMYK")) base_comp = 4;
+                            else base_comp = 3;
+                        } else if (es_idx && pos_arr == 2 && t.tipo == T_NUM) {
+                            hival = entero_acotado(t.num, 0, 255);
+                        } else if (es_idx && pos_arr == 3 && t.tipo == T_CADENA) {
+                            paleta = t.texto;
+                            n_paleta = t.n;
+                            es_indexada = 1;
+                        }
+                        pos_arr++;
+                    }
+                }
+                continue;
             }
             if (t.tipo == T_ARRAY_INI &&
                 (!strcmp(clave, "F") || !strcmp(clave, "Filter"))) {
@@ -4053,7 +4301,7 @@ static int imagen_inline(Interprete *it, Lexico *l) {
         }
     }
     int comp = 1;
-    if (!con_mascara) {
+    if (!con_mascara && !es_indexada) {
         if (!strcmp(cs, "RGB") || !strcmp(cs, "DeviceRGB")) comp = 3;
         else if (!strcmp(cs, "CMYK") || !strcmp(cs, "DeviceCMYK")) comp = 4;
     }
@@ -4085,28 +4333,40 @@ static int imagen_inline(Interprete *it, Lexico *l) {
     if (tiene_esperado) {
         size_t base = ini + esperado;
         for (size_t i = base; i + 1 < l->n; i++) {
-            if (l->datos[i] == 'E' && l->datos[i + 1] == 'I' &&
-                (i == base || es_espacio(l->datos[i - 1])) &&
-                (i + 2 >= l->n || es_espacio(l->datos[i + 2]) ||
-                 es_delimitador(l->datos[i + 2]))) {
+            if (es_fin_ei(l->datos, l->n, i, base, 1)) {
                 fin = i;
                 break;
             }
         }
     } else {
-        for (size_t i = ini + 1; i + 1 < l->n; i++) {
-            if (l->datos[i] == 'E' && l->datos[i + 1] == 'I' && es_espacio(l->datos[i - 1]) &&
-                (i + 2 >= l->n || es_espacio(l->datos[i + 2]) ||
-                 es_delimitador(l->datos[i + 2]))) {
-                fin = i;
-                break;
+        size_t base = (n_filtros > 0)
+                          ? fin_filtro_inline(l->datos, l->n, ini, filtros[0], n_filtros,
+                                              ancho_i, alto_i, comp, bpc_i, dp_info.predictor)
+                          : ini;
+        if (base > ini) {
+            if (n_filtros == 1 && (!strcmp(filtros[0], "Fl") || !strcmp(filtros[0], "FlateDecode")) &&
+                es_fin_ei(l->datos, l->n, base, base, 0)) {
+                fin = base;
+            } else {
+                for (size_t i = base; i + 1 < l->n; i++) {
+                    if (es_fin_ei(l->datos, l->n, i, base, 1)) {
+                        fin = i;
+                        break;
+                    }
+                }
+            }
+        }
+        if (fin == l->n) {
+            for (size_t i = ini + 1; i + 1 < l->n; i++) {
+                if (es_fin_ei(l->datos, l->n, i, ini, 1)) {
+                    fin = i;
+                    break;
+                }
             }
         }
         if (fin == l->n) {
             for (size_t i = ini; i + 1 < l->n; i++) {
-                if (l->datos[i] == 'E' && l->datos[i + 1] == 'I' &&
-                    (i + 2 >= l->n || es_espacio(l->datos[i + 2]) ||
-                     es_delimitador(l->datos[i + 2]))) {
+                if (es_fin_ei(l->datos, l->n, i, ini, 0)) {
                     fin = i;
                     break;
                 }
@@ -4157,6 +4417,12 @@ static int imagen_inline(Interprete *it, Lexico *l) {
         im.dp_colors = dp_info.dp_colors;
         im.dp_bpc = dp_info.dp_bpc;
         im.dp_cols = dp_info.dp_cols;
+        im.dct_color_transform = dp_info.dct_color_transform;
+        im.es_indexada = es_indexada;
+        im.hival = hival;
+        im.base_comp = base_comp;
+        im.paleta = paleta;
+        im.n_paleta = n_paleta;
         im.matriz = it->estado.ctm;
         im.color = it->estado.relleno;
         im.opacidad = it->estado.opacidad_r;
@@ -5352,9 +5618,12 @@ static void bucle_rapido(Interprete *it, int idx_marco) {
                 if (nn == 1 && !def_o_t3) {
                     e->relleno = color_gris(nums[0]);
                     e->hay_patron_r = 0;
-                    memset(&e->esp_relleno, 0, sizeof e->esp_relleno);
-                    e->esp_relleno.tipo = ESP_GRIS;
-                    e->esp_relleno.componentes = 1;
+                    if (e->esp_relleno.tipo != ESP_GRIS || e->esp_relleno.cs ||
+                        e->esp_relleno.patron) {
+                        memset(&e->esp_relleno, 0, sizeof e->esp_relleno);
+                        e->esp_relleno.tipo = ESP_GRIS;
+                        e->esp_relleno.componentes = 1;
+                    }
                 } else {
                     hecho = 0;
                 }
@@ -5363,9 +5632,12 @@ static void bucle_rapido(Interprete *it, int idx_marco) {
                 if (nn == 1 && !def_o_t3) {
                     e->trazo = color_gris(nums[0]);
                     e->hay_patron_t = 0;
-                    memset(&e->esp_trazo, 0, sizeof e->esp_trazo);
-                    e->esp_trazo.tipo = ESP_GRIS;
-                    e->esp_trazo.componentes = 1;
+                    if (e->esp_trazo.tipo != ESP_GRIS || e->esp_trazo.cs ||
+                        e->esp_trazo.patron) {
+                        memset(&e->esp_trazo, 0, sizeof e->esp_trazo);
+                        e->esp_trazo.tipo = ESP_GRIS;
+                        e->esp_trazo.componentes = 1;
+                    }
                 } else {
                     hecho = 0;
                 }
@@ -5419,9 +5691,12 @@ static void bucle_rapido(Interprete *it, int idx_marco) {
                 if (nn == 3 && !def_o_t3) {
                     e->relleno = color_de_rgb(nums[0], nums[1], nums[2]);
                     e->hay_patron_r = 0;
-                    memset(&e->esp_relleno, 0, sizeof e->esp_relleno);
-                    e->esp_relleno.tipo = ESP_RGB;
-                    e->esp_relleno.componentes = 3;
+                    if (e->esp_relleno.tipo != ESP_RGB || e->esp_relleno.cs ||
+                        e->esp_relleno.patron) {
+                        memset(&e->esp_relleno, 0, sizeof e->esp_relleno);
+                        e->esp_relleno.tipo = ESP_RGB;
+                        e->esp_relleno.componentes = 3;
+                    }
                 } else {
                     hecho = 0;
                 }
@@ -5429,9 +5704,12 @@ static void bucle_rapido(Interprete *it, int idx_marco) {
                 if (nn == 3 && !def_o_t3) {
                     e->trazo = color_de_rgb(nums[0], nums[1], nums[2]);
                     e->hay_patron_t = 0;
-                    memset(&e->esp_trazo, 0, sizeof e->esp_trazo);
-                    e->esp_trazo.tipo = ESP_RGB;
-                    e->esp_trazo.componentes = 3;
+                    if (e->esp_trazo.tipo != ESP_RGB || e->esp_trazo.cs ||
+                        e->esp_trazo.patron) {
+                        memset(&e->esp_trazo, 0, sizeof e->esp_trazo);
+                        e->esp_trazo.tipo = ESP_RGB;
+                        e->esp_trazo.componentes = 3;
+                    }
                 } else {
                     hecho = 0;
                 }

@@ -862,6 +862,7 @@ void trans_mezcla(LienzoTrans *destino, const LienzoTrans *fuente, int x, int y,
     int hay_mascara = mascara != NULL && mascara->datos != NULL;
     int necesita_tmp = (modo == TRANS_NORMAL && (k != 255 || hay_mascara));
 
+    // Pool compartido persistente (sin crear ni destruir hilos por composición).
     int n_nucleos = hilos_nucleos_entorno(0);
     if ((int64_t)ancho_fila * (int64_t)alto_fila >= 524288 && alto_fila >= 64 &&
         n_nucleos >= 2) {
@@ -869,14 +870,10 @@ void trans_mezcla(LienzoTrans *destino, const LienzoTrans *fuente, int x, int y,
         if (alto_fila / 16 < n_franjas) n_franjas = alto_fila / 16;
         if (n_franjas > 32) n_franjas = 32;
         if (n_franjas >= 2) {
-            Pool *pool = pool_nuevo(n_nucleos);
-            if (pool) {
-                TareaMezcla8 tm = {destino, fuente, mascara, x, y, x0, y0,
-                                   ancho_fila, alto_fila, k, modo, necesita_tmp};
-                pool_paralelo(pool, mezcla8_franja, &tm, n_franjas);
-                pool_libre(pool);
-                return;
-            }
+            TareaMezcla8 tm = {destino, fuente, mascara, x, y, x0, y0,
+                               ancho_fila, alto_fila, k, modo, necesita_tmp};
+            pool_compartido_paralelo(mezcla8_franja, &tm, n_franjas);
+            return;
         }
     }
 
@@ -927,7 +924,6 @@ void trans_knockout_mezcla(LienzoTrans *destino, const LienzoTrans *fondo_inicia
     int separable = modo < TRANS_TONO;
     const uint8_t *tabla = (modo != TRANS_NORMAL && separable) ? lut_fusion[modo] : NULL;
     float q = opacidad;
-    float iq = 1.f - q;
     int ancho_fila = x1 - x0;
 
     for (int fy = y0; fy < y1; fy++) {
@@ -964,6 +960,17 @@ void trans_knockout_mezcla(LienzoTrans *destino, const LienzoTrans *fondo_inicia
                 continue;
             }
             unsigned sa = s[3];
+            float q_px = q;
+            if (ff) {
+                if (ff[i] > 0u) {
+                    float r_sf = (float)sa / (float)ff[i];
+                    if (r_sf > 1.f) r_sf = 1.f;
+                    q_px = q * r_sf;
+                } else {
+                    q_px = 0.f;
+                }
+            }
+            float iq_px = 1.f - q_px;
             float cs[3] = {0.f, 0.f, 0.f};
             if (sa > 0u) {
                 float inv_sa = 1.f / (float)sa;
@@ -976,10 +983,10 @@ void trans_knockout_mezcla(LienzoTrans *destino, const LienzoTrans *fondo_inicia
             }
             float tpx[4];
             if (!b0 || b0[3] == 0u) {
-                tpx[0] = cs[0] * q * 255.f;
-                tpx[1] = cs[1] * q * 255.f;
-                tpx[2] = cs[2] * q * 255.f;
-                tpx[3] = q * 255.f;
+                tpx[0] = cs[0] * q_px * 255.f;
+                tpx[1] = cs[1] * q_px * 255.f;
+                tpx[2] = cs[2] * q_px * 255.f;
+                tpx[3] = q_px * 255.f;
             } else {
                 float a0 = (float)b0[3] * (1.f / 255.f);
                 float p0[3] = {(float)b0[0] * (1.f / 255.f),
@@ -1008,10 +1015,10 @@ void trans_knockout_mezcla(LienzoTrans *destino, const LienzoTrans *fondo_inicia
                     }
                 }
                 for (int c = 0; c < 3; c++) {
-                    float v = q * (1.f - a0) * cs[c] + p0[c] * iq + q * a0 * bcol[c];
+                    float v = q_px * (1.f - a0) * cs[c] + p0[c] * iq_px + q_px * a0 * bcol[c];
                     tpx[c] = v * 255.f;
                 }
-                tpx[3] = (q + a0 * iq) * 255.f;
+                tpx[3] = (q_px + a0 * iq_px) * 255.f;
             }
             if (fb == 255u) {
                 for (int c = 0; c < 4; c++) {
