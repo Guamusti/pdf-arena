@@ -1023,7 +1023,7 @@ function seccionCorrientes() {
     <p class="meta">${esc(P.generado)} · ${esc(P.maquina)}</p>
     <div class="entrada">
       <p>${t('corrIntro1', P.paginas)}</p>
-      <p>${t('corrIntro2')}</p>
+      <p>${t('corrIntro2', P.cargadas, P.limite)}</p>
     </div>
     ${ls.length ? `<div class="desliza"><table class="resumen estabilidad corrientes">
       <thead><tr>

@@ -15,6 +15,7 @@ un cierre por señal (SIGSEGV/SIGABRT/SIGBUS), un cuelgue o agotar la memoria es
 Sin dependencias: solo la librería estándar (zlib para las bombas).
 """
 import argparse
+import math
 import os
 import random
 import re
@@ -92,6 +93,19 @@ def tamanos(semilla):
         "funciones_cosidas": {"m": cerca(1000), "n": cerca(10000)},
         "jpx_cajas": {"n": mas(400000)},
         "xref_cadena": {"n": mas(100000)},
+        # Con 60.000, a Parrocha y a pdfcer les cae justo en los 45 s; con 2^14 de ancho, a Ghostscript.
+        "sin_endstream": {"n": cerca(80000)},
+        "jpx_bloques": {"ancho": rnd.randrange(19500, 21000)},
+        "recortes_texto": {"n": cerca(20000)},
+        "recortes_curvos": {"n": cerca(20000)},
+        "patrones_sin_color": {"n": rnd.randrange(36, 46)},
+        "guiones_minimos": {"n": cerca(5000)},
+        "objeto_sin_cerrar": {"n": cerca(250000)},
+        "contenidos_ramas": {"n": rnd.randrange(28, 34)},
+        "recursos_heredados": {"n": cerca(5000), "claves": cerca(50000)},
+        "xref_al_mismo": {"n": cerca(300000)},
+        "jpeg_app": {"n": cerca(3500)},
+        "mascara_cambiada": {"n": cerca(5000)},
     }
 
 # --------------------------------------------------------------------------------------------- utilidades
@@ -1411,9 +1425,9 @@ def jpx_siz_doble():
     return _con_jpx(_jpx(_siz(4000, 4000, 0, 0, 500, 500, ((7, 1, 1),) * 80), (0, 4), antes=antes))
 
 
-def jpx_bloques():
+def jpx_bloques(ancho=1 << 14):
     """JPEG 2000 de 2^14 x 2^14 en una sola tesela, con diez niveles y bloques de 4 x 4: 2^24 bloques en unos cien bytes (Churro 2.1)."""
-    return _con_jpx(_jpx(_siz(1 << 14, 1 << 14, 0, 0, 1 << 14, 1 << 14), (10, 0)))
+    return _con_jpx(_jpx(_siz(ancho, 1 << 14, 0, 0, ancho, 1 << 14), (10, 0)))
 
 
 def jpx_submuestreo():
@@ -2616,6 +2630,110 @@ def xref_cadena(n=100000):
     return bytes(x)
 
 
+def recortes_texto(n=20000):
+    """PDF válido: veinte mil recortes con una letra enorme, uno dentro de otro y sin cerrar (Cove 0.1.0)."""
+    return ensamblar(pagina_simple(b"q BT /F1 4500 Tf 7 Tr (I) Tj ET\n" * n + b"1 0 0 rg 0 0 500 500 re f\n" + b"Q " * n,
+                                   recursos=b"/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >>"), 1)
+
+
+def recortes_curvos(n=20000):
+    """PDF válido: veinte mil recortes curvos, uno dentro de otro, y un cuadradito tras cerrar cada uno (Cove 0.1.0)."""
+    return ensamblar(pagina_simple(b"q 250 0 m 500 0 500 500 250 500 c 0 500 0 0 250 0 c W n\n" * n + b"1 0 0 rg 0 0 5 5 re f\n"
+                                   + b"Q 0 0 5 5 re f\n" * n), 1)
+
+
+def patrones_sin_color(n=40):
+    """PDF válido: cuarenta mosaicos sin color en cadena, cada uno pintado dos veces dentro del anterior: 2^40 (Cove 0.1.0)."""
+    o = pagina_simple(b"/C cs 0 0 0 1 /P scn 0 0 500 500 re f", recursos=b"/ColorSpace << /C [/Pattern /DeviceCMYK] >> /Pattern << /P 5 0 R >>")
+    for i in range(n):
+        fin = i == n - 1
+        o[5 + i] = flujo(b"0 0 1 1 re f" if fin else b"/C cs 0 0 0 1 /P scn 0 0 .5 1 re f .5 0 .5 1 re f",
+                         b"/Type /Pattern /PatternType 1 /PaintType 2 /TilingType 1 /BBox [0 0 1 1] /XStep 1 /YStep 1 /Matrix [%s] "
+                         b"/Resources << /ColorSpace << /C [/Pattern /DeviceCMYK] >> %s>> "
+                         % (b"50 0 0 50 0 0" if i == 0 else b".009 0 0 .009 0 0", b"" if fin else b"/Pattern << /P %d 0 R >> " % (6 + i)))
+    return ensamblar(o, 1)
+
+
+def guiones_minimos(n=5000):
+    """PDF válido: cinco mil líneas de lado a lado con guiones de dos milésimas y media de punto: casi quinientos
+    millones de guiones (Cove 0.1.0)."""
+    return ensamblar(pagina_simple(b"[.0025 .0025] 0 d .25 w " + b"5 5 m 5.005 5 l 0 250 m 500 255 l S\n" * n), 1)
+
+
+def objeto_sin_cerrar(n=250000):
+    """Un cuarto de millón de `1 0 obj(` seguidos: cada uno abre una cadena que no se cierra nunca (pdfcer)."""
+    return b"%PDF-1.7\n" + _COMENTARIO + b"1 0 obj(" * n
+
+
+def predictor_vacio():
+    """Predictor PNG con 2^31 - 1 colores y otras tantas columnas, sobre un Flate sin datos (pdfcer)."""
+    o = pagina_simple(_AZUL + b"q 400 0 0 400 50 50 cm /I Do Q", recursos=b"/XObject << /I 5 0 R >>")
+    o[5] = flujo_flate(zlib.compress(b""), b"/Type /XObject /Subtype /Image /Width 1 /Height 1 /BitsPerComponent 8 /ColorSpace /DeviceGray "
+                       b"/DecodeParms << /Predictor 12 /Colors 2147483647 /Columns 2147483647 /BitsPerComponent 8 >> ")
+    return ensamblar(o, 1)
+
+
+def contenidos_ramas(n=30, niveles=6):
+    """/Contents con seis niveles de listas, cada una con treinta veces la siguiente: 30^6 trozos (pdfcer)."""
+    o = pagina_simple(_AZUL)
+    o[3] = o[3].replace(b"/Contents 4 0 R", b"/Contents 5 0 R")
+    for i in range(niveles):
+        o[5 + i] = b"[" + b"%d 0 R " % (4 if i == niveles - 1 else 6 + i) * n + b"]"
+    return ensamblar(o, 1)
+
+
+def recursos_heredados(n=5000, claves=50000):
+    """PDF válido: cinco mil páginas que heredan un /Resources de cincuenta mil claves (pdfcer)."""
+    o = {1: b"<< /Type /Catalog /Pages 2 0 R >>", 4: flujo(_AZUL),
+         2: b"<< /Type /Pages /Kids [%s] /Count %d /MediaBox [0 0 500 500] /Resources << /ExtGState << %s >> >> >>" % (
+             b" ".join(b"%d 0 R" % (5 + i) for i in range(n)), n, b" ".join(b"/G%d << /LW 1 >>" % i for i in range(claves)))}
+    for i in range(n):
+        o[5 + i] = b"<< /Type /Page /Parent 2 0 R /Contents 4 0 R >>"
+    return ensamblar(o, 1)
+
+
+def xref_al_mismo(n=300000, grande=200000):
+    """Trescientas mil entradas de la xref que apuntan todas al mismo objeto, una lista de doscientos mil números (pdfcer)."""
+    o = pagina_simple(_AZUL)
+    o[5] = b"[" + b"0 " * grande + b"]"
+    x = ensamblar(o, 1)
+    i = x.rindex(b"xref\n0 6")
+    pos = x.index(b"5 0 obj")
+    filas = x[i:x.index(b"trailer", i)].replace(b"xref\n0 6\n", b"xref\n0 %d\n" % n)
+    return (x[:i] + filas + b"%010d 00000 n \n" % pos * (n - 6)
+            + b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (n, i))
+
+
+def mosaico_sin_paso():
+    """Mosaico con un paso de 10^-17 y una celda de 10^21 de alto: sumar el paso no mueve la cuenta (Centollo 2.0.0)."""
+    o = pagina_simple(_AZUL + b"/Pattern cs /P scn 0 0 500 500 re f", recursos=b"/Pattern << /P 5 0 R >>")
+    e, g = b"0.00000000000000001", b"500000000000000000000"
+    o[5] = flujo(b"1 0 0 rg 0 0 m 1 1 2 2 3 0 c f", b"/Type /Pattern /PatternType 1 /PaintType 1 /TilingType 1 /Matrix [1 0 0 1 150 200] "
+                 b"/Resources << >> /XStep " + e + b" /YStep 1000000000000000000000 /BBox [0 -" + g + b" " + e + b" " + g + b"] ")
+    return ensamblar(o, 1)
+
+
+def jpeg_app(n=3500):
+    """PDF válido: un JPEG con tres mil quinientos segmentos APP1 de 64 KB, vacíos, dentro de un Flate (Centollo 2.0.0)."""
+    j = (_JPEG_TABLAS + _marco_jpeg(0xC0, 64, 64, [0x11]) + _seg_jpeg(0xDA, b"\1\1\0\0\x3f\0") + bytes(32) + b"\xff\xd9")
+    o = pagina_simple(b"q 400 0 0 400 50 50 cm /I Do Q", recursos=b"/XObject << /I 5 0 R >>")
+    o[5] = flujo(zlib.compress(j[:2] + (b"\xff\xe1\xff\xff" + bytes(65533)) * n + j[2:], 1),
+                 b"/Type /XObject /Subtype /Image /Width 64 /Height 64 /BitsPerComponent 8 /ColorSpace /DeviceGray "
+                 b"/Filter [/FlateDecode /DCTDecode] ")
+    return ensamblar(o, 1)
+
+
+def mascara_cambiada(n=5000, lados=50000):
+    """PDF válido: cinco mil cambios de máscara suave bajo un recorte de cincuenta mil lados (LeyendaPDF)."""
+    o = pagina_simple(b"q /A gs 250 495 m " + b"".join(b"%.3f %.3f l " % (250 + 245 * math.sin(k * 2 * math.pi / lados),
+                                                                       250 + 245 * math.cos(k * 2 * math.pi / lados)) for k in range(1, lados))
+                      + b"h W n\n" + b"q /B gs Q\n" * n + b"1 0 0 rg 0 0 500 500 re f Q",
+                      recursos=b"/ExtGState << /A << /SMask << /S /Luminosity /G 5 0 R >> >> /B << /SMask << /S /Luminosity /G 6 0 R >> >> >>")
+    for i, c in ((5, b"1 g 0 0 500 300 re f"), (6, b"1 g 0 200 500 300 re f")):
+        o[i] = flujo(c, b"/Type /XObject /Subtype /Form /BBox [0 0 500 500] /Group << /S /Transparency /CS /DeviceGray >> ")
+    return ensamblar(o, 1)
+
+
 CASOS = {
     "arbol_ciclo":        ("estructura",   "El árbol de páginas se contiene a sí mismo (ciclo en /Kids).", arbol_ciclo),
     "arbol_hondo":        ("estructura",   "Árbol de páginas degenerado de 50.000 niveles (desborde de pila).", arbol_hondo),
@@ -2816,6 +2934,18 @@ CASOS = {
     "ve_ramas": ("interprete", "PDF válido: una capa cuya condición da 100^4 consultas (Cove).", ve_ramas),
     "lista_opciones": ("interprete", "Cuatrocientas listas de formulario con 4.096 opciones y 65.536 elegidas (tiempo cuadrático; Tizona).", lista_opciones),
     "xref_cadena": ("estructura", "PDF válido: cien mil actualizaciones, cada una con su xref (pila; Tizona).", xref_cadena),
+    "recortes_texto": ("interprete", "PDF válido: veinte mil recortes con una letra enorme, uno dentro de otro (Cove).", recortes_texto),
+    "recortes_curvos": ("interprete", "PDF válido: veinte mil recortes curvos, uno dentro de otro, y pintura al cerrar cada uno (Cove).", recortes_curvos),
+    "patrones_sin_color": ("interprete", "PDF válido: cuarenta mosaicos sin color en cadena, cada uno pintado dos veces en el anterior (2^40; Cove).", patrones_sin_color),
+    "guiones_minimos": ("interprete", "PDF válido: cinco mil líneas de lado a lado con guiones de dos milésimas y media de punto (Cove).", guiones_minimos),
+    "objeto_sin_cerrar": ("estructura", "Doscientos cincuenta mil objetos seguidos que abren una cadena y no la cierran (pdfcer).", objeto_sin_cerrar),
+    "predictor_vacio": ("descompresion", "Predictor PNG con 2^31 - 1 colores y columnas, sobre un Flate sin datos (pdfcer).", predictor_vacio),
+    "contenidos_ramas": ("estructura", "/Contents con seis niveles de listas, cada una con treinta veces la siguiente (30^6 trozos; pdfcer).", contenidos_ramas),
+    "recursos_heredados": ("estructura", "PDF válido: cinco mil páginas que heredan unos recursos de cincuenta mil claves (pdfcer).", recursos_heredados),
+    "xref_al_mismo": ("estructura", "Trescientas mil entradas de la xref que apuntan al mismo objeto, que es enorme (pdfcer).", xref_al_mismo),
+    "mosaico_sin_paso": ("interprete", "Mosaico con un paso de 10^-17 y una celda de 10^21 de alto (bucle que no avanza; Centollo).", mosaico_sin_paso),
+    "jpeg_app": ("descompresion", "PDF válido: un JPEG con tres mil quinientos segmentos APP1 vacíos de 64 KB (Centollo).", jpeg_app),
+    "mascara_cambiada": ("interprete", "PDF válido: cinco mil cambios de máscara suave bajo un recorte de cincuenta mil lados (LeyendaPDF).", mascara_cambiada),
 }
 
 

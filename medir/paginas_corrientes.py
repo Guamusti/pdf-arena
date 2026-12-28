@@ -188,7 +188,8 @@ def web(_args):
     semillas = sorted({datos[l]["semilla"] for l in ids})
     ver = muestra()
     salida = {"generado": max(r["fecha"] for r in datos.values())[:10], "maquina": arena.maquina(),
-              "paginas": corrientes.PAGINAS, "tipos": [{"id": t, "desc": d} for t, d in corrientes.TIPOS.items()],
+              "paginas": corrientes.PAGINAS, "cargadas": corrientes.PAGINAS - corrientes.CARGADAS,
+              "limite": corrientes.SEGUNDOS_CARGADA, "tipos": [{"id": t, "desc": d} for t, d in corrientes.TIPOS.items()],
               "muestra": ver,
               "referencias": {s: imagen(ruta_respuesta(s), "referencia_%s" % s) for s in semillas},
               "lectores": [{"id": l, "nombre": arena.nombre_motor(reg, l) or l, "nota": arena.LECTORES.get(l),
