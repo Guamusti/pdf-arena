@@ -45,11 +45,11 @@ $jsonld
 <div class="patro" id="patro" hidden></div>
 <header>
   <div class="wrap">
-    <a class="logo" href="#resumen" id="logo">
+    <a class="logo" href="$portada" id="logo">
       <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M2 2h18l8 8v22H2z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 2v8h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="21" r="5.5" fill="none" stroke="#d1006c" stroke-width="2"/><path d="M15 13v16M7 21h16" stroke="#d1006c" stroke-width="2"/></svg>
       PDF Arena
     </a>
-    <nav class="sec" id="nav-portada"></nav>
+    <nav class="sec" id="nav-portada">$nav</nav>
     <details class="menu menu-tablas" id="menu-tablas">
       <summary id="menu-tablas-txt"></summary>
       <div class="pop"><span class="portada-g" id="menu-portada"></span><nav id="secciones" style="display:contents"></nav></div>
@@ -57,8 +57,9 @@ $jsonld
     <details class="menu lang-m">$idiomas</details>
   </div>
 </header>
+<nav class="tira" id="tira">$tira</nav>
 <main id="contenido" tabindex="-1">$contenido</main>
-<div id="pie"></div>
+$pie
 <dialog id="ficha" aria-labelledby="ficha-tit"></dialog>
 <dialog id="visor" aria-labelledby="visor-titulo"></dialog>
 <div class="fptip" id="fptip" aria-hidden="true"></div>

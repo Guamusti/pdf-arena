@@ -2253,7 +2253,7 @@ PAGINA_404 = """<!DOCTYPE html>
 PRERENDER = """<script>
 addEventListener('load', () => setTimeout(() => {
   const out = {};
-  for (const sec of ['resumen', ...tablas().map(x => x[0])]) {
+  for (const sec of ['resumen', ...tablas().map(x => x[0]), ...A.pruebas.map(p => p.id)]) {
     history.replaceState(null, '', '#' + sec);
     pintar(true);
     const m = document.querySelector('#contenido').cloneNode(true);
@@ -2263,7 +2263,10 @@ addEventListener('load', () => setTimeout(() => {
     m.querySelectorAll('[style*="--"]').forEach(x => x.removeAttribute('style'));
     const entrada = [...document.querySelectorAll('#contenido .entrada p, #contenido .lede')].map(x => x.textContent.trim())
       .find(x => x.length > 60) || '';
-    out[sec] = { html: m.innerHTML.replace(/\\s+\\n/g, '\\n'), titulo: document.title.replace(/ · PDF Arena$/, ''), desc: entrada };
+    // Los enlaces, relativos a la raíz de la web: {{RAIZ}} lo cambia paginas() por el camino desde cada página.
+    const limpia = h => h.replaceAll(RAIZ, '{{RAIZ}}').replace(/({{RAIZ}}[^"#?]*)index\\.html/g, '$1').replace(/\\s+\\n/g, '\\n');
+    const comun = q => limpia(document.querySelector(q).innerHTML);
+    out[sec] = { html: limpia(m.innerHTML), nav: comun('#nav-portada'), tira: comun('#tira'), pie: limpia(document.querySelector('#pie').outerHTML), titulo: document.title.replace(/ · PDF Arena$/, ''), desc: (bestias()[sec] || [])[1] || entrada };
   }
   const p = document.createElement('pre');
   p.id = 'prerender';
@@ -2319,6 +2322,10 @@ def paginas(_args=None):
     def escribir(k, sec='', pre=None):
         v = PAGINAS[k]
         base = '../' * (v['carpeta'].count('/') + (1 if sec else 0))
+        # Los enlaces de lo ya pintado salen de la raíz de la web; la propia raíz, desde ella misma, es ./
+        url_rel = lambda j: PAGINAS[j]['carpeta']
+        desde = lambda r: base + r or './'
+        trozo = lambda q: (pre or {}).get(q, '').replace('"{{RAIZ}}"', f'"{desde("")}"').replace('{{RAIZ}}', base)
         alternativas = '\n'.join([f'<link rel="alternate" hreflang="{o["html"]}" href="{url(j, sec)}">' for j, o in PAGINAS.items()]
                                  + [f'<link rel="alternate" hreflang="x-default" href="{url(IDIOMA_POR_DEFECTO, sec)}">'])
         # El desplegable de idiomas (funciona sin JS con <details>): cada uno, con su nombre en su lengua.
@@ -2342,7 +2349,8 @@ def paginas(_args=None):
             lema_og=html.escape(tit_sec or v['titulo']), seccion=sec,
             descripcion=html.escape(desc), og_alt=html.escape(v['og_alt']), saltar=html.escape(v['saltar']),
             noscript=html.escape(v['noscript']), idiomas=botones, i18n=scripts.rstrip('\n'),
-            jsonld=f'<script type="application/ld+json">{ld}</script>', contenido=(pre or {}).get('html', ''))
+            jsonld=f'<script type="application/ld+json">{ld}</script>', portada=desde(url_rel(k)), nav=trozo('nav'), tira=trozo('tira'),
+            pie=trozo('pie') or '<div id="pie"></div>', contenido=trozo('html'))
         carpeta = os.path.join(DOCS, v['carpeta'], sec)
         os.makedirs(carpeta, exist_ok=True)
         with open(os.path.join(carpeta, 'index.html'), 'w', encoding='utf-8') as f:
