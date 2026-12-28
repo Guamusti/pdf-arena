@@ -1,0 +1,9 @@
+{
+  "id": "pdfcer",
+  "orden": 99,
+  "nota": "motor propio en Rust (MIT), sin MuPDF ni PDFium",
+  "autor": "KenM76",
+  "repo": "https://github.com/KenM76/pdfcer",
+  "comando": "estandar",
+  "parientes": [{"de": "pdfium", "tipo": "piezas", "que": "las fuentes de sustitución Foxit (BSD) que trae PDFium", "prueba": "https://github.com/KenM76/pdfcer/blob/v0.204.0/crates/pdfcer-render/assets/fonts/PROVENANCE.md"}]
+}
