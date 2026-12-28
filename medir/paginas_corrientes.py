@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Arena de PÁGINAS CORRIENTES: pasa a cada lector las páginas de corrientes.py (formas, texto, degradados, imágenes,
 transparencia... mezclados y colocados al azar, distintos con cada semilla) y las compara enteras con su respuesta, que
-sale calculada de la misma escena, sin ningún motor. No cuenta la velocidad.
+sale calculada de la misma escena, sin ningún motor. No cuenta la velocidad, salvo en las páginas cargadas (las últimas:
+miles de formas, de copias o de mallas), que hay que dar en unos segundos (`limite`, en indice.json).
 
 Es la prueba que un lector no puede pasar sin saber dibujar: los monstruos preguntan por la fuerza bruta, y la conformidad,
 por un color liso. Aquí, quien pinta el rectángulo que envuelve un triángulo suspende.
@@ -39,12 +40,12 @@ RESPUESTAS = os.path.join(RAIZ, "out", "medidas", "corrientes")  # <semilla>/ref
 TIRA = "corrientes.webp"                                         # la de cada lector, en la carpeta de su medición
 DOCS = os.path.join(RAIZ, "docs")
 RESULTADOS = os.path.join(MEDIR, "paginas_corrientes.jsonl")
-LIMITE = 30             # segundos por página: son diminutas, sobra
-A_LA_VEZ = 4            # el tiempo no se mide
+LIMITE = 30             # segundos por página: son diminutas, sobra (las cargadas traen el suyo en el índice)
+A_LA_VEZ = 4            # el tiempo no se mide; las cargadas van de una en una, y con el Mac libre
 MEMORIA_GB = 6          # por página: van cuatro a la vez, y ninguna necesita ni uno
-MUESTRA = 16            # páginas que se enseñan en la web
+MUESTRA = 40            # páginas que se enseñan en la web: las justas para que salgan todos los elementos
 POR_FILA = 8
-MINI = 240              # y su lado, en píxeles
+MINI = 200              # y su lado, en píxeles
 
 
 def muestra():
@@ -57,24 +58,24 @@ def muestra():
     return sorted(sale)
 
 
-def dibujar(lector, i, umbral, corpus):
-    """(clase, % de bloques distintos, el dibujo o None) de la página i."""
+def dibujar(lector, i, pagina, corpus):
+    """(clase, % de bloques distintos, el dibujo o None, segundos) de la página i."""
     with tempfile.TemporaryDirectory(prefix="corrientes_") as tmp:
         cmd = arena.comando(lector, os.path.join(corpus, "p%02d.pdf" % i), os.path.join(tmp, "c"), [1])
-        estado = estabilidad.ejecutar(cmd, LIMITE, MEMORIA_GB)[0]
+        estado, _, seg = estabilidad.ejecutar(cmd, pagina.get("limite", LIMITE), MEMORIA_GB)[:3]
         if estado in ("cierre", "cuelgue", "memoria"):
-            return estado, None, None
+            return estado, None, None, seg
         try:
             suyo = arena.leer_ppm(os.path.join(tmp, "c_p1.ppm"))
         except Exception:  # no hay dibujo, o está a medias
-            return "error", None, None
+            return "error", None, None, seg
     ref = arena.leer_ppm(os.path.join(corpus, "p%02d.ppm" % i))
     a, b = arena.encajar_como(suyo, ref)
     if a.shape != b.shape:
-        return "mal", 100.0, suyo
+        return "mal", 100.0, suyo, seg
     d = corrientes.distintos(a, b)
-    clase = "bien" if d <= umbral else "blanco" if corrientes.bloques(a).std((0, 1)).max() < 1 else "mal"
-    return clase, round(100 * d, 2), suyo
+    clase = "bien" if d <= pagina["umbral"] else "blanco" if corrientes.bloques(a).std((0, 1)).max() < 1 else "mal"
+    return clase, round(100 * d, 2), suyo, seg
 
 
 def tira(imgs, ruta):
@@ -118,8 +119,14 @@ def medir(args):
             print("%-16s no disponible" % l, file=sys.stderr)
             continue
         ctx = arena.contexto(cmd)
+        con_reloj = [i for i, p in enumerate(paginas) if "limite" in p]
         with ThreadPoolExecutor(A_LA_VEZ) as ex:
-            res = list(ex.map(lambda i: dibujar(l, i, paginas[i]["umbral"], args.corpus), range(len(paginas))))
+            res = dict(ex.map(lambda i: (i, dibujar(l, i, paginas[i], args.corpus)), sorted(set(range(len(paginas))) - set(con_reloj))))
+        ocupado = 0
+        for i in con_reloj:
+            ocupado = max(ocupado, arena.esperar_libre() or 0)
+            res[i] = dibujar(l, i, paginas[i], args.corpus)
+        res = [res[i] for i in range(len(paginas))]
         carpeta = arena.carpeta_nueva(l, semilla, ctx.get("binario"))
         suya = os.path.join(arena.ruta_medicion(l, carpeta), TIRA)
         tira([res[i][2] for i in ver], suya)
@@ -127,6 +134,7 @@ def medir(args):
         reg = {"fecha": datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(), "lector": l,
                "semilla": semilla, "lado": arena.LADO, "paginas": len(paginas), "cuenta": dict(cuenta),
                "clases": [r[0] for r in res], "dif": [r[1] for r in res],
+               "segundos": {i: round(res[i][3], 2) for i in con_reloj}, "ocupado": ocupado,
                "carpeta": carpeta, "tira": arena.huella(suya), **ctx}
         datos = cargar()
         datos[l] = reg

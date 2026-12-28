@@ -10,6 +10,8 @@ nada difícil, pero hay que dibujarlo de verdad.
   stream, contenido partido o comprimido, página girada, recursos heredados...
 - El reparto es fijo (`plan`): con cualquier semilla hay las mismas páginas de cada tipo, así que la dificultad no cambia.
   La semilla cambia las formas, las medidas, los colores, el sitio, las palabras y la escritura.
+- Las últimas (desde CARGADAS) son páginas cargadas: treinta mil sellos, cientos de máscaras o mallas de miles de parches,
+  como en un plano o un mapa. Los motores maduros las dan en un segundo o poco más, y hay diez (SEGUNDOS_CARGADA).
 - La respuesta sale de la misma descripción de la escena, dibujada aquí con numpy y 4x4 muestras por píxel, sin ningún
   motor. Se comprueba con los motores maduros, que tienen que coincidir con ella.
 - Solo entra lo que ISO 32000 deja claro y no depende de la política de dibujo: nada de líneas de menos de un píxel, de
@@ -38,7 +40,9 @@ import generar  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(RAIZ, "out", "corrientes")
-PAGINAS = 320
+PAGINAS = 400
+CARGADAS = 352          # desde esta, las páginas cargadas: muchas cosas en vez de cosas raras
+SEGUNDOS_CARGADA = 10   # y lo que se le espera a cada una
 MUESTRAS = 4            # por píxel y eje
 INTENTOS = 24           # desde la 144, el doble: se les pide más
 
@@ -46,7 +50,7 @@ INTENTOS = 24           # desde la 144, el doble: se les pide más
 def umbral(tipos):
     """La parte de los bloques que se perdona: bordes y suavizados. En los mosaicos y las tramas, más, porque hay quien redondea la celda
     al píxel (Poppler) y los motivos se van corriendo un poco."""
-    return 0.045 if {"mosaico", "trama", "celda", "desmedido", "baldosa"} & set(tipos) else 0.025
+    return 0.045 if {"mosaico", "trama", "celda", "desmedido", "baldosa", "lejana", "ida", "fotos"} & set(tipos) else 0.025
 
 
 # --- matrices (a b c d e f), como en PDF: x' = a·x + c·y + e ------------------------------------------------
@@ -261,7 +265,7 @@ class Escena:
     def __init__(self, r, w, h, base, i=0):
         self.i = i
         # cuántas páginas van ya de su tipo nuevo: elige la variante
-        self.vez = ((i - 224) // (len(TIPOS) - CUARTOS) if i >= 224 else (i - 200) // (CUARTOS - TERCEROS) if i >= 200 else (i - 144) // (TERCEROS - SEGUNDOS) if i >= 144
+        self.vez = ((i - CARGADAS) // (len(TIPOS) - SEXTOS) if i >= CARGADAS else (i - 320) // (SEXTOS - QUINTOS) if i >= 320 else (i - 224) // (QUINTOS - CUARTOS) if i >= 224 else (i - 200) // (CUARTOS - TERCEROS) if i >= 200 else (i - 144) // (TERCEROS - SEGUNDOS) if i >= 144
                     else max(0, i - 96) // (SEGUNDOS - DE_SIEMPRE))
         self.mal = False                        # la respuesta de quien cae en la trampa de su tipo nuevo (no cambia el PDF)
         self.r, self.base = r, base             # base: del espacio de la página a las muestras
@@ -286,10 +290,20 @@ class Escena:
         return self.sig
 
     def flujo(self, dic, datos, comprimir=True):
+        return self.obj(self._cuerpo(dic, datos, comprimir))
+
+    @staticmethod
+    def _cuerpo(dic, datos, comprimir):
         datos = datos if isinstance(datos, bytes) else datos.encode("latin-1")
         if comprimir:
             datos, dic = zlib.compress(datos), dic + " /Filter /FlateDecode"
-        return self.obj(f"<< {dic} /Length {len(datos)} >>\nstream\n".encode("latin-1") + datos + b"\nendstream")
+        return f"<< {dic} /Length {len(datos)} >>\nstream\n".encode("latin-1") + datos + b"\nendstream"
+
+    def perezoso(self, dic, datos, comprimir=True):
+        """Como `flujo`, pero `datos` es una función, que solo se llama si la página se escribe: se sortean muchas para una."""
+        self.sig += 1
+        self.objs[self.sig] = lambda: self._cuerpo(dic, datos(), comprimir)
+        return self.sig
 
     def recurso(self, cat, valor, rec=None):
         n = self.nombre()
@@ -2125,6 +2139,532 @@ class Escena:
             return np.array(c) * (1 - u[..., None]) + np.array(c2) * u[..., None], alfa[i, j]
         self.lienzo.pinta(self.zona([np.array([(0, 0), (1, 0), (1, 1), (0, 1)])], mi), color)
 
+    # -- lo de los PRs, 28-12-2026: fallos vistos al revisar un lector y que resultaron tener varios más
+    def _puntos(self, pol, paso):
+        """Los puntos de una retícula de ese paso que caen dentro de un polígono, por filas."""
+        n = int(100 // paso)
+        y, x = np.mgrid[-n:n + 1, -n:n + 1] * paso
+        dentro = np.zeros(x.shape, bool)
+        for a, b in zip(pol, np.roll(pol, -1, 0)):
+            if a[1] != b[1]:
+                dentro ^= ((a[1] > y) != (b[1] > y)) & (x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0])
+        return np.stack([x[dentro], y[dentro]], 1)
+
+    @staticmethod
+    def _cuadros(p, lado):
+        """Cuadrados de ese lado con la esquina en cada punto de `p`."""
+        return list(np.asarray(p)[:, None] + np.array([(0, 0), (lado, 0), (lado, lado), (0, lado)]))
+
+    def _mancha(self, polis, m):
+        """La unión de muchos polígonos, cada uno en el sentido que sea."""
+        return zona([_derecho(q) for q in self.polis(polis, m)], self.lienzo.w, self.lienzo.h)
+
+    def _derecha(self, m):
+        k = round(math.hypot(m[0], m[1]), 5)
+        return (k, 0, 0, k) + m[4:]
+
+    def _casilla(self, mi, tabla):
+        """El color de una imagen lisa por casillas, colocada con `mi`."""
+        inv, (ny, nx) = inversa(por(mi, self.base)), tabla.shape[:2]
+
+        def color(x, y):
+            u, v = inv[0] * x + inv[2] * y + inv[4], 1 - (inv[1] * x + inv[3] * y + inv[5])
+            return tabla[np.clip((v * ny).astype(int), 0, ny - 1), np.clip((u * nx).astype(int), 0, nx - 1)], 1.0
+        return color
+
+    def e_ajedrez(self, m):
+        """Miles de piezas pegadas, cada una al revés que sus vecinas, en un solo path: con la regla no nula es una figura maciza. Quien
+        suma las áreas con su signo deja un hueco en cada junta."""
+        r, clase = self.r, self.vez % 4
+        paso, c = 200 / r.randrange(52, 62), self.color([self.fondo])
+        pol = self.forma()[1][0]
+        if clase == 2:                          # tiras, de lado a lado
+            x = np.arange(-90, 90, paso * 0.7)
+            alto = np.array([(r.uniform(-90, -50), r.uniform(50, 90)) for _ in range(2)])
+            t = (x + 90) / 180
+            lo, hi = (alto[0, k] * (1 - t) + alto[1, k] * t for k in (0, 1))
+            piezas = [np.array([(x[i], lo[i]), (x[i + 1], lo[i + 1]), (x[i + 1], hi[i + 1]), (x[i], hi[i])]) for i in range(len(x) - 1)]
+            signo = np.arange(len(piezas)) % 2
+        else:
+            p = self._puntos(pol, paso)
+            piezas, signo = self._cuadros(p, paso), np.round(p.sum(1) / paso).astype(int) % 2
+            if clase == 1:                      # cada cuadro, en dos triángulos
+                piezas = [q[list(t)] for q in piezas for t in ((0, 1, 2), (0, 2, 3))]
+                signo = np.arange(len(piezas)) % 2
+        path = " ".join(self._path_lineas(q[::-1] if s else q) for q, s in zip(piezas, signo))
+        z = self._mancha(piezas, m)
+        if clase == 3:
+            rec = np.zeros((self.lienzo.h, self.lienzo.w), np.float32)
+            rec[z[0]:z[0] + z[2].shape[0], z[1]:z[1] + z[2].shape[1]] = z[2] * (0.6 if self.mal else 1)
+            self.ops.append(f"q {self.cm(m)} {path} W n {self._franjas([c, self.color([self.fondo, c])], m, rec)} Q")
+        else:
+            self.ops.append(f"q {self.cm(m)} {self.pon_color(c)} {path} f Q")
+            self.lienzo.pinta(z, c, 0.6 if self.mal else 1)
+
+    def e_lejana(self, m):
+        """Mosaicos cuya /BBox abarca de diez a veinte celdas por lado y que pintan lejos de la suya: cada punto de la página lo tapan
+        celdas que empiezan muy fuera de ella."""
+        r, clase = self.r, self.vez % 4
+        path, pol = self.forma()
+        c, rec = self.color([self.fondo]), {}
+        px, inv = MUESTRAS / self.escala, inversa(self.base)
+        sx, sy = (round((m[4 + n] + r.uniform(-9, 9)) / px) for n in (0, 1))        # derecho y en píxeles enteros: Poppler redondea la celda
+        x0, y0 = (red(o + s * px) for o, s in zip(aplica(inv, [(0, 0)])[0], (sx, sy)))
+        n, lejos = r.randrange(24, 32), r.randrange(10, 21)
+        p = n * px
+        fig = lambda i, j, a, b: np.array([(x, y) for x, y in ((0.15, 0.2), (0.15 + a, 0.2), (0.15 + a, 0.2 + b), (0.15, 0.2 + b))]) * p + (i * p, j * p)
+        a, b = r.uniform(0.6, 0.7), r.uniform(0.6, 0.7)
+        if clase == 1:                          # hacia el otro lado
+            figs, caja = [fig(-lejos, r.randrange(-lejos, 0), a, b)], [-lejos * p, -lejos * p, p, p]
+        elif clase == 2:                        # un trozo en cada esquina, y sin color propio
+            figs, caja = [fig(0, lejos - 1, a, b / 2.4), fig(lejos - 1, 0, a / 2.4, b)], [0, 0, lejos * p, lejos * p]
+        else:
+            figs, caja = [fig(lejos - 1, r.randrange(lejos // 2, lejos), a, b)], [0, 0, lejos * p, lejos * p]
+        figs = [np.array([[red(v) for v in q] for q in f]) for f in figs]
+        caja, paso, mp = [red(v) for v in caja], (red(p), red(p)), (1, 0, 0, 1, x0, y0)
+        dibujo = " ".join(self._path_lineas(f) for f in figs) + " f"
+        if clase == 2:
+            o = self.flujo(f"/Type /Pattern /PatternType 1 /PaintType 2 /TilingType 1 /BBox [{nums(*caja)}] /XStep {num(paso[0])} /YStep {num(paso[1])} "
+                           f"/Matrix [1 0 0 1 {nums(x0, y0)}] /Resources << >>", dibujo)
+            pon = f"{self.recurso('/ColorSpace', '[/Pattern /DeviceRGB]')} cs {nums(*c)} {self.recurso('/Pattern', f'{o} 0 R')} scn"
+        else:
+            if clase == 3:                      # una imagen
+                pix = bytes(round(255 * v) for v in c) * 64
+                im = self.recurso("/XObject", f"{self.flujo('/Type /XObject /Subtype /Image /Width 8 /Height 8 /BitsPerComponent 8 /ColorSpace /DeviceRGB', pix)} 0 R", rec)
+                (u, v), (s, t) = figs[0][0], figs[0][2]
+                dibujo = f"q {nums(s - u, 0, 0, t - v, u, v)} cm {im} Do Q"
+            cont = dibujo if clase == 3 else f"{self.pon_color(c, rec=rec)} {dibujo}"
+            pon = f"/Pattern cs {self.recurso('/Pattern', self._patron(mp, caja, paso, cont, rec))} scn"
+        self.ops.append(f"q {pon} {self.cm(m)} {path} f Q")
+        if not self.mal:
+            self._repite(figs, paso, por(mp, self.base), self.mascara(pol, m), c, margen=lejos + 2)
+
+    def e_enorme(self, m):
+        """Imágenes de más de 64 megapíxeles, o de 120.000 puntos de ancho, en los formatos que no son RGB ni gris de ocho bits: Lab,
+        tinta plana, un bit con paleta, predictor y ASCII85, y RunLength dentro de Flate."""
+        r, clase = self.r, self.vez % 4
+        gx, gy = ((8, 6), (8, 6), (10, 8), (12, 2))[clase]
+        w, h = ((8208, 8190), (8200, 8220), (16000, 16000), (120000, 16))[clase]
+        niveles = [[r.choice([(i + j) % 2, r.randrange(2)]) for i in range(gx)] for j in range(gy)]     # que se vean casillas
+        c1, c2 = self._color3()[:2]
+        if clase == 0:                          # solo la claridad: la adaptación cromática, cada uno la hace a su manera
+            v = np.array([[r.randrange(30, 100) if n else r.randrange(190, 256) for n in f] for f in niveles])
+            y = ((v / 2.55 + 16) / 116) ** 3
+            tabla = np.repeat(np.where(y > 0.0031308, 1.055 * y ** (1 / 2.4) - 0.055, 12.92 * y)[..., None], 3, -1)
+            dic, datos = "/BitsPerComponent 8 /ColorSpace [/Lab << /WhitePoint [0.9505 1 1.089] /Range [-128 127 -128 127] >>]", "lab"
+        elif clase == 1:
+            v = np.array([[r.randrange(190, 256) if n else r.randrange(20, 80) for n in f] for f in niveles])
+            tabla = np.array(c1) * (1 - v[..., None] / 255) + np.array(c2) * (v[..., None] / 255)
+            dic, datos = (f"/BitsPerComponent 8 /ColorSpace [/Separation /Plana /DeviceRGB << /FunctionType 2 /Domain [0 1] /C0 [{nums(*c1)}] /C1 [{nums(*c2)}] /N 1 >>]", "byte")
+        elif clase == 2:
+            v = np.array(niveles)
+            tabla = np.array([c1, c2])[v]
+            dic, datos = (f"/BitsPerComponent 1 /ColorSpace [/Indexed /DeviceRGB 1 <{bytes(round(255 * x) for q in (c1, c2) for x in q).hex()}>] "
+                          f"/DecodeParms [null << /Predictor 15 /Columns {w} /BitsPerComponent 1 >>]", "bit")
+        else:
+            v = np.array([[r.randrange(0, 70) if n else r.randrange(180, 256) for n in f] for f in niveles])
+            tabla = np.repeat(1 - v[..., None] / 255, 3, -1)
+            dic, datos = "/BitsPerComponent 8 /ColorSpace /DeviceGray /Decode [1 0]", "rl"
+        filtro = {"bit": "[/ASCII85Decode /FlateDecode]", "rl": "[/FlateDecode /RunLengthDecode]"}.get(datos, "/FlateDecode")
+        o = self.perezoso(f"/Type /XObject /Subtype /Image /Width {w} /Height {h} {dic} /Filter {filtro}",
+                          lambda: _casillas(w, h, tuple(map(tuple, v.tolist())), datos), False)
+        if self.vez < 4:
+            m = self._derecha(m)
+        a, b = red(r.uniform(88, 98)), red(r.uniform(65, 80))
+        mi = por((2 * a, 0, 0, 2 * b, -a, -b), m)
+        self.ops.append(f"q {self.cm(m)} {nums(2 * a, 0, 0, 2 * b, -a, -b)} cm {self.recurso('/XObject', f'{o} 0 R')} Do Q")
+        self.lienzo.pinta(self.zona([np.array([(0, 0), (1, 0), (1, 1), (0, 1)])], mi), self._casilla(mi, tabla.astype(np.float32)))
+
+    def e_muestras(self, m):
+        """Sombreados cuya función tiene millones de muestras (de ocho y de dieciséis bits, de dos entradas y de una), y uno de cuentas
+        en el que lo que se copia de la pila depende del punto."""
+        r, clase = self.r, self.vez % 4
+        path, pol = self.forma()
+        cs = self._color3()
+        if clase == 2:                          # una entrada: franjas
+            q, n = 9, r.randrange(400000, 600000)
+        else:
+            q, n = r.choice([6, 7, 8]), r.randrange(1600, 2200) if clase == 0 else r.randrange(1100, 1300)
+        ny = 1 if clase == 2 else q
+        cual = np.zeros((ny, q), int)
+        for j in range(ny):
+            for i in range(q):
+                cual[j, i] = r.choice([k for k in range(3) if (i == 0 or k != cual[j, i - 1])]) if clase < 3 else (i + j) % 2
+        mt = " ".join(f"{v:.5f}" for v in por((200, 0, 0, 200, -100, -100), m)[:4]) + " " + nums(*por((200, 0, 0, 200, -100, -100), m)[4:])
+        if clase == 3:                          # el argumento de `index` es una cuenta: 0 pasa a 1 y 1 a 0, un número par de veces
+            par = f"{{ {q} mul cvi exch {q} mul cvi add 2 mod {'0 1 3 -1 roll index exch pop exch pop ' * (2 * r.randrange(3, 7))}"
+            rgb = " ".join(f"{'dup ' if k < 2 else ''}{num(cs[1][k] - cs[0][k])} mul {num(cs[0][k])} add {'exch' if k < 2 else ''}" for k in range(3))
+            f = self.flujo("/FunctionType 4 /Domain [0 1 0 1] /Range [0 1 0 1 0 1]", par + rgb + " }")
+        else:
+            bits, tam = 16 if clase == 1 else 8, f"[{n}]" if clase == 2 else f"[{n} {n}]"
+            f = self.perezoso(f"/FunctionType 0 /Domain [{'0 1' if clase == 2 else '0 1 0 1'}] /Range [0 1 0 1 0 1] /Size {tam} /BitsPerSample {bits}",
+                              lambda: _muestras(n, 1 if clase == 2 else n, cual, cs, bits))
+        if clase == 2:
+            sh = f"/ShadingType 2 /ColorSpace /DeviceRGB /Coords [0 0 1 0] /Extend [true true] /Function {f} 0 R"
+        else:
+            sh = f"/ShadingType 1 /ColorSpace /DeviceRGB /Domain [0 1 0 1] /Function {f} 0 R"
+        if clase == 1:
+            self.ops.append(f"q /Pattern cs {self.recurso('/Pattern', f'<< /PatternType 2 /Matrix [{mt}] /Shading << {sh} >> >>')} scn {self.cm(m)} {path} f Q")
+        else:
+            self.ops.append(f"q {self.cm(m)} {path} W n 200 0 0 200 -100 -100 cm {self.recurso('/Shading', f'<< {sh} >>')} sh Q")
+        tabla, inv = np.array(cs, np.float32)[cual], inversa(por(por((200, 0, 0, 200, -100, -100), m), self.base))
+
+        def color(x, y):
+            u, v = inv[0] * x + inv[2] * y + inv[4], inv[1] * x + inv[3] * y + inv[5]
+            return tabla[np.clip((v * ny).astype(int), 0, ny - 1), np.clip((u * q).astype(int), 0, q - 1)], 1.0
+        self.lienzo.pinta(self.zona(pol, m), color)
+
+    # -- las páginas cargadas: lo mismo, pero en cantidad. Los maduros las dibujan en un segundo o poco más
+    def e_sellos(self, m):
+        """Unos treinta mil sellos diminutos que juntos llenan una figura (Forms, letras de una Type3 o imágenes de 8 x 8), con el color
+        de cada franja, y otra figura encima: la última cuenta tanto como el primero."""
+        r, clase = self.r, self.vez % 4
+        pol = self.forma()[1][0]
+        paso = 1.4 if clase == 3 else 0.9
+        p = self._puntos(pol, paso)
+        lado, cs = 3 if clase == 3 else 2.4, self._color3()
+        franja = np.minimum((np.arange(len(p)) * 3) // len(p), 2)
+        ops, rec = [f"q {self.cm(m)}"], {}
+        if clase == 1:                          # una letra por sello; el espacio entre letras, el paso
+            g = self.flujo("", f"{num(paso * 100)} 0 0 0 300 300 d1 0 0 {num(lado * 100)} {num(lado * 100)} re f")
+            fu = self.recurso("/Font", f"<< /Type /Font /Subtype /Type3 /FontBBox [0 0 300 300] /FontMatrix [0.01 0 0 0.01 0 0] /FirstChar 65 /LastChar 65 "
+                              f"/Widths [{num(paso * 100)}] /Encoding << /Type /Encoding /Differences [65 /a] >> /CharProcs << /a {g} 0 R >> /Resources << >> >>")
+            ops.append(f"BT {fu} 1 Tf")
+            corte = np.flatnonzero((np.diff(p[:, 1]) != 0) | (np.diff(p[:, 0]) > paso * 1.5) | (np.diff(franja) != 0)) + 1
+            for k, t in enumerate(np.split(np.arange(len(p)), corte)):
+                if k == 0 or franja[t[0]] != franja[t[0] - 1]:
+                    ops.append(self.pon_color(cs[franja[t[0]]]))
+                ops.append(f"1 0 0 1 {nums(*p[t[0]])} Tm ({'A' * len(t)}) Tj")
+            ops.append("ET")
+        else:
+            if clase == 3:
+                sellos = [self.recurso("/XObject", f"{self.flujo('/Type /XObject /Subtype /Image /Width 8 /Height 8 /BitsPerComponent 8 /ColorSpace /DeviceRGB', bytes(round(255 * v) for v in c) * 64)} 0 R") for c in cs]
+                plant = f"q {num(lado)} 0 0 {num(lado)} %s %s cm %s Do Q"
+            elif clase == 0:                    # uno solo, que toma el color de la página
+                sellos = [self.recurso("/XObject", f"{self._form(nums(0, 0, lado, lado) + ' re f', {}, caja=(0, 0, 3, 3))} 0 R")] * 3
+                plant = "q 1 0 0 1 %s %s cm %s Do Q"
+            else:                               # tres, cada uno con el suyo y su recorte
+                sellos = []
+                for c in cs:
+                    rec = {}
+                    sellos.append(self.recurso("/XObject", f"{self._form(f'{self.pon_color(c, rec=rec)} -9 -9 18 18 re f', rec, caja=(0, 0, lado / 2, lado / 2))} 0 R"))
+                plant = "q 2 0 0 2 %s %s cm %s Do Q"
+            for k in range(3):
+                if clase == 0:
+                    ops.append(self.pon_color(cs[k]))
+                ops += [plant % (num(x), num(y), sellos[k]) for x, y in p[franja == k].tolist()]
+        for k in range(1 if self.mal else 3):
+            self.lienzo.pinta(self._mancha(self._cuadros(p[franja == k], lado), m), cs[k])
+        c = self.color([self.fondo, *cs])
+        path, pol = self.f_poligono()
+        mi = (0.45, 0, 0, 0.45, red(r.uniform(-15, 15)), red(r.uniform(-15, 15)))
+        ops.append(f"{self.cm(mi)} {self.pon_color(c)} {path} f Q")
+        if not self.mal:
+            self.lienzo.pinta(self.zona(pol, por(mi, m)), c)
+        self.ops.append("\n".join(ops))
+
+    def _mascara_forma(self, cont, extra="", bc=""):
+        o = self.perezoso("/Type /XObject /Subtype /Form /BBox [-110 -110 110 110] /Group << /S /Transparency /CS /DeviceGray /I true >> /Resources << >>", cont)
+        return self._gs(SMask=f"<< /Type /Mask /S /Luminosity {bc}/G {o} 0 R >>")
+
+    def e_recambio(self, m):
+        """Estados gráficos que cambian cientos de veces: la máscara, debajo de un recorte de miles de puntos; una máscara hecha de cien
+        mil cuadros; y cientos de recortes apilados."""
+        r, clase = self.r, self.vez % 4
+        c = self.color([self.fondo])
+        path, pol = self.f_curva()
+        if clase == 1:                          # el fondo de la máscara, blanco; los cuadros, negros
+            hueco = self.f_poligono()[1][0] * 0.62
+            p = self._puntos(hueco, 0.45)
+            g = self._mascara_forma(lambda: "0 g\n" + "\n".join(f"{nums(x, y)} 2 2 re f" for q in range(4) for x, y in np.random.default_rng(q).permutation(p).tolist()), bc="/BC [1] ")
+            self.ops.append(f"q {self.cm(m)} {g} gs {self.pon_color(c)} {path} f Q")
+            f0, c0, z = self._mancha(self._cuadros(p, 2), m)
+            ver = np.ones((self.lienzo.h, self.lienzo.w), bool)
+            if not self.mal:
+                ver[f0:f0 + z.shape[0], c0:c0 + z.shape[1]] = ~z
+            self.lienzo.pinta(self.zona(pol, m), c, recorte=ver)
+            return
+        if clase == 2:                          # la intersección de cientos de polígonos que van girando
+            n, k, g0, ops = r.randrange(280, 330), r.choice([3, 4, 5]), r.uniform(0, 90), []
+            dentro = np.ones((self.lienzo.h, self.lienzo.w), bool)
+            for i in range(n):
+                g = np.radians(g0 + i * 0.12 + np.arange(k) * 360 / k)
+                q = np.round(np.stack([(130 - i * 0.05) * np.cos(g), (130 - i * 0.05) * np.sin(g)], 1), 3)
+                ops.append(f"q {self._path_lineas(q)} W n")
+                if not (self.mal and i % (n // 2)):
+                    dentro &= self.mascara([q], m)
+            self.ops.append(f"q {self.cm(m)} {' '.join(ops)} {self._franjas([c, self.color([self.fondo, c])], m, dentro)} {'Q ' * n}Q")
+            return
+        n = 12000                               # un recorte de borde rizado
+        t = np.linspace(0, 2 * math.pi, n, endpoint=False)
+        radio = 84 + 8 * np.sin(5 * t + r.uniform(0, 6)) + 1.5 * (np.arange(n) % 2)
+        gordo = np.round(np.stack([radio * np.cos(t), radio * np.sin(t)], 1), 3)
+        dentro = self.mascara([gordo], m)
+        a, b = (self.forma() for _ in range(2))
+        mascaras = [self._mascara_forma(lambda q=q: f"1 g {q[0]} f") for q in (a, b)]
+        veces = r.randrange(500, 600) if clase == 0 else r.randrange(280, 330)
+        ops = [f"q {self.cm(m)} {mascaras[0]} gs {self._path_lineas(gordo)} W n"]
+        if clase == 0:
+            ops.append(f"q {mascaras[1]} gs Q " * veces)
+        else:                                   # cada vez, con otro recorte dentro
+            ops += [f"q {mascaras[1]} gs {nums(-90 + i % 50, -90, 100, 180)} re W n Q" for i in range(veces)]
+        ops.append(f"{self.pon_color(c)} -110 -110 220 220 re f")
+        self.lienzo.pinta(self.zona(a[1], m), c, recorte=dentro if not self.mal else dentro & self.mascara(b[1], m))
+        if clase == 3:                          # sin máscara, y con el mismo recorte
+            c2 = self.color([self.fondo, c])
+            mi = (0.5, 0, 0, 0.5, red(r.uniform(-60, 60)), red(r.uniform(-60, 60)))
+            ops.append(f"{self._gs(SMask='/None')} gs {self.cm(mi)} {self.pon_color(c2)} {path} f")
+            self.lienzo.pinta(self.zona(pol, por(mi, m)), c2, recorte=dentro if not self.mal else dentro & self.mascara(a[1], m))
+        self.ops.append("\n".join(ops) + " Q")
+
+    def e_copias(self, m):
+        """El mismo Form muchas veces: con otro color cada vez, treinta distintos en un grupo, grupos sin aislar uno dentro de otro que se
+        multiplican, y un árbol de Forms con miles de hojas."""
+        r, clase = self.r, self.vez % 4
+        path, pol = self.forma()
+        aislado = " /Group << /S /Transparency /CS /DeviceRGB /I true >>"
+        if clase == 0:                          # un grupo con dos copias; solo se ve la última tinta
+            hoja, rec, d = self._form(f"{path} f", {}), {}, (red(r.uniform(15, 30)), red(r.uniform(-20, 20)))
+            n = self.recurso("/XObject", f"{hoja} 0 R", rec)
+            g = self.recurso("/XObject", f"{self._form(f'q 0.8 0 0 0.8 0 0 cm {n} Do 1 0 0 1 {nums(*d)} cm {n} Do Q', rec, grupo=aislado)} 0 R")
+            cs = [tuple(red(r.random()) for _ in range(3)) for _ in range(r.randrange(140, 160))] + [self.color([self.fondo])]
+            self.ops.append(f"q {self.cm(m)} " + "\n".join(f"{nums(*c)} rg {g} Do" for c in cs) + " Q")
+            for x, y in ((0, 0), (0.8 * d[0], 0.8 * d[1])):
+                self.lienzo.pinta(self.zona(pol, por((0.8, 0, 0, 0.8, x, y), m)), self.fondo if self.mal else cs[-1])
+        elif clase == 1:                        # treinta hojas distintas, cada una dos veces
+            rec, ops, capa = {}, [], Lienzo(self.lienzo.w, self.lienzo.h)
+            for i in range(30):
+                c, c2 = self.color([self.fondo]), self.color([self.fondo])
+                q = [(red(-95 + 2.2 * i), -80, 110, 150), (-60, red(-90 + 3.1 * i), 90, 70)]
+                rh = {}
+                o = self._form(f"{self.pon_color(c, rec=rh)} {nums(*q[0])} re f {self.pon_color(c2, rec=rh)} {nums(*q[1])} re f", rh)
+                ops.append("{0} Do {0} Do".format(self.recurso("/XObject", f"{o} 0 R", rec)))
+                if not (self.mal and i > 9):
+                    for (x, y, w, h), ci in zip(q, (c, c2)):
+                        capa.pinta(self.zona([np.array([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])], m), ci)
+            g = self.recurso("/XObject", f"{self._form(' '.join(ops), rec, grupo=aislado)} 0 R")
+            a = red(r.uniform(0.8, 0.95))
+            self.ops.append(f"q {self._gs(ca=a)} gs {self.cm(m)} {g} Do Q")
+            self.lienzo.grupo(capa, a)
+        elif clase == 2:                        # cada grupo multiplica por el papel: niveles y papel, elegidos para que se note
+            niveles, a, c = r.randrange(8, 12), 0.98, self.color([self.fondo])
+            o = self._form(f"{self.pon_color(c, rec=(rec := {}))} {path} f", rec)
+            for i in range(niveles):
+                rec = {}
+                o = self._form(f"{self._gs(rec, BM='/Multiply', ca=a)} gs {self.recurso('/XObject', f'{o} 0 R', rec)} Do", rec, grupo=" /Group << /S /Transparency /I false >>")
+            papel = self.color([self.fondo], claro=True)
+            self.ops.append(f"q {self.cm(m)} {self.pon_color(papel)} -100 -100 200 200 re f {self._gs(BM='/Multiply')} gs {self.recurso('/XObject', f'{o} 0 R')} Do Q")
+            self.lienzo.pinta(self.zona([np.array([(-100, -100), (100, -100), (100, 100), (-100, 100)])], m), papel)
+            self.lienzo.pinta(self.zona(pol, m), c if self.mal else np.array(papel) ** (niveles + 1) * np.array(c), a ** niveles)
+        else:                                   # cuatro copias a la mitad, seis veces: 4.096 hojas
+            c, niveles, rec = self.color([self.fondo]), 6, {}
+            o = self._form("-92 -80 170 175 re f", rec)
+            sitios = [(-50, -50), (50, -50), (-50, 50), (50, 50)]
+            for i in range(niveles):
+                rec = {}
+                n = self.recurso("/XObject", f"{o} 0 R", rec)
+                o = self._form(" ".join(f"q 0.5 0 0 0.5 {x} {y} cm {n} Do Q" for x, y in sitios[:3 if i == niveles - 1 else 4]), rec)
+            self.ops.append(f"q {self.cm(m)} {self.pon_color(c)} {self.recurso('/XObject', f'{o} 0 R')} Do Q")
+            k = np.arange(2 ** niveles)
+            x, y = (v.ravel() for v in np.meshgrid(k, k))
+            si = ~((x >= 32) & (y >= 32))
+            e = 1 / 2 ** niveles
+            q = np.stack([-100 + 200 * e * (x[si] + 0.5), -100 + 200 * e * (y[si] + 0.5)], 1)
+            hojas = [np.array([(-92, -80), (78, -80), (78, 95), (-92, 95)]) * e + p for p in q]
+            if not self.mal:
+                self.lienzo.pinta(self._mancha(hojas, m), c)
+
+    def e_fotos(self, m):
+        """La misma foto grande, decenas de veces y en sitios que no caen en ningún píxel entero: en JPEG, en Flate con predictor, más
+        pequeña y cien veces, y muy inclinada."""
+        r, clase = self.r, self.vez % 4
+        lado = 2048 if clase == 2 else 3200
+        veces = r.randrange(95, 105) if clase == 2 else r.randrange(23, 27)
+        ondas = tuple(tuple(r.uniform(-0.6, 0.6) for _ in range(3)) for _ in range(3))
+        col = _ondas(lado, lado, ondas)
+        jpg = clase != 1
+        dic = "/DCTDecode" if jpg else f"/FlateDecode /DecodeParms << /Predictor 15 /Colors 3 /Columns {lado} >>"
+        o = self.perezoso(f"/Type /XObject /Subtype /Image /Width {lado} /Height {lado} /BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter {dic}",
+                          (lambda: _escaneo(lado, lado, ondas, True)[0]) if jpg else (lambda: _foto_png(lado, lado, ondas)), False)
+        n, ops = self.recurso("/XObject", f"{o} 0 R"), [f"q {self.cm(m)}"]
+        for i in range(veces):
+            q = r.uniform(38, 44) if clase == 2 else r.uniform(62, 70)
+            x, y = r.uniform(-95, 95 - q), r.uniform(-95, 95 - q)
+            mi = (q, 0, 0, q, x, y)
+            if clase == 3:                      # un rombo muy tumbado
+                g = math.radians(r.uniform(0, 360))
+                a, b = np.array([math.cos(g), math.sin(g)]) * 70, np.array([math.cos(g + 0.35), math.sin(g + 0.35)]) * 70
+                x, y = -(a + b) / 2 + (r.uniform(-40, 40), r.uniform(-40, 40))
+                mi = (*a, *b, x, y)
+            mi = tuple(red(v) for v in mi)
+            ops.append(f"q {nums(*mi)} cm {n} Do Q")
+            mi = por(mi, m)
+            self.lienzo.pinta(self.zona([np.array([(0, 0), (1, 0), (1, 1), (0, 1)])], mi), self._casilla(mi, col))
+        self.ops.append("\n".join(ops) + " Q")
+
+    def e_parches(self, m):
+        """Mallas en cantidad: miles de parches y uno más encima, cien mil fuera de la figura, cientos de mallas translúcidas y una de
+        cien mil triángulos."""
+        r, clase = self.r, self.vez % 4
+        path, pol = self.forma()
+        q16 = lambda v: np.clip(np.round((np.asarray(v, float) + 128) * 65535 / 256), 0, 65535).astype(">u2")       # de -128 a 128
+        cs = self._color3()
+        rgb = lambda c: bytes(round(255 * v) for v in c)
+        dic = "/ColorSpace /DeviceRGB /BitsPerCoordinate 16 /BitsPerComponent 8 /BitsPerFlag 8 /Decode [-128 128 -128 128 0 1 0 1 0 1]"
+
+        def parche(x, y, w, h, c):
+            t = ((0, 0), (0, 1), (0, 2), (0, 3), (1, 3), (2, 3), (3, 3), (3, 2), (3, 1), (3, 0), (2, 0), (1, 0))
+            return b"\0" + q16([(x + w * i / 3, y + h * j / 3) for i, j in t]).tobytes() + rgb(c) * 4
+        caja = lambda x, y, w, h: np.array([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])
+        x, y = red(r.uniform(-60, -20)), red(r.uniform(-60, -20))
+        if clase in (0, 2):
+            w, h = red(r.uniform(60, 90)), red(r.uniform(60, 90))
+            if clase == 0:                      # tiras altas y finas, siete vueltas, y el último encima
+                n = 500
+                datos = lambda: b"".join(parche(-105 + 210 * (i % n) / n, -105, 0.8, 210, cs[0]) for i in range(7 * n)) + parche(x, y, w, h, cs[1])
+            else:                               # delante, dos que se ven; detrás, los de fuera
+                fuera = b"".join(parche(110 + i % 9, -120 + i * 2, 5, 1.5, cs[2]) for i in range(100))
+                datos = lambda: parche(-105, -105, 210, 210, cs[0]) + parche(x, y, w, h, cs[1]) + fuera * 1200
+            o = self.perezoso(f"/ShadingType 6 {dic}", datos)
+            self.ops.append(f"q {self.cm(m)} {path} W n {self.recurso('/Shading', f'{o} 0 R')} sh Q")
+            z = self.mascara(pol, m)
+            self.lienzo.pinta((0, 0, z), cs[0])
+            if not self.mal:
+                self.lienzo.pinta(self.zona([caja(x, y, w, h)], m), cs[1], recorte=z)
+        elif clase == 1:                        # una malla pequeña, cientos de veces
+            n, a, capas = r.randrange(7, 9), red(r.uniform(0.3, 0.4)), 5
+            t = np.array([(0.3, 0.3), (6.7, 0.8), (3.2, 6.6)]) * 10 - 100
+            o = self.flujo(f"/ShadingType 4 {dic}", b"".join(b"\0" + q16(p).tobytes() + rgb(c) for p, c in zip(t, (cs[0], cs[1], cs[0]))))
+            n1, ops, s = self.recurso("/Shading", f"{o} 0 R"), [f"q {self.cm(m)} {self._gs(ca=a)} gs"], 188 / n
+            esc = s / 70
+            for i in range(n * n * capas):
+                i %= n * n
+                mi = tuple(red(v) for v in (esc, 0, 0, esc, -94 + s * (i % n) + 100 * esc, -94 + s * (i // n) + 100 * esc))
+                ops.append(f"q {nums(*mi)} cm {n1} sh Q")
+            self.ops.append("\n".join(ops) + " Q")
+            esc = red(esc)
+            tri = t * esc
+            pp = [np.array([red(-94 + s * i + 100 * esc) for i in range(n)])] * 2
+            z, inv = self._mancha([tri + (u, v) for u in pp[0] for v in pp[1]], m), inversa(por(m, self.base))
+            peso = np.linalg.inv(np.vstack([t.T + 100, np.ones(3)]))[1]      # lo que pesa el segundo vértice, que es el de otro color
+
+            def color(x, y):
+                u, v = (((inv[k] * x + inv[k + 2] * y + inv[k + 4] + 94) % s) / esc for k in (0, 1))
+                w = np.clip(peso[0] * u + peso[1] * v + peso[2], 0, 1)[..., None]
+                return (np.array(cs[0]) * (1 - w) + np.array(cs[1]) * w).astype(np.float32), 1.0
+            for _ in range(1 if self.mal else capas):
+                self.lienzo.pinta(z, color, a)
+        else:                                   # una retícula fina de colores que ondulan
+            n, f = 230, [(r.uniform(-1.2, 1.2), r.uniform(-1.2, 1.2), r.random()) for _ in range(3)]
+            onda = lambda u, v: np.stack([0.5 + 0.5 * np.sin(2 * math.pi * (p * u + q * v + g)) for p, q, g in f], -1)
+            v, u = np.mgrid[0:n, 0:n] / (n - 1)
+
+            def datos():
+                d = np.zeros((n, n), [("p", ">u2", 2), ("c", "u1", 3)])
+                d["p"], d["c"] = q16(np.stack([u, v], -1) * 210 - 105), np.round(onda(u, v) * 255)
+                return d.tobytes()
+            o = self.perezoso(f"/ShadingType 5 /VerticesPerRow {n} {dic.replace(' /BitsPerFlag 8', '')}", datos)
+            self.ops.append(f"q {self.cm(m)} {path} W n {self.recurso('/Shading', f'{o} 0 R')} sh Q")
+            inv = inversa(por(m, self.base))
+
+            def color(x, y):
+                a, b = ((inv[k] * x + inv[k + 2] * y + inv[k + 4] + 105) / 210 for k in (0, 1))
+                return (np.full(a.shape + (3,), 0.5) if self.mal else onda(a, b)).astype(np.float32), 1.0
+            self.lienzo.pinta(self.zona(pol, m), color)
+
+    def e_ida(self, m):
+        """Lo que pasa mil veces por el mismo sitio: un trazo que va y vuelve por la misma curva, o por la misma quebrada, y acaba en otra
+        parte; y mosaicos de celdas que se pisan, uno dentro de otro."""
+        r, clase = self.r, self.vez % 4
+        c = self.color([self.fondo])
+        if clase < 2:
+            ancho, k = red(r.uniform(15, 20)), math.hypot(m[0], m[1]) * self.escala
+            if clase == 0:
+                p = [(red(-80 + 50 * i), red(r.uniform(-80, 80))) for i in range(4)]
+                ida, vuelta = nums(*p[1], *p[2], *p[3]) + " c", nums(*p[2], *p[1], *p[0]) + " c"
+                pts, n = [np.array([p[0]]), bezier(*p, 48)], r.randrange(500, 600)
+                pts = list(np.concatenate(pts))
+            else:
+                p = self._quebrada(5)
+                ida, vuelta = (" ".join(f"{nums(*q)} l" for q in t) for t in (p[1:], p[::-1][1:]))
+                pts, n = [np.array(q) for q in p], r.randrange(1200, 1500)
+            fin = [(red(r.uniform(-85, 85)), red(r.uniform(-85, 85))) for _ in range(3)]
+            self.ops.append(f"q {self.cm(m)} {self.pon_color(c, True)} {num(ancho)} w 1 J 1 j {nums(*p[0])} m " + f"{ida} {vuelta}\n" * n
+                            + " ".join(f"{nums(*q)} l" for q in fin) + " S Q")
+            t = contorno_trazo(aplica(por(m, self.base), pts), ancho * k, 1, 1)
+            if not self.mal:
+                t += contorno_trazo(aplica(por(m, self.base), [p[0], *fin]), ancho * k, 1, 1)
+            self.lienzo.pinta(zona(t, self.lienzo.w, self.lienzo.h), c)
+            return
+        path, pol = self.forma()                # los de fuera, macizos entre todos: solo se ve el de dentro
+        px, inv, rec = MUESTRAS / self.escala, inversa(self.base), {}
+        x0, y0 = (red(o + round((m[4 + k] + r.uniform(-9, 9)) / px) * px) for k, o in enumerate(aplica(inv, [(0, 0)])[0]))
+        n = r.randrange(44, 54)
+        p, mp = n * px, (1, 0, 0, 1, x0, y0)
+        a, b, d, e = (r.randrange(*q) for q in ((2, 6), (2, 6), (n // 2, 2 * n // 3), (n // 2, 2 * n // 3)))        # en píxeles enteros: el
+        fig = np.array([[red(v * px) for v in q] for q in ((a, b), (a + d, b), (a + d, b + e), (a, b + e))])        # borde, pintado 16 veces, engordaría
+        o = self._patron((1, 0, 0, 1, 0, 0), (0, 0, red(p), red(p)), (red(p), red(p)), f"{self.pon_color(c, rec=rec)} {self._path_lineas(fig)} f", rec)
+        for _ in range(clase - 1):              # cada celda pinta en las de al lado
+            rec = {}
+            o = self._patron((1, 0, 0, 1, 0, 0), (0, 0, red(3 * p), red(3 * p)), (red(p), red(p)),
+                             f"/Pattern cs {self.recurso('/Pattern', o, rec)} scn {nums(p, 0, 2 * p, 2 * p)} re f", rec)
+        rec = {}
+        o = self._patron(mp, (0, 0, red(3 * p), red(3 * p)), (red(p), red(p)), f"/Pattern cs {self.recurso('/Pattern', o, rec)} scn {nums(0, 0, 2 * p, 2 * p)} re f", rec)
+        self.ops.append(f"q /Pattern cs {self.recurso('/Pattern', o)} scn {self.cm(m)} {path} f Q")
+        if not self.mal:
+            self._repite([fig], (red(p), red(p)), por(mp, self.base), self.mascara(pol, m), c)
+
+
+@functools.lru_cache(maxsize=1)
+def _casillas(w, h, valores, clase):
+    """Los datos, ya filtrados, de una imagen de casillas lisas."""
+    z, ny, nx = zlib.compressobj(6), len(valores), len(valores[0])
+    out = []
+    for j, v in enumerate(valores):
+        alto = h * (j + 1) // ny - h * j // ny
+        v = np.repeat(np.array(v, np.uint8), w // nx)
+        if clase == "bit":                      # la primera fila de cada franja, tal cual; las otras, iguales a la de arriba
+            fila = np.packbits(v).tobytes()
+            out.append(z.compress(b"\0" + fila + (b"\2" + bytes(len(fila))) * (alto - 1)))
+            continue
+        if clase == "lab":
+            fila = np.stack([v, np.full(w, 128, np.uint8), np.full(w, 128, np.uint8)], 1).tobytes()
+        elif clase == "rl":
+            fila = b"".join(bytes([257 - min(128, len(t) - k), t[0]]) for t in np.split(v, nx) for k in range(0, len(t), 128))
+        else:
+            fila = v.tobytes()
+        for k in range(0, alto, 64):
+            out.append(z.compress(fila * min(64, alto - k)))
+    if clase == "rl":
+        out.append(z.compress(b"\x80"))
+    d = b"".join(out) + z.flush()
+    return base64.a85encode(d) + b"~>" if clase == "bit" else d
+
+
+def _muestras(nx, ny, cual, cs, bits):
+    """Las muestras de una función de tipo 0, lisas por casillas. La primera entrada es la que más deprisa cambia."""
+    i, j = np.arange(nx) * cual.shape[1] // nx, np.arange(ny) * cual.shape[0] // ny
+    t = np.round(np.array(cs) * (2 ** bits - 1)).astype(">u2" if bits == 16 else np.uint8)
+    return t[cual][j][:, i].tobytes()
+
+
+def _ondas(ancho, alto, ondas):
+    """Los colores (franjas x columnas) de la foto que escriben `_escaneo` y `_foto_png`."""
+    y, x = (np.arange(128)[:, None] + 0.5) / 128, (np.arange(ancho // 8)[None] + 0.5) / (ancho // 8)
+    return np.stack([np.round(255 * (0.5 + 0.5 * np.sin(2 * math.pi * (fx * x + fy * y + f0)))) for fx, fy, f0 in ondas], -1).astype(np.float32) / 255
+
+
+@functools.lru_cache(maxsize=1)
+def _foto_png(ancho, alto, ondas):
+    """La misma foto que `_escaneo`, con los filtros de PNG: cada fila, igual que la de arriba o por diferencias con la izquierda."""
+    pix, z, out = np.round(_ondas(ancho, alto, ondas) * 255).astype(np.uint8), zlib.compressobj(6), []
+    cual = np.arange(alto // 8) * 128 // (alto // 8)
+    for b in range(128):
+        fila = np.repeat(pix[b], 8, 0)
+        sub = np.diff(fila, axis=0, prepend=np.zeros((1, 3), np.uint8)).astype(np.uint8)
+        out.append(z.compress(b"\1" + sub.tobytes() + (b"\2" + bytes(3 * ancho)) * (8 * int((cual == b).sum()) - 1)))
+    return b"".join(out) + z.flush()
+
 
 @functools.lru_cache(maxsize=8)
 def _jpeg_mascara(alfa, n):
@@ -2235,11 +2775,23 @@ TIPOS = {
     "cruce": "Trazos que se pisan a sí mismos: líneas que cruzan un polígono, y puntos que tocan rayas.",
     "menuda": "Mosaicos de celda diminuta ampliada, de motivo muy detallado o con cuarenta piezas apiladas.",
     "aparte": "Anillos entre cientos de agujas, celdas que pintan a cinco de distancia e imágenes enormes con la máscara en otro formato.",
+    "ajedrez": "Miles de piezas pegadas en un solo path, cada una al revés que sus vecinas.",
+    "lejana": "Mosaicos que pintan a diez o veinte celdas de la suya.",
+    "enorme": "Imágenes enormes en Lab, en tinta plana, de un bit con predictor o de 120.000 puntos de ancho.",
+    "muestras": "Sombreados con funciones de millones de muestras.",
+    "sellos": "Treinta mil sellos diminutos que llenan una figura.",
+    "recambio": "Máscaras y recortes que cambian cientos de veces.",
+    "copias": "El mismo Form muchas veces: con otro color, en grupos o en árbol.",
+    "fotos": "La misma foto grande, decenas de veces.",
+    "parches": "Mallas de miles de parches o de cien mil triángulos.",
+    "ida": "Trazos que pasan mil veces por el mismo sitio y mosaicos que se pisan.",
 }
 DE_SIEMPRE = 15         # los primeros tipos, en las 96 primeras páginas
 SEGUNDOS = 21           # los seis siguientes (24-12-2026), en las 48 siguientes, y otros siete, en las 56 siguientes
 TERCEROS = 28           # los tres siguientes (24-12-2026, por BloodPDF), en las 24 siguientes
-CUARTOS = 31            # los doce últimos (24-12-2026, por lo visto en las revisiones de los PRs), en las 96 últimas
+CUARTOS = 31            # los doce siguientes (24-12-2026, por lo visto en las revisiones de los PRs), en las 96 siguientes
+QUINTOS = 43            # los cuatro siguientes (28-12-2026, también de las revisiones), en las 32 siguientes
+SEXTOS = 47             # y los seis de las páginas cargadas, en las 48 últimas
 ENVOLTORIOS = ("normal", "partido", "stream", "girada", "caja", "heredada", "ascii85", "lzw", "form", "incremental", "girada_stream", "unidad")
 
 
@@ -2261,7 +2813,7 @@ def plan():
     # las otras: un tipo nuevo, ocho veces cada uno, y dos de siempre, con el nuevo en cualquiera de los tres sitios
     paginas = list(zip(tr, env))
     for clave, nuevos, n in ((2, todos[DE_SIEMPRE:SEGUNDOS], 48), (3, todos[SEGUNDOS:TERCEROS], 56), (4, todos[TERCEROS:CUARTOS], 24),
-                             (5, todos[CUARTOS:], 96)):
+                             (5, todos[CUARTOS:QUINTOS], 96), (6, todos[QUINTOS:SEXTOS], 32), (7, todos[SEXTOS:], 48)):
         r = random.Random(f"pdf-arena:corrientes:plan:{clave}")
         while True:
             bolsa = [t for _ in range(-(-2 * n // DE_SIEMPRE)) for t in r.sample(todos[:DE_SIEMPRE], DE_SIEMPRE)]
@@ -2270,7 +2822,7 @@ def plan():
                 break
         for t in tr:
             r.shuffle(t)
-        clases = ENVOLTORIOS + (("hibrida",) if clave == 5 else ())
+        clases = ENVOLTORIOS + (("hibrida",) if clave >= 5 else ())
         env = [clases[i % len(clases)] for i in range(n)]
         r.shuffle(env)
         paginas += zip(tr, env)
@@ -2358,6 +2910,7 @@ def escribir(e, env, caja, giro):
         o = e.flujo(f"/Type /XObject /Subtype /Form /BBox [{nums(*caja)}] /Resources {rec}", "\n".join(cont))
         objs = dict(e.objs)
         rec, cont = f"<< /XObject << /Todo {o} 0 R >> >>", ["/Todo Do"]
+    objs = {k: v() if callable(v) else v for k, v in objs.items()}
     texto = "\n".join(cont).encode("latin-1")
     pag = "/Type /Page /Parent 2 0 R"
     contenido = "4 0 R"
@@ -2489,8 +3042,8 @@ def main():
     t = sum(x[0] for x in res)
     with open(os.path.join(a.out, "indice.json"), "w") as f:
         json.dump({"semilla": semilla, "lado": lado(semilla),
-                   "paginas": [{"tipos": t, "envoltorio": v, "umbral": umbral(t), "visible": round(x[1], 4), "intentos": x[2] + 1}
-                                for (t, v), x in zip(plan(), res)]}, f, ensure_ascii=False, indent=1)
+                   "paginas": [{"tipos": t, "envoltorio": v, "umbral": umbral(t), **({"limite": SEGUNDOS_CARGADA} if i >= CARGADAS else {}), "visible": round(x[1], 4), "intentos": x[2] + 1}
+                                for i, ((t, v), x) in enumerate(zip(plan(), res))]}, f, ensure_ascii=False, indent=1)
     print("%d páginas corrientes en %s (%.1f MB), semilla %d, a %d px" % (PAGINAS, os.path.relpath(a.out, RAIZ), t / 2**20, semilla, lado(semilla)))
 
 
