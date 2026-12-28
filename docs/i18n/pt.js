@@ -210,7 +210,9 @@
     corrIntro2: (n, s) => `A resposta calcula-se a partir da mesma cena, sem nenhum motor, e compara-se a página inteira. A suavização das margens não conta, mas cada página é sorteada de forma a notar-se se falta qualquer um dos três elementos. A velocidade também não conta, exceto nas últimas ${n}, as páginas carregadas: levam milhares de carimbos, máscaras ou malhas, como uma planta ou um mapa, e há ${s} segundos para entregar cada uma.`,
     leyCorr: 'Cada coluna é um elemento: em quantas das páginas que o levam o leitor acerta (✓, em todas). Uma página falhada conta nas suas três colunas, por isso o que um motor não sabe fazer é o que tem a coluna mais baixa.',
     corrMuestraTitulo: 'Umas quantas, para veres',
-    corrMuestraIntro: n => `As mesmas ${n} páginas para todos. Entre elas estão todos os elementos.`,
+    corrMuestraIntro: n => `As mesmas ${n} páginas para todos, e entre elas estão todos os elementos. Escolhe um leitor e vê o que fez com elas.`,
+    corrFalla: n => n === 1 ? 'Falha uma' : `Falha ${n}`,
+    corrAcierta: (n, m) => n === m ? `As ${m}, na mouche` : n === 1 ? 'Acerta uma' : `Acerta ${n}`,
     corrTipos: {
       relleno: "formas",
       trazo: "traços",

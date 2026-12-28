@@ -186,11 +186,11 @@ def web(_args):
         return "img/corrientes/" + nombre
 
     semillas = sorted({datos[l]["semilla"] for l in ids})
-    ver = muestra()
+    ver, plan = muestra(), corrientes.plan()
     salida = {"generado": max(r["fecha"] for r in datos.values())[:10], "maquina": arena.maquina(),
               "paginas": corrientes.PAGINAS, "cargadas": corrientes.PAGINAS - corrientes.CARGADAS,
               "limite": corrientes.SEGUNDOS_CARGADA, "tipos": [{"id": t, "desc": d} for t, d in corrientes.TIPOS.items()],
-              "muestra": ver,
+              "muestra": ver, "muestra_tipos": [list(plan[i][0]) for i in ver],
               "referencias": {s: imagen(ruta_respuesta(s), "referencia_%s" % s) for s in semillas},
               "lectores": [{"id": l, "nombre": arena.nombre_motor(reg, l) or l, "nota": arena.LECTORES.get(l),
                             "autor": arena.AUTORES.get(l), "emoji": arena.EMOJI.get(l)} for l in ids],

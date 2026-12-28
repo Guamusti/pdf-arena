@@ -1004,6 +1004,24 @@ function seccionReales() {
 
 // ------------------------------------------------------------------ páginas corrientes
 
+// Las páginas de muestra, de un lector cada vez: las que falla, junto a su respuesta, y las que acierta, más pequeñas.
+// Cada página se recorta de la tira que monta `tira` en medir/paginas_corrientes.py: 8 por fila, de 200 px, a 8 px.
+let corrElegido = null;
+const corrPorMuestra = r => r.muestra.filter(c => c === 'bien').length;
+function muestraCorrientes(l) {
+  const r = P.resultados[l.id], n = P.muestra.length, filas = Math.ceil(n / 8);
+  const lleva = k => ((P.muestra_tipos || [])[k] || []).map(x => t('corrTipos')[x]).join(' · ');
+  const pagina = (src, k, alt) => `<div class="pag" role="img" aria-label="${esc(alt)}" style="background-image:url('${esc(ruta(src))}');background-size:${(8 * 208 - 8) / 2}% ${(filas * 208 - 8) / 2}%;background-position:${(k % 8) / 7 * 100}% ${filas > 1 ? Math.floor(k / 8) / (filas - 1) * 100 : 0}%"></div>`;
+  const todas = r.muestra.map((c, k) => [c, k]);
+  const mal = todas.filter(([c]) => c !== 'bien'), bien = todas.filter(([c]) => c === 'bien');
+  const pareja = ([, k]) => `<li><div class="par-pag">
+      <figure>${pagina(r.imagen, k, `${l.nombre}: ${lleva(k)}`)}<figcaption>${esc(l.nombre)}</figcaption></figure>
+      <figure>${pagina(P.referencias[r.semilla], k, `${t('respuestaCorrecta')}: ${lleva(k)}`)}<figcaption>${t('respuestaCorrecta')}</figcaption></figure>
+    </div><p>${esc(lleva(k))}</p></li>`;
+  return (mal.length ? `<h3 class="corr-mal">${t('corrFalla', mal.length)}</h3><ul class="pags-mal">${mal.map(pareja).join('')}</ul>` : '')
+    + (bien.length ? `<h3 class="corr-bien">${t('corrAcierta', bien.length, n)}</h3><ul class="pags-bien">${bien.map(([, k]) => `<li title="${esc(lleva(k))}">${pagina(r.imagen, k, lleva(k))}</li>`).join('')}</ul>` : '');
+}
+
 function seccionCorrientes() {
   const ls = visibles().filter(a => P.resultados[a.id]).map(a => P.lectores.find(l => l.id === a.id));
   const ordenados = ls.slice().sort((a, b) => corrBien(b) - corrBien(a) || ordenTexto(a.nombre, b.nombre));
@@ -1021,18 +1039,10 @@ function seccionCorrientes() {
     </tr>`;
   }).join('');
   const cab = P.tipos.map(x => `<th scope="col" class="est-col"><span title="${esc(td('tiposCorrientes', x.id, x.desc))}">${esc(t('corrTipos')[x.id])}</span></th>`).join('');
-  // Las páginas de muestra: arriba la respuesta de cada semilla, y debajo, lo que dibuja cada lector.
-  const semillas = [...new Set(ordenados.map(l => P.resultados[l.id].semilla))];
-  const tiras = semillas.map(s => {
-    const ref = ruta(P.referencias[s]);
-    if (!ref) return '';
-    const nombre = semillas.length > 1 ? `${t('respuestaCorrecta')} · ${s}` : t('respuestaCorrecta');
-    return `<figure class="tira buena"><figcaption>${esc(nombre)}</figcaption><button class="ver-ref" data-src="${esc(ref)}" data-titulo="${esc(nombre)}"><img src="${esc(ref)}" alt="${esc(nombre)}" loading="lazy"></button></figure>`
-      + ordenados.filter(l => P.resultados[l.id].semilla === s && P.resultados[l.id].imagen).map(l => {
-        const r = P.resultados[l.id], src = esc(ruta(r.imagen));
-        return `<figure class="tira"><figcaption>${esc(l.nombre)} <span class="lim">${r.muestra.map(c => c === 'bien' ? '✓' : '✗').join(' ')}</span></figcaption><button class="ver-tira" data-src="${src}" data-ref="${esc(ref)}" data-titulo="${esc(l.nombre)}"><img src="${src}" alt="${esc(l.nombre)}" loading="lazy"></button></figure>`;
-      }).join('');
-  }).join('');
+  // De entrada, el primero de la tabla que falle alguna: con uno que las clava todas no se ve la gracia.
+  const conMuestra = ordenados.filter(l => P.resultados[l.id].imagen && P.referencias[P.resultados[l.id].semilla]);
+  const elegido = conMuestra.find(l => l.id === corrElegido)
+    || conMuestra.find(l => corrPorMuestra(P.resultados[l.id]) < P.muestra.length) || conMuestra[0];
   return `
     <h1>${t('navCorrientes')}</h1>
     <p class="meta">${esc(P.generado)} · ${esc(P.maquina)}</p>
@@ -1049,9 +1059,11 @@ function seccionCorrientes() {
       <tbody>${filas}</tbody>
     </table></div>
     <ul class="leyenda"><li>${t('leyCorr')}</li></ul>
-    <h2>${t('corrMuestraTitulo')}</h2>
+    ${elegido ? `<h2>${t('corrMuestraTitulo')}</h2>
     <p class="meta">${t('corrMuestraIntro', P.muestra.length)}</p>
-    ${tiras}` : sinLectores()}`;
+    <label class="corr-elige"><span>${t('lector')}</span><span class="sel"><select id="corr-lector">${conMuestra.map(l =>
+      `<option value="${esc(l.id)}"${l === elegido ? ' selected' : ''}>${esc(l.nombre)} · ${corrPorMuestra(P.resultados[l.id])}/${P.muestra.length}</option>`).join('')}</select></span></label>
+    <div id="corr-muestra">${muestraCorrientes(elegido)}</div>` : ''}` : sinLectores()}`;
 }
 
 // ------------------------------------------------------------------ interactividad
@@ -2335,6 +2347,7 @@ function pintar(volverArriba = false) {
   if (sec === 'resumen') montarPortada();
   else if (sec !== 'metodo' && sec !== 'arbol') plegarExplicacion(sec);
   main.querySelectorAll('.desliza').forEach((d, i) => { if (corridas[i]) d.scrollLeft = corridas[i]; });
+  pegarCabeceras();
   if (lista && $('#filtro .pop')) $('#filtro .pop').scrollTop = lista;
   if (foco) {
     const b = [...main.querySelectorAll('button, input')].find(x => claveFoco(x) === foco);
@@ -2503,10 +2516,6 @@ document.addEventListener('click', ev => {
     abrirVisor(`${nombreLector[lector]} · ${nombrePrueba(pdf)}, ${titulo(s)}${extra}`, imgs, r.clase === 'na' ? motivoTr(r.motivo) : null);
     return;
   }
-  if (b.matches('.ver-tira')) {
-    abrirVisor(b.dataset.titulo, [[b.dataset.src, b.dataset.titulo], [b.dataset.ref, t('respuestaCorrecta')]]);
-    return;
-  }
   if (b.matches('.ver-ref')) { abrirVisor(b.dataset.titulo, [[b.dataset.src, t('respuestaCorrecta')]]); return; }
   if (b.matches('[data-cerrar]')) { $('#visor').close(); return; }
   if (b.id === 'todos') { ocultos.clear(); guardar(); pintar(); return; }
@@ -2529,6 +2538,11 @@ document.addEventListener('focusout', ev => {
 document.addEventListener('toggle', ev => { if (ev.target.id === 'filtro') filtroAbierto = ev.target.open; }, true);
 document.addEventListener('change', ev => {
   const c = ev.target;
+  if (c.id === 'corr-lector') {
+    corrElegido = c.value;
+    $('#corr-muestra').innerHTML = muestraCorrientes(P.lectores.find(l => l.id === c.value));
+    return;
+  }
   if (!c.matches('#lectores input')) return;
   if (c.checked) ocultos.delete(c.value); else ocultos.add(c.value);
   guardar();
@@ -2613,6 +2627,39 @@ window.addEventListener('popstate', () => alMoverse());
 window.addEventListener('hashchange', () => alMoverse());
 
 window.addEventListener('resize', () => { if ($('#ficha').open) dibujarHistorial(); });
+
+// La cabecera de las tablas largas se queda a la vista al bajar. No puede ser `sticky` sin más: la tabla se desplaza a lo
+// ancho dentro de .desliza, y dentro de ella se queda. Se pone una copia encima, que va a la par.
+function cabeceraPegada(d) {
+  const thead = d.querySelector('thead'), tope = $('header').offsetHeight;
+  let copia = d.previousElementSibling;
+  if (!copia || !copia.matches('.cab-pegada')) copia = null;
+  const caja = d.getBoundingClientRect();
+  const toca = !!thead && thead.getBoundingClientRect().top < tope && caja.bottom > tope + thead.offsetHeight * 2;
+  if (!toca) { if (copia) copia.hidden = true; return; }
+  const tabla = thead.parentElement;
+  if (!copia) {
+    copia = document.createElement('div');
+    copia.className = 'cab-pegada';
+    copia.setAttribute('aria-hidden', 'true');  // para el teclado y los lectores de pantalla está la de verdad
+    copia.innerHTML = `<div><table class="${tabla.className}"><colgroup></colgroup>${thead.outerHTML}</table></div>`;
+    copia.querySelectorAll('a, button, [tabindex]').forEach(x => { x.tabIndex = -1; });
+    d.before(copia);
+    d.addEventListener('scroll', () => { copia.firstChild.scrollLeft = d.scrollLeft; }, { passive: true });
+  }
+  copia.hidden = false;
+  copia.style.top = `${tope}px`;
+  if (copia.dataset.ancho !== String(tabla.offsetWidth)) {
+    copia.dataset.ancho = tabla.offsetWidth;
+    const suya = copia.querySelector('table');
+    suya.style.width = `${tabla.offsetWidth}px`;
+    suya.querySelector('colgroup').innerHTML = [...tabla.querySelector('tbody tr').cells].map(c => `<col style="width:${c.getBoundingClientRect().width}px">`).join('');
+  }
+  copia.firstChild.scrollLeft = d.scrollLeft;
+}
+const pegarCabeceras = () => document.querySelectorAll('#contenido .desliza').forEach(cabeceraPegada);
+window.addEventListener('scroll', pegarCabeceras, { passive: true });
+window.addEventListener('resize', pegarCabeceras);
 
 pintarCabecera();
 pintar(true);

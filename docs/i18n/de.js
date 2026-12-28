@@ -210,7 +210,9 @@
     corrIntro2: (n, s) => `Die Antwort wird aus derselben Szene berechnet, ganz ohne Engine, und verglichen wird die ganze Seite. Kantenglättung zählt nicht, aber jede Seite ist so ausgelost, dass es auffällt, wenn eines ihrer drei Elemente fehlt. Auch die Geschwindigkeit zählt nicht, außer bei den letzten ${n}, den vollgepackten Seiten: Sie tragen Tausende Stempel, Masken oder Gitter, wie ein Bauplan oder eine Karte, und für jede gibt es ${s} Sekunden.`,
     leyCorr: 'Jede Spalte ist ein Element: auf wie vielen der Seiten, die es enthalten, der Reader richtig liegt (✓: auf allen). Eine misslungene Seite zählt in ihren drei Spalten, also ist das, was eine Engine nicht kann, das mit der niedrigsten Spalte.',
     corrMuestraTitulo: 'Ein paar davon, zum Ansehen',
-    corrMuestraIntro: n => `Für alle dieselben ${n} Seiten. Zusammen enthalten sie alle Elemente.`,
+    corrMuestraIntro: n => `Für alle dieselben ${n} Seiten, und zusammen enthalten sie alle Elemente. Such dir einen Reader aus und sieh nach, was er daraus gemacht hat.`,
+    corrFalla: n => `${n} falsch`,
+    corrAcierta: (n, m) => n === m ? `Alle ${m} auf den Punkt` : `${n} richtig`,
     corrTipos: {
       relleno: "Formen",
       trazo: "Striche",

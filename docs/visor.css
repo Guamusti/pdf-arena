@@ -483,9 +483,11 @@ th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: ri
 tr:last-child > * { border-bottom: 0; }
 tbody tr:hover > * { background: color-mix(in srgb, var(--field) 70%, transparent); }
 tbody th { color: var(--ink); font-weight: 600; }
-/* La cabecera de las tablas largas se queda arriba: la tabla se desplaza dentro de su caja (también en vertical). */
-@media (min-width: 700px) and (min-height: 560px) { .desliza { max-height: calc(100dvh - 96px); overflow: auto; overscroll-behavior-y: auto; } }
-thead th { position: sticky; top: 0; background: var(--paper); font-size: 12.5px; font-weight: 650; color: var(--mute); vertical-align: bottom; }
+/* La copia de la cabecera que se queda a la vista al bajar por una tabla larga (cabeceraPegada, en visor.js). */
+.cab-pegada { position: sticky; z-index: 5; height: 0; }
+.cab-pegada > div { overflow: hidden; background: var(--paper); box-shadow: 0 1px 0 var(--line-2); }
+.cab-pegada table { table-layout: fixed; }
+thead th { background: var(--paper); font-size: 12.5px; font-weight: 650; color: var(--mute); vertical-align: bottom; }
 th.izq, td.izq { text-align: left; }
 th.centro, td.centro { text-align: center; }
 th button.ordena { padding: 0; min-height: 24px; border: 0; background: none; font-weight: 650; color: inherit; cursor: pointer; }
@@ -576,7 +578,7 @@ table.estabilidad td.est-ok { color: var(--verde); font-weight: 700; }
 table.estabilidad td.est-cierre { color: var(--rojo); background: var(--rojo-fondo); font-weight: 700; }
 table.estabilidad td.est-aviso { color: var(--aviso); background: var(--aviso-fondo); font-weight: 650; }
 table.estabilidad th.est-col { font-weight: 500; font-size: 11.5px; color: var(--mute); white-space: nowrap; }
-table.estabilidad th.est-cat { font-variant: small-caps; letter-spacing: .03em; color: var(--mute); border-bottom: 1px solid var(--line); }
+table.estabilidad th.est-cat { text-transform: uppercase; font-size: 10.5px; letter-spacing: .05em; color: var(--mute); border-bottom: 1px solid var(--line); }
 .leyenda .est-ok { color: var(--verde); font-weight: 700; }
 .leyenda .est-aviso { color: var(--aviso); font-weight: 700; }
 .leyenda .est-cierre { color: var(--rojo); font-weight: 700; }
@@ -589,11 +591,17 @@ dl.est-fallos dd { margin: 4px 0 0; padding-left: 14px; border-left: 3px solid v
 .real-fallos { margin: .4rem 0; border-bottom: 1px solid var(--line); padding: 4px 0; }
 .real-fallos summary { cursor: pointer; font-weight: 600; }
 .real-fallos p { margin: .4rem 0 .6rem 1rem; font-size: .88em; overflow-wrap: anywhere; }
-.tira { margin: 0 0 16px; }
-.tira figcaption { font-size: .9em; margin-bottom: 4px; font-weight: 600; }
-.tira button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; max-width: 100%; }
-.tira img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
-.tira.buena { padding-bottom: 12px; border-bottom: 2px solid var(--mag); }
+.corr-elige { display: grid; gap: 6px; max-width: 420px; margin: 16px 0 0; font-size: 14px; font-weight: 600; color: var(--mute); }
+.det h3.corr-mal, .det h3.corr-bien { margin: 32px 0 0; }
+.pags-mal, .pags-bien { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
+.pags-mal { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.pags-mal p { margin: 6px 0 0; font-size: 13px; line-height: 1.4; }
+.pags-bien { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+.par-pag { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.par-pag figure { margin: 0; min-width: 0; }
+.par-pag figcaption { margin-top: 4px; font-size: 12px; line-height: 1.35; color: var(--mute); }
+.par-pag figure:first-child .pag { outline: 2px solid var(--rojo); outline-offset: 1px; }
+.pag { aspect-ratio: 1; border-radius: 6px; background-repeat: no-repeat; }
 table.corrientes th.est-col { white-space: normal; font-size: 10.5px; padding-left: 4px; padding-right: 4px; vertical-align: bottom; }
 table.corrientes td.centro { padding-left: 4px; padding-right: 4px; }
 
