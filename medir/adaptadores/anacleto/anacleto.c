@@ -138,10 +138,10 @@ static Matriz matriz_pagina(Rect caja, int rotacion, double escala, double useru
 static void dimensiones_lienzo(double w, double h, int lado, int *wpx, int *hpx) {
     if (w >= h) {
         *wpx = lado;
-        *hpx = (int)ceil(lado * h / w);
+        *hpx = (int)ceil((double)lado * h / w - 1e-9);
     } else {
         *hpx = lado;
-        *wpx = (int)ceil(lado * w / h);
+        *wpx = (int)ceil((double)lado * w / h - 1e-9);
     }
     if (*wpx < 1) *wpx = 1;
     if (*hpx < 1) *hpx = 1;
@@ -564,14 +564,13 @@ int main(int argc, char **argv) {
             continue;
         }
 
-        // Lienzo transparente: el blanco del papel lo pone lienzo_a_rgb al
-        // volcar, así que una página sin contenido sale blanca. Se reutiliza el
-        // lienzo de la página anterior si coincide en tamaño y es pequeño.
+        // Fondo blanco opaco (ISO 32000-1 §11.4.2): el lienzo de página es
+        // RGBA8 premultiplicado, así que 0xFF en todos los bytes corresponde a
+        // (255, 255, 255, 255). Los grupos aislados siguen arrancando a 0x00.
         Lienzo *lienzo = NULL;
         if (lienzo_reuso && reuso_w == wpx && reuso_h == hpx) {
             lienzo = lienzo_reuso;
             lienzo_reuso = NULL;
-            memset(lienzo_datos(lienzo), 0, (size_t)lienzo_paso(lienzo) * (size_t)hpx);
         } else {
             if (lienzo_reuso) {
                 if (disp) dispositivo_reiniciar(disp, NULL);
@@ -586,6 +585,8 @@ int main(int argc, char **argv) {
             fallos++;
             continue;
         }
+        if (lienzo_datos(lienzo) && lienzo_formato(lienzo) == LIENZO_U8)
+            memset(lienzo_datos(lienzo), 0xFF, (size_t)lienzo_paso(lienzo) * (size_t)hpx);
         if (!disp) {
             disp = pool ? dispositivo_nuevo(lienzo, pool) : NULL;
             if (disp) dispositivo_documento(disp, doc);
