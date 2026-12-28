@@ -246,7 +246,7 @@
     estabIntro1: 'Correr rápido no vale de nada si te caes. Aquí cada lector recibe una batería de PDFs <strong>hostiles</strong> —malformados a propósito, al revés que los monstruos— que atacan el punto flaco de cada parseador: tablas de referencias en bucle, árboles de páginas en ciclo, <code>/Length</code> que mienten, enteros que desbordan, bombas de descompresión, pilas de intérprete sin tope, recursión infinita… Varios nacieron de fallos vistos al revisar los motores. Se premia <strong>aguantar</strong>: terminar con un error limpio o dibujar algo sin pasarse de tiempo ni de memoria.',
     estabIntro2: n => `Los motores de los que tenemos el código se compilan además con <a href="https://clang.llvm.org/docs/AddressSanitizer.html">AddressSanitizer</a> y UBSan (marcados <span class="est-badge">ASan</span>), que cazan la escritura fuera de límites justo cuando ocurre, aunque el binario normal no se caiga. Aquí no se escriben exploits: medimos si se caen y si tienen el agujero, no cómo colarse. La columna <strong>fuzz</strong> son ${n} mutaciones al azar de cinco PDFs semilla.`,
     fallosTitulo: 'Fallos encontrados',
-    fallosIntro: tot => `Lo que cada lector no supera, visto en las pruebas o bajo el sanitizer. Los demás aguantan los ${tot} casos sin incidencias.`,
+    fallosIntro: 'Lo que no supera cada lector, visto en las pruebas o bajo el sanitizer. Elige uno y mira de qué pie cojea.',
     fallosRonda: (n, tot, l) => (n ? `En la última ronda cae en ${n} de los ${tot} casos: ${l}.` : `En la última ronda aguanta los ${tot} casos.`),
     leyEstOk: 'aguanta (error limpio o dibuja algo)',
     leyEstCuelga: 'se cuelga',

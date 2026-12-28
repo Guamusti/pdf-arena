@@ -180,7 +180,7 @@
     estabIntro1: 'Correr depressa não vale nada se tropeça e cai de cara no chão. Aqui cada leitor leva com uma rajada de PDFs <strong>hostis</strong> (estragados de propósito, o exato oposto dos monstros), cada um a apontar ao ponto fraco de um parser: tabelas de referências em ciclo, árvores de páginas que engolem a própria cauda, valores de <code>/Length</code> mentirosos, inteiros a transbordar, bombas de descompressão, pilhas de interpretador sem fundo, recursão infinita… Vários nasceram de bugs apanhados a rever os motores. O que se premeia é <strong>aguentar</strong>: desistir com um erro limpo, ou desenhar alguma coisa, sem estourar o orçamento de tempo ou de memória.',
     estabIntro2: n => `Os motores cujo código temos são também compilados com <a href="https://clang.llvm.org/docs/AddressSanitizer.html">AddressSanitizer</a> e UBSan (marcados <span class="est-badge">ASan</span>), que apanham uma escrita fora dos limites no exato instante em que acontece, mesmo quando o binário normal não se despenha. Aqui não se escrevem exploits: verificamos se caem e se o buraco lá está, não como lá entrar. A coluna <strong>fuzz</strong> são ${n} mutações aleatórias de cinco PDFs semente.`,
     fallosTitulo: 'Bugs encontrados',
-    fallosIntro: tot => `O que cada leitor não consegue sobreviver, visto nos testes ou sob o sanitizer. Todos os restantes aguentam os ${tot} casos sem um arranhão.`,
+    fallosIntro: 'O que cada leitor não supera, visto nos testes ou sob o sanitizer. Escolhe um e vê de que pé coxeia.',
     fallosRonda: (n, tot, l) => (n ? `Na última ronda cai em ${n} dos ${tot} casos: ${l}.` : `Na última ronda aguenta os ${tot} casos.`),
     leyEstOk: 'aguenta (erro limpo ou desenha algo)',
     leyEstCuelga: 'pendura',
