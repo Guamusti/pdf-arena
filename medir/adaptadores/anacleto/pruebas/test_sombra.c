@@ -1176,6 +1176,100 @@ static void prueba_dominio_y_fondo(void) {
     lienzo_libre(l3);
 }
 
+typedef struct {
+    double ult_x, ult_y;
+    int visto;
+} RecogeCoord;
+
+static void fn_recoge_coord(void *ctx, const double *in, double *out) {
+    RecogeCoord *rc = (RecogeCoord *)ctx;
+    rc->ult_x = in[0];
+    rc->ult_y = in[1];
+    rc->visto = 1;
+    out[0] = 0.5;
+    out[1] = 0.5;
+    out[2] = 0.5;
+}
+
+static void fn_recoge_lote(void *ctx, const double *in, double *out, int n) {
+    RecogeCoord *rc = (RecogeCoord *)ctx;
+    for (int i = 0; i < n; i++) {
+        rc->ult_x = in[2 * i];
+        rc->ult_y = in[2 * i + 1];
+        rc->visto = 1;
+        out[3 * i + 0] = 0.5;
+        out[3 * i + 1] = 0.5;
+        out[3 * i + 2] = 0.5;
+    }
+}
+
+// Onda cuadrada de periodo 1 píxel en X (0 en la mitad izquierda, 1 en la
+// derecha) y rampa en Y para evitar la interpolación bilineal de celda.
+static void fn_alta_frec_ss(void *ctx, const double *in, double *out) {
+    (void)ctx;
+    double fx = in[0] - floor(in[0]);
+    out[0] = fx < 0.5 ? 0.0 : 1.0;
+    out[1] = in[1] / 32.0;
+    out[2] = 0.0;
+}
+
+static void prueba_tipo1_precision_y_ss(void) {
+    // 1. Precisión exacta (dx / m.a, dy / m.d) en camino por lotes alineado a ejes.
+    Lienzo *l = lienzo_nuevo(1008, 1008, 3);
+    SombraDef def = {0};
+    def.tipo = SOMBRA_FUNCION;
+    def.dominio[0] = -2.0;
+    def.dominio[1] = 2.0;
+    def.dominio[2] = -2.0;
+    def.dominio[3] = 2.0;
+    def.ncomp = 3;
+    def.fn_lote = fn_recoge_lote;
+    Matriz m = {380.2195315152201, 0.0, 0.0, -380.2195315152201,
+                625.9744257100825, 486.8519009844970};
+    RecogeCoord rc = {0, 0, 0};
+    COMPROBAR(sombra_dibujar(l, &def, m, (Rect){344, 0, 345, 1},
+                             fn_recoge_coord, &rc) == A_OK &&
+                  rc.visto,
+              "tipo1 precisión eje 0° ejecutó");
+    double esp_x = (344.5 - m.e) / m.a;
+    double esp_y = (0.5 - m.f) / m.d;
+    COMPROBAR(rc.ult_x == esp_x && rc.ult_y == esp_y,
+              "tipo1 precisión 0° exacta: got (%.17g,%.17g) esp (%.17g,%.17g)",
+              rc.ult_x, rc.ult_y, esp_x, esp_y);
+
+    // 2. Precisión exacta con rotación de 90° (m.a == 0 && m.d == 0).
+    Matriz m90 = {0.0, 380.2195315152201, -380.2195315152201, 0.0,
+                  521.1480990155030, 625.9744257100825};
+    rc = (RecogeCoord){0, 0, 0};
+    COMPROBAR(sombra_dibujar(l, &def, m90, (Rect){10, 344, 11, 345},
+                             fn_recoge_coord, &rc) == A_OK &&
+                  rc.visto,
+              "tipo1 precisión eje 90° ejecutó");
+    esp_x = (344.5 - m90.f) / m90.b;
+    esp_y = (10.5 - m90.e) / m90.c;
+    COMPROBAR(rc.ult_x == esp_x && rc.ult_y == esp_y,
+              "tipo1 precisión 90° exacta: got (%.17g,%.17g) esp (%.17g,%.17g)",
+              rc.ult_x, rc.ult_y, esp_x, esp_y);
+    lienzo_libre(l);
+
+    // 3. Supersampling adaptativo 4x4 en alta frecuencia sin lote.
+    Lienzo *ls = lienzo_nuevo(32, 32, 3);
+    SombraDef ds = {0};
+    ds.tipo = SOMBRA_FUNCION;
+    ds.dominio[0] = 0.0;
+    ds.dominio[1] = 32.0;
+    ds.dominio[2] = 0.0;
+    ds.dominio[3] = 32.0;
+    ds.ncomp = 3;
+    COMPROBAR(sombra_dibujar(ls, &ds, matriz_identidad(), (Rect){0, 0, 32, 32},
+                             fn_alta_frec_ss, NULL) == A_OK,
+              "tipo1 supersampling 4x4 ejecutó");
+    // Sin SS el centro (x+0.5) daría R=255; con 4x4 (8 a 0 y 8 a 1) da R=128.
+    comprobar_pixel(ls, 5, 16, 128, 132, 0, 2);
+    comprobar_pixel(ls, 20, 8, 128, 68, 0, 2);
+    lienzo_libre(ls);
+}
+
 int main(void) {
     prueba_tipo1();
     prueba_tipo1_dominio();
@@ -1205,6 +1299,7 @@ int main(void) {
     prueba_preparado();
     prueba_errores();
     prueba_dominio_y_fondo();
+    prueba_tipo1_precision_y_ss();
     if (fallos) {
         printf("%d fallos\n", fallos);
         return 1;

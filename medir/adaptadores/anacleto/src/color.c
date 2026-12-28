@@ -231,6 +231,11 @@ static void convertir(const ColorEspacio *cs, const float *e, float *rgb, int pr
                           ? (float)cs->consulta[(size_t)idx * (size_t)cs->n_base + (size_t)j] /
                                 255.0f
                           : 0.0f;
+        if (cs->base->tipo == CE_LAB) {
+            comp[0] *= 100.0f;
+            comp[1] = cs->base->rango[0] + comp[1] * (cs->base->rango[1] - cs->base->rango[0]);
+            comp[2] = cs->base->rango[2] + comp[2] * (cs->base->rango[3] - cs->base->rango[2]);
+        }
         convertir(cs->base, comp, rgb, profundidad + 1);
         break;
     }
@@ -297,6 +302,23 @@ static void preparar_tabla1(ColorEspacio *cs) {
         tabla[3 * k] = color_byte(rgb[0]);
         tabla[3 * k + 1] = color_byte(rgb[1]);
         tabla[3 * k + 2] = color_byte(rgb[2]);
+    }
+    if (cs->tipo == CE_SEPARATION || cs->tipo == CE_DEVICEN) {
+        // Si la función de tinte tiene saltos bruscos (p. ej. ramas if/ifelse
+        // en una función tipo 4), cuantizar el tinte a k/255 puede cruzar el
+        // umbral (0.5 * 255 = 127.5 -> 128/255 > 0.5). Sin tabla1 se evalúa el
+        // tinte exacto.
+        for (k = 0; k < 255; k++) {
+            int c;
+            for (c = 0; c < 3; c++) {
+                if (abs((int)tabla[3 * (k + 1) + c] - (int)tabla[3 * k + c]) > 16) {
+                    free(tabla);
+                    free(cs->tabla1);
+                    cs->tabla1 = NULL;
+                    return;
+                }
+            }
+        }
     }
     free(cs->tabla1);
     cs->tabla1 = tabla;
@@ -620,16 +642,23 @@ static int obj_largo(const PdfObj *o) {
     return o ? pdf_array_len(o) : 0;
 }
 
-// Bytes de una cadena o de un flujo. El flujo llega tal cual: si trae filtros,
-// los expande quien llame (color_indexado recibe los bytes ya listos).
-static const uint8_t *obj_bytes(const PdfObj *o, size_t *n) {
+// Bytes de una cadena o de un flujo. Si *propio queda no nulo, el llamador debe
+// liberarlo con free() (flujo decodificado por pdf_stream).
+static const uint8_t *obj_bytes(const PdfObj *o, size_t *n, uint8_t **propio) {
     size_t largo = 0;
     const uint8_t *datos;
     if (n) *n = 0;
+    if (propio) *propio = NULL;
     if (!o) return NULL;
-    if (pdf_tipo(o) == PDF_CADENA) datos = pdf_cadena(o, &largo);
-    else if (pdf_tipo(o) == PDF_STREAM) datos = pdf_stream(o, &largo);
-    else return NULL;
+    if (pdf_tipo(o) == PDF_CADENA) {
+        datos = pdf_cadena(o, &largo);
+    } else if (pdf_tipo(o) == PDF_STREAM) {
+        uint8_t *buf = pdf_stream(o, &largo);
+        if (propio) *propio = buf;
+        datos = buf;
+    } else {
+        return NULL;
+    }
     if (n) *n = largo;
     return datos;
 }
@@ -902,11 +931,12 @@ static Funcion *funcion_pdf(PdfDoc *d, const PdfObj *o, int profundidad,
         f->decodificar = numeros_array(d, obj_clave(d, o, "Decode"), &f->n_decodificar);
     } else {
         int nr = 0;
-        float *r;
         f->n = componentes_dominio(d, o);
-        r = numeros_array(d, obj_clave(d, o, "Range"), &nr);
+        if (f->n > COLOR_MAX) f->n = COLOR_MAX;
+        f->decodificar = numeros_array(d, obj_clave(d, o, "Range"), &nr);
+        f->n_decodificar = nr;
         f->m = nr >= 2 ? nr / 2 : 1;
-        free(r);
+        if (f->m > COLOR_MAX) f->m = COLOR_MAX;
         leer_dominio(d, f, o);
         f->obj4 = o;
         // Sin evaluador de tipo 4 no se puede interpretar: mejor ignorar la
@@ -952,8 +982,9 @@ static void funcion0_eval(const Funcion *f, int n_in, const float *in, int n_out
     for (i = 0; i < n; i++) {
         float d0 = f->dominio ? f->dominio[2 * i] : 0.0f;
         float d1 = f->dominio ? f->dominio[2 * i + 1] : 1.0f;
-        float e0 = f->codificar && 2 * i + 1 < f->n_codificar ? f->codificar[2 * i] : d0;
-        float e1 = f->codificar && 2 * i + 1 < f->n_codificar ? f->codificar[2 * i + 1] : d1;
+        float e0 = f->codificar && 2 * i + 1 < f->n_codificar ? f->codificar[2 * i] : 0.0f;
+        float e1 = f->codificar && 2 * i + 1 < f->n_codificar ? f->codificar[2 * i + 1]
+                                                              : (float)(f->tam[i] - 1);
         float x = in && i < n_in ? in[i] : 0.0f;
         float p;
         if (!(x > d0)) x = d0;
@@ -1027,7 +1058,7 @@ static void funcion_eval(const Funcion *f, int n_in, const float *in, int n_out,
             for (j = 0; j < n_out; j++) out[j] = 0.0f;
             return;
         }
-        p = v > 0.0f ? powf(v, f->exponente) : 0.0f;
+        p = f->exponente == 0.0f ? 1.0f : (v > 0.0f ? powf(v, f->exponente) : 0.0f);
         m = f->m < n_out ? f->m : n_out;
         for (j = 0; j < m; j++) out[j] = f->c0[j] + p * (f->c1[j] - f->c0[j]);
         for (; j < n_out; j++) out[j] = 0.0f;
@@ -1048,7 +1079,7 @@ static void funcion_eval(const Funcion *f, int n_in, const float *in, int n_out,
         int k = 0;
         float b0, b1, t, entrada;
         float sub[COLOR_MAX];
-        while (k < f->n_subs - 1 && k < f->n_limites && x[0] > f->limites[k]) k++;
+        while (k < f->n_subs - 1 && k < f->n_limites && x[0] >= f->limites[k]) k++;
         b0 = k > 0 && f->limites ? f->limites[k - 1] : (f->dominio ? f->dominio[0] : 0.0f);
         b1 = k < f->n_limites && f->limites ? f->limites[k] : (f->dominio ? f->dominio[1] : 1.0f);
         t = b1 > b0 ? (x[0] - b0) / (b1 - b0) : 0.0f;
@@ -1070,8 +1101,20 @@ static void funcion_eval(const Funcion *f, int n_in, const float *in, int n_out,
             out[j] = d0 + sub[j] * (d1 - d0);
         }
     } else if (f->tipo == 4) {
-        if (g_func4 && !g_func4(g_func4_ctx, f->obj4, f->n, x, n_out, out))
+        int m_eval = f->m < n_out ? f->m : n_out;
+        if (m_eval < 0) m_eval = 0;
+        if (g_func4 && g_func4(g_func4_ctx, f->obj4, f->n, x, m_eval, out)) {
+            if (f->decodificar) {
+                for (j = 0; j < m_eval && 2 * j + 1 < f->n_decodificar; j++) {
+                    float r0 = f->decodificar[2 * j];
+                    float r1 = f->decodificar[2 * j + 1];
+                    if (!(out[j] > r0)) out[j] = r0;
+                    else if (out[j] > r1) out[j] = r1;
+                }
+            }
+        } else {
             for (j = 0; j < n_out; j++) out[j] = 0.0f;
+        }
     }
 }
 
@@ -1143,10 +1186,14 @@ static ColorEspacio *espacio_pdf(PdfDoc *d, const PdfObj *obj, int profundidad) 
         ColorEspacio *base = espacio_pdf(d, obj_indice(d, obj, 1), profundidad + 1);
         const PdfObj *hi = obj_indice(d, obj, 2);
         const uint8_t *consulta;
+        uint8_t *propio = NULL;
         size_t nb = 0;
         int hival = obj_numero_p(hi) ? (int)obj_numero(hi) : 0;
-        consulta = obj_bytes(obj_indice(d, obj, 3), &nb);
-        return color_indexado(base, hival, consulta, nb);
+        ColorEspacio *cs;
+        consulta = obj_bytes(obj_indice(d, obj, 3), &nb, &propio);
+        cs = color_indexado(base, hival, consulta, nb);
+        free(propio);
+        return cs;
     }
     if (!strcmp(nom, "ICCBased")) {
         const PdfObj *dic = obj_indice(d, obj, 1);

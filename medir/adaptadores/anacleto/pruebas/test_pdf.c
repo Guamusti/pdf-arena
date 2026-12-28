@@ -1621,6 +1621,50 @@ static void prueba_ccitt_api_y_xref_desplazado(void) {
     b_liberar(&b);
 }
 
+static void prueba_encrypt_corrupto(void) {
+    // Como PDFBOX-4352-0: el trailer apunta a /Encrypt 5 0 R, pero el objeto 5
+    // está corrupto ("E<" en lugar de "<<") y no forma un diccionario. Debe
+    // ignorar el cifrado y abrir el documento sin error.
+    Buf b = {0};
+    size_t offs[6] = {0};
+    b_texto(&b, "%PDF-1.7\n");
+    offs[1] = b.n;
+    b_texto(&b, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    offs[2] = b.n;
+    b_texto(&b, "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+    offs[3] = b.n;
+    b_texto(&b, "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 50] /Contents 4 0 R >>\nendobj\n");
+    offs[4] = b.n;
+    b_texto(&b, "4 0 obj\n<< /Length 0 >>\nstream\nendstream\nendobj\n");
+    offs[5] = b.n;
+    b_texto(&b, "5 0 obj\nE< /Filter /Standard /V 5 /R 6 >>\nendobj\n");
+    size_t xr = b.n;
+    b_printf(&b,
+             "xref\n0 6\n"
+             "0000000000 65535 f \n"
+             "%010zu 00000 n \n"
+             "%010zu 00000 n \n"
+             "%010zu 00000 n \n"
+             "%010zu 00000 n \n"
+             "%010zu 00000 n \n"
+             "trailer\n<< /Size 6 /Root 1 0 R /Encrypt 5 0 R >>\nstartxref\n%zu\n%%%%EOF\n",
+             offs[1], offs[2], offs[3], offs[4], offs[5], xr);
+    PdfDoc *d = abrir_buf(&b, "encrypt corrupto no diccionario");
+    if (d) {
+        COMPROBAR(pdf_paginas(d) == 1, "encrypt corrupto: 1 página (%d)", pdf_paginas(d));
+        PdfPagina *p = pdf_pagina(d, 1);
+        COMPROBAR(p != NULL, "encrypt corrupto: abre página 1");
+        if (p) {
+            Rect c = pdf_pagina_caja(p);
+            COMPROBAR(c.x1 == 200 && c.y1 == 50,
+                      "encrypt corrupto: MediaBox (%g %g)", c.x1, c.y1);
+            pdf_pagina_libre(p);
+        }
+        pdf_cerrar(d);
+    }
+    b_liberar(&b);
+}
+
 int main(void) {
     if (!inflar_disponible())
         printf("test_pdf: aviso: inflar no disponible, algunos flujos no decodificarán\n");
@@ -1633,6 +1677,7 @@ int main(void) {
     prueba_reparacion();
     prueba_reparacion_catalogo();
     prueba_reparacion_pages();
+    prueba_encrypt_corrupto();
     prueba_cabecera_desplazada();
     prueba_longitud_mala();
     prueba_referencia_invalida();

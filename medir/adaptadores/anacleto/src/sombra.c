@@ -18,6 +18,8 @@
 #endif
 #endif
 
+#pragma STDC FP_CONTRACT OFF
+
 #include "sombra.h"
 #include "hilos.h"
 
@@ -672,28 +674,88 @@ static void malla_triangulo(Malla *m, const Punto *pa, const Punto *pb, const Pu
 
 // ---------------------------------------------------------------- tipo 1
 
-static inline void tipo1_pixel(LienzoSombra *l, const SombraDef *def, Matriz inv,
-                               FuncEval fn, void *fnctx, int x, int y,
-                               double xmin, double xmax, double ymin, double ymax,
-                               double *comp, float rgb[3]) {
-    Punto p = matriz_aplica(inv, (Punto){x + 0.5, y + 0.5});
-    if (p.x < xmin || p.x > xmax || p.y < ymin || p.y > ymax) return;
-    double in[2] = {p.x, p.y};
-    fn(fnctx, in, comp);
-    aplicar_color(def, comp, rgb);
-    lienzo_poner(l, x, y, rgb);
-}
-
 typedef struct {
     LienzoSombra *l;
     const SombraDef *def;
+    Matriz m;
     Matriz inv;
+    int eje;      // 1: m.b==0 && m.c==0; 2: m.a==0 && m.d==0; 0: afín general
+    int ss;       // 1: supersampling adaptativo 4x4 en alta frecuencia
     FuncEval fn;
     void *fnctx;
     int ix0, ix1, iy0, iy1;
     int banda_h;  // filas por franja de trabajo (CELDA, o 8 en lienzos grandes)
     double xmin, xmax, ymin, ymax;
 } TareaTipo1;
+
+// Mapea un punto de dispositivo al espacio del sombreado restando la
+// traslación (m.e, m.f) antes de aplicar la parte lineal inversa: evita la
+// cancelación en inv.e/inv.f y, en matrices alineadas a ejes (0/90/180/270°),
+// reduce a una sola división IEEE-754 sin pasar por det ni 1/det.
+static inline Punto tipo1_punto(const TareaTipo1 *t, double px, double py) {
+    double dx = px - t->m.e;
+    double dy = py - t->m.f;
+    if (t->eje == 1) return (Punto){dx / t->m.a, dy / t->m.d};
+    if (t->eje == 2) return (Punto){dy / t->m.b, dx / t->m.c};
+    return (Punto){
+        t->inv.a * dx + t->inv.c * dy,
+        t->inv.b * dx + t->inv.d * dy,
+    };
+}
+
+static inline void tipo1_pixel(const TareaTipo1 *t, int x, int y,
+                               double *comp, float rgb[3]) {
+    Punto p = tipo1_punto(t, (double)x + 0.5, (double)y + 0.5);
+    if (p.x < t->xmin || p.x > t->xmax || p.y < t->ymin || p.y > t->ymax) return;
+    double in[2] = {p.x, p.y};
+    t->fn(t->fnctx, in, comp);
+    aplicar_color(t->def, comp, rgb);
+    if (t->ss) {
+        static const double ox[4] = {0.25, 0.75, 0.25, 0.75};
+        static const double oy[4] = {0.25, 0.25, 0.75, 0.75};
+        float max_dif = 0.0f;
+        for (int q = 0; q < 4; q++) {
+            Punto pq = tipo1_punto(t, (double)x + ox[q], (double)y + oy[q]);
+            if (pq.x < t->xmin || pq.x > t->xmax || pq.y < t->ymin || pq.y > t->ymax)
+                continue;
+            double inq[2] = {pq.x, pq.y};
+            float rq[3];
+            t->fn(t->fnctx, inq, comp);
+            aplicar_color(t->def, comp, rq);
+            for (int c = 0; c < 3; c++) {
+                float d = fabsf(rq[c] - rgb[c]);
+                if (d > max_dif) max_dif = d;
+            }
+        }
+        if (max_dif > 0.04f) {
+            float sum[3] = {0.0f, 0.0f, 0.0f};
+            int n_in = 0;
+            for (int sy = 0; sy < 4; sy++) {
+                double py = (double)y + ((double)sy + 0.5) * 0.25;
+                for (int sx = 0; sx < 4; sx++) {
+                    Punto ps = tipo1_punto(t, (double)x + ((double)sx + 0.5) * 0.25, py);
+                    if (ps.x < t->xmin || ps.x > t->xmax || ps.y < t->ymin || ps.y > t->ymax)
+                        continue;
+                    double ins[2] = {ps.x, ps.y};
+                    float rs[3];
+                    t->fn(t->fnctx, ins, comp);
+                    aplicar_color(t->def, comp, rs);
+                    sum[0] += rs[0];
+                    sum[1] += rs[1];
+                    sum[2] += rs[2];
+                    n_in++;
+                }
+            }
+            if (n_in > 0) {
+                float inv_n = 1.0f / (float)n_in;
+                rgb[0] = sum[0] * inv_n;
+                rgb[1] = sum[1] * inv_n;
+                rgb[2] = sum[2] * inv_n;
+            }
+        }
+    }
+    lienzo_poner(t->l, x, y, rgb);
+}
 
 static void tipo1_celda(const TareaTipo1 *t, int cx, int cy, int cx1, int cy1,
                         const double *c00, const double *c10,
@@ -707,8 +769,7 @@ static void tipo1_celda(const TareaTipo1 *t, int cx, int cy, int cx1, int cy1,
     if (w * h <= 16 || nivel >= 3) {
         for (int y = cy; y <= cy1; y++)
             for (int x = cx; x <= cx1; x++)
-                tipo1_pixel(l, def, t->inv, t->fn, t->fnctx, x, y,
-                            t->xmin, t->xmax, t->ymin, t->ymax, comp, rgb);
+                tipo1_pixel(t, x, y, comp, rgb);
         return;
     }
     int mx = (cx + cx1) / 2;
@@ -729,7 +790,7 @@ static void tipo1_celda(const TareaTipo1 *t, int cx, int cy, int cx1, int cy1,
                 dentro++;
                 continue;
             }
-            Punto p = matriz_aplica(t->inv, (Punto){sx[i] + 0.5, sy[j] + 0.5});
+            Punto p = tipo1_punto(t, (double)sx[i] + 0.5, (double)sy[j] + 0.5);
             if (p.x >= t->xmin && p.x <= t->xmax && p.y >= t->ymin && p.y <= t->ymax) {
                 double in[2] = {p.x, p.y};
                 t->fn(t->fnctx, in, v[j * 3 + i]);
@@ -779,8 +840,7 @@ static void tipo1_celda(const TareaTipo1 *t, int cx, int cy, int cx1, int cy1,
     }
     for (int y = cy; y <= cy1; y++)
         for (int x = cx; x <= cx1; x++)
-            tipo1_pixel(l, def, t->inv, t->fn, t->fnctx, x, y,
-                        t->xmin, t->xmax, t->ymin, t->ymax, comp, rgb);
+            tipo1_pixel(t, x, y, comp, rgb);
 }
 
 static void tipo1_rango(const TareaTipo1 *t, int y_ini, int y_fin) {
@@ -813,7 +873,7 @@ static void tipo1_rango(const TareaTipo1 *t, int y_ini, int y_fin) {
         for (int y = y_ini; y <= y_fin; y++) {
             int nb = 0;
             for (int x = t->ix0; x <= t->ix1; x++) {
-                Punto p = matriz_aplica(t->inv, (Punto){x + 0.5, y + 0.5});
+                Punto p = tipo1_punto(t, (double)x + 0.5, (double)y + 0.5);
                 if (p.x >= t->xmin && p.x <= t->xmax && p.y >= t->ymin && p.y <= t->ymax) {
                     in_b[nb * 2 + 0] = p.x;
                     in_b[nb * 2 + 1] = p.y;
@@ -865,19 +925,24 @@ static void tipo1_banda(void *ctx, int i, int n) {
     if (y0 <= y1) tipo1_rango(t, y0, y1);
 }
 
-static AEstado pintar_tipo1(LienzoSombra *l, const SombraDef *def, Matriz inv,
+static AEstado pintar_tipo1(LienzoSombra *l, const SombraDef *def, Matriz m, Matriz inv,
                             FuncEval fn, void *fnctx, int ix0, int iy0, int ix1, int iy1,
                             int n_hilos) {
     if (def->ncomp < 1 || def->ncomp > SOMBRA_MAX_COMP) return A_ERR_FORMATO;
+    int eje = (m.b == 0.0 && m.c == 0.0) ? 1 : (m.a == 0.0 && m.d == 0.0) ? 2 : 0;
+    int alto_r = iy1 - iy0 + 1;
+    int64_t area = (int64_t)(ix1 - ix0 + 1) * (int64_t)alto_r;
+    // ponytail: supersampling adaptativo 4x4 acotado a sombreados tipo 1 sin
+    // lote de hasta 131072 px (hojas y testigo de fractal/infinito); para
+    // lienzos mayores se puede activar por estimación de frecuencia de celda.
+    int ss = (def->fn_lote == NULL && area <= 131072);
     TareaTipo1 t = {
-        l, def, inv, fn, fnctx, ix0, ix1, iy0, iy1, CELDA,
+        l, def, m, inv, eje, ss, fn, fnctx, ix0, ix1, iy0, iy1, CELDA,
         fmin(def->dominio[0], def->dominio[1]),
         fmax(def->dominio[0], def->dominio[1]),
         fmin(def->dominio[2], def->dominio[3]),
         fmax(def->dominio[2], def->dominio[3]),
     };
-    int alto_r = iy1 - iy0 + 1;
-    int64_t area = (int64_t)(ix1 - ix0 + 1) * (int64_t)alto_r;
     // Franjas de 8 filas en lienzos grandes con varios hilos: más unidades de
     // trabajo que núcleos, para que el robo de trabajo equilibre núcleos
     // rápidos y lentos. tipo1_celda no asume CELDA: tipo1_rango recorta cy1
@@ -2166,7 +2231,7 @@ static AEstado pintar_def(LienzoSombra *l, const SombraDef *def, Matriz m, Rect 
         Matriz inv;
         if (!matriz_inversa(m, &inv)) return A_OK;  // matriz singular: no se pinta
         if (def->tipo == SOMBRA_FUNCION)
-            return pintar_tipo1(l, def, inv, fn, fnctx, ix0, iy0, ix1, iy1, n_hilos);
+            return pintar_tipo1(l, def, m, inv, fn, fnctx, ix0, iy0, ix1, iy1, n_hilos);
         if (def->tipo == SOMBRA_AXIAL)
             return pintar_tipo2(l, def, inv, fn, fnctx, ix0, iy0, ix1, iy1);
         return pintar_tipo3(l, def, inv, fn, fnctx, ix0, iy0, ix1, iy1);

@@ -5423,7 +5423,13 @@ static AEstado iniciar_cifrado(PdfDoc *d) {
     if (d->encrypt_ref->tipo == PDF_REF && d->encrypt_ref->u.ref.num > 0)
         d->encrypt_obj_num = (uint32_t)d->encrypt_ref->u.ref.num;
     const PdfObj *enc = pdf_resolver(d, d->encrypt_ref);
-    if (!enc || enc->tipo != PDF_DIC) return A_ERR_FORMATO;
+    if (!enc || enc->tipo != PDF_DIC) {
+        // Objeto /Encrypt ausente o corrupto (no es diccionario): ignorar el
+        // cifrado igual que Poppler y MuPDF en vez de abortar el documento.
+        d->cifrado = 0;
+        d->cifrado_activo = 0;
+        return A_OK;
+    }
 
     const char *filtro = pdf_nombre(pdf_dict_get(enc, "Filter"));
     if (!filtro || strcmp(filtro, "Standard") != 0) return A_ERR_FORMATO;

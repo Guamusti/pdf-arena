@@ -16,6 +16,8 @@
 // correcto. Hay presupuestos de nodos, de pila y de tamaño de código; al agotarlos,
 // jit_compilar() devuelve NULL y el llamador usa el intérprete.
 
+#pragma STDC FP_CONTRACT OFF
+
 #include "jit.h"
 #include "anacleto.h"
 
