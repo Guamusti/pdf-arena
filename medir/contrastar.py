@@ -28,6 +28,7 @@ def hoja(prm):
     borde, r = np.zeros_like(dentro), 0.4 * FINA / 1000
     for a, b in zip(q, np.roll(q, -1, axis=0)):        # los puntos a menos de medio grosor de cada tramo
         (x0, y0), (x1, y1) = np.floor(np.minimum(a, b) - r).astype(int), np.ceil(np.maximum(a, b) + r).astype(int)
+        (x0, y0), (x1, y1) = np.clip([(x0, y0), (x1, y1)], 0, FINA)      # con algunas semillas la roseta se sale del cuadro
         x, y = np.meshgrid(np.arange(x0, x1) + 0.5 - a[0], np.arange(y0, y1) + 0.5 - a[1])
         d = b - a
         t = np.clip((x * d[0] + y * d[1]) / max(d @ d, 1e-12), 0, 1)
