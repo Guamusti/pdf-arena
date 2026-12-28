@@ -372,6 +372,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "pdfcer",
+   "nombre": "pdfcer 0.204.0",
+   "nota": "motor propio en Rust (MIT), sin MuPDF ni PDFium",
+   "autor": "KenM76",
+   "emoji": null
+  },
+  {
    "id": "pelicanopdf",
    "nombre": "PelicanoPDF 0.6.1",
    "nota": "deriva de H1st0ry, en Rust; cada letra una vez, y todo repartido entre núcleos",
@@ -2634,6 +2641,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 1.92,
    "zoom1000": 7.56,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "pdfcer": {
+   "inter": 0.349,
+   "ms": {
+    "pasar": 26.16,
+    "abrir": 27.89,
+    "ampliar": 81.2,
+    "scroll": 8.19,
+    "salto": 8.69,
+    "zoom": 32.45,
+    "gigante": null
+   },
+   "p90": {
+    "pasar": 105.59,
+    "abrir": 160.26,
+    "ampliar": 488.39
+   },
+   "malas": {
+    "pasar": [
+     2,
+     575
+    ],
+    "abrir": [
+     1,
+     57
+    ],
+    "ampliar": [
+     2,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.3145,
+    "abrir": 0.3543,
+    "ampliar": 0.1418,
+    "scroll": 0.562,
+    "salto": 1.0,
+    "zoom": 0.7799,
+    "gigante": 0.0
+   },
+   "abrir": 11.49,
+   "zoom1000": 7.93,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
