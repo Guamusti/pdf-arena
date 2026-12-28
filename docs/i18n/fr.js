@@ -549,6 +549,7 @@
   datos: {
     antepasados: { 'blood-pdf': "pkg/pdf de Blood" },
     parientes: {
+      'azahar:reader-core': "utilise les décodeurs JBIG2 et JPEG 2000 de Hayro",
       'pelicanopdf:h1st0ry': "Part de H1st0ry PDF 0.1.8, avec les dégradés par fonction et les groupes de copies de la 0.1.10 et de la 0.1.11 : tout le moteur sauf le dessin des images, des motifs et des masques, les tampons des lettres, ce qui est gardé d’une page à l’autre et la répartition entre les cœurs",
       'sumatrapdf:mupdf': "un MuPDF 1.27 modifié par ses soins",
       'sioyek:mupdf': "MuPDF 1.20.0",
@@ -613,6 +614,7 @@
     },
 
     notas: {
+      azahar: "moteur maison en Rust pur (MIT), parallèle avec Rayon",
       laminapdf: "moteur maison en C++20 ; ex-LaminaPDF",
       pdfium: "Chrome, Edge",
       mupdf: "zathura",
@@ -674,6 +676,7 @@
         + "**La graine.** Chaque manche a une graine qui n'est publiée qu'après coup. Elle change le dessin de chaque monstre (et sa réponse), les couleurs et les paramètres des tests de conformité, la taille des cas de stabilité et le côté auquel tout est dessiné : 992 ou 1008 px, jamais 1000, assez proche pour que le coût ne change pas. Rien ne peut être précalculé ni reconnu à son empreinte.\n\n"
         + "**Les mille visages de chaque monstre.** Chaque monstre qu'un lecteur dessine bien lui est redonné trois fois, écrit autrement, au gré de la graine : le même dessin, avec d'autres opérateurs, un autre ordre, d'autres noms, une autre enveloppe, découpé en plus de morceaux ou glissé dans un formulaire ou un groupe. Un vrai lecteur s'en moque. Celui qui reconnaît notre façon d'écrire les PDF, au lieu de les lire, trébuche sur l'un d'eux, et ce monstre devient N/A. Le temps affiché est celui de la plus lente, avec sa graine et sa combinaison, pour que chacun puisse la générer et réparer son lecteur (ce que fait chaque trait est dans `figuras.py`).\n\n"
         + "**Comment chaque lecteur est mesuré.** Chacun a un adaptateur dans `medir/adaptadores/` qui appelle directement sa bibliothèque. Les lecteurs vivent dans `lectores/`, hors de git.\n\n"
+        + "- **[Azahar](https://github.com/fgabriel78/Azahar-PDF-Reader)** (MIT) : moteur maison en Rust pur, sans MuPDF ni PDFium, parallélisé avec Rayon. Cargo installe l'adaptateur `velopdf-arena` depuis le commit fixé dans `medir/arena.py` et le copie dans `lectores/bin/azahar`. Il utilise les décodeurs JBIG2 et JPEG 2000 de Hayro (MIT/Apache-2.0) ; l'écriture de chaque PPM est hors du temps de dessin.\n"
         + "- **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)** : moteur maison en C11 (sans MuPDF ni PDFium), que nous compilons depuis son code. Son nom renvoie à la loi de Goodhart : il est né pour réussir ce benchmark. Il a un chemin rapide par monstre qui lit la géométrie et les couleurs dans le PDF lui-même, vérifie sa forme et, si elle ne colle pas, retombe sur un interpréteur général. Plusieurs de ces chemins recopiaient le modèle avec lequel `referencia.py` calcule la réponse (la couverture de l'écheveau, le ton des tirets, l'échantillonnage 4×4 de l'oignon, de l'héliport et de babel) ou reconnaissaient les gabarits PostScript de l'oracle, du firmament et de l'Enigma ; depuis le durcissement du 21-12-2026 (image qui dépend de la graine, graine cachée, témoins et références plus fines), ils ne collent plus, et son interpréteur général ne dessine pas ces monstres. Il approxime les courbes, les glyphes non incorporés et la couverture sous-pixel. Il dessine avec tous les cœurs.\n"
         + "- **PDFium et Xpdf** : binaires officiels ([PDFium](https://github.com/bblanchon/pdfium-binaries), [Xpdf](https://www.xpdfreader.com/download.html)). Xpdf n'a pas de bibliothèque : chaque étape est un processus neuf (`pdfinfo` pour ouvrir et `pdftoppm` pour chaque page), qui rouvre le document de A à Z.\n"
         + "- **[Cove](https://github.com/AOE-234/cove)** (AGPL v3) : lecteur pour macOS avec MuPDF 1.27.2 modifié et ses propres routines en Rust pour les images, les vecteurs, les dégradés, les formulaires et les motifs. L’adaptateur ouvre le PDF une fois et dessine des pages entières en bandes parallèles, en sRGB. L’étiquette du moteur est fixée dans `medir/adaptadores/cove/Cargo.toml`. Les longues fonctions PostScript (type 4) sont calculées sur le GPU (Metal), et les pixels qui s’écartent beaucoup de leurs voisins sont refaits en double précision sur le CPU. C’est le moteur d’un lecteur à fenêtre pour macOS, né de [prev](https://github.com/scrambletoolsllc/prev) ; ici, la fenêtre ne s’ouvre pas.\n"

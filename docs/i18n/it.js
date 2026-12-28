@@ -550,6 +550,7 @@
   datos: {
     antepasados: { 'blood-pdf': "pkg/pdf di Blood" },
     parientes: {
+      'azahar:reader-core': "usa i decoder JBIG2 e JPEG 2000 di Hayro",
       'pelicanopdf:h1st0ry': "Parte da H1st0ry PDF 0.1.8, con le sfumature a funzione e i gruppi di copie della 0.1.10 e della 0.1.11: tutto il motore tranne il disegno di immagini, motivi e maschere, i timbri delle lettere, ciò che si conserva tra le pagine e la ripartizione tra i core",
       'sumatrapdf:mupdf': "un MuPDF 1.27 con modifiche proprie",
       'sioyek:mupdf': "MuPDF 1.20.0",
@@ -614,6 +615,7 @@
     },
 
     notas: {
+      azahar: "motore proprio in Rust puro (MIT), parallelo con Rayon",
       laminapdf: "motore proprio in C++20; prima, LaminaPDF",
       pdfium: "Chrome, Edge",
       mupdf: "zathura",
@@ -675,6 +677,7 @@
         + "**Il seme.** Ogni round ha un seme che si pubblica solo dopo. Cambia il disegno di ogni mostro (e la sua risposta), i colori e i parametri delle prove di conformità, le dimensioni dei casi di stabilità e il lato a cui si disegna tutto: 992 o 1008 px, mai 1000, così vicino che il costo non cambia. Niente si può precalcolare né riconoscere dalla sua impronta.\n\n"
         + "**I mille volti di ogni mostro.** Ogni mostro che un lettore disegna bene gli viene ridato tre volte, scritto in altri modi sorteggiati dal seme: lo stesso disegno, con altri operatori, un altro ordine, altri nomi, un altro involucro, diviso in più pezzi o infilato in un modulo o in un gruppo. A un lettore vero non importa nulla. Chi riconosce come scriviamo noi i PDF, invece di leggerli, inciampa in uno di essi, e allora quel mostro è N/A. Il tempo mostrato è quello della più lenta, con il suo seme e la sua combinazione, così chiunque può generarla e sistemare il proprio lettore (cosa fa ogni tratto è in `figuras.py`).\n\n"
         + "**Come si misura ogni lettore.** Ciascuno ha un adattatore in `medir/adaptadores/` che chiama direttamente la sua libreria. I lettori vivono in `lectores/`, fuori da git.\n\n"
+        + "- **[Azahar](https://github.com/fgabriel78/Azahar-PDF-Reader)** (MIT): motore proprio in Rust puro, senza MuPDF né PDFium, parallelizzato con Rayon. Cargo installa l'adattatore `velopdf-arena` dal commit fissato in `medir/arena.py` e lo copia in `lectores/bin/azahar`. Usa i decoder JBIG2 e JPEG 2000 di Hayro (MIT/Apache-2.0); la scrittura di ogni PPM è esclusa dal tempo di disegno.\n"
         + "- **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)**: motore proprio in C11 (senza MuPDF né PDFium), che compiliamo dal suo codice. Il nome allude alla legge di Goodhart: nasce con l'intenzione di superare questo benchmark. Ha un percorso rapido per ogni mostro che legge la geometria e i colori dal PDF stesso, ne verifica la forma e, se non torna, ripiega su un interprete generale. Diversi di quei percorsi copiavano il modello con cui `referencia.py` calcola la risposta (la copertura del gomitolo, il tono dei trattini, il campionamento 4×4 della cipolla, dell'eliporto e di babel) o riconoscevano i modelli PostScript dell'oracolo, del firmamento e dell'Enigma; dall'irrobustimento del 21-12-2026 (disegno che dipende dal seme, seme nascosto, testimoni e riferimenti più fini) non tornano più, e il suo interprete generale non disegna quei mostri. Approssima le curve, i glifi non incorporati e la copertura sub-pixel. Disegna con tutti i core.\n"
         + "- **PDFium e Xpdf**: binari ufficiali ([PDFium](https://github.com/bblanchon/pdfium-binaries), [Xpdf](https://www.xpdfreader.com/download.html)). Xpdf non ha una libreria: ogni passo è un processo nuovo (`pdfinfo` per aprire e `pdftoppm` per ogni pagina), che riapre il documento daccapo.\n"
         + "- **[Cove](https://github.com/AOE-234/cove)** (AGPL v3): lettore per macOS con MuPDF 1.27.2 modificato e routine proprie in Rust per immagini, vettori, sfumature, form e motivi. L’adattatore apre il PDF una volta e disegna pagine intere in fasce parallele, in sRGB. Il tag del motore è fissato in `medir/adaptadores/cove/Cargo.toml`. Le funzioni PostScript (tipo 4) lunghe le calcola sulla GPU (Metal) e ripete in doppia precisione, sulla CPU, i pixel che si scostano molto dai vicini. È il motore di un lettore con finestra per macOS, nato da [prev](https://github.com/scrambletoolsllc/prev); qui la finestra non si apre.\n"

@@ -549,6 +549,7 @@
   datos: {
     antepasados: { 'blood-pdf': "pkg/pdf von Blood" },
     parientes: {
+      'azahar:reader-core': "nutzt Hayros JBIG2- und JPEG-2000-Decoder",
       'pelicanopdf:h1st0ry': "Geht von H1st0ry PDF 0.1.8 aus, mit den Funktionsverläufen und Kopiengruppen der 0.1.10 und 0.1.11: die ganze Engine außer dem Zeichnen von Bildern, Mustern und Masken, den Buchstabenstempeln, dem zwischen den Seiten Aufbewahrten und der Verteilung auf die Kerne",
       'sumatrapdf:mupdf': "ein MuPDF 1.27 mit eigenen Änderungen",
       'sioyek:mupdf': "MuPDF 1.20.0",
@@ -613,6 +614,7 @@
     },
 
     notas: {
+      azahar: "eigene Engine in reinem Rust (MIT), parallel mit Rayon",
       laminapdf: "eigene Engine in C++20; früher LaminaPDF",
       pdfium: "Chrome, Edge",
       mupdf: "zathura",
@@ -674,6 +676,7 @@
         + "**Der Seed.** Jede Runde hat einen Seed, der erst danach veröffentlicht wird. Er ändert die Zeichnung jedes Monsters (und seine Antwort), die Farben und Parameter der Konformitätstests, die Größen der Stabilitätsfälle und die Seitenlänge, in der alles gezeichnet wird: 992 oder 1008 px, nie 1000, so nah, dass sich die Kosten nicht ändern. Nichts lässt sich vorausberechnen oder am Fingerabdruck erkennen.\n\n"
         + "**Die tausend Gesichter jedes Monsters.** Jedes Monster, das ein Reader richtig zeichnet, bekommt er noch dreimal, anders geschrieben, wie der Seed es auslost: dieselbe Zeichnung mit anderen Operatoren, anderer Reihenfolge, anderen Namen, anderer Hülle, in mehr Stücke zerlegt oder in ein Formular oder eine Gruppe gesteckt. Einem echten Reader ist das egal. Wer erkennt, wie wir unsere PDFs schreiben, statt sie zu lesen, stolpert über eines davon, und dann ist dieses Monster N/A. Gezeigt wird die Zeit der langsamsten, mit Seed und Kombination, damit jeder sie erzeugen und seinen Reader reparieren kann (was jedes Merkmal tut, steht in `figuras.py`).\n\n"
         + "**Wie jeder Reader gemessen wird.** Jeder hat einen Adapter in `medir/adaptadores/`, der seine Bibliothek direkt aufruft. Die Reader liegen in `lectores/`, außerhalb von git.\n\n"
+        + "- **[Azahar](https://github.com/fgabriel78/Azahar-PDF-Reader)** (MIT): eigene Engine in reinem Rust, ohne MuPDF oder PDFium, parallelisiert mit Rayon. Cargo installiert den Adapter `velopdf-arena` aus dem in `medir/arena.py` fixierten Commit und kopiert ihn nach `lectores/bin/azahar`. Sie nutzt Hayros JBIG2- und JPEG-2000-Decoder (MIT/Apache-2.0); das Schreiben der PPM-Dateien zählt nicht zur Zeichenzeit.\n"
         + "- **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)**: eigene Engine in C11 (ohne MuPDF oder PDFium), die wir aus dem Quellcode bauen. Der Name spielt auf Goodharts Gesetz an: Sie ist geboren, um diesen Benchmark zu bestehen. Für jedes Monster hat sie einen schnellen Pfad, der Geometrie und Farben aus dem PDF selbst liest, die Form prüft und, wenn sie nicht passt, auf einen allgemeinen Interpreter zurückfällt. Mehrere dieser Pfade übernahmen das Modell, mit dem `referencia.py` die Antwort berechnet (die Deckung des Knäuels, den Ton der Striche, das 4×4-Sampling von Zwiebel, Hubschrauberlandeplatz und Babel), oder erkannten die PostScript-Vorlagen von Orakel, Firmament und Enigma; seit der Härtung vom 21.12.2026 (vom Seed abhängiges Bild, versteckter Seed, Zeugen und feinere Referenzen) passen sie nicht mehr, und ihr allgemeiner Interpreter zeichnet diese Monster nicht. Sie nähert Kurven, nicht eingebettete Glyphen und Subpixel-Deckung an. Sie zeichnet mit allen Kernen.\n"
         + "- **PDFium und Xpdf**: offizielle Binaries ([PDFium](https://github.com/bblanchon/pdfium-binaries), [Xpdf](https://www.xpdfreader.com/download.html)). Xpdf hat keine Bibliothek: jeder Schritt ist ein frischer Prozess (`pdfinfo` zum Öffnen und `pdftoppm` für jede Seite), der das Dokument jedes Mal neu öffnet.\n"
         + "- **[Cove](https://github.com/AOE-234/cove)** (AGPL v3): Reader für macOS mit modifiziertem MuPDF 1.27.2 und eigenen Rust-Routinen für Bilder, Vektoren, Verläufe, Formulare und Muster. Der Adapter öffnet das PDF einmal und zeichnet ganze Seiten in parallelen Bändern, in sRGB. Das Tag der Engine ist in `medir/adaptadores/cove/Cargo.toml` festgelegt. Lange PostScript-Funktionen (Typ 4) berechnet sie auf der GPU (Metal), und Pixel, die stark von ihren Nachbarn abweichen, rechnet sie auf der CPU in doppelter Genauigkeit nach. Sie ist die Engine eines Readers mit Fenster für macOS, der aus [prev](https://github.com/scrambletoolsllc/prev) entstanden ist; das Fenster bleibt hier zu.\n"

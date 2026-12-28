@@ -1,0 +1,16 @@
+{
+  "id": "azahar",
+  "orden": 99,
+  "nota": "motor propio en Rust puro (#![forbid(unsafe_code)]), paralelo con rayon; JBIG2 vía hayro-jbig2 y JPEG 2000 vía hayro-jpeg2000 (MIT/Apache-2.0)",
+  "autor": "fgabriel78",
+  "repo": "https://github.com/fgabriel78/Azahar-PDF-Reader",
+  "comando": "estandar",
+  "parientes": [
+    {
+      "de": "reader-core",
+      "tipo": "piezas",
+      "que": "decodificadores JBIG2 y JPEG 2000 de Hayro",
+      "prueba": "https://crates.io/crates/hayro-jpeg2000"
+    }
+  ]
+}
