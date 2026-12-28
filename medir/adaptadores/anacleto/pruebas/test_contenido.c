@@ -1272,6 +1272,28 @@ static void prueba_v060_contenido(void) {
     }
 }
 
+static void prueba_inline_ei_v070(void) {
+    // Imagen inline sin comprimir con ' EI ' dentro de los datos y paleta /I.
+    Grabador g;
+    memset(&g, 0, sizeof g);
+    static const uint8_t d1[] =
+        "BI /W 2 /H 4 /BPC 8 /CS [/I /RGB 0 <FF0000>] ID "
+        "\x00\x00 EI \x00\x00\nEI Q";
+    int r = ejecuta_datos(&g, d1, sizeof d1 - 1, NULL);
+    comprueba(&g, r == A_OK && g.n_imagen == 1 && g.ultimo_n_datos == 8,
+              "inline_ei sin comprimir n_datos=%zu", g.ultimo_n_datos);
+    comprueba(&g, g.ultimos_componentes == 1, "inline_ei indexada comp=1");
+
+    // Imagen inline /RL con ' EI ' dentro del payload literal.
+    memset(&g, 0, sizeof g);
+    static const uint8_t d2[] =
+        "BI /W 2 /H 4 /BPC 8 /CS /G /F /RL ID "
+        "\x07\x10\x20 EI \x30\x40\x80\nEI Q";
+    r = ejecuta_datos(&g, d2, sizeof d2 - 1, NULL);
+    comprueba(&g, r == A_OK && g.n_imagen == 1 && g.ultimo_n_datos == 10,
+              "inline_ei RL n_datos=%zu", g.ultimo_n_datos);
+}
+
 int main(void) {
     prueba_camino();
     prueba_ctm();
@@ -1280,6 +1302,7 @@ int main(void) {
     prueba_tj();
     prueba_cadenas();
     prueba_imagen_inline();
+    prueba_inline_ei_v070();
     prueba_recorte();
     prueba_recorte_q();
     prueba_recorte_anidado();

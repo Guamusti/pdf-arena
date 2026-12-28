@@ -3019,6 +3019,16 @@ static void carga_sustituta(Fuente *f) {
         case FAM_HELVETICA:
             candidatas[k++] = "/System/Library/Fonts/Helvetica.ttc";
             if (mac) candidatas[k++] = mac;
+            if ((f->estilo & 3) == 3) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf";
+            } else if (f->estilo & 1) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf";
+            } else if (f->estilo & 2) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSans-Italic.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf";
+            }
             candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/freefont/FreeSans.ttf";
@@ -3026,6 +3036,16 @@ static void carga_sustituta(Fuente *f) {
         case FAM_TIMES:
             candidatas[k++] = "/System/Library/Fonts/Times.ttc";
             if (mac) candidatas[k++] = mac;
+            if ((f->estilo & 3) == 3) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf";
+            } else if (f->estilo & 1) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf";
+            } else if (f->estilo & 2) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf";
+            }
             candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/freefont/FreeSerif.ttf";
@@ -3033,6 +3053,14 @@ static void carga_sustituta(Fuente *f) {
         case FAM_COURIER:
             candidatas[k++] = "/System/Library/Fonts/Courier.ttc";
             if (mac) candidatas[k++] = mac;
+            if ((f->estilo & 3) == 3) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationMono-BoldItalic.ttf";
+            } else if (f->estilo & 1) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf";
+                candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf";
+            } else if (f->estilo & 2) {
+                candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationMono-Italic.ttf";
+            }
             candidatas[k++] = "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf";
             candidatas[k++] = "/usr/share/fonts/truetype/freefont/FreeMono.ttf";
@@ -4214,11 +4242,30 @@ double fuente_avance_cid(Fuente *f, int cid) {
     return fuente_avance_gid(f, gid);
 }
 
-// Parsea nombres Adobe de GID/CID numéricos: "g<digits>", "gid<digits>", "CID+<digits>".
+// Parsea nombres Adobe de GID/CID numéricos: "g<digits>", "gid<digits>",
+// "CID+<digits>" y "G<2..4 hex digits>" (Cairo/Skia/Word).
 static int parse_gid_numerico(const char *nombre, int *es_cid_out) {
     if (!nombre) return 0;
     const char *p = NULL;
     int es_cid = 0;
+    if (nombre[0] == 'G' && nombre[1] != '\0') {
+        p = nombre + 1;
+        size_t len = strlen(p);
+        if (len < 2 || len > 4) return 0;
+        uint32_t val = 0;
+        for (size_t i = 0; i < len; i++) {
+            char ch = p[i];
+            uint32_t d;
+            if (ch >= '0' && ch <= '9') d = (uint32_t)(ch - '0');
+            else if (ch >= 'A' && ch <= 'F') d = (uint32_t)(ch - 'A' + 10);
+            else if (ch >= 'a' && ch <= 'f') d = (uint32_t)(ch - 'a' + 10);
+            else return 0;
+            val = (val << 4) | d;
+        }
+        if (val == 0) return 0;
+        if (es_cid_out) *es_cid_out = 0;
+        return (int)val;
+    }
     if (nombre[0] == 'g' && nombre[1] >= '0' && nombre[1] <= '9') {
         p = nombre + 1;
     } else if (strncmp(nombre, "gid", 3) == 0 && nombre[3] >= '0' && nombre[3] <= '9') {

@@ -970,6 +970,46 @@ static void prueba_idct_neon(void) {
 
 #endif  // ANACLETO_PRUEBAS
 
+static void prueba_color_transform(void) {
+    uint8_t datos[CAP_MAX];
+    Caso c = caso_nuevo(8, 8, 3);
+    c.valor[0] = 10;
+    c.valor[1] = 200;
+    c.valor[2] = 30;
+    size_t n = construye_jpeg(datos, CAP_MAX, &c);
+    // Sin marcador APP14: /ColorTransform 0 fuerza RGB directo.
+    Jpeg *j = jpeg_abrir(datos, n);
+    COMPRUEBA(j != NULL, "color_transform: jpeg_abrir falló");
+    if (j) {
+        jpeg_color_transform(j, 0);
+        Salida s = {0};
+        COMPRUEBA(jpeg_decodificar(j, &s.rgb, &s.ancho, &s.alto) == 0,
+                  "color_transform: jpeg_decodificar falló");
+        if (s.rgb) {
+            comprueba_color_uniforme(&s, 10, 200, 30, 0);
+            free(s.rgb);
+        }
+        jpeg_libre(j);
+    }
+    // Con marcador APP14 transform=1 (YCbCr), APP14 prevalece sobre /ColorTransform 0.
+    c.adobe = 1;
+    n = construye_jpeg(datos, CAP_MAX, &c);
+    j = jpeg_abrir(datos, n);
+    if (j) {
+        jpeg_color_transform(j, 0);
+        Salida s = {0};
+        COMPRUEBA(jpeg_decodificar(j, &s.rgb, &s.ancho, &s.alto) == 0,
+                  "color_transform app14: jpeg_decodificar falló");
+        if (s.rgb) {
+            int er, eg, eb;
+            ycbcr_a_rgb(10, 200, 30, &er, &eg, &eb);
+            comprueba_color_uniforme(&s, er, eg, eb, 1);
+            free(s.rgb);
+        }
+        jpeg_libre(j);
+    }
+}
+
 int main(void) {
     prueba_basura();
     prueba_gris();
@@ -979,6 +1019,7 @@ int main(void) {
     prueba_reinicios();
     prueba_progresivo();
     prueba_rgb_directo();
+    prueba_color_transform();
     prueba_cmyk();
     prueba_ycck();
     prueba_cmyk_crudo();

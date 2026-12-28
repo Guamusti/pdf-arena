@@ -138,7 +138,7 @@ struct Jpeg {
     int dri;
     int progresivo;
     int precision;
-    int adobe, transformacion, jfif;
+    int adobe, transformacion, jfif, ct_override;
     int directo_rgb, ycck;
     Escaneo *escaneos;
     int nescaneos, capescaneos;
@@ -1460,6 +1460,10 @@ static void decide_color(Jpeg *j) {
         j->directo_rgb = 0;
         if (j->adobe) {
             j->directo_rgb = j->transformacion == 0;
+        } else if (j->ct_override == 0) {
+            j->directo_rgb = 1;
+        } else if (j->ct_override == 1) {
+            j->directo_rgb = 0;
         } else if (j->comp[0].id == 'R' && j->comp[1].id == 'G' && j->comp[2].id == 'B') {
             j->directo_rgb = 1;
         }
@@ -1543,6 +1547,7 @@ Jpeg *jpeg_abrir(const uint8_t *datos, size_t n) {
     j->datos = datos;
     j->n = n;
     j->transformacion = -1;
+    j->ct_override = -1;
     j->banda_actual = -1;
     for (int i = 0; i < MAXHT; i++) {
         j->dc_idx[i] = -1;
@@ -1555,6 +1560,12 @@ Jpeg *jpeg_abrir(const uint8_t *datos, size_t n) {
     decide_color(j);
     j->modo_flujo = !j->progresivo && j->nescaneos == 1 && j->escaneos[0].ncomp == j->ncomp;
     return j;
+}
+
+void jpeg_color_transform(Jpeg *j, int ct) {
+    if (!j || j->iniciado) return;
+    j->ct_override = (ct == 0 || ct == 1) ? ct : -1;
+    decide_color(j);
 }
 
 int jpeg_ancho(const Jpeg *j) {

@@ -1034,6 +1034,7 @@ static AEstado pintar_tipo2(LienzoSombra *l, const SombraDef *def, Matriz inv,
     double px0 = def->coords[0], py0 = def->coords[1];
     double dx = def->coords[2] - px0, dy = def->coords[3] - py0;
     double dd = dx * dx + dy * dy;
+    if (!(dd > 0.0)) return A_OK;  // ISO 32000-1 §8.7.4.5.3: principio == fin no pinta nada
     double d0, d1;
     dominio_1d(def, &d0, &d1);
     double du = d1 - d0;
@@ -1972,6 +1973,7 @@ static AEstado pintar_tipo4(Malla *m, const SombraDef *def) {
     while (!lb.fin) {
         int flag = (int)lb_leer(&lb, def->bits_flag);
         if (!leer_vertice(&lb, def, nuevo)) break;
+        lb_alinear(&lb);  // ISO 32000-1 §8.7.4.5.5: cada vértice se completa al byte
         malla_transforma(m, nuevo, 1, paso);
         if (flag < 0 || flag > 2) flag = 0;
         if (en_curso > 0) {

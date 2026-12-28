@@ -19,6 +19,11 @@ typedef int (*JpegConsumo)(void *contexto, int fila, const uint8_t *rgb);
 // No decodifica nada todavía.
 Jpeg *jpeg_abrir(const uint8_t *datos, size_t n);
 
+// Aplica /ColorTransform de PDF (0 = sin transformación RGB, 1 = YCbCr) cuando
+// el flujo no incluye marcador APP14 de Adobe (ISO 32000-1 §7.4.8). Debe
+// llamarse antes de decodificar filas.
+void jpeg_color_transform(Jpeg *j, int ct);
+
 int jpeg_ancho(const Jpeg *j);
 int jpeg_alto(const Jpeg *j);
 int jpeg_componentes(const Jpeg *j);

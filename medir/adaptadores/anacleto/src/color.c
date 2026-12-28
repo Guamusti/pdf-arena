@@ -994,21 +994,45 @@ static void funcion0_eval(const Funcion *f, int n_in, const float *in, int n_out
     }
     for (j = 0; j < f->m; j++) acum[j] = 0.0f;
     maximo = (float)((1ull << f->bits) - 1ull);
-    nc = n < 4 ? n : 4;
+    int act[COLOR_MAX];
+    int n_act = 0;
+    size_t base_indice = 0;
+    for (i = 0; i < n; i++) {
+        if (i0[i] == i1[i] || t[i] <= 0.0f) {
+            base_indice += (size_t)i0[i] * paso[i];
+        } else if (t[i] >= 1.0f) {
+            base_indice += (size_t)i1[i] * paso[i];
+        } else {
+            act[n_act++] = i;
+        }
+    }
+    // ponytail: interpolación multilineal exacta hasta 16 dimensiones activas
+    // (2^16 = 65536 esquinas); si hubiera más, se interpolan las 16 más
+    // fraccionarias y el resto se redondea a la muestra más cercana.
+    while (n_act > 16) {
+        int peor = 0;
+        float dist_max = fabsf(t[act[0]] - 0.5f);
+        for (i = 1; i < n_act; i++) {
+            float d = fabsf(t[act[i]] - 0.5f);
+            if (d > dist_max) {
+                dist_max = d;
+                peor = i;
+            }
+        }
+        int dim = act[peor];
+        base_indice += (size_t)(t[dim] >= 0.5f ? i1[dim] : i0[dim]) * paso[dim];
+        act[peor] = act[--n_act];
+    }
+    nc = n_act;
     esquinas = 1 << nc;
     for (e = 0; e < esquinas; e++) {
-        size_t indice = 0;
+        size_t indice = base_indice;
         float peso = 1.0f;
-        for (i = 0; i < n; i++) {
-            int elegido;
-            if (i < nc) {
-                int alto = (e >> i) & 1;
-                elegido = alto ? i1[i] : i0[i];
-                peso *= alto ? t[i] : 1.0f - t[i];
-            } else {
-                elegido = i0[i];
-            }
-            indice += (size_t)elegido * paso[i];
+        for (i = 0; i < nc; i++) {
+            int dim = act[i];
+            int alto = (e >> i) & 1;
+            indice += (size_t)(alto ? i1[dim] : i0[dim]) * paso[dim];
+            peso *= alto ? t[dim] : 1.0f - t[dim];
         }
         for (j = 0; j < f->m; j++) {
             size_t bit = (indice * (size_t)f->m + (size_t)j) * (size_t)f->bits;

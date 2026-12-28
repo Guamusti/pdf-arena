@@ -780,6 +780,41 @@ static void prueba_smask_1bit_y_mask_gray(void) {
     pdf_cerrar(d);
 }
 
+static void prueba_smask_manda_y_matte(void) {
+    static const uint8_t tinta[1] = {128};
+    static const uint8_t sm[1] = {128};
+    static const uint8_t mask_dura[1] = {0x00};
+    Buf c[3] = {{0}, {0}, {0}};
+    objeto_imagen(&c[0],
+                  "/Width 1 /Height 1 /BitsPerComponent 8 /ColorSpace /DeviceGray "
+                  "/SMask 5 0 R /Mask 6 0 R",
+                  tinta, sizeof tinta);
+    objeto_imagen(&c[1],
+                  "/Width 1 /Height 1 /BitsPerComponent 8 /ColorSpace /DeviceGray "
+                  "/Matte [0]",
+                  sm, sizeof sm);
+    objeto_imagen(&c[2],
+                  "/Width 1 /Height 1 /BitsPerComponent 1 /ImageMask true",
+                  mask_dura, sizeof mask_dura);
+
+    PdfDoc *d = abrir_pdf(c, 3);
+    for (int i = 0; i < 3; i++) b_liberar(&c[i]);
+    COMPROBAR(d != NULL);
+    if (!d) return;
+
+    FuenteImagen f = {0};
+    COMPROBAR(pdf_imagen_fuente(d, imagen_de(d, 1), &f) == A_OK);
+    // /SMask presente: debe ignorarse /Mask (ISO 32000-1 Tabla 89 / §11.6.5.3).
+    COMPROBAR(f.mascara_dura == NULL);
+    COMPROBAR(f.smask != NULL);
+    if (f.smask) {
+        COMPROBAR(f.smask->matte != NULL && f.smask->n_matte == 1);
+        if (f.smask->matte) COMPROBAR(f.smask->matte[0] == 0.0f);
+    }
+    liberar_fuente(&f);
+    pdf_cerrar(d);
+}
+
 int main(void) {
     prueba_rgb_decode();
     prueba_indexed();
@@ -793,6 +828,7 @@ int main(void) {
     prueba_rechazos();
     prueba_colores_y_mask_anidada();
     prueba_smask_1bit_y_mask_gray();
+    prueba_smask_manda_y_matte();
     printf("%d comprobaciones, %d fallos\n", comprobaciones, fallos);
     return fallos ? 1 : 0;
 }

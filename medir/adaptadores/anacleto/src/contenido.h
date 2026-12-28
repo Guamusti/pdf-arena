@@ -128,6 +128,12 @@ typedef struct {
     int dp_colors;
     int dp_bpc;
     int dp_cols;
+    int dct_color_transform;  // 0 = sin especificar, 1 = CT 0, 2 = CT 1
+    int es_indexada;
+    int hival;
+    int base_comp;
+    const uint8_t *paleta;
+    size_t n_paleta;
     Matriz matriz;            // cuadrado unidad -> página
     Color color;              // color de relleno para /ImageMask
     double opacidad;          // opacidad de relleno (/ca) para /ImageMask

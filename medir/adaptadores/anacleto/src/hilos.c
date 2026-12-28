@@ -370,6 +370,37 @@ void pool_libre(Pool *p) {
     free(p);
 }
 
+static pthread_mutex_t g_pool_mtx = PTHREAD_MUTEX_INITIALIZER;
+static Pool *g_pool_compartido;
+static int g_pool_atexit;
+
+static void liberar_pool_compartido(void) {
+    pthread_mutex_lock(&g_pool_mtx);
+    Pool *p = g_pool_compartido;
+    g_pool_compartido = NULL;
+    pthread_mutex_unlock(&g_pool_mtx);
+    pool_libre(p);
+}
+
+void pool_compartido_paralelo(void (*f)(void *ctx, int i, int n), void *ctx, int n) {
+    if (!f || n <= 0) return;
+    if (hilo_actual != 0 || en_tarea > 0 || n <= 1 ||
+        pthread_mutex_trylock(&g_pool_mtx) != 0) {
+        for (int i = 0; i < n; i++) f(ctx, i, n);
+        return;
+    }
+    if (!g_pool_compartido) {
+        g_pool_compartido = pool_nuevo(hilos_nucleos_entorno(0));
+        if (g_pool_compartido && !g_pool_atexit) {
+            g_pool_atexit = 1;
+            atexit(liberar_pool_compartido);
+        }
+    }
+    Pool *p = g_pool_compartido;
+    pool_paralelo(p, f, ctx, n);
+    pthread_mutex_unlock(&g_pool_mtx);
+}
+
 // ----------------------------------------------------------------- acumulador
 
 // Dobles entre ranuras: 16 * 8 = 128 bytes, dos líneas de caché, para que dos

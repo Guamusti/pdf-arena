@@ -413,6 +413,7 @@ static void vertice4(FlujoBits *f, int flag, int x, int y, int r, int g, int b) 
     flujo_bits(f, (unsigned)r, 8);
     flujo_bits(f, (unsigned)g, 8);
     flujo_bits(f, (unsigned)b, 8);
+    flujo_bits(f, 0, 6);  // relleno al byte (ISO 32000-1 §8.7.4.5.5)
 }
 
 // Igual, con coordenadas de 16 bits para poder salir del lienzo.
@@ -423,6 +424,7 @@ static void vertice4_16(FlujoBits *f, unsigned x, unsigned y, int r, int g, int 
     flujo_bits(f, (unsigned)r, 8);
     flujo_bits(f, (unsigned)g, 8);
     flujo_bits(f, (unsigned)b, 8);
+    flujo_bits(f, 0, 6);  // relleno al byte (ISO 32000-1 §8.7.4.5.5)
 }
 
 static void prueba_tipo4(void) {
@@ -1271,6 +1273,26 @@ static void prueba_tipo1_precision_y_ss(void) {
     lienzo_libre(ls);
 }
 
+static void prueba_axial_nulo(void) {
+    Lienzo *l = lienzo_nuevo(16, 16, 4);
+    SombraDef def = {0};
+    def.tipo = SOMBRA_AXIAL;
+    def.coords[0] = 8;
+    def.coords[1] = 8;
+    def.coords[2] = 8;
+    def.coords[3] = 8;
+    def.extender[0] = 1;
+    def.extender[1] = 1;
+    def.ncomp = 3;
+    AEstado est = sombra_dibujar(l, &def, matriz_identidad(), (Rect){0, 0, 16, 16},
+                                 fn_rampa, NULL);
+    COMPROBAR(est == A_OK, "axial nulo devolvió %d", (int)est);
+    comprobar_pixel(l, 8, 8, 0, 0, 0, 0);
+    COMPROBAR(l->datos[(8 * 16 + 8) * 4 + 3] == 0, "axial nulo pintó alfa=%u",
+              l->datos[(8 * 16 + 8) * 4 + 3]);
+    lienzo_libre(l);
+}
+
 int main(void) {
     prueba_tipo1();
     prueba_tipo1_dominio();
@@ -1279,6 +1301,7 @@ int main(void) {
     prueba_tipo1_suave();
     prueba_tipo2();
     prueba_tipo2_sin_extender();
+    prueba_axial_nulo();
     prueba_tipo3();
     prueba_tipo3_sin_extender();
     prueba_tipo5();

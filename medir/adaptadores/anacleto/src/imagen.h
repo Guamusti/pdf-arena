@@ -75,6 +75,13 @@ typedef struct FuenteImagen {
     int bpc_predictor;         // /BitsPerComponent del predictor (0 = bpc)
     int lzw_sin_temprano;       // /EarlyChange 0
     const struct FuenteImagen *smask;  // /SMask suave, o NULL
+    // /Matte de la /SMask (ISO 32000-1 §11.6.5.3): vive en la /SMask, en el
+    // espacio nativo de la imagen padre (n_matte == componentes del padre).
+    const float *matte;
+    int n_matte;
+    // /ColorTransform de /DecodeParms para DCTDecode: 0 = sin especificar,
+    // 1 = /ColorTransform 0 (RGB directo), 2 = /ColorTransform 1 (YCbCr).
+    int dct_color_transform;
     // /Mask dura, que se aplica al alfa como el /SMask. El puente la rellena
     // con una de las dos formas (el /Mask es una cosa u otra):
     // - mascara_dura: imagen del flujo /Mask, de 1 bit y con /ImageMask

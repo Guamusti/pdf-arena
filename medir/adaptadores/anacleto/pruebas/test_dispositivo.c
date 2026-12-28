@@ -1036,6 +1036,143 @@ static void prueba_wt2_060(void) {
     }
 }
 
+static void prueba_v070_grupos_y_guion(void) {
+    // 1. knockout_anidado (/I false dentro de /I false /K true), con /ca 0.5 y /BM /Multiply.
+    {
+        Buf b = {0};
+        const char *fA = "0.2353 0.6667 0.8235 rg 0 0 100 100 re f /B Do";
+        const char *fB = "/H gs 0.6667 0.3529 0.9020 rg 0 0 100 100 re f";
+        const char *fM = "0.2353 0.6667 0.8235 rg 100 0 100 100 re f /BM Do";
+        const char *fBM = "/HM gs 0.6667 0.3529 0.9020 rg 100 0 100 100 re f";
+        char o5[320], o6[256], o7[320], o8[256];
+        snprintf(o5, sizeof o5,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 200 100] "
+                 "/Group << /S /Transparency /K true >> "
+                 "/Resources << /XObject << /B 6 0 R >> >> /Length %zu >>\nstream\n%s\nendstream",
+                 strlen(fA), fA);
+        snprintf(o6, sizeof o6,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 200 100] "
+                 "/Group << /S /Transparency >> "
+                 "/Resources << /ExtGState << /H << /ca 0.5 >> >> >> /Length %zu >>\nstream\n%s\nendstream",
+                 strlen(fB), fB);
+        snprintf(o7, sizeof o7,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 200 100] "
+                 "/Group << /S /Transparency /K true >> "
+                 "/Resources << /XObject << /BM 8 0 R >> >> /Length %zu >>\nstream\n%s\nendstream",
+                 strlen(fM), fM);
+        snprintf(o8, sizeof o8,
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 200 100] "
+                 "/Group << /S /Transparency >> "
+                 "/Resources << /ExtGState << /HM << /BM /Multiply >> >> >> /Length %zu >>\nstream\n%s\nendstream",
+                 strlen(fBM), fBM);
+        const char *extras[] = {o5, o6, o7, o8};
+        const char *cont = "0.9412 0.7843 0.4314 rg 0 0 200 100 re f /A Do /M Do";
+        pdf_con_objetos(&b, "0 0 200 100", "/XObject << /A 5 0 R /M 7 0 R >>",
+                        cont, extras, 4);
+        Lienzo *lz = renderizar_pdf(&b, 200, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "knockout_anidado: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            // Izq: 0.5 * (240,200,110) + 0.5 * (170,90,230) = (205,145,170).
+            const uint8_t *izq = px + (50 * 200 + 50) * 4;
+            // Der: Multiply((240,200,110), (170,90,230)) = (160,71,99).
+            const uint8_t *der = px + (50 * 200 + 150) * 4;
+            COMPROBAR(abs((int)izq[0] - 205) <= 4 && abs((int)izq[1] - 145) <= 4 &&
+                          abs((int)izq[2] - 170) <= 4,
+                      "knockout_anidado izq=(%u,%u,%u) esp (205,145,170)",
+                      izq[0], izq[1], izq[2]);
+            COMPROBAR(abs((int)der[0] - 160) <= 4 && abs((int)der[1] - 71) <= 4 &&
+                          abs((int)der[2] - 99) <= 4,
+                      "knockout_anidado der=(%u,%u,%u) esp (160,71,99)",
+                      der[0], der[1], der[2]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 2. copias clase 2: 8 grupos /I false con /BM /Multiply /ca 0.98 sobre papel claro.
+    {
+        Buf b = {0};
+        const char *leaf = "0.2 0.4 0.8 rg 0 0 100 100 re f";
+        char objs[9][280];
+        snprintf(objs[0], sizeof objs[0],
+                 "<< /Type /XObject /Subtype /Form /BBox [0 0 100 100] "
+                 "/Length %zu >>\nstream\n%s\nendstream",
+                 strlen(leaf), leaf);
+        for (int k = 1; k <= 8; k++) {
+            char body[64];
+            snprintf(body, sizeof body, "/G gs /F Do");
+            snprintf(objs[k], sizeof objs[k],
+                     "<< /Type /XObject /Subtype /Form /BBox [0 0 100 100] "
+                     "/Group << /S /Transparency /I false >> "
+                     "/Resources << /ExtGState << /G << /BM /Multiply /ca 0.98 >> >> "
+                     "/XObject << /F %d 0 R >> >> /Length %zu >>\nstream\n%s\nendstream",
+                     4 + k, strlen(body), body);
+        }
+        const char *extras[9];
+        for (int k = 0; k < 9; k++) extras[k] = objs[k];
+        const char *cont =
+            "0.85 0.9 0.8 rg 0 0 100 100 re f /GM gs /Top Do";
+        pdf_con_objetos(&b, "0 0 100 100",
+                        "/ExtGState << /GM << /BM /Multiply >> >> "
+                        "/XObject << /Top 13 0 R >>",
+                        cont, extras, 9);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "copias clase 2: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz) + (50 * 100 + 50) * 4;
+            // papel=0.85^9*0.2 = 0.046 -> R mucho menor que 0.85*0.2*255 = 43.
+            // (con a=0.98^8=0.851, R ≈ 0.149*0.85 + 0.851*0.046 ≈ 0.166 -> ~42,
+            //  pero B: papel=0.8^9*0.8=0.107 -> ~53 vs sin retirada ~163).
+            COMPROBAR(px[2] < 100 && px[1] < 130,
+                      "copias clase 2 rgba=(%u,%u,%u,%u)", px[0], px[1], px[2], px[3]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 3. Guion micro de longitud impar ([0.1 0.05 0.05] -> duty 0.5, no 0.75).
+    {
+        Buf b = {0};
+        const char *cont =
+            "1 1 1 rg 0 0 100 100 re f 0 0 0 RG 2 w [0.1 0.05 0.05] 0 d "
+            "0 50 m 100 50 l S";
+        pdf_con_objetos(&b, "0 0 100 100", "", cont, NULL, 0);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "guion micro impar: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz) + (50 * 100 + 50) * 4;
+            // duty=0.5 sobre blanco -> gris ~128 (si usara 0.75 sería ~64).
+            COMPROBAR(abs((int)px[0] - 128) <= 8, "guion impar r=%u esp ~128", px[0]);
+            lienzo_libre(lz);
+        }
+    }
+
+    // 4. /Differences con nombre desconocido cae al código base en vez de desaparecer.
+    {
+        Buf b = {0};
+        const char *f5 =
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "
+            "/Encoding << /Type /Encoding /BaseEncoding /WinAnsiEncoding "
+            "/Differences [65 /NombreInexistenteV070] >> >>";
+        const char *extras[] = {f5};
+        const char *cont = "0 0 0 rg BT /F1 48 Tf 10 20 Td (A) Tj ET";
+        pdf_con_objetos(&b, "0 0 100 100", "/Font << /F1 5 0 R >>", cont, extras, 1);
+        Lienzo *lz = renderizar_pdf(&b, 100, 100);
+        free(b.p);
+        COMPROBAR(lz != NULL, "differences fallback: lienzo");
+        if (lz) {
+            const uint8_t *px = lienzo_datos_const(lz);
+            int pintados = 0;
+            for (int i = 0; i < 100 * 100; i++)
+                if (px[i * 4 + 3] > 32) pintados++;
+            COMPROBAR(pintados > 50, "differences fallback pintados=%d", pintados);
+            lienzo_libre(lz);
+        }
+    }
+}
+
 int main(void) {
     prueba_conversion();
     prueba_mascara_de_grupo();
@@ -1045,6 +1182,7 @@ int main(void) {
     prueba_fondo_inglete_smask_knockout();
     prueba_wt25b_regresiones();
     prueba_wt2_060();
+    prueba_v070_grupos_y_guion();
     if (fallos) {
         fprintf(stderr, "%d fallo(s)\n", fallos);
         return 1;

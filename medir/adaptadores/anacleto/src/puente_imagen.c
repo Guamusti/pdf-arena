@@ -43,6 +43,7 @@ static _Thread_local FuenteImagen puente_smask[PUENTE_PROFUNDIDAD];
 static _Thread_local FuenteImagen puente_mascara[PUENTE_PROFUNDIDAD];
 static _Thread_local double puente_decode[PUENTE_PROFUNDIDAD][PUENTE_DECODE];
 static _Thread_local double puente_clave[PUENTE_PROFUNDIDAD][PUENTE_DECODE];
+static _Thread_local float puente_matte[PUENTE_PROFUNDIDAD][PUENTE_DECODE];
 static _Thread_local uint8_t puente_paleta[PUENTE_PROFUNDIDAD][PUENTE_PALETA];
 static _Thread_local const PdfObj *puente_pila[PUENTE_PROFUNDIDAD];
 static _Thread_local int puente_profundidad;
@@ -400,6 +401,48 @@ enum {
 static AEstado imagen_fuente_int(PdfDoc *d, const PdfObj *obj, FuenteImagen *f,
                                  int permitir_mascaras, int modo);
 
+static void mirar_matte(const PdfObj *sm, FuenteImagen *hijo, int prof) {
+    const PdfObj *mt = pdf_dict_get(sm, "Matte");
+    if (!mt || pdf_tipo(mt) != PDF_ARRAY) return;
+    int largo = pdf_array_len(mt);
+    if (largo <= 0) return;
+    if (largo > PUENTE_DECODE) largo = PUENTE_DECODE;
+    int k = 0;
+    while (k < largo) {
+        const PdfObj *e = pdf_array_get(mt, k);
+        if (pdf_tipo(e) != PDF_NUM) break;
+        puente_matte[prof][k] = (float)pdf_num(e, 0.0);
+        k++;
+    }
+    if (k > 0) {
+        hijo->matte = puente_matte[prof];
+        hijo->n_matte = k;
+    }
+}
+
+static void mirar_dct_colortransform(const PdfObj *obj, FuenteImagen *f) {
+    const PdfObj *fs = pdf_dict_get(obj, "Filter");
+    if (!fs) return;
+    int total = pdf_tipo(fs) == PDF_ARRAY ? pdf_array_len(fs) : 1;
+    for (int i = 0; i < total; i++) {
+        const PdfObj *e = pdf_tipo(fs) == PDF_ARRAY ? pdf_array_get(fs, i) : fs;
+        const char *n = pdf_nombre(e);
+        if (!n) continue;
+        if (strcmp(n, "DCTDecode") == 0 || strcmp(n, "DCT") == 0) {
+            const PdfObj *parms = parms_de_obj(obj, i);
+            if (parms && pdf_tipo(parms) == PDF_DICT) {
+                const PdfObj *ct = pdf_dict_get(parms, "ColorTransform");
+                if (ct && pdf_tipo(ct) == PDF_NUM) {
+                    int v = (int)pdf_num(ct, -1.0);
+                    if (v == 0) f->dct_color_transform = 1;
+                    else if (v == 1) f->dct_color_transform = 2;
+                }
+            }
+            return;
+        }
+    }
+}
+
 // /SMask suave: se rellena en la ranura de al lado, sin máscaras anidadas
 // (ISO 32000-1 §8.9.5 Table 89).
 static void mirar_smask(PdfDoc *d, const PdfObj *obj, FuenteImagen *f, int prof) {
@@ -425,6 +468,7 @@ static void mirar_smask(PdfDoc *d, const PdfObj *obj, FuenteImagen *f, int prof)
         hijo->n_clave_color = 0;
         if (hijo->n_decodifica > 2 * hijo->componentes)
             hijo->n_decodifica = 2 * hijo->componentes;
+        mirar_matte(sm, hijo, prof + 1);
         f->smask = hijo;
     } else {
         memset(hijo, 0, sizeof *hijo);
@@ -585,6 +629,7 @@ static AEstado imagen_fuente_int(PdfDoc *d, const PdfObj *obj, FuenteImagen *f,
 
     mirar_decode(obj, f, prof);
     mirar_filtros(obj, f);
+    mirar_dct_colortransform(obj, f);
     f->predictor = 1;  // pdf_stream ya aplicó el /Predictor
 
     size_t n = 0;
@@ -696,7 +741,8 @@ static AEstado imagen_fuente_int(PdfDoc *d, const PdfObj *obj, FuenteImagen *f,
     if (permitir_mascaras) {
         if (prof < PUENTE_PROFUNDIDAD) puente_pila[prof] = obj;
         mirar_smask(d, obj, f, prof);
-        mirar_mask(d, obj, f, prof);
+        // ISO 32000-1 Tabla 89 / §11.6.5.3: si /SMask está presente, ignora /Mask.
+        if (!f->smask) mirar_mask(d, obj, f, prof);
         if (prof < PUENTE_PROFUNDIDAD) puente_pila[prof] = NULL;
     }
     return A_OK;
