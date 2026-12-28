@@ -641,6 +641,10 @@ Con ellos son 199. Salen de los fallos vistos al revisar los PRs n.º 128 a 150,
 - **La semilla cambiaba la dificultad de `fuente_directa` y `fuentes_alias`.** Ghostscript recorre la lista de anchos en cada `Tf` y se cuelga, pero con más de 262.144 entradas rechaza la fuente y acaba en segundo y medio. El tamaño iba de 250.000 a 287.500, así que según la ronda se colgaba o no. Ahora se queda siempre por debajo, que es lo difícil, y los dos casos se repitieron en todos los lectores.
 - pdf.js en `diccionario_ancho` y Churro en `sin_endstream` tardan de 43 a 53 s, así que unas rondas llegan a tiempo y otras no.
 
+## La memoria y los cortes, por sesión (28-12-2026)
+
+Corchete 0.21 (PR n.º 162) reparte las páginas de más de un segundo entre un proceso por núcleo, y cada uno se pone en su propio grupo. La arena sumaba la memoria y mataba por grupo: no los veía, y tras un corte podían seguir un rato calculando mientras se medía lo siguiente. Como cada lector se lanza en su propia sesión y de ella no se sale cambiando de grupo, los cuatro arneses suman y matan ahora por sesión (`arena.de_la_sesion`, `huella_grupo` y `matar_grupo`). Probado con un proceso que se escapa del grupo, al acabar, al cortarlo y al pasarse de memoria. A los demás no les cambia nada.
+
 ## Los fallos de los PRs, para todos (28-12-2026)
 
 Al revisar los PRs n.º 100 a 160 se escribieron 528 PDFs pequeños para comprobar sospechas de un lector concreto. El usuario preguntó si tenía sentido pasárselos a los demás. Se le pasaron a los 51: muchos fallos que parecían de uno eran de diez o veinte. De ahí salen 23 pruebas de Conformidad, 80 Páginas corrientes y 12 casos de Estabilidad. Los monstruos no se tocan.

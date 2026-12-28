@@ -99,7 +99,7 @@ def ejecutar_pasos(cmd, limite):
                 time.sleep(0.1)
                 if proc.returncode is not None:
                     return
-            os.killpg(proc.pid, signal.SIGKILL)
+            arena.matar_grupo(proc.pid)
         except ProcessLookupError:
             pass
 
@@ -107,10 +107,7 @@ def ejecutar_pasos(cmd, limite):
         while not terminado.wait(0.25):
             if arena.huella_grupo(proc.pid) > arena.MEMORIA_GB * 2**30:
                 sin_memoria.set()
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
+                arena.matar_grupo(proc.pid)
                 return
 
     reloj = threading.Timer(limite, cortar)
@@ -119,10 +116,7 @@ def ejecutar_pasos(cmd, limite):
     _, estado_proc, _ = os.wait4(proc.pid, 0)
     terminado.set()
     reloj.cancel()
-    try:
-        os.killpg(proc.pid, signal.SIGKILL)
-    except (ProcessLookupError, PermissionError):
-        pass
+    arena.matar_grupo(proc.pid)
     hilo.join()
     codigo = os.waitstatus_to_exitcode(estado_proc)
     pasos = {}

@@ -92,7 +92,7 @@ def ejecutar(cmd, limite, memoria_gb=None):
                 time.sleep(0.1)
                 if proc.returncode is not None:
                     return
-            os.killpg(proc.pid, signal.SIGKILL)
+            arena.matar_grupo(proc.pid)
         except ProcessLookupError:
             pass
 
@@ -100,10 +100,7 @@ def ejecutar(cmd, limite, memoria_gb=None):
         while not terminado.wait(0.25):
             if arena.huella_grupo(proc.pid) > (memoria_gb or arena.MEMORIA_GB) * 2**30:
                 sin_memoria.set()
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
+                arena.matar_grupo(proc.pid)
                 return
 
     reloj = threading.Timer(limite, cortar)
@@ -114,10 +111,7 @@ def ejecutar(cmd, limite, memoria_gb=None):
     real = time.perf_counter() - t0
     terminado.set()
     reloj.cancel()
-    try:
-        os.killpg(proc.pid, signal.SIGKILL)
-    except (ProcessLookupError, PermissionError):
-        pass
+    arena.matar_grupo(proc.pid)
     hilo.join()
     codigo = os.waitstatus_to_exitcode(estado_proc)
     stderr = [arena.limpiar(l.rstrip()) for l in err_lineas if l.strip()]

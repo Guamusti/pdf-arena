@@ -879,19 +879,54 @@ def avisar_carga():
               f'valer. Cerrar lo que esté calculando y volver a empezar.', file=sys.stderr, flush=True)
 
 
-def huella_grupo(pgid):
-    """Memoria (bytes) de un grupo de procesos en macOS, contando la comprimida y la paginada a disco."""
+def de_la_sesion(pid):
+    """Los procesos vivos de la sesión que abrió `pid`. Cada lector se lanza en la suya (start_new_session): un hijo puede
+    cambiarse de grupo (Corchete 0.21 lo hace con los que le ayudan en las páginas lentas), pero sigue en la sesión."""
+    if sys.platform == 'darwin':
+        pids = (ctypes.c_int * 8192)()
+        n = ctypes.CDLL('/usr/lib/libproc.dylib').proc_listpids(1, 0, pids, ctypes.sizeof(pids)) // 4  # 1 = PROC_ALL_PIDS
+        todos = [p for p in pids[:max(n, 0)] if p]
+    else:
+        todos = [int(p) for p in os.listdir('/proc') if p.isdigit()] if os.path.isdir('/proc') else []
+    suyos = []
+    for p in todos:
+        try:
+            if os.getsid(p) == pid:
+                suyos.append(p)
+        except OSError:
+            pass
+    return suyos
+
+
+def huella_grupo(pid):
+    """Memoria (bytes) de un lector y todos sus hijos en macOS, contando la comprimida y la paginada a disco."""
     if sys.platform != 'darwin':
         return 0
     libproc = ctypes.CDLL('/usr/lib/libproc.dylib')
-    pids = (ctypes.c_int * 256)()
-    n = libproc.proc_listpids(2, pgid, pids, ctypes.sizeof(pids)) // 4  # 2 = PROC_PGRP_ONLY
     total = 0
-    for pid in pids[:max(n, 0)]:
+    for p in de_la_sesion(pid):
         info = (ctypes.c_uint64 * 64)()  # rusage_info_v0: uuid (2 palabras) y contadores; [9] = ri_phys_footprint
-        if pid and libproc.proc_pid_rusage(pid, 0, ctypes.byref(info)) == 0:
+        if libproc.proc_pid_rusage(p, 0, ctypes.byref(info)) == 0:
             total += info[9]
     return total
+
+
+def matar_grupo(pid):
+    """SIGKILL a un lector y a todos sus hijos, también a los que se hayan cambiado de grupo."""
+    try:
+        os.killpg(pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pass
+    for _ in range(5):  # uno que se esté multiplicando puede escaparse de la primera lista
+        quedan = de_la_sesion(pid)
+        if not quedan:
+            return
+        for p in quedan:
+            try:
+                os.kill(p, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+        time.sleep(0.01)
 
 
 def semilla_de(pdf):
@@ -993,7 +1028,7 @@ def sesion(lector, pdf, nombre, paginas, limite, carpeta, pdfs_dir=PDFS_DIR):
                     time.sleep(0.1)
                     if proc.returncode is not None:
                         return
-                os.killpg(proc.pid, signal.SIGKILL)
+                matar_grupo(proc.pid)
             except ProcessLookupError:
                 pass
         reloj = threading.Timer(limite, cortar)
@@ -1004,10 +1039,7 @@ def sesion(lector, pdf, nombre, paginas, limite, carpeta, pdfs_dir=PDFS_DIR):
             while not terminado.wait(0.25):
                 if huella_grupo(proc.pid) > MEMORIA_GB * 2**30:
                     sin_memoria.set()
-                    try:
-                        os.killpg(proc.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
+                    matar_grupo(proc.pid)
                     return
         threading.Thread(target=vigilar, daemon=True).start()
         t0 = time.perf_counter()
@@ -1019,10 +1051,7 @@ def sesion(lector, pdf, nombre, paginas, limite, carpeta, pdfs_dir=PDFS_DIR):
         proc.returncode = os.waitstatus_to_exitcode(estado_proc)
         # Lo que quede del grupo (hijos de Churro, que reparte con fork) no debe seguir calculando, ni dejar
         # abierta la salida: el hilo lector esperaría para siempre.
-        try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except (ProcessLookupError, PermissionError):
-            pass
+        matar_grupo(proc.pid)
         lector_hilo.join()
 
     with open(log, errors='replace') as f:

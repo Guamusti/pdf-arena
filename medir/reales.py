@@ -116,10 +116,7 @@ def vigilar(proc, terminado):
     """Mata al lector (y a sus hijos) si pasa del tope de memoria de la arena: cuenta como `cierre`."""
     while not terminado.wait(0.25):
         if arena.huella_grupo(proc.pid) > arena.MEMORIA_GB * 2**30:
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
+            arena.matar_grupo(proc.pid)
             return
 
 
@@ -140,10 +137,8 @@ def dibujar(lector, ruta, limite=LIMITE):
         except subprocess.TimeoutExpired:
             clase = "cuelgue"
         terminado.set()
-        try:  # también los hijos que dejen vivos
-            os.killpg(p.pid, signal.SIGKILL)
-        except (ProcessLookupError, PermissionError):
-            pass
+        # también los hijos que dejen vivos
+        arena.matar_grupo(p.pid)
         if clase:
             salida = p.communicate()[0]
         elif p.returncode < 0:

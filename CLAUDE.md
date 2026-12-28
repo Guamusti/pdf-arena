@@ -141,7 +141,7 @@ Rasgos nuevos en los monstruos, sacados de los PDFs con los que se vio quién so
     - Órdenes: `compilar`, `ronda` (semilla nueva y todo lo demás; unas 5 h, con `caffeinate -i`), `medir`, `web`, `paginas`, `tabla`, `limpiar` y `hoja` (miniaturas en `out/hoja.png`, solo para mirarlas a ojo; fuera de git desde el 23-12-2026 porque cada versión pesaba 4 MB).
     - `valor_paso()` decide la clase de cada paso (ok, N/A con su motivo, límite) y la usan la web y la hoja.
     - Cada sesión es un proceso nuevo: `portada`; en el infinito, además, `aleatoria` (página 982.335) y `honda` (999.999); en babel, `zoom` (página 2).
-    - Al cortar manda SIGTERM y, a los 3 s, SIGKILL al grupo entero. Corta también si el grupo pasa de 24 GB de huella (`MEMORIA_GB`).
+    - Al cortar manda SIGTERM y, a los 3 s, SIGKILL a toda la sesión del lector. Corta también si pasa de 24 GB de huella (`MEMORIA_GB`). Todo por sesión (`de_la_sesion`, `matar_grupo`), nunca por grupo: un hijo puede cambiarse de grupo (Corchete 0.21).
   - **`contrincantes/<id>.json`**: un fichero por lector (`id`, `orden`, `nota`, `autor`, `repo`, `comando` y, si hace falta, `emoji` o `sin_medir`). Siguen siendo compartidos, y pueden chocar entre PRs, su punto en `TEXTO_LECTORES` y su receta en `compilar()`.
   - **`adaptadores/`**: uno por lector, todos con el protocolo de `comun.h`: abren una vez, dibujan a PPM las páginas pedidas y emiten una línea JSON por paso. Dibujan siempre la página entera a una escala fija por proceso.
   - **`resultados.jsonl`** y los `.jsonl` de los otros arneses, versionados: cuenta la última línea de cada lector y prueba, y en los monstruos solo las de su última semilla.
