@@ -407,6 +407,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "tartesopdf",
+   "nombre": "TartesoPDF 0.1.0",
+   "nota": "motor propio en TypeScript, sin dependencias; de raloonsoc y angelmsz",
+   "autor": "raloonsoc",
+   "emoji": null
+  },
+  {
    "id": "tizona",
    "nombre": "Tizona 0.1.3",
    "nota": "motor en Rust, derivado de GraimitoPDF",
@@ -2888,6 +2895,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 39.36,
    "zoom1000": 1.65,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "tartesopdf": {
+   "inter": 0.2029,
+   "ms": {
+    "pasar": 39.08,
+    "abrir": 73.65,
+    "ampliar": 145.33,
+    "scroll": 20.78,
+    "salto": 37.64,
+    "zoom": 93.57,
+    "gigante": 15026.52
+   },
+   "p90": {
+    "pasar": 159.12,
+    "abrir": 194.33,
+    "ampliar": 585.27
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     1,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.2357,
+    "abrir": 0.1788,
+    "ampliar": 0.057,
+    "scroll": 0.2728,
+    "salto": 0.6103,
+    "zoom": 0.4779,
+    "gigante": 0.0
+   },
+   "abrir": 15.89,
+   "zoom1000": 37.64,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
