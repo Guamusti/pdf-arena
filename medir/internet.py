@@ -55,7 +55,7 @@ CORPUS = os.path.join(MEDIR, "internet_corpus.json")
 RESULTADOS = os.path.join(MEDIR, "internet.jsonl")
 BLOQUES = os.path.join(DIR, "bloques")      # lo que dibujaron los jueces, reducido
 LIMITE = 30             # segundos por proceso
-A_LA_VEZ = 5            # procesos a la vez en `acierto`, donde la velocidad no cuenta; con reloj, de uno en uno
+A_LA_VEZ = 1            # de uno en uno, también en `acierto` (29-12-2026): con varios a la vez no se sabe de quién es un cuelgue
 # Páginas que no se juzgan, y por qué: {"id|página": motivo}
 EXCLUIDAS = {q: por for por, qs in {
     "grosor de las líneas finas: engordarlas o no es una política de dibujo":

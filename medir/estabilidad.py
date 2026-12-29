@@ -44,6 +44,7 @@ DOCS = os.path.join(RAIZ, "docs")
 RESULTADOS = os.path.join(arena.MEDIR, "estabilidad.jsonl")
 NOTAS = os.path.join(arena.MEDIR, "estabilidad_notas.json")  # hallazgos por lector, a mano
 LIMITE = 45  # segundos por caso; un bucle infinito se corta aquí
+GRACIA = arena.GRACIA   # y se le dejan estos de más, para saber si iba a acabar justo después (`con_gracia`)
 
 # Patrón de informe de AddressSanitizer / UBSan en la salida de errores.
 RE_SAN = re.compile(r"(AddressSanitizer|runtime error:|LeakSanitizer|heap-buffer-overflow|"
@@ -134,13 +135,22 @@ def ejecutar(cmd, limite, memoria_gb=None):
     return estado, senal, round(real, 3), cpu, rss, stderr
 
 
+def con_gracia(cmd, limite, memoria_gb=None):
+    """Como `ejecutar`, pero se corta GRACIA segundos después del límite. Lo que acaba en ese rato sigue siendo un cuelgue, y el
+    séptimo valor dice cómo acabó («al filo»): se decide mirándolo, sin repetir la prueba. Se mide siempre de uno en uno."""
+    estado, senal, real, *resto = ejecutar(cmd, limite + GRACIA, memoria_gb)
+    if estado != "cuelgue" and real > limite:
+        return ("cuelgue", senal, real, *resto, estado)
+    return (estado, senal, real, *resto, None)
+
+
 def una(lector, caso, pdf, limite, asan):
     with arena.carpeta_temporal(lector) as tmp:
         cmd = (comando_asan if asan else arena.comando)(lector, pdf, os.path.join(tmp, caso), [1])
         if cmd is None:
             return None
         ctx = arena.contexto(cmd)
-        estado, senal, real, cpu, rss, stderr = ejecutar(cmd, limite)
+        estado, senal, real, cpu, rss, stderr, al_filo = con_gracia(cmd, limite)
     san = bool(asan and any(RE_SAN.search(l) for l in stderr))
     if san and estado == "aguanta":
         # El sanitizer encontró un fallo de memoria aunque el proceso no muriera por una señal (p. ej. «nested bug»,
@@ -148,7 +158,7 @@ def una(lector, caso, pdf, limite, asan):
         estado = "cierre"
     return {"fecha": arena.datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(),
             "lector": lector, "caso": caso, "semilla": semilla_corpus(), "asan": asan, "limite": limite,
-            "estado": estado, "senal": senal,
+            "estado": estado, "senal": senal, **({"al_filo": al_filo} if al_filo else {}),
             "sanitizer": san, "real": real, "cpu": cpu, "rss_mb": rss, "stderr": stderr, **ctx}
 
 
@@ -184,7 +194,7 @@ def medir(args):
                 break
             with open(RESULTADOS, "a") as f:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
-            marca = "SANITIZER " if r["sanitizer"] else ""
+            marca = ("SANITIZER " if r["sanitizer"] else "") + ("AL FILO (%s) " % r["al_filo"] if r.get("al_filo") else "")
             print("%-14s %-20s %-8s %-10s %6.1fs %8.0f MB  %s%s" % (
                 lector, caso, r["estado"], r["senal"] or "", r["real"], r["rss_mb"], marca,
                 (r["stderr"][-1][:60] if r["stderr"] else "")), flush=True)
@@ -200,7 +210,7 @@ def medir_fuzz(lector, limite, asan):
     ctx = arena.contexto((comando_asan if asan else arena.comando)(lector, "", "x", [1]))
     for fich in ficheros:
         with arena.carpeta_temporal(lector) as tmp:
-            estado, senal, real, cpu, rss, stderr = ejecutar((comando_asan if asan else arena.comando)(
+            estado, senal, real, cpu, rss, stderr, al_filo = con_gracia((comando_asan if asan else arena.comando)(
                 lector, os.path.join(carpeta, fich), os.path.join(tmp, "fuzz"), [1]), limite)
         san = bool(asan and any(RE_SAN.search(x) for x in stderr))
         if san and estado == "aguanta":
@@ -210,7 +220,7 @@ def medir_fuzz(lector, limite, asan):
             cuenta["sanitizer"] += 1
         if estado != "aguanta":
             peores.append({"fichero": fich, "estado": estado, "senal": senal, "sanitizer": san,
-                           "detalle": (stderr[0] if san and stderr else "")})
+                           **({"al_filo": al_filo} if al_filo else {}), "detalle": (stderr[0] if san and stderr else "")})
     r = {"fecha": arena.datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(),
          "lector": lector, "caso": "fuzz", "semilla": semilla_corpus(), "asan": asan, "n": len(ficheros),
          "cuenta": cuenta, "peores": peores, **ctx}
@@ -284,7 +294,7 @@ def web(_args):
             if n is None and a is None:
                 continue
             celda = {"estado": n["estado"] if n else None, "senal": n["senal"] if n else None,
-                     "sanitizer": bool(n and n.get("sanitizer")), "real": n["real"] if n else None,
+                     "sanitizer": bool(n and n.get("sanitizer")), "real": min(n["real"], n.get("limite") or LIMITE) if n else None,
                      "stderr": (n["stderr"][-1] if n and n["stderr"] else "")}
             if a:
                 # con ASan todo va varias veces más lento y gasta más: si el binario normal aguanta y el sanitizer no se

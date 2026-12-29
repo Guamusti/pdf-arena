@@ -110,7 +110,7 @@ def medir(args):
 def una_version(lector, r, pdf, nombre, paginas, buenas, v, suya):
     # Cada versión, en su carpeta: los dibujos se llaman igual.
     os.makedirs(os.path.join(arena.ruta_medicion(lector, suya), str(v)), exist_ok=True)
-    d = arena.sesion(lector, pdf, nombre, paginas, arena.limite_version(r['real']), os.path.join(suya, str(v)), carpeta(v))
+    d = arena.sesion(lector, pdf, nombre, paginas, arena.limite_version(r['real']) + arena.GRACIA, os.path.join(suya, str(v)), carpeta(v))
     if (d['semilla'], d.get('binario')) != (r['semilla'], r.get('binario')):
         raise SystemExit(f'{lector}: el programa o las versiones no son los de su medición (semilla {r["semilla"]}): {pdf}')
     d['version'], d['lejos'] = v, {}

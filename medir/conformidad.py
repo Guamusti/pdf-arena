@@ -21,9 +21,11 @@ Reutiliza arena.comando/leer_ppm y estabilidad.ejecutar (límite de tiempo y top
 """
 import argparse
 import datetime
+import fcntl
 import json
 import os
 import sys
+import tempfile
 
 MEDIR = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(MEDIR)
@@ -63,6 +65,15 @@ def color_centro(ppm):
     h, w, _ = ppm.shape
     region = ppm[h // 4:h - h // 4, w // 4:w - w // 4].reshape(-1, 3)
     return region.mean(axis=0)
+
+
+def color_zonas(ppm, zonas):
+    """Color medio de unas cajas (x0, y0, x1, y1), en puntos de una página de 200 y con la y hacia arriba: solo los píxeles
+    que caen enteros dentro. Para las pruebas en las que el fallo no se nota en la media del centro."""
+    h, w, _ = ppm.shape
+    colores = [ppm[int(np.ceil(h - y1 * h / 200)):int(h - y0 * h / 200), int(np.ceil(x0 * w / 200)):int(x1 * w / 200)].reshape(-1, 3).mean(axis=0)
+               for x0, y0, x1, y1 in zonas]
+    return np.mean(colores, axis=0)
 
 
 def _reducir(img, lado):
@@ -111,15 +122,19 @@ def casillas_jbig2(prueba, semilla, img):
     return salida
 
 
-def una(lector, prueba, objetivo, pdf, limite, semilla=None):
+def una(lector, prueba, objetivo, pdf, limite, semilla=None, tambien=()):
+    """`tambien`: otros objetivos que valen; en el resultado queda el más cercano."""
+    import conforme_fallos
+    paginas = list(conforme_fallos.PAGINAS.get(prueba, [1]))        # se juzga la última
+    zonas = conforme_fallos.ZONAS.get(prueba)
     with arena.carpeta_temporal(lector) as tmp:
         prefijo = os.path.join(tmp, prueba)
-        ppm = prefijo + "_p1.ppm"
-        cmd = arena.comando(lector, pdf, prefijo, [1])
+        ppm = "%s_p%d.ppm" % (prefijo, paginas[-1])
+        cmd = arena.comando(lector, pdf, prefijo, paginas)
         if cmd is None:
             return None
         ctx = arena.contexto(cmd)
-        estado, senal, real, cpu, rss, stderr = estabilidad.ejecutar(cmd, limite)
+        estado, senal, real, cpu, rss, stderr, al_filo = estabilidad.con_gracia(cmd, limite)
         dif, medio, clase, casillas = None, None, None, None
         if estado in ("cierre", "cuelgue", "memoria"):
             clase = estado
@@ -132,7 +147,8 @@ def una(lector, prueba, objetivo, pdf, limite, semilla=None):
                     casillas = [sum(d <= UMBRAL_JBIG2 for _, d in todas), len(todas)]
                     clase = "bien" if casillas[0] == casillas[1] else "mal"
                 else:
-                    medio = color_centro(img)
+                    medio = color_zonas(img, zonas) if zonas else color_centro(img)
+                    objetivo = min([objetivo, *tambien], key=lambda o: np.abs(medio - np.array(o, float)).mean())
                     dif = float(np.abs(medio - np.array(objetivo, float)).mean())
                     clase = "bien" if dif <= UMBRAL else "mal"
                     medio = [round(float(x)) for x in medio]
@@ -145,7 +161,7 @@ def una(lector, prueba, objetivo, pdf, limite, semilla=None):
             "lector": lector, "prueba": prueba, "semilla": semilla, "lado": arena.LADO, "limite": limite,
             "clase": clase, "dif": dif, **({"casillas": casillas} if casillas else {}),
             "medio": medio, "objetivo": objetivo and list(objetivo), "estado": estado, "senal": senal,
-            "real": real, "rss_mb": rss, "stderr": stderr[-4:], **ctx}
+            **({"al_filo": al_filo} if al_filo else {}), "real": real, "rss_mb": rss, "stderr": stderr[-4:], **ctx}
 
 
 def cargar():
@@ -156,13 +172,16 @@ def cargar():
 
 
 def guardar(nuevas):
-    """Conserva una línea por (lector, prueba): la última corrida de cada una."""
-    reg = {(r["lector"], r["prueba"]): r for r in cargar()}
-    for r in nuevas:
-        reg[(r["lector"], r["prueba"])] = r
-    with open(RESULTADOS, "w") as f:
-        for k in sorted(reg):
-            f.write(json.dumps(reg[k], ensure_ascii=False) + "\n")
+    """Conserva una línea por (lector, prueba): la última corrida de cada una. Con cerrojo, porque puede haber varias mediciones a la vez."""
+    with open(os.path.join(tempfile.gettempdir(), "pdf-arena-conformidad.lock"), "w") as cerrojo:
+        fcntl.flock(cerrojo, fcntl.LOCK_EX)
+        reg = {(r["lector"], r["prueba"]): r for r in cargar()}
+        for r in nuevas:
+            reg[(r["lector"], r["prueba"])] = r
+        with open(RESULTADOS + ".tmp", "w") as f:
+            for k in sorted(reg):
+                f.write(json.dumps(reg[k], ensure_ascii=False) + "\n")
+        os.replace(RESULTADOS + ".tmp", RESULTADOS)
 
 
 def ultimos():
@@ -172,10 +191,14 @@ def ultimos():
 def medir(args):
     corpus = args.corpus or CONFORME
     pruebas, semilla = importar_pruebas(corpus)
+    ruta, tambien = os.path.join(corpus, "objetivos.json"), {}
+    if os.path.exists(ruta):
+        with open(ruta) as f:
+            tambien = json.load(f).get("tambien", {})
     arena.LADO = arena._generar().lado_de(semilla)   # con semilla, 992 o 1008, como los monstruos; sin ella, 1000
     pedidas = args.pruebas or list(pruebas)
-    nuevas = []
     for lector in args.lectores:
+        nuevas = []
         for nombre in pedidas:
             if nombre not in pruebas:
                 raise SystemExit("prueba desconocida: %s" % nombre)
@@ -183,16 +206,16 @@ def medir(args):
             pdf = os.path.join(corpus, nombre + ".pdf")
             if not os.path.exists(pdf):
                 raise SystemExit("falta %s: genera el corpus con 'python3 conforme.py todos'" % pdf)
-            r = una(lector, nombre, objetivo, pdf, args.limite, semilla)
+            r = una(lector, nombre, objetivo, pdf, args.limite, semilla, tambien.get(nombre, ()))
             if r is None:
                 print("%-16s %-18s no disponible" % (lector, nombre), file=sys.stderr)
                 continue
             nuevas.append(r)
-            extra = "" if r["dif"] is None else " dif=%s %s" % (r["dif"], r.get("casillas") or r["medio"])
-            print("%-16s %-18s %-10s %5.1fs%s" % (lector, nombre, r["clase"], r["real"], extra))
-    if nuevas:
-        guardar(nuevas)
-        print("guardado en %s" % os.path.relpath(RESULTADOS, RAIZ))
+            filo = " AL FILO (%s)" % r["al_filo"] if r.get("al_filo") else ""
+            extra = filo if r["dif"] is None else " dif=%s %s" % (r["dif"], r.get("casillas") or r["medio"])
+            print("%-16s %-18s %-10s %5.1fs%s" % (lector, nombre, r["clase"], r["real"], extra), flush=True)
+        if nuevas:
+            guardar(nuevas)
 
 
 def tabla(_args):

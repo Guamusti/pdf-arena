@@ -23,6 +23,8 @@ import struct
 import sys
 import zlib
 
+import hostil_fallos
+
 HEADER = b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n"
 # Con semilla (aplicar_semilla), cada fichero lleva tras la cabecera un comentario al azar y los casos que van
 # por tamaño cambian un poco su tamaño (sin bajar de lo que hace falta para el ataque): ningún fichero sale
@@ -3009,6 +3011,9 @@ def fuzz(semilla, n, out):
     print("fuzz: %d ficheros (%d semillas × %d) en %s, semilla %d" % (i, len(SEMILLAS_FUZZ), por, carpeta, semilla))
 
 
+hostil_fallos.H = sys.modules[__name__]
+CASOS.update(hostil_fallos.LISTA)
+
 # --------------------------------------------------------------------------------------------- principal
 
 def main():
@@ -3023,7 +3028,7 @@ def main():
     params = {}
     if args.semilla is not None:
         aplicar_semilla(args.semilla)
-        params = tamanos(args.semilla)
+        params = {**tamanos(args.semilla), **hostil_fallos.tamanos(args.semilla)}
     with open(os.path.join(args.out, "semilla.json"), "w") as f:
         f.write('{"semilla": %s}\n' % ("null" if args.semilla is None else args.semilla))
 

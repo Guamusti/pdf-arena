@@ -62,6 +62,9 @@ LADO = 1000
 # lo usa, no la enseña. Los resultados medidos con más margen se juzgan con este (al_limite). Cae en un hueco: en la
 # ronda de la semilla 186718383 el «ok» más lento por debajo tardó 84 s, y el más rápido por encima, 97 s.
 LIMITE = 90
+# Y se le dejan estos de más antes de cortarlo (pedido por el usuario el 29-12-2026), para saber si iba a acabar justo después sin
+# tener que repetir la prueba. No cuentan: se juzga con LIMITE.
+GRACIA = 5
 MEMORIA_GB = 24  # si un lector pasa de aquí se corta, para no tumbar la máquina
 
 PDFS = ['fractal', 'gigapixel', 'abismo', 'malla', 'infinito', 'babel', 'oraculo', 'firmamento', 'enigma', 'guiones',
@@ -1150,7 +1153,7 @@ def medir(args):
         for pdf, nombre, paginas in SESIONES:
             if pdf not in args.pdfs or (args.sesiones and nombre not in args.sesiones):
                 continue
-            r = sesion(lector, pdf, nombre, paginas, args.limite, carpeta)
+            r = sesion(lector, pdf, nombre, paginas, args.limite + GRACIA, carpeta)
             if (r['semilla'], r.get('binario')) != (semilla, binario):
                 raise SystemExit(f'{lector}: el programa o los PDFs han cambiado a mitad de la medición; {pdf} no se apunta')
             with open(RESULTADOS, 'a') as f:

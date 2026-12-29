@@ -19,6 +19,7 @@ Hay **siete ejes**, y no pesan igual (decidido por el usuario el 24-12-2026): **
 - **Todo debe ser PDF válido** según la especificación. Nada de ficheros corruptos ni xref rotas: la tortura tiene que ser legal.
 - Cada monstruo ataca **un punto débil distinto** del visor.
 - **Lo que es legal según la norma se queda y se usa como prueba**, aunque lo fallen los lectores maduros (decidido el 26-12-2026, por el `+` y el `not` de las funciones PostScript). No se quita nada legal para que un motor apruebe.
+- **Todo fallo nuevo que se descubra en un lector se añade a las pruebas, siempre y sin dejar ninguno fuera** (decidido el 29-12-2026), aunque sea de seguridad y su autor aún no lo haya arreglado. El único motivo para no añadirlo es que el PDF no sea legal; los inválidos van solo a Estabilidad, que los admite a propósito. No vale descartar uno porque lo fallen los maduros. Se añade al acabar cada PR (paso 14), sin esperar a que lo pida el usuario.
 - **Si el PR de un lector no está fusionado, sus resultados no se suben** (decidido el 22-12-2026, tras ver GoodhartPDF en la web sin su PR fusionado): ni a la web, ni a los `*.jsonl` versionados, ni su `medir/contrincantes/<id>.json`. Se puede medir en una rama aparte para juzgarlo, pero sus líneas se quedan fuera de git y la rama se borra. Antes de regenerar la web o hacer commit de resultados, comprobar que cada lector con líneas nuevas tiene su PR fusionado.
 - **La arena solo mide PDFs con semilla** (decidido el 16-12-2026, tras el PR de El Puntillista, que reconocía la forma exacta en que escribía `generar.py`). Es el único modo: no hay tabla con los originales.
 - El usuario habla en español; el código y la documentación están en español.
@@ -35,6 +36,7 @@ Hay **siete ejes**, y no pesan igual (decidido por el usuario el 24-12-2026): **
     - en el ovillo, MuPDF y sus derivados (~222 s), y pdf.js (246 s);
     - en las páginas hondas del infinito, MuPDF y El Puntillista (~210 s): ya no las dibuja nadie, como el fractal.
   - **Los otros arneses**, con sus límites: Conformidad 30 s, Estabilidad 45 s e Interactividad 120 s.
+- **Las pruebas, de una en una y una sola vez** (decidido el 29-12-2026): nunca varios lectores a la vez, en ningún arnés, ni con un tope de memoria menor que el de verdad para luego repetir. Cada prueba tiene **5 s de gracia** tras su límite (`arena.GRACIA`, `estabilidad.con_gracia`): el tiempo se recorta al límite, y lo que acaba en la gracia se apunta (`al_filo`, con su tiempo real) y se le enseña al usuario para que decida (las diez primeras, del 29-12-2026, quedaron suspendidas).
 - **La semilla cambia todo lo que se mide** (desde el 22-12-2026, ver «Semillas para todo»): también los corpus de conformidad y de estabilidad, y el lado al que se dibuja (992 o 1008 px). La Interactividad solo cuenta si el dibujo está bien.
 
 ## Endurecimiento anti-Goodhart (21-12-2026)
@@ -132,7 +134,7 @@ Rasgos nuevos en los monstruos, sacados de los PDFs con los que se vio quién so
   - Las funciones `gen_*` sin `pluma` dan la forma original, byte a byte. La línea de comandos siempre usa semilla.
   - Al cambiar un monstruo: pasar sus contenidos por `p.c()` y `p.contenidos()`, comparar varias semillas con la forma original y **cronometrar el monstruo entero** con los lectores que van cerca del límite.
   - `python3 generar.py {fractal|abismo|gigapixel|infinito|malla|babel|oraculo|firmamento|enigma|guiones|ovillo|cebolla|pergamino|helipuerto|todos} [--semilla N] [--out DIR] [--sufijo S]`, más los parámetros de cada uno (`--help`).
-- **`hostil.py`**: el corpus de ESTABILIDAD (`out/hostil/`): PDFs hostiles, muchos inválidos a propósito, más `fuzz` (150 mutaciones de cinco PDFs semilla). Solo librería estándar. Los casos dirigidos nacen de fallos vistos en los PRs, y su comentario dice de cuál. **Medir si se caen, nunca cómo colarse.**
+- **`hostil.py`**: el corpus de ESTABILIDAD (`out/hostil/`): PDFs hostiles, muchos inválidos a propósito, más `fuzz` (150 mutaciones de cinco PDFs semilla). Solo librería estándar. Los casos dirigidos nacen de fallos vistos en los PRs, y su comentario dice de cuál. Los nuevos van en `hostil_fallos.py` (`@caso`), cada uno con su propio azar. **Medir si se caen, nunca cómo colarse.**
 - **`conforme.py`**: el corpus de CONFORMIDAD (`out/conforme/`): PDFs válidos y minúsculos, una feature del ISO 32000 cada uno, que deben salir de un color liso conocido. Trae sus propios codificadores (LZW, CCITT, JPEG normal y progresivo, fuentes, cifrado). `jbig2/` son flujos de SerenityOS, sin tocar.
 - **`fuentes/`**: Noto Sans sin hinting y su licencia (OFL).
 - **`out/`**: los PDFs generados (unos 3 GB) y las medidas. Fuera de git.
@@ -201,20 +203,21 @@ Las cifras están en la web. Lo que conviene saber al medir y al juzgar (el rest
 
 ## Estabilidad (sección aparte, decidida el 20-12-2026)
 
-Premia aguantar PDFs hostiles: 211 casos y 150 mutaciones, con 45 s y 24 GB de tope. `aguanta` es dar un error limpio o dibujar algo; lo demás es `cierre`, `cuelgue` o `memoria`. **Solo sanitizers, nunca exploits que funcionen.**
+Premia aguantar PDFs hostiles: 277 casos y 150 mutaciones, con 45 s y 24 GB de tope. `aguanta` es dar un error limpio o dibujar algo; lo demás es `cierre`, `cuelgue` o `memoria`. **Solo sanitizers, nunca exploits que funcionen.**
 
 - Los motores que compilamos en C pasan también con ASan y UBSan (`--asan`, binarios de `bin-asan`): un informe del sanitizer cuenta como `cierre` aunque el proceso no muera.
 - Los hallazgos por lector van en `medir/estabilidad_notas.json` (la web los lista en «Fallos encontrados»); el relato, en `HISTORIAL.md` y `LECTORES.md`.
-- Al revisar un PR, añadir a `hostil.py` un caso dirigido a cada fallo encontrado, y comprobar que al menos cuatro de los siete maduros lo aguantan, y que nadie quede al filo de los 45 s.
+- Al revisar un PR, añadir a `hostil.py` un caso dirigido a cada fallo encontrado. Pasarlo por los siete maduros para saber qué hacen con él, pero que lo fallen ya no lo descarta (29-12-2026). Ajustar el tamaño para que nadie quede al filo de los 45 s.
 - Para repetir: `python3 hostil.py todos --semilla N`, `python3 medir/estabilidad.py medir` (`--solo-fuzz`, `--asan --lectores ...`) y `python3 medir/estabilidad.py web`.
 
 ## Conformidad (tercer eje, decidido el 20-12-2026)
 
-Mide la amplitud: cuántas de las 124 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
+Mide la amplitud: cuántas de las 236 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
 
 - **Manda la norma, no la mayoría.** Solo entran casos que ISO 32000-1 decide sin ambigüedad.
 - **Descartados, con su porqué en `HISTORIAL.md`**: ICCBased, CalRGB y CalGray, `/Rotate`, sobreimpresión, AES-256, anotaciones sin `/AP`, `/Interpolate false`, fuentes CJK sin incrustar, extracción de texto. Pendientes: `JPXDecode` y AcroForm.
 - **`jpeg_progresivo`** (rehecha el 23-12-2026): antes, saltarse los barridos de refinamiento cambiaba 2 niveles y nadie lo notaba. Ahora los dos últimos bits de cada coeficiente llegan en ellos y pesan al menos 25. La página es la esquina de una imagen de 64×64 porque `stb_image` (kret, KriptaPDF) se salta los bloques que caen en los últimos 32 bits de cada barrido: en una de 16×16 serían todos. Contrastada píxel a píxel con libjpeg en 40 semillas. La suspenden BoquitaPDF, Anacleto, PDFinitivo, Galgo y GoodhartPDF.
+- **Las pruebas nuevas van en `conforme_fallos.py`** (`@prueba`): cada una devuelve su objetivo y los errores típicos. `ZONAS` juzga trozos en vez del centro, `PAGINAS`, la última página de varias, y `TAMBIEN`, los objetivos de las políticas de dibujo legítimas.
 - Al añadir una prueba: comprobarla con todos los lectores y varias semillas, y mirar que quien suspende lo haga por esa feature y no por otra cosa. Los errores típicos van en `_MALOS`, y la semilla se sortea hasta que queden a 25 o más del objetivo.
 - Para repetir: `python3 conforme.py todos --semilla N`, `python3 medir/conformidad.py medir` y `python3 medir/conformidad.py web`.
 
@@ -294,6 +297,7 @@ Cuando el usuario pasa un PR con un lector (o una versión nueva de uno) y dice 
 11. **Commit en la rama** ("Mediciones de X: ..."). Antes, `git config user.name` tiene que dar `devruso`, se añaden rutas explícitas y se busca en el diff preparado el nombre real, el email o rutas `/Users/`.
 12. **Preguntar al usuario antes de subir.** Con su permiso: `git merge --ff-only` a `main`, `git push`, borrar `prueba-prN` y `prN`, y comprobar con `gh pr view N --json state` que GitHub lo marca como fusionado.
 13. Al final, sugerir al usuario lo que podría decirle al autor (fallos de memoria, citas que faltan, pruebas frágiles). Lo envía él, desde su cuenta.
+14. **Añadir a las pruebas todos los fallos nuevos encontrados** (ver «Decisiones del usuario»): dibujo, a Páginas corrientes o Conformidad; caídas, cuelgues y memoria, a Estabilidad. Va en su propio commit, y se mide a **todos los lectores, pero solo con las pruebas nuevas** (`conformidad.py medir --pruebas …`, `estabilidad.py medir --casos …`), nunca con el corpus entero: son muchas horas y no aporta nada (pedido por el usuario el 29-12-2026). Si hay más PRs en cola, se apuntan y entran juntos al acabar la cola.
 
 ## Git y publicación
 

@@ -48,6 +48,8 @@ import struct
 import sys
 import zlib
 
+import conforme_fallos
+
 HEADER = b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n"
 W = H = 200  # lado de la página, en puntos
 
@@ -3343,8 +3345,8 @@ def aplicar_semilla(semilla):
     global _SEMILLA, PRUEBAS
     _SEMILLA = semilla
     for nombre in _pruebas():
-        if nombre in _JBIG2:
-            continue                # su azar está en jbig2_rejilla
+        if nombre in _JBIG2 or nombre in conforme_fallos.LISTA:
+            continue                # su azar está en jbig2_rejilla y en conforme_fallos.aplicar
         for intento in range(200000):     # indexed_rango necesita unos mil de media
             rnd = random.Random("conforme:%d:%s:%d" % (semilla, nombre, intento))
             _parametros(nombre, rnd)
@@ -3355,7 +3357,13 @@ def aplicar_semilla(semilla):
                 break
         else:
             raise SystemExit("sin colores válidos para %s" % nombre)
+    conforme_fallos.aplicar(semilla)
     PRUEBAS = _pruebas()
+
+
+def lado_px():
+    """El lado al que se dibujan las páginas de esta semilla (el mismo que generar.lado_de, que necesita numpy)."""
+    return 1000 if _SEMILLA is None else random.Random("pdf-arena:%d:lado" % _SEMILLA).choice((992, 1008))
 
 
 _JBIG2 = {
@@ -3489,9 +3497,11 @@ def _pruebas():
         "inline_ei":        ("estructura", "Imágenes en línea con un « EI » entre sus datos.", _IE_COLOR, inline_ei),
         "inline_detras":    ("estructura", "Texto con bytes altos detrás de una imagen en línea.", _IT_COLOR, inline_detras),
         "anotacion_matriz": ("estructura", "Anotación cuya apariencia trae una /Matrix girada.", _AM_TINTA, anotacion_matriz),
+        **conforme_fallos.pruebas(),
     }
 
 
+conforme_fallos.C = sys.modules[__name__]
 PRUEBAS = _pruebas()
 
 
@@ -3523,8 +3533,10 @@ def main():
             raise SystemExit("el corpus de %s es de otra semilla: genera 'todos'" % args.out)
     objetivos = dict(viejo.get("objetivos", {}))
     objetivos.update({n: list(PRUEBAS[n][2]) for n in pedidos if PRUEBAS[n][2]})
+    tambien = dict(viejo.get("tambien", {}))
+    tambien.update({n: conforme_fallos.TAMBIEN[n] for n in pedidos if conforme_fallos.TAMBIEN.get(n)})
     with open(ruta, "w") as f:
-        json.dump({"semilla": args.semilla, "objetivos": objetivos}, f, indent=1)
+        json.dump({"semilla": args.semilla, "objetivos": objetivos, **({"tambien": tambien} if tambien else {})}, f, indent=1)
 
 
 if __name__ == "__main__":
