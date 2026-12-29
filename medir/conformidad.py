@@ -65,6 +65,15 @@ def color_centro(ppm):
     return region.mean(axis=0)
 
 
+def color_zonas(ppm, zonas):
+    """Color medio de unas cajas (x0, y0, x1, y1), en puntos de una página de 200 y con la y hacia arriba: solo los píxeles
+    que caen enteros dentro. Para las pruebas en las que el fallo no se nota en la media del centro."""
+    h, w, _ = ppm.shape
+    colores = [ppm[int(np.ceil(h - y1 * h / 200)):int(h - y0 * h / 200), int(np.ceil(x0 * w / 200)):int(x1 * w / 200)].reshape(-1, 3).mean(axis=0)
+               for x0, y0, x1, y1 in zonas]
+    return np.mean(colores, axis=0)
+
+
 def _reducir(img, lado):
     """La imagen cuadrada `img` reducida a lado×lado por áreas."""
     for _ in range(2):
@@ -111,11 +120,15 @@ def casillas_jbig2(prueba, semilla, img):
     return salida
 
 
-def una(lector, prueba, objetivo, pdf, limite, semilla=None):
+def una(lector, prueba, objetivo, pdf, limite, semilla=None, tambien=()):
+    """`tambien`: otros objetivos que valen; en el resultado queda el más cercano."""
+    import conforme_fallos
+    paginas = list(conforme_fallos.PAGINAS.get(prueba, [1]))        # se juzga la última
+    zonas = conforme_fallos.ZONAS.get(prueba)
     with arena.carpeta_temporal(lector) as tmp:
         prefijo = os.path.join(tmp, prueba)
-        ppm = prefijo + "_p1.ppm"
-        cmd = arena.comando(lector, pdf, prefijo, [1])
+        ppm = "%s_p%d.ppm" % (prefijo, paginas[-1])
+        cmd = arena.comando(lector, pdf, prefijo, paginas)
         if cmd is None:
             return None
         ctx = arena.contexto(cmd)
@@ -132,7 +145,8 @@ def una(lector, prueba, objetivo, pdf, limite, semilla=None):
                     casillas = [sum(d <= UMBRAL_JBIG2 for _, d in todas), len(todas)]
                     clase = "bien" if casillas[0] == casillas[1] else "mal"
                 else:
-                    medio = color_centro(img)
+                    medio = color_zonas(img, zonas) if zonas else color_centro(img)
+                    objetivo = min([objetivo, *tambien], key=lambda o: np.abs(medio - np.array(o, float)).mean())
                     dif = float(np.abs(medio - np.array(objetivo, float)).mean())
                     clase = "bien" if dif <= UMBRAL else "mal"
                     medio = [round(float(x)) for x in medio]
@@ -172,6 +186,10 @@ def ultimos():
 def medir(args):
     corpus = args.corpus or CONFORME
     pruebas, semilla = importar_pruebas(corpus)
+    ruta, tambien = os.path.join(corpus, "objetivos.json"), {}
+    if os.path.exists(ruta):
+        with open(ruta) as f:
+            tambien = json.load(f).get("tambien", {})
     arena.LADO = arena._generar().lado_de(semilla)   # con semilla, 992 o 1008, como los monstruos; sin ella, 1000
     pedidas = args.pruebas or list(pruebas)
     nuevas = []
@@ -183,7 +201,7 @@ def medir(args):
             pdf = os.path.join(corpus, nombre + ".pdf")
             if not os.path.exists(pdf):
                 raise SystemExit("falta %s: genera el corpus con 'python3 conforme.py todos'" % pdf)
-            r = una(lector, nombre, objetivo, pdf, args.limite, semilla)
+            r = una(lector, nombre, objetivo, pdf, args.limite, semilla, tambien.get(nombre, ()))
             if r is None:
                 print("%-16s %-18s no disponible" % (lector, nombre), file=sys.stderr)
                 continue

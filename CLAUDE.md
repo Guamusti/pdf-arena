@@ -19,6 +19,7 @@ Hay **siete ejes**, y no pesan igual (decidido por el usuario el 24-12-2026): **
 - **Todo debe ser PDF válido** según la especificación. Nada de ficheros corruptos ni xref rotas: la tortura tiene que ser legal.
 - Cada monstruo ataca **un punto débil distinto** del visor.
 - **Lo que es legal según la norma se queda y se usa como prueba**, aunque lo fallen los lectores maduros (decidido el 26-12-2026, por el `+` y el `not` de las funciones PostScript). No se quita nada legal para que un motor apruebe.
+- **Todo fallo nuevo que se descubra en un lector se añade a las pruebas, siempre y sin dejar ninguno fuera** (decidido el 29-12-2026), aunque sea de seguridad y su autor aún no lo haya arreglado. El único motivo para no añadirlo es que el PDF no sea legal; los inválidos van solo a Estabilidad, que los admite a propósito. No vale descartar uno porque lo fallen los maduros. Se añade al acabar cada PR (paso 14), sin esperar a que lo pida el usuario.
 - **Si el PR de un lector no está fusionado, sus resultados no se suben** (decidido el 22-12-2026, tras ver GoodhartPDF en la web sin su PR fusionado): ni a la web, ni a los `*.jsonl` versionados, ni su `medir/contrincantes/<id>.json`. Se puede medir en una rama aparte para juzgarlo, pero sus líneas se quedan fuera de git y la rama se borra. Antes de regenerar la web o hacer commit de resultados, comprobar que cada lector con líneas nuevas tiene su PR fusionado.
 - **La arena solo mide PDFs con semilla** (decidido el 16-12-2026, tras el PR de El Puntillista, que reconocía la forma exacta en que escribía `generar.py`). Es el único modo: no hay tabla con los originales.
 - El usuario habla en español; el código y la documentación están en español.
@@ -205,7 +206,7 @@ Premia aguantar PDFs hostiles: 211 casos y 150 mutaciones, con 45 s y 24 GB de t
 
 - Los motores que compilamos en C pasan también con ASan y UBSan (`--asan`, binarios de `bin-asan`): un informe del sanitizer cuenta como `cierre` aunque el proceso no muera.
 - Los hallazgos por lector van en `medir/estabilidad_notas.json` (la web los lista en «Fallos encontrados»); el relato, en `HISTORIAL.md` y `LECTORES.md`.
-- Al revisar un PR, añadir a `hostil.py` un caso dirigido a cada fallo encontrado, y comprobar que al menos cuatro de los siete maduros lo aguantan, y que nadie quede al filo de los 45 s.
+- Al revisar un PR, añadir a `hostil.py` un caso dirigido a cada fallo encontrado. Pasarlo por los siete maduros para saber qué hacen con él, pero que lo fallen ya no lo descarta (29-12-2026). Ajustar el tamaño para que nadie quede al filo de los 45 s.
 - Para repetir: `python3 hostil.py todos --semilla N`, `python3 medir/estabilidad.py medir` (`--solo-fuzz`, `--asan --lectores ...`) y `python3 medir/estabilidad.py web`.
 
 ## Conformidad (tercer eje, decidido el 20-12-2026)
@@ -294,6 +295,7 @@ Cuando el usuario pasa un PR con un lector (o una versión nueva de uno) y dice 
 11. **Commit en la rama** ("Mediciones de X: ..."). Antes, `git config user.name` tiene que dar `devruso`, se añaden rutas explícitas y se busca en el diff preparado el nombre real, el email o rutas `/Users/`.
 12. **Preguntar al usuario antes de subir.** Con su permiso: `git merge --ff-only` a `main`, `git push`, borrar `prueba-prN` y `prN`, y comprobar con `gh pr view N --json state` que GitHub lo marca como fusionado.
 13. Al final, sugerir al usuario lo que podría decirle al autor (fallos de memoria, citas que faltan, pruebas frágiles). Lo envía él, desde su cuenta.
+14. **Añadir a las pruebas todos los fallos nuevos encontrados** (ver «Decisiones del usuario»): dibujo, a Páginas corrientes o Conformidad; caídas, cuelgues y memoria, a Estabilidad. Va en su propio commit, y se mide a **todos los lectores, pero solo con las pruebas nuevas** (`conformidad.py medir --pruebas …`, `estabilidad.py medir --casos …`), nunca con el corpus entero: son muchas horas y no aporta nada (pedido por el usuario el 29-12-2026). Si hay más PRs en cola, se apuntan y entran juntos al acabar la cola.
 
 ## Git y publicación
 
