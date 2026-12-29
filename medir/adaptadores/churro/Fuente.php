@@ -387,6 +387,18 @@ final class Fuente {
         return 0;
     }
 
+    /** Un glifo sin interpretar, para el núcleo nativo: lo que da crudo() y la matriz que lo lleva al espacio de texto. */
+    public function crudo(int|string $g): ?array {
+        if ($this->t1) { $c = $this->t1->crudo((string)$g); $m = $this->t1->matriz(); }
+        elseif ($this->cff) { $c = $this->cff->crudo((int)$g); $m = $this->cff->matriz((int)$g); }
+        elseif ($this->tt) { $c = $this->tt->crudo((int)$g); $m = $this->tt->matriz(); }
+        else return null;
+        if ($c === null) return null;
+        if ($this->prestada && is_string($g) && ($p = strpos($g, '*'))) $m[0] *= (float)substr($g, $p + 1);
+        $c[] = array_values($m);
+        return $c;
+    }
+
     /** Contorno de un glifo ya en el espacio de texto (1 = el cuerpo de la letra). */
     public function contorno(int|string $g): array {
         if (isset($this->memoG[$g])) return $this->memoG[$g];

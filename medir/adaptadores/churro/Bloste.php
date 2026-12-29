@@ -32,30 +32,79 @@ final class Bloste {
     private array $suave = [];        // la última máscara suave que se le ha mandado con una imagen: [máscara, dónde]
     private const TOPE_IM = 1 << 29;
 
-    public static function nueva(): ?self {
+    /** $lado: el de las páginas que se van a pintar, si se sabe. */
+    public static function nueva(int $lado = 0): ?self {
         if (!Maquina::disponible()) return null;
-        try { return new self(); } catch (Throwable) { return null; }
+        try { return new self($lado); } catch (Throwable) { return null; }
     }
 
-    private function __construct() {
+    private function __construct(int $lado) {
         $f = @tmpfile() ?: null;
         if ($f !== null && !@ftruncate($f, self::MAPA)) $f = null;
-        [$bin, $hecho] = Maquina::programa('bloste', 'Inflado', 'Bloste');
+        [$bin, $hecho] = Maquina::programa('bloste', 'Inflado', 'Escaner', 'Jpx', 'Bloste');
         [$this->proc, $this->in, $this->out] = Maquina::lanzar($bin, $f, $hecho);
         stream_set_chunk_size($this->out, 1 << 20);
-        $this->pide(0, 0);
-        $this->mapa = $f;
+        $this->pide(0, 0, 0, $lado >= 2000 ? 1 : 0);       // en un lienzo grande seguro que hay trabajo para los ayudantes
+        $this->mapa = $f; self::$vivo = $this; self::$pid = getmypid();
     }
 
-    /** Espera a que el núcleo termine de prepararse, que lo hace mientras PHP carga lo suyo. Falso si no ha podido. */
-    public function lista(): bool {
+    /** Lo primero que dice, cuando ya está en marcha. Se lee cuando haga falta su primera respuesta: mientras arranca, PHP va adelantando. */
+    private function saluda(): void {
+        $this->hola = true;
         try {
-            if (unpack('q', $this->lee(8))[1] !== 2) $this->mapa = null;
-            return true;
-        } catch (BlosteRoto) { return false; } finally { Maquina::limpiar(); }
+            $h = unpack('q', $this->lee(8))[1];
+            if (($h & 255) !== 2) $this->mapa = null;
+            Paralelo::$n ??= $h >> 8;
+        } finally { Maquina::limpiar(); }
+    }
+    private bool $hola = false;
+
+    private static ?self $vivo = null;
+    private static int $pid = 0;
+
+    /** Descifra un programa de Type 1; null si ahora no puede ser y tiene que hacerlo PHP. */
+    public static function descifra(string $c, int $r): ?string {
+        $v = self::$vivo; $n = strlen($c);
+        if ($v === null || $n < ($v->hola ? 256 : 16384) || $n > 1 << 21 || self::$pid !== getmypid()) return null;
+        try { $v->pide(41, $n, $r, datos: $c); return $v->lee($n); } catch (BlosteRoto) { self::$vivo = null; return null; }
     }
 
-    // ------------------------------------------------------------------ tuberías
+    public const CCITT = 1, JBIG2 = 2, AES = 3, LZW = 4;
+    /** Un filtro de los de Escaner.masa. Lo que sale se queda en el núcleo: [dónde, cuánto, bytes leídos]; o null, si hay que hacerlo en PHP. */
+    public function filtra(int $que, string $c, array $q): ?array {
+        $o = $this->nIm;
+        $this->pide(44, strlen($c), $que, $o, self::TOPE_IM - $o, 0, datos: pack('q6', ...array_pad($q, 6, 0)));
+        $this->manda($c);
+        [$n, $l] = array_values(unpack('q2', $this->lee(16)));
+        if ($n < 0) return null;
+        $this->nIm += $n + 127 & ~63;
+        return [$o, $n, $l];
+    }
+    /** Lo mismo, para quien quiere los bytes aquí. Con poca cosa no compensa. */
+    public static function filtrado(int $que, string $c, array $q): ?string {
+        $v = self::$vivo; $n = strlen($c);
+        if ($v === null || $n < ($v->hola ? 512 : 16384) || self::$pid !== getmypid()) return null;
+        try {
+            $v->pide(44, $n, $que, $v->nIm, self::TOPE_IM - $v->nIm, 1, datos: pack('q6', ...array_pad($q, 6, 0)));
+            $v->manda($c);
+            $n = unpack('q', $v->lee(16))[1];
+            return $n < 0 ? null : ($n ? $v->lee($n) : '');
+        } catch (BlosteRoto) { self::$vivo = null; return null; }
+    }
+    /** Lo pesado de un JPEG 2000 (Jpx.masa): $n, los números de la cabecera; $sal, los bytes que salen. Con $nat, se queda en él: dónde. */
+    public static function jpx(?self $nat, array $n, string $c, int $sal): string|int|null {
+        $v = $nat ?? self::$vivo;
+        if ($v === null || !$v->cabe($sal + 64) || $nat === null && self::$pid !== getmypid()) return null;
+        $o = $v->nIm;
+        $v->pide(46, strlen($c), $nat === null ? 1 : 0, $sal, datos: pack('q10', $o, ...$n));
+        $v->manda($c);
+        if ($nat === null) return $v->lee($sal);
+        $v->nIm += $sal + 127 & ~63;
+        return $o;
+    }
+    /** El predictor TIFF, en el sitio. */
+    public function restas(int $o, int $n, int $fila, int $nc, int $bits): void { $this->pide(45, 0, $o, $n, $fila, $nc, $bits); }
+
     private function manda(string $s): void {
         for ($o = 0, $n = strlen($s); $o < $n; $o += $k) {
             $k = @fwrite($this->in, $o ? substr($s, $o) : $s);
@@ -66,6 +115,7 @@ final class Bloste {
         $this->manda(pack('q8', $orden, $largo, $a, $b, $c, $d, $e, $f) . $datos);
     }
     private function lee(int $n): string {
+        if (!$this->hola) $this->saluda();
         $s = stream_get_contents($this->out, $n);
         if ($s === false || strlen($s) !== $n) throw new BlosteRoto('el núcleo nativo ha caído');
         return $s;
@@ -90,13 +140,7 @@ final class Bloste {
     public function imagen(int $w, int $h): array {
         $this->termina();
         $this->pide(12, 0);
-        $R = $G = $B = array_fill(0, $w * $h, 0.0);
-        $t = []; for ($i = 0; $i < 256; $i++) $t[$i] = $i / 255.0;
-        for ($y = 0, $j = 0; $y < $h; $y++) {
-            $f = unpack('C*', $this->lee($w * 3));
-            for ($x = 1, $n = 3 * $w; $x < $n; $x += 3, $j++) { $R[$j] = $t[$f[$x]]; $G[$j] = $t[$f[$x + 1]]; $B[$j] = $t[$f[$x + 2]]; }
-        }
-        return [$R, $G, $B];
+        return Pixeles::planos($this->lee($w * $h * 3), $w, $h);
     }
 
     // ------------------------------------------------------------------ capas y lienzos
@@ -254,6 +298,13 @@ final class Bloste {
         $this->nIm += 3 * $n + 127 & ~63;
         return $d;
     }
+    /** Muestras empaquetadas de $bpc bits y un componente, por una tabla: $sale octetos por muestra. Con $vacio, lo que falte es 0. */
+    public function expande(int $o, int $hay, int $w, int $h, int $bpc, int $sale, string $tabla, bool $vacio = false): int {
+        $d = $this->nIm;
+        $this->pide(40, $hay, $o, $d, $w, $h, $bpc, $sale | ($vacio ? 8 : 0), str_pad($tabla, 768, "\0"));
+        $this->nIm += $sale * $w * $h + 127 & ~63;
+        return $d;
+    }
     /** Lab o CalRGB de 8 bits a RGB (ver EspacioColor::tablas). */
     public function calibra(int $o, int $n, bool $lab, array $t): int { return $this->muestras($lab ? 1 : 0, $o, $n, 3 * $n, 3, $t); }
     /** De 16 bits por muestra a 8. */
@@ -302,7 +353,7 @@ final class Bloste {
      * Una imagen de 8 bits de $W x $H y $nc componentes, reducida a $w x $h: la columna x sale de $q[1] columnas a partir
      * de $q[0] + x * $q[1], y las filas, igual con $q[2] y $q[3]. Devuelve los $w * $h * 3 valores, o null si no puede.
      */
-    public function reducida(iterable $trozos, int $W, int $H, int $nc, int $w, int $h, array $q, bool $png = false): ?array {
+    public function reducida(iterable $trozos, int $W, int $H, int $nc, int $w, int $h, array $q, bool $png = false, bool $queda = false): ?array {
         $rb = $W * $nc + ($png ? 1 : 0); $mitad = self::MAPA >> 1;
         if ($this->mapa === null || $rb > $mitad - 8) return null;
         $this->pide(20, 0, $W, $H, $nc, $w, $h, datos: pack('d4', ...$q));
@@ -324,7 +375,8 @@ final class Bloste {
         }
         if ($fila < $H && ($n = min($cabe, $H - $fila, intdiv(strlen($buf), $rb))) > 0) $echa(substr($buf, 0, $n * $rb), $n);
         for (; $debe > 0; $debe--) $this->lee(8);
-        $this->pide(22, 0);
+        $this->pide(22, 0, $queda ? 1 : 0);
+        if ($queda) return [];
         return array_values(unpack('f*', $this->lee($w * $h * 12)));
     }
 
@@ -332,6 +384,7 @@ final class Bloste {
     public function contenido(string $s, ?string $est, bool $fin, int $base, int $prof, bool $sigue): void {
         $n = strlen($s);
         // una tubería parte un trozo grande en cientos de viajes; por el fichero va de una vez
+        if ($n > 1 << 15 && !$this->hola) $this->saluda();
         $m = $this->mapa !== null && $n > 1 << 15 && $n <= self::MAPA && fseek($this->mapa, 0) === 0 && @fwrite($this->mapa, $s) === $n;
         $this->pide(2, $n, $est !== null ? 1 : 0, $fin ? 1 : 0, $base, $sigue ? 1 : 0, $prof, $m ? 1 : 0, $est ?? '');
         if (!$m) $this->manda($s);
@@ -447,31 +500,76 @@ final class Bloste {
     }
     /** Manda los glifos de una cadena que aún no tiene. */
     public function glifos(Fuente $f, string $s): void {
-        $k = $f->nat; $c = $f->clase(); $o = '';
+        $k = $f->nat; $c = $f->clase(); $o = $m = '';
         $n = 0;
-        foreach (array_unique($c === 1 ? str_split($s) : str_split(strlen($s) & 1 ? substr($s, 0, -1) : $s, 2)) as $z) {
+        foreach ($c === 1 ? str_split(count_chars($s, 3)) : array_unique(str_split(strlen($s) & 1 ? substr($s, 0, -1) : $s, 2)) as $z) {
             if ($z === '') continue;
             $cod = $c === 1 ? ord($z) : (ord($z[0]) << 8 | ord($z[1]));
             if (isset($this->hay[$k][$cod])) continue;
             $this->hay[$k][$cod] = true;
             [$g, $w, $esp] = $f->glifos($z)[0];
-            $o .= pack('d4', $cod, $this->glifo($f, $g), $esp ? 1 : 0, $w);
+            $o .= pack('d4', $cod, $this->glifo($f, $g, $m), $esp ? 1 : 0, $w);
             $n++;
         }
-        if ($n) $this->pide(5, $n, $k, datos: $o);
+        if ($this->letras !== '') $m .= $this->mandaLetras($f, $m);
+        if ($n) $this->manda($m . pack('q8', 5, $n, $k, 0, 0, 0, 0, 0) . $o);      // todo de una vez
     }
-    private function glifo(Fuente $f, int|string $g): int {
+
+    private string $letras = '';          // letras sin interpretar, para que las haga el núcleo
+    private array $enLetras = [];         // y el glifo de cada una, por su número
+    private array $subs = [];             // "fuente:subrutinas" => su número en el núcleo
+
+    /** Le da al núcleo las letras apuntadas (y antes, $m, que se vacía). Devuelve, ya hechas, las que no ha sabido hacer. */
+    private function mandaLetras(Fuente $f, string &$m): string {
+        $this->manda($m . pack('q8', 43, strlen($this->letras), count($this->enLetras), 0, 0, 0, 0, 0) . $this->letras);
+        $m = $r = ''; $en = $this->enLetras;
+        $this->letras = ''; $this->enLetras = [];
+        $n = unpack('q', $this->lee(8))[1];
+        if ($n) foreach (unpack("q$n", $this->lee(8 * $n)) as $i) $r .= $this->contorno($f, $en[$i], $i);
+        return $r;
+    }
+
+    /** El número de unas subrutinas en el núcleo, o -1 si no hay; la orden de guardarlas se añade a $m. */
+    private function subrutinas(?array $s, string $k, int $cifra, string &$m): int {
+        if (!$s) return -1;
+        if (isset($this->subs[$k])) return $this->subs[$k];
+        $n = count($s);
+        if (!array_is_list($s)) { $n = max(array_keys($s)) + 1; if ($n > 65536 || min(array_keys($s)) < 0) return -2; for ($i = 0, $t = []; $i < $n; $i++) $t[] = $s[$i] ?? ''; $s = $t; }
+        if (count($this->subs) > 4000) return -2;
+        $p = [$n]; $q = 8 * ($n + 2);
+        foreach ($s as $x) { $p[] = $q; $q += strlen($x); }
+        $p[] = $q;
+        $i = count($this->subs);
+        $m .= pack('q8', 42, $q, $cifra, $i, 0, 0, 0, 0) . pack('q*', ...$p) . implode('', $s);
+        return $this->subs[$k] = $i;
+    }
+
+    private function glifo(Fuente $f, int|string $g, string &$m): int {
         $k = "$f->nat:$g";
         if (isset($this->gl[$k])) return $this->gl[$k];
+        $i = $this->nGl++;
+        if (($c = $f->crudo($g)) !== null) {
+            [$tipo, $pr, $sub, $glob, $x, $nom, $mt] = $c;
+            $u = $this->subrutinas($sub, $nom, $tipo === 1 ? $x : -1, $m); $v = $tipo === 1 ? $x : $this->subrutinas($glob, (int)$nom . 'g', -1, $m);
+            if ($u > -2 && $v > -2 && ($l = strlen($pr)) < 65537) {
+                if (count($this->enLetras) >= 800 || strlen($this->letras) > 300000) $m = $this->mandaLetras($f, $m);
+                $this->letras .= pack('q6d6', $i, $l, $tipo, $u, $v, $x, ...$mt) . str_pad($pr, $l + 7 & ~7, "\0");
+                $this->enLetras[$i] = $g;
+                return $this->gl[$k] = $i;
+            }
+        }
+        $m .= $this->contorno($f, $g, $i);
+        return $this->gl[$k] = $i;
+    }
+
+    /** La orden de guardar un glifo, interpretado aquí. */
+    private function contorno(Fuente $f, int|string $g, int $i): string {
         $v = [];
         foreach ($f->contorno($g) as $x) {
             $v[] = ['m' => 0.0, 'l' => 1.0, 'c' => 2.0][$x[0]];
-            for ($i = 1, $n = count($x); $i < $n; $i++) $v[] = $x[$i];
+            for ($j = 1, $n = count($x); $j < $n; $j++) $v[] = $x[$j];
         }
-        if (!$v) return $this->gl[$k] = -2;
-        $i = $this->nGl++;
-        $this->pide(6, count($v), $i, datos: pack('f*', ...$v));
-        return $this->gl[$k] = $i;
+        return pack('q8', 6, count($v), $i, 0, 0, 0, 0, 0) . pack('f*', ...$v);
     }
 
     // ------------------------------------------------------------------ pintar y recortar desde PHP
@@ -507,21 +605,14 @@ final class Bloste {
             $this->manda(self::dobles($e)); $this->manda(pack('d4', $c[0], $c[1], $c[2], $c[3])); foreach ($c[5] as $s) $this->manda($s);
             return;
         }
-        [$x0, $y0, $x1, $y1] = $caja; $w = $x1 - $x0; $h = $y1 - $y0;
-        $R = $G = $B = $A = '';
-        for ($y = $y0; $y < $y1; $y++) {
-            $r = $g = $b = $a = [];
-            for ($x = $x0; $x < $x1; $x++) {
-                if (is_array($p)) { $q = $p; $k = 1.0; } else { $q = $p->at($x, $y); $k = $q[3]; }
-                if ($sm !== null) {
-                    $sx = $x - $sm[0]; $sy = $y - $sm[1];
-                    $k *= $sx >= 0 && $sy >= 0 && $sx < $sm[2] && $sy < $sm[3] ? $sm[4][$sy * $sm[2] + $sx] : $sm[5];
-                }
-                $r[] = $q[0] * $k; $g[] = $q[1] * $k; $b[] = $q[2] * $k; $a[] = $k;
-            }
-            $R .= pack('f*', ...$r); $G .= pack('f*', ...$g); $B .= pack('f*', ...$b); $A .= pack('f*', ...$a);
-        }
-        $this->mandaRelleno($e, $eo, [0.0, 0.0, 0.0], $alpha, $nodo, $caja, [$x0, $y0, $w, $h, $R . $G . $B . $A]);
+        [$x0, $y0, $x1, $y1] = $caja;
+        $this->mandaRelleno($e, $eo, [0.0, 0.0, 0.0], $alpha, $nodo, $caja, [$x0, $y0, $x1 - $x0, $y1 - $y0, Pixeles::muestras($p, $sm, $caja)]);
+    }
+
+    /** Pinta la última imagen reducida, que se había quedado el núcleo. $modo: 1, de derecha a izquierda; 2, de abajo arriba; 4, en negativo. */
+    public function ponReducida(array $caja, int $modo, float $alpha, Recorte $rc): void {
+        [$x0, $y0, $x1, $y1] = $caja;
+        $this->pide(8, 16, 0, $this->nodo($rc), 4, $modo, datos: pack('d24', 0.0, 0.0, 0.0, $alpha, ...$caja, ...[$x0, $y0, $x1, $y0, $x1, $y0, $x1, $y1, $x1, $y1, $x0, $y1, $x0, $y1, $x0, $y0]));
     }
 
     /** Compone una capa de PHP (color premultiplicado) encima de la página. */

@@ -226,9 +226,11 @@ def comando(lector, fichero, prefijo, paginas):
         return [exe, '--arena', fichero, str(LADO), prefijo, *pags] if os.path.exists(exe) else None
     if tipo == 'churro':
         php = php_bin()
+        cache = os.path.join(BIN, 'churro', 'opcache')     # su código ya compilado para PHP, si `compilar` lo dejó
         return [php, '-d', 'memory_limit=-1', '-d', 'opcache.enable_cli=1', '-d', 'opcache.jit=tracing',
                 '-d', 'opcache.jit_buffer_size=128M',
                 '-d', 'churro.compilado=' + os.path.join(BIN, 'churro'),
+                *(('-d', 'opcache.file_cache=' + cache, '-d', 'opcache.file_cache_read_only=1') if os.path.isdir(cache) else ()),
                 # que el JIT espere a que algo se repita de verdad: en una página ligera, estudiarla tarda más que pintarla
                 *(x for k in ('loop', 'func', 'return', 'side_exit') for x in ('-d', 'opcache.jit_hot_%s=255' % k)),
                 os.path.join(ADAPT, 'churro', 'churro.php'),

@@ -307,6 +307,19 @@ final class TrueType {
         return $corre ? self::correr($o, $corre) : $o;
     }
 
+    /** Los puntos de una letra que no esté hecha de otras; null si no es de esas. */
+    public function crudo(int $g): ?array {
+        if ($this->cff) return $this->cff->crudo($g);
+        if ($g < 0 || $g >= $this->n) return null;
+        $l = $this->tab['loca'][0];
+        if ($this->larga) { $a = $this->u32($l + 4 * $g); $b = $this->u32($l + 4 * $g + 4); }
+        else { $a = 2 * $this->u16($l + 2 * $g); $b = 2 * $this->u16($l + 2 * $g + 2); }
+        if ($b - $a < 12 || $b - $a > 65536 || $a >= $this->tab['glyf'][1]) return null;
+        $p = $this->tab['glyf'][0] + $a;
+        if ($this->s16($p) < 0) return null;
+        return [3, substr($this->s, $p, $b - $a), null, null, $this->nh && isset($this->tab['hmtx']) ? $this->izquierda($g) - $this->s16($p + 2) : 0, ''];
+    }
+
     private function izquierda(int $g): int {
         $h = $this->tab['hmtx'];
         $p = $g < $this->nh ? 4 * $g + 2 : 4 * $this->nh + 2 * ($g - $this->nh);
@@ -370,6 +383,10 @@ abstract class Charstring {
     protected array $o = [];
     protected float $x = 0.0, $y = 0.0;
     protected int $pasos = 0;
+    private static int $serie = 0;
+    private int $id = 0;
+    /** Un nombre para sus subrutinas, que no comparte con ninguna otra fuente. */
+    protected function nombre(string $x): string { return ($this->id ?: $this->id = ++self::$serie) . $x; }
     protected function mover(float $dx, float $dy): void { $this->x += $dx; $this->y += $dy; $this->o[] = ['m', $this->x, $this->y]; }
     protected function linea(float $dx, float $dy): void { $this->x += $dx; $this->y += $dy; $this->o[] = ['l', $this->x, $this->y]; }
     protected function curva(float $a, float $b, float $c, float $d, float $e, float $f): void {
@@ -513,6 +530,10 @@ final class Cff extends Charstring {
         return $this->mat[0] == 0.001 ? ($m[0] == 1.0 ? $this->mat : $m) : Interp::mul($m, $this->mat);
     }
 
+    public function crudo(int $g): ?array {
+        $f = $this->fdsel[$g] ?? 0;
+        return isset($this->cs[$g]) ? [2, $this->cs[$g], $this->fd[$f][0] ?? [], $this->gs, 0, $this->nombre(':' . $f)] : null;
+    }
     public function avance(int $g): ?float { $this->contorno($g); return $this->ancho === null ? null : $this->ancho * $this->matriz($g)[0] * 1000; }
 
     public function contorno(int $g): array {
@@ -642,7 +663,9 @@ final class Cff extends Charstring {
 
 /** Fuente Type 1: el texto claro (codificación y matriz) y la parte cifrada con eexec. */
 final class Type1 extends Charstring {
-    private array $cs = [], $sub = [], $p = [], $ps = [];
+    private array $cs = [], $sub = [], $p = [], $ps = [];       // $cs y $sub, tal como vienen: se descifran al usarlos
+    private array $claros = [];        // subrutinas ya descifradas
+    private int $iv = 4;               // bytes de relleno por los que empiezan, o negativo si no van cifrados
     public array $enc = [];            // código => nombre
     private array $mat = [0.001, 0.0, 0.0, 0.001, 0.0, 0.0];
     private float $ancho = 0.0;
@@ -665,19 +688,19 @@ final class Type1 extends Charstring {
         $c = substr($s, $e1);
         if ($e1 !== $e && strpos(self::descifrar(substr($c, 0, 4096), 55665), '/') === false || strspn($s, '0123456789abcdefABCDEF', $e, 4) === 4) $c = substr($s, $e);
         if (strlen($c) >= 4 && strspn($c, '0123456789abcdefABCDEF', 0, 4) === 4) { $h = preg_replace('/[^0-9A-Fa-f]/', '', $c); if (strlen($h) & 1) $h .= '0'; $c = (string)hex2bin($h); }
-        $d = substr(self::descifrar($c, 55665), 4);
+        $d = substr(Bloste::descifra($c, 55665) ?? self::descifrar($c, 55665), 4);
         if (preg_match('/\/FontMatrix\s*\[([^\]]*)\]/', $claro, $m)) { $v = array_map('floatval', preg_split('/\s+/', trim($m[1]))); if (count($v) === 6 && $v[0] != 0.0) $this->mat = $v; }
         if (preg_match('/\/Encoding\s+StandardEncoding/', $claro)) $this->enc = Nombres::codificacion('StandardEncoding');
         elseif (preg_match_all('/dup\s+(\d+)\s*\/([^\s\/]+)\s+put/', $claro, $m, PREG_SET_ORDER)) foreach ($m as $x) $this->enc[(int)$x[1]] = $x[2];
         $iv = preg_match('/\/lenIV\s+(-?\d+)/', $d, $m) ? (int)$m[1] : 4;
-        $lee = fn(string $x) => $iv < 0 ? $x : substr(self::descifrar($x, 4330), $iv);
+        $this->iv = $iv;
         $q = strpos($d, '/CharStrings');
         if ($q === false) throw new RuntimeException('Type 1 sin CharStrings');
         $p = strpos($d, '/Subrs');
         if ($p !== false && $p < $q) {
             while (preg_match('/dup\s+(\d+)\s+(\d+)\s+(?:RD|-\||\S+) /', $d, $m, PREG_OFFSET_CAPTURE, $p) && $m[0][1] < $q) {
                 $o = $m[0][1] + strlen($m[0][0]); $l = (int)$m[2][0];
-                $this->sub[(int)$m[1][0]] ??= $lee(substr($d, $o, $l));
+                $this->sub[(int)$m[1][0]] ??= substr($d, $o, $l);
                 $p = $o + $l;
                 if ($p > $q) $q = strpos($d, '/CharStrings', $p) ?: strlen($d);
             }
@@ -685,7 +708,7 @@ final class Type1 extends Charstring {
         $p = $q + 12;
         while (preg_match('/\/(\S+)\s+(\d+)\s+(?:RD|-\||\S+) /', $d, $m, PREG_OFFSET_CAPTURE, $p)) {
             $o = $m[0][1] + strlen($m[0][0]); $l = (int)$m[2][0];
-            $this->cs[$m[1][0]] ??= $lee(substr($d, $o, $l));
+            $this->cs[$m[1][0]] ??= substr($d, $o, $l);
             $p = $o + $l;
             if ($p >= strlen($d)) break;
         }
@@ -701,6 +724,9 @@ final class Type1 extends Charstring {
         return implode('', $o);
     }
 
+    private function claro(string $x): string { return $this->iv < 0 ? $x : substr(self::descifrar($x, 4330), $this->iv); }
+    /** La letra para el núcleo nativo: [tipo, programa, sus subrutinas, las globales, bytes de relleno]; null si no la hay. */
+    public function crudo(string $n): ?array { return isset($this->cs[$n]) ? [1, $this->cs[$n], $this->sub, null, $this->iv, $this->nombre('')] : null; }
     public function tiene(string $n): bool { return isset($this->cs[$n]); }
     public function matriz(): array { return $this->mat; }
     public function avance(string $n): float { $this->contorno($n); return $this->ancho * $this->mat[0] * 1000; }
@@ -708,7 +734,7 @@ final class Type1 extends Charstring {
     public function contorno(string $n): array {
         if (!isset($this->cs[$n])) return [];
         $this->o = []; $this->x = $this->y = 0.0; $this->p = []; $this->ps = []; $this->flex = false; $this->pasos = 0;
-        $this->tipo1($this->cs[$n], 0);
+        $this->tipo1($this->claro($this->cs[$n]), 0);
         return $this->o;
     }
 
@@ -742,7 +768,7 @@ final class Type1 extends Charstring {
                 case 8: $this->curva($a(0), $a(1), $a(2), $a(3), $a(4), $a(5)); $p = []; break;
                 case 30: $this->curva(0, $a(0), $a(1), $a(2), $a(3), 0); $p = []; break;
                 case 31: $this->curva($a(0), 0, $a(1), $a(2), 0, $a(3)); $p = []; break;
-                case 10: $q = (int)array_pop($p); if (isset($this->sub[$q]) && $this->tipo1($this->sub[$q], $prof + 1)) return true; break;
+                case 10: $q = (int)array_pop($p); if (isset($this->sub[$q]) && $this->tipo1($this->claros[$q] ??= $this->claro($this->sub[$q]), $prof + 1)) return true; break;
                 case 11: return false;
                 case 14: return true;
                 case 12:

@@ -543,11 +543,20 @@ final class Pdf {
                 }
                 return $this->conPredictor($o, $par);
             case 'LZWDecode': case 'LZW':
-                return $this->conPredictor(Filtros::lzw($raw, (int)$this->res($par['EarlyChange'] ?? 1)), $par);
+                $a = (int)$this->res($par['EarlyChange'] ?? 1); $p = (int)$this->res($par['Predictor'] ?? 1);
+                if ($this->nat !== null && $p < 10 && strlen($raw) > 256 && ($j = $this->nat->filtra(Bloste::LZW, $raw, [$a])) !== null) {
+                    [$o, $n] = $j; if ($p !== 2 || $this->restas($o, $n, $par)) { $this->enNat = $o; $this->enLargo = $n; return ''; }
+                    return $this->conPredictor($this->nat->trae($o, $n), $par);
+                }
+                return $this->conPredictor(Bloste::filtrado(Bloste::LZW, $raw, [$a]) ?? Filtros::lzw($raw, $a), $par);
             case 'ASCII85Decode': case 'A85': return Filtros::ascii85($raw);
             case 'RunLengthDecode': case 'RL': return Filtros::runLength($raw);
             case 'CCITTFaxDecode': case 'CCF':
-                return Filtros::ccitt($raw, array_map(fn($v) => $this->res($v), $par));
+                $par = array_map(fn($v) => $this->res($v), $par);
+                $w = max(1, (int)($par['Columns'] ?? 1728));
+                if ($this->nat !== null && $w <= 1 << 20 && ($j = $this->nat->filtra(Bloste::CCITT, $raw, [(int)($par['K'] ?? 0), $w, max(0, (int)($par['Rows'] ?? 0)),
+                    (int)(bool)($par['EncodedByteAlign'] ?? false), (int)(bool)($par['BlackIs1'] ?? false)])) !== null) { [$this->enNat, $this->enLargo] = $j; return ''; }
+                return Filtros::ccitt($raw, $par);
             case 'DCTDecode': case 'DCT':
                 $t = $this->res($par['ColorTransform'] ?? null);
                 if ($this->nat !== null && ($j = Jpeg::nativo($this->nat, $raw, is_int($t) ? $t : null, $this->octavo)) !== null) {
@@ -561,8 +570,9 @@ final class Pdf {
             case 'JPXDecode':
                 $c = $this->res($s->d['ColorSpace'] ?? null);
                 if (is_array($c)) $c = $this->res($c[0] ?? null);
-                $j = Jpx::decodificar($raw, $this->destino, $c === 'Indexed');
+                $j = Jpx::decodificar($raw, $this->destino, $c === 'Indexed', $this->nat);
                 $this->jpeg = [$j[1], $j[2], $j[3], $j[4], $j[5], (int)$this->res($s->d['SMaskInData'] ?? 0) ? $j[6] : null, $j[7]];
+                if (is_int($j[0])) { $this->enNat = $j[0]; $this->enLargo = $j[1] * $j[2] * $j[3]; return ''; }
                 return $j[0];
             case 'JBIG2Decode':
                 $g = $this->res($par['JBIG2Globals'] ?? null);
@@ -571,7 +581,9 @@ final class Pdf {
                     $this->enGlobales = true;
                     try { $gl = $this->decodificar($g); } finally { $this->enGlobales = false; }
                 }
-                return Jbig2::decodificar($raw, $gl, max(1, min(1 << 26, (int)$this->res($s->d['Width'] ?? $s->d['W'] ?? 1))), max(1, min(1 << 26, (int)$this->res($s->d['Height'] ?? $s->d['H'] ?? 1))));
+                $w = max(1, min(1 << 26, (int)$this->res($s->d['Width'] ?? $s->d['W'] ?? 1))); $h = max(1, min(1 << 26, (int)$this->res($s->d['Height'] ?? $s->d['H'] ?? 1)));
+                if ($this->nat !== null && ($j = $this->nat->filtra(Bloste::JBIG2, $gl . $raw, [strlen($gl), $w, $h])) !== null) { [$this->enNat, $this->enLargo] = $j; return ''; }
+                return Jbig2::decodificar($raw, $gl, $w, $h);
             case 'Crypt': return $raw;
             case 'ASCIIHexDecode': case 'AHx':
                 $h = preg_replace('/[^0-9a-fA-F]/', '', explode('>', $raw)[0]);
@@ -582,10 +594,24 @@ final class Pdf {
         }
     }
 
+    /** El predictor TIFF sobre unos datos que ya tiene el núcleo; falso si no es de los que sabe hacer. */
+    private function restas(int $o, int $n, array $par): bool {
+        $nc = max(1, (int)$this->res($par['Colors'] ?? 1)); $b = max(1, (int)$this->res($par['BitsPerComponent'] ?? 8));
+        $fila = intdiv(max(1, (int)$this->res($par['Columns'] ?? 1)) * $nc * $b + 7, 8);
+        if ($b !== 8 && $b !== 16) return false;
+        if ($n) $this->nat->restas($o, $n, $fila, $nc, $b);
+        return true;
+    }
+
     private function conPredictor(string $d, array $par): string {
         $p = (int)$this->res($par['Predictor'] ?? 1);
         if ($p >= 10) return $this->predictor($d, $par);
         if ($p !== 2) return $d;
+        $n = strlen($d);
+        if ($this->nat !== null && $n > 4096 && $this->nat->cabe($n) && $this->restas(0, 0, $par)) {
+            $o = $this->nat->sube($d); $this->restas($o, $n, $par); $this->enNat = $o; $this->enLargo = $n;
+            return '';
+        }
         return Filtros::tiff($d, max(1, (int)$this->res($par['Columns'] ?? 1)), max(1, (int)$this->res($par['Colors'] ?? 1)), max(1, (int)$this->res($par['BitsPerComponent'] ?? 8)));
     }
 

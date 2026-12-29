@@ -25,12 +25,17 @@ final class Imagen {
         $dec = $g('Decode', 'D');
         $dec = is_array($dec) ? array_map(fn($v) => (float)$pdf->res($v), $dec) : null;
         $pdf->jpeg = null;
-        $datos = $pdf->decodificar($im, $plantilla ? null : $nat);
+        $datos = $pdf->decodificar($im, $nat);
         $en = $pdf->enNat;
         if ($plantilla) {
             $inv = $dec !== null && ($dec[0] ?? 0.0) >= 0.5;
             $o->AW = $W; $o->AH = $H;
             $fila = intdiv($W + 7, 8);
+            if ($nat !== null && $nat->cabe($W * $H + $fila * $H)) {
+                $o->nAlfa = self::porTabla($nat, $en, $datos, $pdf->enLargo, $W, $H, 1, 1, $inv ? "\0\xff" : "\xff\0", true);
+                return $o;
+            }
+            if ($en >= 0) $datos = $nat->trae($en, $pdf->enLargo);
             // cada byte de 8 muestras se expande con una tabla: 0 pinta (salvo /Decode [1 0])
             $t = [];
             for ($i = 0; $i < 256; $i++) { $s = ''; for ($k = 7; $k >= 0; $k--) $s .= ((($i >> $k) & 1) !== 0) === $inv ? "\xff" : "\0"; $t[$i] = $s; }
@@ -84,12 +89,24 @@ final class Imagen {
             $o->nNc = $nc; $o->nRgb = $en;
             return $o->nAlfa >= 0 ? $o : self::conMascara($pdf, $o, $d, $clave, $soloGris || $prof > 0, $nat);
         }
-        if ($en >= 0) $datos = $nat->trae($en, $pdf->enLargo);
+        $tabla = $nc === 1 && $bpc <= 8 && !($directo && $soloGris && $cs->t === 'Gray');
+        $ya = $tabla ? $en : -1; $hay = $en >= 0 ? $pdf->enLargo : strlen($datos);
+        if ($en >= 0 && !$tabla) $datos = $nat->trae($en, $hay);
         $rgb = []; $alfa = [];
-        if ($nc === 1 && $bpc <= 8 && !($directo && $soloGris && $cs->t === 'Gray')) {
+        if ($tabla) {
             // de un componente: una tabla con lo que da cada byte entero
             $mk = (1 << $bpc) - 1; $q = $cs->convertir(range(0, $mk), $dec, $bpc); $una = [];
             for ($i = 0; $i <= $mk; $i++) $una[] = $soloGris ? chr((int)(0.3 * ord($q[3 * $i]) + 0.59 * ord($q[3 * $i + 1]) + 0.11 * ord($q[3 * $i + 2]) + 0.5)) : substr($q, 3 * $i, 3);
+            if ($nat !== null && $nat->cabe(5 * $W * $H)) {
+                if ($ya < 0) $ya = $nat->sube($datos);
+                $o->nRgb = self::porTabla($nat, $ya, '', $hay, $W, $H, $bpc, $soloGris ? 1 : 3, implode('', $una)); $o->nNc = $soloGris ? 1 : 3;
+                if ($rangos !== null) {
+                    $z = ''; for ($v = 0; $v <= $mk; $v++) $z .= $v < $rangos[0] || $v > $rangos[1] ? "\xff" : "\0";
+                    $o->nAlfa = self::porTabla($nat, $ya, '', $hay, $W, $H, $bpc, 1, $z); $o->AW = $W; $o->AH = $H;
+                }
+                return $o->nAlfa >= 0 && !($d['SMask'] ?? null) ? $o : self::conMascara($pdf, $o, $d, $clave, $soloGris || $prof > 0, $nat);
+            }
+            if ($ya >= 0) $datos = $nat->trae($ya, $hay);
             $t = [];
             for ($i = 0; $i < 256; $i++) { $z = ''; for ($k = 8 - $bpc; $k >= 0; $k -= $bpc) $z .= $una[($i >> $k) & $mk]; $t[chr($i)] = $z; }
             $largo = $W * ($soloGris ? 1 : 3);
@@ -178,10 +195,17 @@ final class Imagen {
         } elseif ($clave instanceof Stm) {
             // una máscara explícita se lee como una plantilla: tapa donde la muestra vale 1
             $clave->d['ImageMask'] = true;
-            $m = self::crear($pdf, $clave, [], false, 1);
-            $o->alfa = $m->alfa; $o->AW = $m->W; $o->AH = $m->H;
+            $m = self::crear($pdf, $clave, [], false, 1, $nat);
+            $o->alfa = $m->alfa; $o->nAlfa = $m->nAlfa; $o->AW = $m->W; $o->AH = $m->H;
         }
         return $o;
+    }
+
+    /** Las muestras empaquetadas de una imagen de un componente, por una tabla, en Bloste. $en: dónde están allí, o -1. */
+    private static function porTabla(Bloste $nat, int $en, string $datos, int $hay, int $W, int $H, int $bpc, int $sale, string $tabla, bool $vacio = false): int {
+        $cab = intdiv($W * $bpc + 7, 8) * $H;
+        if ($en < 0) { $hay = strlen($datos); $en = $nat->sube($hay > $cab ? substr($datos, 0, $cab) : $datos); }
+        return $nat->expande($en, min($hay, $cab), $W, $H, $bpc, $sale, $tabla, $vacio);
     }
 
     /** Una fila de muestras de $bpc bits como enteros. */
@@ -192,73 +216,5 @@ final class Imagen {
         $mk = (1 << $bpc) - 1;
         foreach (unpack('C*', $r) as $b) for ($k = 8 - $bpc; $k >= 0; $k -= $bpc) $o[] = ($b >> $k) & $mk;
         return array_slice($o, 0, $n);
-    }
-}
-
-/** Muestrea una imagen en el dispositivo: al reducir, media de la caja de origen del píxel; al ampliar, la muestra más cercana. */
-final class PintorImagen {
-    private float $du, $dv;
-    private ?array $ya = null;             // los píxeles que ya ha calculado Bloste: [R, G, B, A]
-    private array $caja = [0, 0, 0, 0];
-    /** $inv: del dispositivo al cuadrado unidad de la imagen; $tinta: color o pintor para las plantillas. */
-    public function __construct(private Imagen $im, private array $inv, private mixed $tinta = null) {
-        $this->du = abs($inv[0]) + abs($inv[2]);
-        $this->dv = abs($inv[1]) + abs($inv[3]);
-    }
-
-    /** Calcula de una vez, en Bloste, los píxeles de una caja. */
-    public function prepara(Bloste $b, array $caja): void {
-        $s = $b->saca($this->im, $this->inv, null, $caja);
-        $n = strlen($s) >> 2; $k = $n >> 2; $this->ya = [];
-        for ($c = 0; $c < 4; $c++) $this->ya[] = array_values(unpack("f$k", $s, $c * $k * 4));
-        $this->caja = $caja;
-    }
-
-    /** Media de $canales canales de $s ($W x $H) en la caja centrada en (u,v) del cuadrado unidad. */
-    private function media(string $s, int $W, int $H, int $canales, float $u, float $v, float $fw, float $fh): array {
-        $w = $this->du * $fw; $h = $this->dv * $fh;
-        $cx = $u * $fw; $cy = $v * $fh;
-        $nx = $w <= 1.0 ? 1 : (int)min(8.0, ceil($w)); $ny = $h <= 1.0 ? 1 : (int)min(8.0, ceil($h));
-        $x0 = $nx === 1 ? $cx : $cx - $w / 2 + $w / (2 * $nx); $y0 = $ny === 1 ? $cy : $cy - $h / 2 + $h / (2 * $ny);
-        $o = array_fill(0, $canales, 0);
-        for ($j = 0; $j < $ny; $j++) {
-            $y = (int)floor($y0 + $j * $h / $ny);
-            $y = $y < 0 ? 0 : ($y >= $H ? $H - 1 : $y);
-            for ($i = 0; $i < $nx; $i++) {
-                $x = (int)floor($x0 + $i * $w / $nx);
-                $x = $x < 0 ? 0 : ($x >= $W ? $W - 1 : $x);
-                $p = ($y * $W + $x) * $canales;
-                for ($k = 0; $k < $canales; $k++) $o[$k] += ord($s[$p + $k]);
-            }
-        }
-        $d = 1.0 / ($nx * $ny * 255.0);
-        foreach ($o as $k => $x) $o[$k] = $x * $d;
-        return $o;
-    }
-
-    public function at(int $x, int $y): array {
-        if ($this->ya !== null) {
-            $j = ($y - $this->caja[1]) * ($this->caja[2] - $this->caja[0]) + $x - $this->caja[0];
-            $a = $this->ya[3][$j];
-            if ($a <= 0.0) return [0.0, 0.0, 0.0, 0.0];
-            if (!$this->im->plantilla()) return [$this->ya[0][$j] / $a, $this->ya[1][$j] / $a, $this->ya[2][$j] / $a, $a];
-            if (is_array($this->tinta)) return [$this->tinta[0], $this->tinta[1], $this->tinta[2], $a];
-            $q = $this->tinta->at($x, $y);
-            return [$q[0], $q[1], $q[2], $q[3] * $a];
-        }
-        $i = $this->inv;
-        $px = $x + 0.5; $py = $y + 0.5;
-        $u = $i[0] * $px + $i[2] * $py + $i[4];
-        $v = 1.0 - ($i[1] * $px + $i[3] * $py + $i[5]);
-        $im = $this->im;
-        $a = $im->alfa !== null ? $this->media($im->alfa, $im->AW, $im->AH, 1, $u, $v, (float)$im->AW, (float)$im->AH)[0] : 1.0;
-        if ($a <= 0.0) return [0.0, 0.0, 0.0, 0.0];
-        if ($im->rgb === null) {
-            if (is_array($this->tinta)) return [$this->tinta[0], $this->tinta[1], $this->tinta[2], $a];
-            $q = $this->tinta->at($x, $y);
-            return [$q[0], $q[1], $q[2], $q[3] * $a];
-        }
-        $c = $this->media($im->rgb, $im->W, $im->H, 3, $u, $v, $im->fw, $im->fh);
-        return [$c[0], $c[1], $c[2], $a];
     }
 }

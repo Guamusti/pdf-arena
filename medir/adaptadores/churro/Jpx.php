@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 final class Jpx {
     private string $s;
+    private ?Bloste $nat = null;       // si se puede quedar con los píxeles
     private int $n;
     // SIZ
     private int $X = 0, $Y = 0, $XO = 0, $YO = 0, $TX = 0, $TY = 0, $TXO = 0, $TYO = 0;
@@ -30,8 +31,8 @@ final class Jpx {
      * valores tal cual (índices de una paleta del PDF). @return array{0:string,1:int,2:int,3:int,4:float,5:float,6:?string,7:int}
      * [muestras de 8 bits entrelazadas, ancho, alto, componentes, ancho y alto sin redondear, opacidad, espacio de color JP2]
      */
-    public static function decodificar(string $s, ?array $destino = null, bool $crudo = false): array {
-        $j = new self();
+    public static function decodificar(string $s, ?array $destino = null, bool $crudo = false, ?Bloste $nat = null): array {
+        $j = new self(); $j->nat = $nat;
         $j->s = $s; $j->n = strlen($s);
         return $j->todo($destino, $crudo);
     }
@@ -65,6 +66,7 @@ final class Jpx {
             $this->can[] = [$k !== false ? $k : ($c === $alfa ? $W * $H * $nCol : -1), $k !== false ? $nCol : 1, $bits, $crudo || $pal ? 1 : 0, max(1, intdiv($cx, $rx)), max(1, intdiv($cy, $ry)), $x0, $y0, $W, $H];
         }
         $this->paquetes();
+        if ($pal || $alfa !== null || $this->espacio === 18) $this->nat = null;          // hay que retocarlos aquí
         $o = $this->nucleo($W * $H * ($nCol + ($alfa !== null ? 1 : 0))) ?? $this->enPhp($W * $H * ($nCol + ($alfa !== null ? 1 : 0)));
         $al = $alfa !== null ? substr($o, $W * $H * $nCol) : null;
         if ($al !== null) $o = substr($o, 0, $W * $H * $nCol);
@@ -372,16 +374,12 @@ final class Jpx {
     }
 
     // ------------------------------------------------------------------ núcleo nativo
-    private function nucleo(int $nSal): ?string {
-        if (!Maquina::disponible()) return null;
-        static $bin = null;
-        try { $bin ??= Maquina::programa('jpx', 'Jpx'); } catch (RuntimeException) { return null; }
-        $o = pack('q10', Paralelo::nucleos(), count($this->blq), count($this->seg), count($this->ban), count($this->tco), count($this->tec), count($this->can), $this->nDat, $this->nCoef, $nSal);
-        $q = [$o];
+    private function nucleo(int $nSal): string|int|null {
+        $n = [count($this->blq), count($this->seg), count($this->ban), count($this->tco), count($this->tec), count($this->can), $this->nDat, $this->nCoef, $nSal];
+        $q = [];
         foreach ([$this->blq, $this->seg, $this->tco, $this->tec, $this->can] as $t) foreach (array_chunk($t, 4096) as $c) $q[] = pack('q*', ...array_merge(...$c));
         foreach (array_chunk($this->ban, 4096) as $c) $q[] = pack('e*', ...$c);
-        $s = Maquina::correr($bin[0], implode('', $q) . implode('', $this->dat), $bin[1]);
-        return $s !== null && strlen($s) === $nSal ? $s : null;
+        return Bloste::jpx($this->nat, $n, implode('', $q) . implode('', $this->dat), $nSal);
     }
 
     private function enPhp(int $nSal): string { return (new JpxPuro($this->blq, $this->seg, $this->ban, $this->tco, $this->tec, $this->can, implode('', $this->dat), $this->nCoef))->todo($nSal); }

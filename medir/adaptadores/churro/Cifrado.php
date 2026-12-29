@@ -175,6 +175,13 @@ final class Cifrado {
 
     /** AES-CBC (clave de 16 o 32 bytes) con el vector inicial en los 16 primeros bytes y relleno PKCS#7. */
     public static function aesCbc(string $k, string $d, bool $relleno = true): string {
+        $x = Bloste::filtrado(Bloste::AES, $k . $d, [intdiv(strlen($k), 4)]);
+        if ($x === null) $x = self::aesPhp($k, $d);
+        if (!$relleno || $x === '') return $x;
+        $r = ord($x[-1]);
+        return $r >= 1 && $r <= 16 ? substr($x, 0, -$r) : $x;
+    }
+    private static function aesPhp(string $k, string $d): string {
         self::tablas();
         $s = self::$sbox; $inv = self::$inv; [$t0, $t1, $t2, $t3] = self::$td;
         $nk = intdiv(strlen($k), 4);
@@ -222,9 +229,6 @@ final class Cifrado {
             $o[] = pack('N*', ...$q);
         }
         // CBC: cada bloque, XOR con el cifrado anterior
-        $x = substr(implode('', $o), 16) ^ substr($d, 0, $n - 16);
-        if (!$relleno) return $x;
-        $r = ord($x[-1]);
-        return $r >= 1 && $r <= 16 ? substr($x, 0, -$r) : $x;
+        return substr(implode('', $o), 16) ^ substr($d, 0, $n - 16);
     }
 }
