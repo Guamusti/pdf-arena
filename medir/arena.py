@@ -117,7 +117,7 @@ SOLSTICE_TAG = 'v0.9.0'
 # Commit de Colibrí 1.3.0 que se compila (ver compilar); su binario `colibri-arena` ya es el adaptador.
 COLIBRI_COMMIT = 'ed26b2a2f8f039cbdeac77f7df0fc2092b3d640827a89c1531bb702459e34951'
 # Etiqueta de Fiuu-Boom que se compila (ver compilar).
-FIUUBOOM_TAG = 'v0.4.0'
+FIUUBOOM_TAG = 'v0.5.0'
 # Etiqueta de H1st0ry PDF que se compila (ver compilar), commit ce33bbb; su binario `h1st0ry` ya es el adaptador.
 H1ST0RY_TAG = 'v0.1.13'
 # Lince: cargo install descarga el adaptador y el motor de la misma revisión.
