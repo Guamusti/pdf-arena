@@ -1060,6 +1060,336 @@ window.ARENA_ESTABILIDAD = {
    "id": "mascara_cambiada",
    "categoria": "interprete",
    "desc": "PDF válido: cuatro mil cambios de máscara suave bajo un recorte de cincuenta mil lados (LeyendaPDF)."
+  },
+  {
+   "id": "patrones_triangulo",
+   "categoria": "interprete",
+   "desc": "PDF válido: veinticinco mosaicos en cadena, cada uno un triángulo a media tinta (memoria; Anacleto)."
+  },
+  {
+   "id": "patrones_trazo",
+   "categoria": "interprete",
+   "desc": "PDF válido: una treintena de mosaicos en cadena con un trazo relleno de mosaico en medio (memoria; Anacleto)."
+  },
+  {
+   "id": "patrones_plantilla",
+   "categoria": "interprete",
+   "desc": "PDF válido: una treintena de mosaicos en cadena con una plantilla rellena de mosaico en medio (memoria; Anacleto)."
+  },
+  {
+   "id": "patrones_dobles",
+   "categoria": "interprete",
+   "desc": "PDF válido: cuarenta mosaicos en cadena, cada uno relleno dos veces con el siguiente (2^40; Anacleto)."
+  },
+  {
+   "id": "celda_grupos",
+   "categoria": "interprete",
+   "desc": "PDF válido: un mosaico cuya celda anida una veintena de grupos, dentro de otro grupo a media tinta (memoria; Anacleto)."
+  },
+  {
+   "id": "mascara_texturas",
+   "categoria": "interprete",
+   "desc": "PDF válido: una máscara suave hecha con veinte grupos que también se dibujan fuera de ella (memoria; Anacleto)."
+  },
+  {
+   "id": "grupos_diminutos",
+   "categoria": "interprete",
+   "desc": "PDF válido: veinte mil veces un grupo de un punto a media tinta (coste por grupo; Anacleto, Nova)."
+  },
+  {
+   "id": "grupo_trazos",
+   "categoria": "interprete",
+   "desc": "PDF válido: veinte mil trazos cruzados dentro de un grupo a media tinta (coste por trazo; Anacleto)."
+  },
+  {
+   "id": "mosaico_solapado",
+   "categoria": "interprete",
+   "desc": "PDF válido: veinte rellenos de página entera con un mosaico de 1.000 puntos de lado que se repite cada 16 (Anacleto)."
+  },
+  {
+   "id": "grupo_trescientas",
+   "categoria": "interprete",
+   "desc": "PDF válido: un grupo aislado de página entera dibujado trescientas veces (coste por uso; Solstice)."
+  },
+  {
+   "id": "grupo_multiplicado",
+   "categoria": "interprete",
+   "desc": "PDF válido: un grupo aislado de página entera multiplicado trescientas veces a media tinta (Solstice)."
+  },
+  {
+   "id": "grupo_colocado",
+   "categoria": "interprete",
+   "desc": "PDF válido: un grupo de 600 puntos con un cuadradito, colocado en trescientos sitios (Solstice)."
+  },
+  {
+   "id": "grupos_multiplicados",
+   "categoria": "interprete",
+   "desc": "PDF válido: veinticuatro grupos no aislados, uno dentro de otro y multiplicados (2^24 copias; pdfcer)."
+  },
+  {
+   "id": "copias_distintas",
+   "categoria": "interprete",
+   "desc": "PDF válido: un grupo que coloca dos veces quince Forms distintos del tamaño de la página (memoria; PelicanoPDF)."
+  },
+  {
+   "id": "copias_giradas",
+   "categoria": "interprete",
+   "desc": "PDF válido: un grupo girado que coloca dos veces sesenta Forms distintos del tamaño de la página (memoria; PelicanoPDF)."
+  },
+  {
+   "id": "lineas_en_grupo",
+   "categoria": "interprete",
+   "desc": "PDF válido: un grupo con cinco mil líneas finísimas, dibujado dos veces (PelicanoPDF)."
+  },
+  {
+   "id": "copias_colores",
+   "categoria": "interprete",
+   "desc": "PDF válido: un grupo de copias dibujado mil veces, cada una con un color heredado distinto (PelicanoPDF)."
+  },
+  {
+   "id": "recortes_mascara",
+   "categoria": "interprete",
+   "desc": "PDF válido: cuatro mil recortes de página entera bajo una máscara y cuatro mil cambios de máscara (LeyendaPDF)."
+  },
+  {
+   "id": "forms_diez_veces",
+   "categoria": "interprete",
+   "desc": "PDF válido: quince niveles de Forms que dibujan diez veces el siguiente, con un cuadradito al fondo (10^14; ZigZagPdf)."
+  },
+  {
+   "id": "forms_curva",
+   "categoria": "interprete",
+   "desc": "PDF válido: quince niveles de Forms que dibujan diez veces el siguiente, con una curva de página entera (ZigZagPdf)."
+  },
+  {
+   "id": "forms_fusion",
+   "categoria": "interprete",
+   "desc": "PDF válido: quince niveles de grupos que dibujan diez veces el siguiente, con un cuadradito multiplicado (ZigZagPdf)."
+  },
+  {
+   "id": "forms_cuartos",
+   "categoria": "interprete",
+   "desc": "PDF válido: doce niveles de Forms, cada uno con cuatro copias a la mitad del siguiente (4^12; Lince)."
+  },
+  {
+   "id": "do_millon",
+   "categoria": "interprete",
+   "desc": "PDF válido: un Form diminuto dibujado más de un millón de veces (Cove)."
+  },
+  {
+   "id": "form_blancos",
+   "categoria": "interprete",
+   "desc": "PDF válido: un Form con 17 MB de blancos y un cuadradito, usado quinientas veces (8 GB si se relee; emiPDF)."
+  },
+  {
+   "id": "form_blancos_flate",
+   "categoria": "descompresion",
+   "desc": "PDF válido: el mismo Form de 17 MB de blancos, comprimido, usado quinientas veces (emiPDF)."
+  },
+  {
+   "id": "ocmd_miles",
+   "categoria": "interprete",
+   "desc": "Una capa con una condición de dieciséis mil grupos, consultada cincuenta mil veces (Solstice)."
+  },
+  {
+   "id": "ocmd_not",
+   "categoria": "interprete",
+   "desc": "PDF válido: una capa con treinta y un /Not, uno dentro de otro (GraimitoPDF)."
+  },
+  {
+   "id": "fuentes_miles",
+   "categoria": "interprete",
+   "desc": "PDF válido: un Form con cincuenta mil fuentes en sus recursos, usado cincuenta mil veces (Solstice)."
+  },
+  {
+   "id": "forms_todos_con_todos",
+   "categoria": "interprete",
+   "desc": "PDF válido: diez mil Forms que comparten un /XObject con los diez mil (cien millones de visitas; Solstice)."
+  },
+  {
+   "id": "devicen_cuarenta",
+   "categoria": "interprete",
+   "desc": "Color DeviceN de cuarenta tintas, y el tope son 32 (tablas de tamaño fijo; Anacleto)."
+  },
+  {
+   "id": "devicen_muestras",
+   "categoria": "interprete",
+   "desc": "PDF válido: veinte mil colores de dieciséis tintas con una tabla de 2^16 esquinas (Anacleto)."
+  },
+  {
+   "id": "funciones_cien",
+   "categoria": "interprete",
+   "desc": "Un degradado con ocho niveles de cien funciones, todas la siguiente (10^16 si se cargan una a una; pdfcer)."
+  },
+  {
+   "id": "rango_al_reves",
+   "categoria": "interprete",
+   "desc": "Un degradado con una función cuyo /Range va al revés (Azahar)."
+  },
+  {
+   "id": "mallas_miles",
+   "categoria": "interprete",
+   "desc": "PDF válido: tres mil veces una malla de un triángulo a media tinta (coste por malla; Solstice)."
+  },
+  {
+   "id": "trazos_doblados",
+   "categoria": "interprete",
+   "desc": "PDF válido: dos mil trazos, cada uno con ciento veintiocho veces la misma línea (8 GB; Solstice)."
+  },
+  {
+   "id": "trazos_anchos",
+   "categoria": "interprete",
+   "desc": "PDF válido: cuarenta mil trazos más anchos que la página, casi transparentes (Centollo)."
+  },
+  {
+   "id": "trazo_lejano",
+   "categoria": "interprete",
+   "desc": "PDF válido: un trazo de doscientos sesenta mil puntos que cruza la página a diez millones de ella (sanguina)."
+  },
+  {
+   "id": "guiones_cruzados",
+   "categoria": "interprete",
+   "desc": "PDF válido: ciento cincuenta líneas cruzadas con guiones de una millonésima de punto (Nova)."
+  },
+  {
+   "id": "recorte_millones",
+   "categoria": "interprete",
+   "desc": "PDF válido: un recorte de veinte millones de puntos (memoria; LeyendaPDF)."
+  },
+  {
+   "id": "tinta_repetida",
+   "categoria": "interprete",
+   "desc": "Una tinta sin apariencia que cita sesenta mil veces la misma lista de sesenta mil puntos (Fiuu-Boom)."
+  },
+  {
+   "id": "tinta_guiones",
+   "categoria": "interprete",
+   "desc": "Una tinta sin apariencia de veinte mil puntos con guiones de medio punto (Tizona)."
+  },
+  {
+   "id": "en_linea_ei",
+   "categoria": "descompresion",
+   "desc": "PDF válido: una imagen en línea con tres millones de « EI » entre sus datos (tiempo cuadrático; Anacleto, Nova)."
+  },
+  {
+   "id": "blancos_entre",
+   "categoria": "descompresion",
+   "desc": "PDF válido: dos cuadros con 120 MB de blancos entre ellos, en 120 KB de Flate (Corchete)."
+  },
+  {
+   "id": "endstream_repetido",
+   "categoria": "estructura",
+   "desc": "Contenido con la longitud mal y ciento ochenta mil ` endstream` en la misma línea (tiempo cuadrático; TartesoPDF)."
+  },
+  {
+   "id": "objetos_en_contenido",
+   "categoria": "estructura",
+   "desc": "PDF sin xref con cien mil objetos que abren una cadena dentro de un contenido (tiempo cuadrático; TartesoPDF)."
+  },
+  {
+   "id": "objstm_doce",
+   "categoria": "descompresion",
+   "desc": "Doce object streams que se inflan a 240 MB de diccionarios vacíos cada uno (TartesoPDF)."
+  },
+  {
+   "id": "objstm_cien",
+   "categoria": "descompresion",
+   "desc": "Cien object streams de 256 MB casi todo blancos (25 GB si se guardan; pdfcer)."
+  },
+  {
+   "id": "cff_fdselect",
+   "categoria": "fuente",
+   "desc": "Fuente CFF cuyas letras piden el diccionario número 200, y solo hay uno (Azahar)."
+  },
+  {
+   "id": "cid_glifos_vacios",
+   "categoria": "fuente",
+   "desc": "PDF válido: tres mil letras CFF con doscientas mil operaciones que no pintan nada (TartesoPDF)."
+  },
+  {
+   "id": "type1_exponente",
+   "categoria": "fuente",
+   "desc": "Fuente Type 1 con una matriz de 1E30 (Azahar)."
+  },
+  {
+   "id": "type1_largo",
+   "categoria": "fuente",
+   "desc": "Fuente Type 1 con una letra que dice medir cuatro mil millones de bytes (Azahar)."
+  },
+  {
+   "id": "tt_voltea",
+   "categoria": "fuente",
+   "desc": "Fuente TrueType de DynaLab cuyo programa voltea puntos que no hay (Solstice)."
+  },
+  {
+   "id": "fuentes_infladas",
+   "categoria": "fuente",
+   "desc": "Sesenta y cuatro fuentes TrueType que se inflan a medio giga cada una (Solstice)."
+  },
+  {
+   "id": "differences_enorme",
+   "categoria": "fuente",
+   "desc": "PDF válido: una fuente con un millón de /Differences, elegida dos mil veces (Anacleto)."
+  },
+  {
+   "id": "jpeg_rellenos",
+   "categoria": "imagen",
+   "desc": "PDF válido: JPEG con bytes de relleno ante sus marcadores y un marco copiado dentro de un APP11 (Cove)."
+  },
+  {
+   "id": "jpeg_cortado",
+   "categoria": "imagen",
+   "desc": "Un JPEG al que le falta la segunda mitad (Nova)."
+  },
+  {
+   "id": "jbig2_dobles",
+   "categoria": "imagen",
+   "desc": "JBIG2 con treinta tablas de símbolos, cada una dos veces la anterior (2^30 símbolos; Lince)."
+  },
+  {
+   "id": "jpx_tramos",
+   "categoria": "imagen",
+   "desc": "JPEG 2000 con nueve mil cambios de orden sobre 65.535 capas (Lince)."
+  },
+  {
+   "id": "ocmd_ramas",
+   "categoria": "interprete",
+   "desc": "PDF válido: una capa con cuarenta condiciones en cadena, cada una dos veces la siguiente (2^40; H1st0ry PDF)."
+  },
+  {
+   "id": "letras_enormes",
+   "categoria": "fuente",
+   "desc": "PDF válido: veinte mil letras mucho más grandes que la página, una encima de otra."
+  },
+  {
+   "id": "letras_en_su_sitio",
+   "categoria": "fuente",
+   "desc": "PDF válido: una cadena de cien millones de letras, todas en el mismo sitio (H1st0ry PDF)."
+  },
+  {
+   "id": "flate_dos_veces",
+   "categoria": "descompresion",
+   "desc": "PDF válido: un Form que se infla dos veces, de unos kilobytes a sesenta gigas de blancos."
+  },
+  {
+   "id": "ccitt_ancho",
+   "categoria": "imagen",
+   "desc": "Un fax de 2^28 columnas que no dice cuántas filas tiene (reader-core)."
+  },
+  {
+   "id": "jpeg_barridos",
+   "categoria": "imagen",
+   "desc": "JPEG progresivo de 4.096 puntos de lado con dos mil barridos vacíos (GraimitoPDF)."
+  },
+  {
+   "id": "ondulado",
+   "categoria": "interprete",
+   "desc": "Un subrayado ondulado sin apariencia de ciento setenta mil tramos (Centollo)."
+  },
+  {
+   "id": "ps4_hondo",
+   "categoria": "interprete",
+   "desc": "PDF válido: una función PostScript con cincuenta mil `if`, uno dentro de otro (BoquitaPDF)."
   }
  ],
  "lectores": [
@@ -1740,7 +2070,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "guion_lejano": {
@@ -1943,7 +2273,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "trailer_miles": {
@@ -1985,7 +2315,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "glifo_compuesto": {
@@ -2216,7 +2546,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "costura_pesada": {
@@ -2244,7 +2574,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "funciones_abanico": {
@@ -2293,7 +2623,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.056,
+    "real": 45,
     "stderr": ""
    },
    "indice_menos_cinco": {
@@ -2328,7 +2658,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.002,
+    "real": 45,
     "stderr": ""
    },
    "form_rejilla": {
@@ -2447,7 +2777,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.005,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_region_lejos": {
@@ -2902,7 +3232,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.014,
+    "real": 45,
     "stderr": ""
    },
    "patrones_sin_color": {
@@ -2973,6 +3303,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.041,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.078,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.103,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.049,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.151,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.439,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.171,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.106,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.073,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.615,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.808,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.972,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.104,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.488,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.896,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.247,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 35.37,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.257,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.152,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.056,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.918,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.383,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.161,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.186,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.508,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.425,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.055,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.577,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.297,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.751,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.241,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.238,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 31.781,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
     "stderr": ""
    }
   },
@@ -4453,6 +5245,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.02,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.151,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.121,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.154,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.237,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.26,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 27.123,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.533,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.453,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.337,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.244,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.754,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.216,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "limit error: layer/clip nesting too deep"
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.69,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 21.159,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 37.98,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.382,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 37.949,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 21.33,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.295,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.109,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.044,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.567,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.597,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "warning: PDF stream Length incorrect"
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.573,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.038,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "warning: cannot render glyph"
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "warning: ignored error when loading embedded font; attempting to load system font"
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "warning: ignored error when loading embedded font; attempting to load system font"
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.165,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.047,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": "warning: premature end of file in jpeg"
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "warning: padding truncated image"
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 21.844,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "limit error: Overly large image"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.401,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
    }
   },
   "asscii": {
@@ -5932,6 +7186,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.021,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.38,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.349,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.051,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.066,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.065,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.104,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.233,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.359,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.176,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.308,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.298,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 22.427,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 38.158,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.476,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 34.141,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 23.371,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.079,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.956,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.735,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.613,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.376,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.456,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.093,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.345,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.842,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "warning: PDF stream Length incorrect"
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "error: format error: damaged document"
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.482,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "warning: FT_Load_Glyph(X,1,FT_LOAD_NO_HINTING): broken file"
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "warning: ignored error when loading embedded font; attempting to load system font"
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.815,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.19,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "warning: premature end of file in jpeg"
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.001,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "warning: dropping unclosed PDF processor"
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.169,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
    }
   },
   "sumatrapdf": {
@@ -6359,7 +8075,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "xref_salto": {
@@ -7010,7 +8726,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "warning: ignoring zlib error: incorrect data check"
    },
    "cff_experta": {
@@ -7143,7 +8859,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.045,
+    "real": 45,
     "stderr": ""
    },
    "recursos_comunes": {
@@ -7346,7 +9062,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.006,
+    "real": 45,
     "stderr": ""
    },
    "guiones_minimos": {
@@ -7395,7 +9111,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 45,
     "stderr": ""
    },
    "jpeg_app": {
@@ -7411,6 +9127,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.054,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.192,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.201,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.188,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.138,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.337,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 38.372,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.387,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.779,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.1,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.364,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.062,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.317,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.339,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.414,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.833,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 36.714,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.072,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.653,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.375,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.044,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.456,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.196,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.071,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.067,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.705,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.192,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.051,
+    "stderr": "warning: ... repeated 2 times..."
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.043,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.103,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.05,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": "warning: cannot render glyph"
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.054,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": "warning: ignored error when loading embedded font; attempting to load system font"
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "warning: ignored error when loading embedded font; attempting to load system font"
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.182,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.063,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.048,
+    "stderr": "warning: premature end of file in jpeg"
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": "warning: padding truncated image"
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.119,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.701,
+    "stderr": "warning: padding truncated image"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.262,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": "warning: encountered syntax errors; page may not be correct"
    }
   },
   "pdfjs": {
@@ -7495,7 +9673,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.021,
+    "real": 45,
     "stderr": ""
    },
    "contenidos_pegados": {
@@ -7565,7 +9743,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.067,
+    "real": 45,
     "stderr": ""
    },
    "longitud_propia": {
@@ -7593,7 +9771,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.15,
+    "real": 45,
     "stderr": ""
    },
    "nombre_hex": {
@@ -7691,7 +9869,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.013,
+    "real": 45,
     "stderr": ""
    },
    "fuentes_alias": {
@@ -7859,7 +10037,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.46,
+    "real": 45,
     "stderr": "Warning: Visibility expression is too deeply nested"
    },
    "trailer_miles": {
@@ -8125,14 +10303,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.015,
+    "real": 45,
     "stderr": "Warning: Failed to compile PostScript function to wasm, falling back to JS"
    },
    "sin_endstream": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.02,
+    "real": 45,
     "stderr": "Warning: Indexing all PDF objects"
    },
    "costura_pesada": {
@@ -8188,28 +10366,28 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.135,
+    "real": 45,
     "stderr": "Warning: Found EOI marker (0xFFD9) while parsing scan data -- ignoring the rest of the image data."
    },
    "tounicode_rango": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.008,
+    "real": 45,
     "stderr": "Warning: Invalid cMap data: Error: mapBfRange - ignoring data above MAX_MAP_RANGE."
    },
    "imagen_cruzada": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.062,
+    "real": 45,
     "stderr": ""
    },
    "glifos_cadena": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.04,
+    "real": 45,
     "stderr": ""
    },
    "indice_menos_cinco": {
@@ -8300,7 +10478,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.061,
+    "real": 45,
     "stderr": ""
    },
    "jpx_niveles": {
@@ -8363,7 +10541,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.016,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_region_lejos": {
@@ -8489,7 +10667,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.03,
+    "real": 45,
     "stderr": ""
    },
    "cff_experta": {
@@ -8503,7 +10681,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": ""
    },
    "patrones_formularios": {
@@ -8587,7 +10765,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.018,
+    "real": 45,
     "stderr": ""
    },
    "codigos_rangos": {
@@ -8713,7 +10891,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.07,
+    "real": 45,
     "stderr": ""
    },
    "ccitt_ampliado": {
@@ -8811,7 +10989,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.019,
+    "real": 45,
     "stderr": ""
    },
    "recortes_curvos": {
@@ -8825,7 +11003,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.229,
+    "real": 45,
     "stderr": ""
    },
    "guiones_minimos": {
@@ -8890,6 +11068,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 32.922,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.608,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.472,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.383,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.727,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.356,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.908,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.037,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.459,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.374,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.541,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.406,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.098,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.33,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.776,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.033,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.502,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 32.179,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 43.316,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 39.871,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.068,
+    "stderr": "Warning: Visibility expression is too deeply nested"
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.048,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.594,
+    "stderr": "Warning: getOperatorList - ignoring errors during \"GetOperatorList: page 0\" task: \"FormatError: Too many arguments\"."
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.596,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "cierre",
+    "senal": "SIGABRT",
+    "sanitizer": false,
+    "real": 36.913,
+    "stderr": "70: 0x18c9a84e4 start [/usr/lib/dyld]"
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.534,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 30.731,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.306,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 19.026,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.981,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.364,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.005,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.959,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.666,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.677,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.769,
+    "stderr": "Warning: indexObjects: Found \"1 0 obj\" inside of another \"obj\", caused by missing \"endobj\" -- trying to recover."
+   },
+   "objstm_doce": {
+    "estado": "cierre",
+    "senal": "SIGABRT",
+    "sanitizer": false,
+    "real": 33.457,
+    "stderr": "51: 0x18c9a84e4 start [/usr/lib/dyld]"
+   },
+   "objstm_cien": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.352,
+    "stderr": "Warning: Invalid fd index for glyph index."
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.302,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.328,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.345,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 36.235,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 34.03,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.478,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.381,
+    "stderr": "Warning: JpegImage.parse - reached the end of the image data without finding an EOI marker (0xFFD9)."
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.61,
+    "stderr": "Warning: Dependent image isn't ready yet"
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.874,
+    "stderr": "Warning: Dependent image isn't ready yet"
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.618,
+    "stderr": "Warning: Visibility expression is too deeply nested"
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.954,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.629,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.581,
+    "stderr": "Warning: Dependent image isn't ready yet"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.729,
+    "stderr": "Warning: Dependent image isn't ready yet"
+   },
+   "ondulado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.313,
+    "stderr": "Warning: FormatError: PostScript function: procedures are nested too deeply."
    }
   },
   "pdfkit": {
@@ -9135,7 +11775,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.009,
+    "real": 45,
     "stderr": ""
    },
    "guion_lejano": {
@@ -9674,7 +12314,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "CoreGraphics PDF has logged an error. Set environment variable \"CG_PDF_VERBOSE\" to learn more."
    },
    "imagen_cruzada": {
@@ -9688,7 +12328,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.036,
+    "real": 45,
     "stderr": ""
    },
    "indice_menos_cinco": {
@@ -9814,7 +12454,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.08,
+    "real": 45,
     "stderr": ""
    },
    "objstm_predictor": {
@@ -9842,7 +12482,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_region_lejos": {
@@ -10073,7 +12713,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "smask_ramas": {
@@ -10136,21 +12776,21 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 45,
     "stderr": ""
    },
    "triangulos_largos": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "recorte_miles": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.009,
+    "real": 45,
     "stderr": ""
    },
    "recorte_bajo_cero": {
@@ -10297,7 +12937,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "patrones_sin_color": {
@@ -10368,6 +13008,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.067,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.365,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.603,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.289,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.13,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.429,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": "CoreGraphics PDF has logged an error. Set environment variable \"CG_PDF_VERBOSE\" to learn more."
+   },
+   "grupos_diminutos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.485,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.505,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.929,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.382,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.452,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.804,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.073,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.148,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.087,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.52,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.085,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.201,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.717,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.577,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.08,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.392,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.593,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.406,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.428,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 32.036,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.397,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.854,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.12,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.448,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.121,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.854,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.303,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.427,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.074,
+    "stderr": "CoreGraphics PDF has logged an error. Set environment variable \"CG_PDF_VERBOSE\" to learn more."
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": "CoreGraphics PDF has logged an error. Set environment variable \"CG_PDF_VERBOSE\" to learn more."
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.911,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.082,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.589,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.182,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.164,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.084,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.968,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.213,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.097,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.435,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.024,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.063,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.063,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.471,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.185,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.087,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.212,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
     "stderr": ""
    }
   },
@@ -10796,7 +13898,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.101,
+    "real": 45,
     "stderr": "Bogus memory allocation size"
    },
    "xref_salto": {
@@ -10817,14 +13919,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.254,
+    "real": 45,
     "stderr": "poppler/"
    },
    "trailer_miles": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": "poppler/error: Unterminated string"
    },
    "ancho_negativo": {
@@ -11083,7 +14185,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 46.169,
+    "real": 45,
     "stderr": "poppler/"
    },
    "sin_endstream": {
@@ -11118,7 +14220,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "funciones_abanico": {
@@ -11181,7 +14283,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.01,
+    "real": 45,
     "stderr": ""
    },
    "tinta_falla": {
@@ -11258,7 +14360,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 45,
     "stderr": ""
    },
    "jpx_niveles": {
@@ -11307,7 +14409,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.161,
+    "real": 45,
     "stderr": "poppler/"
    },
    "ccitt_filas": {
@@ -11321,7 +14423,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_region_lejos": {
@@ -11559,7 +14661,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.002,
+    "real": 45,
     "stderr": ""
    },
    "smask_miles": {
@@ -11594,7 +14696,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.006,
+    "real": 45,
     "stderr": ""
    },
    "forms_diez_nombres": {
@@ -11643,7 +14745,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "bi_repetido": {
@@ -11783,14 +14885,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "guiones_minimos": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.015,
+    "real": 45,
     "stderr": ""
    },
    "objeto_sin_cerrar": {
@@ -11832,7 +14934,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": ""
    },
    "jpeg_app": {
@@ -11847,6 +14949,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 41.271,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.479,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.54,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.799,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.065,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.609,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.993,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.195,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.473,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.797,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.678,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.275,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.338,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.396,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.846,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.616,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.567,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": "poppler/error: Loop detected in optional content visibility expression"
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.073,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.042,
+    "stderr": "poppler/error (740): Incorrect number of arguments in 'scn' command"
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.79,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.079,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 22.297,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.314,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 31.577,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "Bogus memory allocation size"
+   },
+   "recorte_millones": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 31.094,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.692,
+    "stderr": "Bogus memory allocation size"
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.123,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.267,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.153,
+    "stderr": "poppler/error: Unknown operator 'endstream'"
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": "poppler/error: Couldn't read page catalog"
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 34.072,
+    "stderr": "poppler/error (476): ExtGState 'G1' is wrong type"
+   },
+   "objstm_cien": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.039,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.053,
+    "stderr": "poppler/error: Couldn't create a font for 'X'"
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.306,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.076,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.275,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": "poppler/error: Did no succeed opening JPX Stream."
+   },
+   "ocmd_ramas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "poppler/error: Loop detected in optional content visibility expression"
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.039,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": "poppler/error: Bad image parameters"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.084,
+    "stderr": "Corrupt JPEG data: premature end of data segment"
+   },
+   "ondulado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
     "stderr": ""
    }
   },
@@ -12051,7 +15615,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.014,
+    "real": 45,
     "stderr": ""
    },
    "punto_guion": {
@@ -12135,7 +15699,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_ciclo": {
@@ -12275,7 +15839,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.022,
+    "real": 45,
     "stderr": ""
    },
    "xref_salto": {
@@ -12576,7 +16140,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.027,
+    "real": 45,
     "stderr": ""
    },
    "mosaico_capas": {
@@ -12660,7 +16224,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "tinta_falla": {
@@ -12695,7 +16259,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.024,
+    "real": 45,
     "stderr": ""
    },
    "resaltado_lista": {
@@ -12940,7 +16504,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.015,
+    "real": 45,
     "stderr": ""
    },
    "patrones_formularios": {
@@ -13038,7 +16602,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.036,
+    "real": 45,
     "stderr": ""
    },
    "smask_miles": {
@@ -13094,7 +16658,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.01,
+    "real": 45,
     "stderr": ""
    },
    "triangulos_largos": {
@@ -13122,7 +16686,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "bi_repetido": {
@@ -13311,7 +16875,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "jpeg_app": {
@@ -13326,6 +16890,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.103,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.31,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.312,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.615,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.376,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.119,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.311,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.376,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.082,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.91,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 28.03,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.076,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.493,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.428,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.264,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.739,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 29.185,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.193,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.97,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 34.844,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.074,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.083,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.431,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.148,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.072,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.498,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 33.154,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.115,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.955,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.456,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.292,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.79,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.051,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.059,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.317,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.044,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.076,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.131,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.246,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.098,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.087,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.783,
+    "stderr": "jbig2dec WARNING too many NINSTANCES (2) decoded (segment 0x1e)"
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.863,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.047,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.948,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.997,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
     "stderr": ""
    }
   },
@@ -13775,14 +17801,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.959,
+    "real": 45,
     "stderr": ""
    },
    "trailer_miles": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 45,
     "stderr": ""
    },
    "ancho_negativo": {
@@ -14139,7 +18165,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.013,
+    "real": 45,
     "stderr": ""
    },
    "tinta_falla": {
@@ -14265,14 +18291,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.296,
+    "real": 45,
     "stderr": ""
    },
    "ccitt_filas": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_exporta_nada": {
@@ -14538,7 +18564,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.01,
+    "real": 45,
     "stderr": ""
    },
    "recursos_comunes": {
@@ -14573,7 +18599,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.02,
+    "real": 45,
     "stderr": ""
    },
    "triangulos_largos": {
@@ -14805,6 +18831,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 6.406,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.641,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.352,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.448,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.148,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.13,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.236,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.904,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.011,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.494,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.086,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.393,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.083,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.062,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.092,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.828,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.156,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.376,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 26.709,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.1,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.158,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.088,
+    "stderr": "Syntax Error: Loop detected in optional content visibility expression"
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.095,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.114,
+    "stderr": "Syntax Error (739): Incorrect number of arguments in 'scn' command"
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.928,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.116,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.091,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.057,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.512,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.07,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.838,
+    "stderr": "Out of memory"
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.084,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.073,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.117,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.425,
+    "stderr": "Syntax Error (48941): Decompression bomb in flate stream"
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.085,
+    "stderr": "Syntax Error (298): Missing 'endstream'"
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.069,
+    "stderr": "Syntax Error: Couldn't read page catalog"
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.319,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.841,
+    "stderr": "Syntax Error (26601158): Decompression bomb in flate stream"
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.11,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.076,
+    "stderr": "Syntax Error: Couldn't create a font for 'X'"
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.07,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.587,
+    "stderr": "Syntax Error (44562834): Decompression bomb in flate stream"
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.47,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.158,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.841,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.108,
+    "stderr": "Unimplemented Feature: got a JPX POC segment"
+   },
+   "ocmd_ramas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.435,
+    "stderr": "Syntax Error: Leftover args in content stream"
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.304,
+    "stderr": "Syntax Error (679): Decompression bomb in flate stream"
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.064,
+    "stderr": "Out of memory"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.205,
+    "stderr": "Syntax Error (87451): Bad DCT header"
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.237,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
     "stderr": ""
    }
   },
@@ -17544,6 +22032,864 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.02,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.246,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.201,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.155,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.049,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.063,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.873,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.327,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.726,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.985,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.064,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.086,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.161,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.072,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.395,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.241,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.058,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.062,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.189,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.253,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.522,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.106,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.17,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.313,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.074,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.182,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.172,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 19.275,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.151,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.728,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.285,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.47,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.096,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.123,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.047,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.919,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.773,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.367,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.611,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.098,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -20296,6 +25642,864 @@ window.ARENA_ESTABILIDAD = {
      "sanitizer": false,
      "stderr": ""
     }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.88,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.759,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.528,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.633,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.039,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.07,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.155,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.103,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.784,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.342,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.047,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.068,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.054,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.066,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.151,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.126,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.096,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.077,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.608,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.054,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.061,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.062,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.044,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.791,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.101,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.058,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.69,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 26.817,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.698,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.87,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.049,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.115,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.039,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.602,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.079,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.051,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.783,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.103,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.049,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.187,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.033,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.93,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.787,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.156,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.115,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.19,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.054,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
    }
   },
   "kret-pdf-engine": {
@@ -22058,7 +28262,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -23041,6 +29245,864 @@ window.ARENA_ESTABILIDAD = {
      "sanitizer": false,
      "stderr": ""
     }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.114,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.648,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.071,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.962,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.142,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.263,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.066,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.765,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.186,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.421,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.099,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.479,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.079,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.061,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.828,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.186,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.177,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.957,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.949,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.244,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.148,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.472,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.123,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.061,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.559,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.056,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.166,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.924,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.049,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.0,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.049,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.467,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.028,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.342,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.364,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.056,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
    }
   },
   "boquitapdf": {
@@ -23815,7 +30877,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 46.062,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -23867,7 +30929,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -23880,7 +30942,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.01,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -23958,7 +31020,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.008,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -24179,7 +31241,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.171,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -24374,7 +31436,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -24517,7 +31579,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.024,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -24608,7 +31670,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.002,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -24634,7 +31696,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.008,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -24712,7 +31774,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -25310,7 +32372,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -25687,7 +32749,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -25785,6 +32847,864 @@ window.ARENA_ESTABILIDAD = {
      "senal": null,
      "sanitizer": false,
      "stderr": ""
+    }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.044,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.078,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.078,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.178,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.095,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.194,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.201,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.093,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.097,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.801,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.262,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.064,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.129,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.029,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.617,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.185,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.09,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.053,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.132,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.762,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.877,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.238,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.812,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.1,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.128,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.427,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.475,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.109,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.249,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.131,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.17,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "cierre",
+    "senal": "SIGSEGV",
+    "sanitizer": false,
+    "real": 4.637,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==40447==ABORTING"
     }
    }
   },
@@ -28531,6 +36451,864 @@ window.ARENA_ESTABILIDAD = {
      "sanitizer": false,
      "stderr": ""
     }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.154,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.138,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.358,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.061,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.07,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.172,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.685,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.636,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.92,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.193,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.412,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.075,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.267,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.28,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.586,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.048,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.212,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.432,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.22,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.105,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.047,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.23,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.392,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.069,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.678,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.178,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.292,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.084,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.457,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.324,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.507,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.099,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.112,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.042,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.164,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.772,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.5,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.604,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.108,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.071,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
    }
   },
   "quijote": {
@@ -30098,7 +38876,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.073,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -31275,6 +40053,864 @@ window.ARENA_ESTABILIDAD = {
      "senal": null,
      "sanitizer": false,
      "stderr": ""
+    }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.164,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.182,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.162,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.227,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.056,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.474,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.837,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.992,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.353,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.821,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.354,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.311,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.19,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.177,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": "warning: dropping unclosed PDF processor",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: dropping unclosed PDF processor"
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.213,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 28.55,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 32.611,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.539,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 30.974,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "warning: encountered syntax errors; page may not be correct",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: encountered syntax errors; page may not be correct"
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.099,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.841,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.038,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.051,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.107,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.238,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.356,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "warning: encountered syntax errors; page may not be correct",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: encountered syntax errors; page may not be correct"
+    }
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.701,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.192,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "warning: cannot render glyph",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: cannot render glyph"
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "warning: ignored error when loading embedded font; attempting to load system font",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: ignored error when loading embedded font; attempting to load system font"
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.762,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.157,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": "warning: premature end of file in jpeg",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: premature end of file in jpeg"
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "warning: padding truncated image",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: padding truncated image"
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "warning: encountered syntax errors; page may not be correct",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: encountered syntax errors; page may not be correct"
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.267,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "warning: ... repeated 2 times...",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: ... repeated 2 times..."
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.346,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "warning: encountered syntax errors; page may not be correct",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: encountered syntax errors; page may not be correct"
     }
    }
   },
@@ -32487,7 +42123,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.049,
+    "real": 45,
     "stderr": ""
    },
    "recursos_comunes": {
@@ -32754,6 +42390,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.025,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.069,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.121,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 26.19,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.332,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.749,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.091,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.462,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.285,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.836,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.342,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.162,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.462,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.81,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.709,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": "error: stack overflow"
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.737,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.294,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.135,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.069,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.909,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.245,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.075,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": "warning: PDF stream Length incorrect"
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": "error: syntax error in content stream"
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.92,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "warning: cannot render glyph"
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "warning: ignored error when loading embedded font; attempting to load system font"
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "warning: ignored error when loading embedded font; attempting to load system font"
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.347,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": "Corrupt JPEG data: premature end of data segment"
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "warning: padding truncated image"
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "error: Failed to read JPX header"
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.368,
+    "stderr": "warning: found duplicate fz_icc_link in the store"
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "error: image is too wide"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.043,
+    "stderr": "Corrupt JPEG data: premature end of data segment"
+   },
+   "ondulado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "cierre",
+    "senal": "SIGBUS",
+    "sanitizer": false,
+    "real": 0.027,
     "stderr": ""
    }
   },
@@ -33462,7 +43560,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "ps4_copia_doble": {
@@ -33476,7 +43574,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 45,
     "stderr": ""
    },
    "costura_pesada": {
@@ -33693,7 +43791,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.006,
+    "real": 45,
     "stderr": ""
    },
    "ccitt_filas": {
@@ -33938,7 +44036,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.013,
+    "real": 45,
     "stderr": ""
    },
    "smask_ramas": {
@@ -34233,6 +44331,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.137,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.138,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.252,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.154,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.09,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.122,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.498,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.596,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.099,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.005,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.764,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.123,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.096,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.143,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.117,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.467,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.287,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.362,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.131,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 33.753,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.441,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.067,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.046,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.061,
+    "stderr": "churro: cs: función de tipo 0 no soportada"
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 32.699,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 19.478,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.093,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.413,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.22,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.052,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.765,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.106,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.042,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.052,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.236,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.051,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.052,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.063,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.176,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.779,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.134,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.051,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.538,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.093,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.578,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.854,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.855,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": "churro: Do: imagen de tamaño no soportado"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.902,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.975,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.722,
     "stderr": ""
    }
   },
@@ -36979,6 +47539,864 @@ window.ARENA_ESTABILIDAD = {
      "sanitizer": false,
      "stderr": ""
     }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.206,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==4613==ABORTING"
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.09,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==4655==ABORTING"
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.168,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==4670==ABORTING"
+    }
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==5945==ABORTING"
+    }
+   },
+   "mascara_texturas": {
+    "estado": "cierre",
+    "senal": "SIGSEGV",
+    "sanitizer": false,
+    "real": 0.099,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==5968==ABORTING"
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.818,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.409,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.633,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.169,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.694,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.245,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.258,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.086,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.168,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.523,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 22.707,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.796,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.168,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.11,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==13748==ABORTING"
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 36.212,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.335,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.126,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.612,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.487,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.47,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.668,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.439,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.513,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.121,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": "anacleto: imagen: error 4",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "anacleto: imagen: error 4"
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.152,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.205,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.55,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "anacleto: imagen: error 4",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "anacleto: imagen: error 4"
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "anacleto: imagen: error 1",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "anacleto: imagen: error 1"
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.171,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.165,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
    }
   },
   "pdfinitivo": {
@@ -37259,7 +48677,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.004,
+    "real": 45,
     "stderr": ""
    },
    "fuentes_alias": {
@@ -37378,7 +48796,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.01,
+    "real": 45,
     "stderr": ""
    },
    "ps4_ramas": {
@@ -37434,7 +48852,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": ""
    },
    "ancho_negativo": {
@@ -37455,7 +48873,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.544,
+    "real": 45,
     "stderr": ""
    },
    "guiones_form": {
@@ -37469,7 +48887,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 46.156,
+    "real": 45,
     "stderr": ""
    },
    "glifo_compuesto": {
@@ -37518,7 +48936,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.006,
+    "real": 45,
     "stderr": ""
    },
    "cosida_propia": {
@@ -38190,7 +49608,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.439,
+    "real": 45,
     "stderr": ""
    },
    "recursos_comunes": {
@@ -38407,7 +49825,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 45,
     "stderr": ""
    },
    "predictor_vacio": {
@@ -38457,6 +49875,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.01,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 34.38,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.774,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.462,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.445,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.731,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.054,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.048,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.692,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.278,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 31.547,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.851,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.949,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.811,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.128,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 18.895,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.111,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.676,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.193,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.642,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.361,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.31,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.473,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.803,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.591,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.095,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.137,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.062,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 36.481,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.6,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
     "stderr": ""
    }
   },
@@ -39683,7 +51563,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.01,
+    "real": 45,
     "stderr": ""
    },
    "forms_diez_nombres": {
@@ -39739,7 +51619,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.01,
+    "real": 45,
     "stderr": ""
    },
    "bi_admiraciones": {
@@ -39937,6 +51817,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.024,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.085,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.199,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.247,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.084,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.104,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.157,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.068,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.188,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.215,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 41.76,
+    "stderr": "darkline: página 1: el motor dejó de dibujar en su presupuesto de seguridad (truncated)"
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 35.065,
+    "stderr": "darkline: página 1: el motor dejó de dibujar en su presupuesto de seguridad (truncated)"
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.876,
+    "stderr": "darkline: página 1: el motor dejó de dibujar en su presupuesto de seguridad (truncated)"
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.923,
+    "stderr": "darkline: página 1: el motor dejó de dibujar en su presupuesto de seguridad (truncated)"
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.377,
+    "stderr": "darkline: página 1: el motor dejó de dibujar en su presupuesto de seguridad (truncated)"
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.687,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.405,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.042,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.467,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.053,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.179,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.287,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.376,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.674,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.807,
+    "stderr": "darkline: página 1: el motor dejó de dibujar en su presupuesto de seguridad (truncated)"
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.215,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.089,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.75,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.603,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.759,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.298,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.289,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.329,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.293,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.337,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.693,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.592,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.546,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
    }
   },
   "onlyoffice": {
@@ -40021,7 +52363,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.035,
+    "real": 45,
     "stderr": ""
    },
    "contenidos_pegados": {
@@ -40189,7 +52531,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.014,
+    "real": 45,
     "stderr": ""
    },
    "longitud_cadena": {
@@ -40364,7 +52706,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.006,
+    "real": 45,
     "stderr": ""
    },
    "xref_salto": {
@@ -40385,14 +52727,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.01,
+    "real": 45,
     "stderr": ""
    },
    "trailer_miles": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "ancho_negativo": {
@@ -40420,7 +52762,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.013,
+    "real": 45,
     "stderr": ""
    },
    "patron_propio": {
@@ -40749,7 +53091,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "tinta_falla": {
@@ -40784,7 +53126,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.008,
+    "real": 45,
     "stderr": ""
    },
    "resaltado_lista": {
@@ -41029,7 +53371,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.019,
+    "real": 45,
     "stderr": ""
    },
    "patrones_formularios": {
@@ -41148,7 +53490,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 45,
     "stderr": ""
    },
    "recursos_comunes": {
@@ -41337,28 +53679,28 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.023,
+    "real": 45,
     "stderr": ""
    },
    "recortes_curvos": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.013,
+    "real": 45,
     "stderr": ""
    },
    "patrones_sin_color": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "guiones_minimos": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 45,
     "stderr": ""
    },
    "objeto_sin_cerrar": {
@@ -41415,6 +53757,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 7.406,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.244,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.294,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.569,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.257,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.368,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.671,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.543,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.58,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.037,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.899,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.898,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.892,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.356,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.85,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.289,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 40.012,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 26.103,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 41.71,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.9,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.574,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.659,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.233,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.369,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.229,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.013,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.478,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.549,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.531,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.941,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.608,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.276,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.849,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.565,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.242,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.433,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.312,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.269,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.573,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.235,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.28,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.61,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.326,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.336,
+    "stderr": "Premature end of JPEG file"
+   },
+   "jbig2_dobles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.54,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.291,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.146,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.004,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.493,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.343,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.882,
     "stderr": ""
    }
   },
@@ -41857,7 +54661,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "capas_ciclo": {
@@ -42228,7 +55032,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 46.471,
+    "real": 45,
     "stderr": ""
    },
    "tinta_falla": {
@@ -42894,6 +55698,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.011,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.069,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.405,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 41.168,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.787,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.482,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.742,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.058,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.075,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.442,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 38.289,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 26.34,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.473,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.963,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.004,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.794,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 21.815,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.302,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.493,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.266,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.369,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.08,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.128,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.268,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.112,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.033,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.836,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
     "stderr": ""
    }
   },
@@ -44358,7 +57624,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": ""
    },
    "jpeg_app": {
@@ -44373,6 +57639,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 6.104,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.412,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.817,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.438,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.356,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.053,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.079,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.744,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.512,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.465,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.851,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.465,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.096,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 29.735,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.092,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.221,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.056,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 18.516,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.818,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.222,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.096,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.106,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.134,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.837,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.692,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.25,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.039,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.618,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.049,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
     "stderr": ""
    }
   },
@@ -45382,7 +59110,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.11,
+    "real": 45,
     "stderr": ""
    },
    "jpeg_dos_marcos": {
@@ -45564,7 +59292,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.02,
+    "real": 45,
     "stderr": ""
    },
    "smask_miles": {
@@ -45585,7 +59313,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.005,
+    "real": 45,
     "stderr": ""
    },
    "recursos_comunes": {
@@ -45606,7 +59334,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.039,
+    "real": 45,
     "stderr": ""
    },
    "grupo_dos_veces": {
@@ -45788,7 +59516,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.024,
+    "real": 45,
     "stderr": ""
    },
    "guiones_minimos": {
@@ -45852,6 +59580,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 11.978,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.179,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.048,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.54,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.815,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.199,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.331,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.459,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.098,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.201,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.738,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.219,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 19.068,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.575,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.981,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.043,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.657,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.039,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.452,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.985,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.386,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.014,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.731,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.245,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.139,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.26,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.125,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.054,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.303,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.934,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.47,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.92,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
     "stderr": ""
    }
   },
@@ -47332,6 +61522,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.015,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.043,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.033,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.296,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.288,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.014,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.078,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.038,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.357,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.549,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.489,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.164,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 23.019,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.151,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "aviso: página 1: contenido dañado: 1 pieza sin dibujar"
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": "aviso: página 1: contenido dañado: 1 pieza sin dibujar"
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.694,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.462,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.503,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.208,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.117,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.586,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.379,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.128,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "aviso: página 1: contenido dañado: 1 pieza sin dibujar"
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.619,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.771,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.923,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "aviso: página 1: 1 carácter sin letra que dibujar: fuentes X"
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.579,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.154,
+    "stderr": "aviso: página 1: contenido dañado: 2159 piezas sin dibujar"
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "aviso: página 1: contenido dañado: 1 pieza sin dibujar"
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.08,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.596,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.5,
+    "stderr": "aviso: página 1: contenido dañado: 1 pieza sin dibujar"
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "aviso: página 1: contenido dañado: 1 pieza sin dibujar"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": "aviso: página 1: contenido dañado: 1 pieza sin dibujar"
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.087,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 32.079,
+    "stderr": ""
    }
   },
   "gopdf": {
@@ -48811,6 +63463,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 3.545,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.246,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.179,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.295,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.317,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.948,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.621,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.84,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.341,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.139,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.083,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.29,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.903,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.439,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.137,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 41.342,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 32.332,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.291,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.797,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 28.709,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 30.75,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.926,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.077,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.592,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.745,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.056,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.335,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.225,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 21.687,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.016,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.044,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.804,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.064,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 37.804,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.485,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.107,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.404,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.253,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.17,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.164,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.228,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.489,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.148,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.043,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.273,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": ""
    }
   },
   "reader-core": {
@@ -49679,7 +64793,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.001,
+    "real": 45,
     "stderr": ""
    },
    "color_largo": {
@@ -49700,7 +64814,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.012,
+    "real": 45,
     "stderr": ""
    },
    "jpx_niveles": {
@@ -49819,7 +64933,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.001,
+    "real": 45,
     "stderr": ""
    },
    "jpeg_dos_marcos": {
@@ -50036,7 +65150,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.006,
+    "real": 45,
     "stderr": ""
    },
    "forms_diez_nombres": {
@@ -50290,6 +65404,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.025,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.074,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.411,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.262,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.113,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.126,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.184,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.081,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.182,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.748,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.998,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.998,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.597,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.033,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.078,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 40.911,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.712,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.504,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.321,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.738,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.219,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.212,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.229,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 36.487,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.591,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.752,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.791,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.07,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.084,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.127,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.038,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.038,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.05,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.371,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cierre",
+    "senal": "SIGABRT",
+    "sanitizer": false,
+    "real": 28.055,
+    "stderr": "note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+   },
+   "flate_dos_veces": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.618,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.236,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.881,
+    "stderr": ""
    }
   },
   "cotapdf": {
@@ -50472,7 +66048,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.319,
+    "real": 45,
     "stderr": ""
    },
    "nombre_hex": {
@@ -50493,7 +66069,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.014,
+    "real": 45,
     "stderr": ""
    },
    "punto_guion": {
@@ -50570,14 +66146,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.003,
+    "real": 45,
     "stderr": ""
    },
    "fuentes_alias": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.017,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_ciclo": {
@@ -50738,14 +66314,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.01,
+    "real": 45,
     "stderr": ""
    },
    "trailer_miles": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": ""
    },
    "ancho_negativo": {
@@ -50787,7 +66363,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": ""
    },
    "inflado_doble": {
@@ -50829,7 +66405,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.294,
+    "real": 45,
     "stderr": ""
    },
    "cosida_propia": {
@@ -50906,7 +66482,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.361,
+    "real": 45,
     "stderr": ""
    },
    "knockout_anidado": {
@@ -51074,14 +66650,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.118,
+    "real": 45,
     "stderr": ""
    },
    "imagen_cruzada": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.137,
+    "real": 45,
     "stderr": ""
    },
    "glifos_cadena": {
@@ -51116,7 +66692,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.151,
+    "real": 45,
     "stderr": ""
    },
    "sin_endobj": {
@@ -51242,7 +66818,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.001,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_region_lejos": {
@@ -51515,7 +67091,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "forms_diez_nombres": {
@@ -51768,6 +67344,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.013,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.033,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.375,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.246,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.127,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.326,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.385,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.064,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.122,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.668,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.035,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.964,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.183,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 33.496,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.119,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.482,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.48,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.07,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.919,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.52,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 40.297,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.091,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.33,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.782,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.063,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.329,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.587,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.105,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.115,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.007,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.543,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.217,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
     "stderr": ""
    }
   },
@@ -52608,7 +68646,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.572,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -52686,7 +68724,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.013,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -53102,7 +69140,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.004,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -54514,6 +70552,864 @@ window.ARENA_ESTABILIDAD = {
      "sanitizer": false,
      "stderr": ""
     }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.116,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.163,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.183,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.343,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.203,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 36.939,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.88,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.224,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.326,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.559,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.215,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.144,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.167,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.365,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.412,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.193,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.033,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.161,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.265,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.665,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.059,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.066,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.623,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.379,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 34.113,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.13,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.128,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.109,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.269,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.782,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.123,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.074,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.31,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.157,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.911,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.982,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.65,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.066,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
    }
   },
   "goodhartpdf": {
@@ -55860,7 +72756,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -56874,7 +73770,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -57252,6 +74148,864 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 3.59,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.154,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.667,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.761,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.247,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.977,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.35,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.232,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.151,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.271,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.049,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.99,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.971,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.335,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.857,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.748,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.415,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.496,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.743,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.283,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.001,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.676,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.046,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.446,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.138,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.369,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.32,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.403,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.027,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.199,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.272,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.133,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.065,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.549,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.112,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.082,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.001,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -60004,6 +77758,864 @@ window.ARENA_ESTABILIDAD = {
      "sanitizer": false,
      "stderr": ""
     }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.884,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.69,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.541,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.106,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 43.024,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.688,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.066,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.271,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.361,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.137,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.321,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.102,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.277,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.266,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.827,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.069,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.415,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.495,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.047,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.468,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.805,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.382,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.817,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.097,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.529,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.102,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.124,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.039,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.98,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.487,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.949,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.143,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.047,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.252,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.178,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.535,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.902,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.11,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.67,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
    }
   },
   "legio": {
@@ -62000,7 +80612,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "warning: ignoring zlib error: incorrect data check",
     "asan": {
      "estado": "cuelgue",
@@ -62748,6 +81360,864 @@ window.ARENA_ESTABILIDAD = {
      "senal": null,
      "sanitizer": false,
      "stderr": ""
+    }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.078,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.066,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.17,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.239,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.428,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.848,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.286,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.296,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.793,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.957,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.64,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.774,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.074,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.252,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.077,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.097,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.122,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.195,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": "warning: encountered syntax errors; page may not be correct",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: encountered syntax errors; page may not be correct"
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.349,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.291,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.135,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.298,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.237,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.738,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.446,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.252,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "warning: PDF stream Length incorrect",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: PDF stream Length incorrect"
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": "warning: encountered syntax errors; page may not be correct",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: encountered syntax errors; page may not be correct"
+    }
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.804,
+    "stderr": "system error: realloc (322883720 bytes) failed",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "warning: FT_Load_Glyph(X,1,FT_LOAD_IGNORE_TRANSFORM | FT_LOAD_NO_HINTING): broken file",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: FT_Load_Glyph(X,1,FT_LOAD_IGNORE_TRANSFORM | FT_LOAD_NO_HINTING): broken file"
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.0,
+    "stderr": "warning: ignored error when loading embedded font; attempting to load system font",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: ignored error when loading embedded font; attempting to load system font"
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "warning: ignored error when loading embedded font; attempting to load system font",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: ignored error when loading embedded font; attempting to load system font"
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.187,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": "warning: premature end of file in jpeg",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: premature end of file in jpeg"
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "warning: encountered syntax errors; page may not be correct",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: encountered syntax errors; page may not be correct"
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "warning: encountered syntax errors; page may not be correct",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: encountered syntax errors; page may not be correct"
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "limit error: Overly large image",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "limit error: Overly large image"
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.78,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 41.442,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": "warning: encountered syntax errors; page may not be correct",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": "warning: encountered syntax errors; page may not be correct"
     }
    }
   },
@@ -64228,6 +83698,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.028,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.304,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.504,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.207,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.05,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.886,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.562,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 33.48,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 21.976,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 29.362,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.191,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.14,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.348,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.4,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 34.309,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.038,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.763,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 19.038,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.532,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.638,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.965,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.014,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.225,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.231,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.933,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.26,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 31.692,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.621,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.72,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.1,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.953,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.754,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.7,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.634,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.376,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.056,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 29.007,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.022,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.544,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.077,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
    }
   },
   "corchete": {
@@ -64410,7 +84342,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.003,
+    "real": 45,
     "stderr": ""
    },
    "nombre_hex": {
@@ -64515,7 +84447,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.006,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_ciclo": {
@@ -64886,7 +84818,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.006,
+    "real": 45,
     "stderr": ""
    },
    "jpx_tesela_vacia": {
@@ -65565,7 +85497,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "funciones_cosidas": {
@@ -65607,7 +85539,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": ""
    },
    "lista_opciones": {
@@ -65706,6 +85638,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 4.715,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.089,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.117,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.136,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.439,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.162,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.197,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.608,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.948,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.485,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.708,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.275,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.479,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.134,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.077,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.336,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.478,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.912,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.809,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 30.076,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.538,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.047,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.051,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.513,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.343,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.235,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 36.0,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.182,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.016,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.732,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.059,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.081,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.117,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.448,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 19.887,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.048,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.11,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.125,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.325,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.074,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.078,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.111,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.085,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.208,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.111,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.084,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.085,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.25,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.48,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.062,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.051,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 18.295,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.196,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.228,
     "stderr": ""
    }
   },
@@ -67703,7 +88097,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -68445,6 +88839,864 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==85496==ABORTING"
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.425,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.412,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==86556==ABORTING"
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==86597==ABORTING"
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.095,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==86606==ABORTING"
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==86660==ABORTING"
+    }
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==86666==ABORTING"
+    }
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.403,
+    "stderr": "",
+    "asan": {
+     "estado": "cierre",
+     "senal": "SIGABRT",
+     "sanitizer": true,
+     "stderr": "==86720==ABORTING"
+    }
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.456,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.249,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.473,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.085,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.074,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.062,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.001,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.038,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.924,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.243,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -69931,6 +91183,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.343,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.182,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.206,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.307,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.274,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.885,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.126,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.728,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.113,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.458,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.108,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.738,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.9,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.415,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.031,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.19,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.538,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.572,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.121,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.782,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.249,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.54,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.039,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.095,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.113,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": "min > max, or either was NaN. min = 1.0, max = 0.0"
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.927,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.205,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.253,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.838,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.105,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 18.874,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.557,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.481,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.799,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.332,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.093,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.033,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.84,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.153,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.147,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.558,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.089,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": ""
    }
   },
   "bloodpdf": {
@@ -70407,7 +92121,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": ""
    },
    "guiones_form": {
@@ -70484,14 +92198,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "malla_sin_bits": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "lista_honda": {
@@ -70631,7 +92345,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.077,
+    "real": 45,
     "stderr": ""
    },
    "tounicode_largo": {
@@ -71114,14 +92828,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.01,
+    "real": 45,
     "stderr": ""
    },
    "smask_ramas": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.007,
+    "real": 45,
     "stderr": ""
    },
    "smask_miles": {
@@ -71254,7 +92968,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "ps4_llaves": {
@@ -71408,8 +93122,470 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.008,
+    "real": 45,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.393,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.156,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.181,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.895,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.061,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.651,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.562,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.696,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.271,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.57,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.392,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.374,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.565,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.184,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.122,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.108,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.646,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.598,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.608,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.058,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.478,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.633,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.428,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 43.283,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.038,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.157,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.65,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.075,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.582,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.682,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.051,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.063,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.657,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.171,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.075,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.048,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "cierre",
+    "senal": "SIGSEGV",
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": "  [... 1023 frames repeated ...]"
    }
   },
   "cobolpdf": {
@@ -72362,7 +94538,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": "\t1"
    },
    "jbig2_region_lejos": {
@@ -72502,7 +94678,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.013,
+    "real": 45,
     "stderr": "termination (signal)"
    },
    "patrones_formularios": {
@@ -72565,7 +94741,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.023,
+    "real": 45,
     "stderr": "termination (signal)"
    },
    "icc_lejos": {
@@ -72600,7 +94776,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.018,
+    "real": 45,
     "stderr": "termination (signal)"
    },
    "smask_miles": {
@@ -72887,8 +95063,470 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.004,
+    "real": 45,
     "stderr": "termination (signal)"
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.069,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.149,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "termination (signal)"
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.048,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.573,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.406,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.664,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.548,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 29.049,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "termination (signal)"
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.086,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": "aviso: formularios demasiado anidados"
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.514,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.043,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 29.907,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "termination (signal)"
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 36.261,
+    "stderr": "aviso: formularios demasiado anidados"
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "termination (signal)"
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "termination (signal)"
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 19.118,
+    "stderr": "aviso: formularios demasiado anidados"
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 27.484,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.94,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.209,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "termination (signal)"
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "termination (signal)"
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.608,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.393,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.197,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 21.989,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 18.018,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "termination (signal)"
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.702,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.119,
+    "stderr": "aviso: operador desconocido: ??"
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.113,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.075,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.539,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.928,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.039,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.414,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.065,
+    "stderr": "aviso: falta la fuente ./lectores/cobolpdf/recursos/fuentes/liberation/LiberationSans-Regular.ttf"
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.281,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.315,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.133,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.072,
+    "stderr": "aviso: demasiados simbolos JBIG2"
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.084,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.909,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.68,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.879,
+    "stderr": "aviso: demasiados datos descomprimidos"
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "aviso: medidas de imagen no admitidas"
+   },
+   "jpeg_barridos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "termination (signal)"
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.168,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 37.119,
+    "stderr": ""
    }
   },
   "colibri": {
@@ -74368,6 +97006,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 3.046,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.055,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.059,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.059,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.354,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.028,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.663,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.113,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.608,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.514,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.061,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.378,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.142,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.711,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 32.561,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.218,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 37.428,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.552,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.096,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.745,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.88,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.721,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.343,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 27.236,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.228,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.342,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.049,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.234,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.086,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.084,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.397,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.135,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.158,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.095,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.319,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.566,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.58,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.152,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.017,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.143,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.328,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.221,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.9,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.461,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.297,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
    }
   },
   "cove": {
@@ -75579,7 +98679,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.14,
+    "real": 45,
     "stderr": ""
    },
    "recursos_comunes": {
@@ -75846,6 +98946,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.063,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.922,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.938,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.8,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.076,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.104,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.714,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.931,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.808,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.984,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.569,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.095,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.168,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.069,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.191,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.797,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.344,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.062,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.367,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.08,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.078,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.111,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.772,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.876,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.185,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.066,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.388,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.144,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.082,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.279,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.061,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.095,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.221,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.141,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.173,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 40.676,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.147,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.273,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.394,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.073,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.096,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.296,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.101,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.086,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.069,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.065,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.651,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.219,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.113,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.068,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.391,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.067,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.124,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.855,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.096,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.116,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.335,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.079,
     "stderr": ""
    }
   },
@@ -78585,6 +102147,864 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.227,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.131,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 30.06,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.382,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.182,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.08,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 28.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 28.174,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 28.1,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.615,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.455,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.044,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.045,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 30.026,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.548,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.387,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.046,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.41,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.355,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 28.035,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.589,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.855,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.509,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.369,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.951,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.132,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.087,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.06,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.171,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 30.028,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.072,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 28.052,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -81337,6 +105757,864 @@ window.ARENA_ESTABILIDAD = {
      "sanitizer": false,
      "stderr": ""
     }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.042,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.058,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.418,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.068,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.099,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.394,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.355,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.214,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.179,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.788,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.507,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 35.047,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 35.081,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 35.092,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 35.434,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.531,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.665,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.091,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 35.085,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.276,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.08,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 35.275,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.693,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 26.528,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.259,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.245,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.055,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.83,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.195,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.622,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.199,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.093,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.558,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.844,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.699,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.432,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.662,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.086,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
    }
   },
   "graimitopdf": {
@@ -82815,6 +108093,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.021,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.274,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.37,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.078,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.232,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.48,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.124,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.183,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.157,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.042,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.819,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.64,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.662,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.101,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.252,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.764,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.253,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.422,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.103,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.002,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 30.013,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.072,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.016,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.283,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.672,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.241,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.981,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.334,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.123,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.701,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.259,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.115,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.042,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.116,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.203,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.143,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.857,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.075,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
     "stderr": ""
    }
   },
@@ -84295,6 +110035,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.011,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.063,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.14,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.078,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.607,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.502,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.817,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.225,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.134,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.826,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.372,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.052,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.131,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.666,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.719,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.081,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.045,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.926,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 25.734,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.732,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.041,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.889,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.377,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.887,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.047,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.977,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.174,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.088,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.782,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 38.054,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.751,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.694,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.094,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.85,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.344,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.267,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.621,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.087,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.154,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.176,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.205,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.374,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.92,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
    }
   },
   "lectorjavaphpero": {
@@ -85240,14 +111442,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_exporta_nada": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.005,
+    "real": 45,
     "stderr": ""
    },
    "jbig2_region_lejos": {
@@ -85485,7 +111687,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "smask_miles": {
@@ -85773,6 +111975,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 8.023,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.276,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.493,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.077,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.313,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.301,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 18.903,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.682,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.257,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.89,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.842,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.27,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.041,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.407,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.6,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.523,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.105,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.342,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.13,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.382,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 27.747,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.133,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.615,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.33,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.295,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.44,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.251,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.278,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 32.432,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.742,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 41.399,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.769,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.359,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.326,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.268,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.296,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.449,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.162,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.196,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.736,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.25,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.139,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.139,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.242,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.089,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 32.956,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.84,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.3,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.881,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.317,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.279,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 38.115,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.107,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.129,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.371,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 34.086,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.362,
     "stderr": ""
    }
   },
@@ -87253,6 +113917,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.01,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.834,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.765,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "página 1: sin dibujar todavía: contenidos que se contienen a sí mismos o demasiado anidados"
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.197,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.093,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 44.083,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.119,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.49,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.574,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.085,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.105,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.509,
+    "stderr": "página 1: sin dibujar todavía: contenidos que se contienen a sí mismos o demasiado anidados"
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 17.674,
+    "stderr": "página 1: sin dibujar todavía: contenidos que se contienen a sí mismos o demasiado anidados"
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.806,
+    "stderr": "página 1: sin dibujar todavía: contenidos que se contienen a sí mismos o demasiado anidados"
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.609,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.185,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.401,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.66,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 28.189,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "página 1: sin dibujar todavía: espacio de color que no se puede leer"
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "página 1: sin dibujar todavía: sombreado que no se puede leer"
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.527,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.078,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.517,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.18,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.712,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.064,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.135,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.096,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.587,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.408,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.001,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.217,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.628,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.1,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.785,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.169,
+    "stderr": "página 1: sin dibujar todavía: content stream ilegible: se dibuja hasta el error"
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 38.743,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "página 1: sin dibujar todavía: imagen que no se puede leer"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.015,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.106,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "página 1: sin dibujar todavía: sombreado que no se puede leer"
    }
   },
   "nova": {
@@ -88731,6 +115857,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.009,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.05,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.039,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.044,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 21.725,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.222,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 19.277,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.187,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.254,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.14,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.181,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.402,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 23.568,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.466,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.993,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.042,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.587,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.688,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 22.769,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.055,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.579,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.769,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "page 1: sh: function error: invalid Range interval (1, 0)"
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.458,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.07,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.538,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.963,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.166,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.122,
+    "stderr": "page 1: EI: render error: unknown operator"
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.221,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": "page 1: parse error: unterminated literal string"
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.771,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.43,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": "page 1: embedded font not used: font error: truncated Type 1 binary block: declared 4294967290 bytes, only 645 available"
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.785,
+    "stderr": "page 1: embedded font not used: resource limit exceeded: decoded stream size"
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.214,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "page 1: Do: codec error: bad JPEG restart interval"
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.365,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.115,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.002,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.385,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "page 1: Do: codec error: invalid JPEG Huffman code"
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.122,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
     "stderr": ""
    }
   },
@@ -91105,7 +118693,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.004,
+    "real": 45,
     "stderr": "",
     "asan": {
      "estado": "cuelgue",
@@ -91470,6 +119058,864 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 24.085,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.542,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.209,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.108,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.151,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.344,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_diminutos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 43.872,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.096,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.622,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.079,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.02,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.319,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.13,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.345,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.649,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.555,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 34.73,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.063,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "do_millon": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.335,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.324,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_miles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.082,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.1,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.189,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.11,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazos_anchos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.742,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "recorte_millones": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.101,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.383,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.684,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.898,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.501,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.215,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.099,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jbig2_dobles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.313,
+    "stderr": "",
+    "asan": {
+     "estado": "memoria",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 42.782,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "letras_en_su_sitio": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": "",
+    "asan": {
+     "estado": "cuelgue",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.884,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.106,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -92198,7 +120644,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.002,
+    "real": 45,
     "stderr": ""
    },
    "costura_pesada": {
@@ -92905,7 +121351,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.001,
+    "real": 45,
     "stderr": ""
    },
    "predictor_vacio": {
@@ -92933,7 +121379,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "mosaico_sin_paso": {
@@ -92955,6 +121401,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.235,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.107,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.105,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.167,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.206,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.328,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.53,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.268,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.65,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.119,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.531,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.929,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.221,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.739,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.317,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.251,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.28,
+    "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(nested paints past MAX_NESTED_PAINTS)"
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.004,
+    "stderr": "pdfcer: page 1: note: render notes: ContentApproximated(painted area past COVERAGE_PER_CANVAS, drawn without anti-aliasing), ContentTruncated(painted area past REDUCED_COVERAGE_FACTOR x COVERAGE_PER_CANVAS), ContentTruncated(nested paints past MAX_NESTED_PAINTS)"
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.031,
+    "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(nested paints past MAX_NESTED_PAINTS)"
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.574,
+    "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(nested paints past MAX_NESTED_PAINTS)"
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.141,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.159,
+    "stderr": "pdfcer: page 1: note: render notes: Do(form without /Resources - inherited)"
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 23.366,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.04,
+    "stderr": "pdfcer: page 1: note: render notes: BDC(/OC name not an indirect /Properties entry)"
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": "pdfcer: page 1: note: render notes: BDC(/OC name not an indirect /Properties entry)"
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 18.512,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.149,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.635,
+    "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(painted area past COVERAGE_PER_CANVAS), ContentApproximated(painted area past COVERAGE_PER_CANVAS, drawn without anti-aliasing), ContentTruncated(painted area past REDUCED_COVERAGE_FACTOR x COVERAGE_PER_CANVAS)"
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.309,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.896,
+    "stderr": "pdfcer: page 1: note: render notes: ContentApproximated(painted area past COVERAGE_PER_CANVAS, drawn without anti-aliasing), ContentTruncated(painted area past REDUCED_COVERAGE_FACTOR x COVERAGE_PER_CANVAS)"
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.978,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.047,
+    "stderr": "pdfcer: page 1: note: render notes: d (dash period under half a device pixel - stroked at its ink coverage)"
+   },
+   "recorte_millones": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.955,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.083,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.038,
+    "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: image declares 9000000 sample bytes but its 7-byte stream decodes to at most 7224"
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.321,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.994,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.4,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.042,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": "pdfcer: page 1: note: render notes: Tj(no font)"
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.566,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.116,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.072,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.24,
+    "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JBIG2Decode data: a symbol dictionary has too many symbols"
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JPXDecode data: failed to parse COD marker"
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": "pdfcer: page 1: note: render notes: BDC(/OC name not an indirect /Properties entry)"
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.899,
+    "stderr": "pdfcer: page 1: note: render notes: ContentApproximated(painted area past COVERAGE_PER_CANVAS, drawn without anti-aliasing), ContentTruncated(painted area past REDUCED_COVERAGE_FACTOR x COVERAGE_PER_CANVAS)"
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.22,
+    "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(content stream damaged past its first window)"
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.575,
+    "stderr": "pdfcer: page 1: note: render notes: Do(form without /Resources - inherited), ContentTruncated(no complete operator within 256 MiB)"
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: image notes: image needs 1129576529955 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.171,
+    "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(decoded content held past MAX_PAGE_CONTENT)"
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
     "stderr": ""
    }
   },
@@ -94435,6 +123343,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.011,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.135,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.144,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.073,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.708,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.63,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 18.415,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.257,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.177,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.592,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.363,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.064,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.191,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 38.066,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.365,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 27.269,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.012,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.641,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 27.018,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.697,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.0,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.693,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.975,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.483,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.131,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.003,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.28,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 38.055,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.745,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.277,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.105,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.416,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.179,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.09,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.712,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.091,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.009,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.147,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.215,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.033,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 24.17,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.191,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.264,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
    }
   },
   "sangria": {
@@ -95779,7 +125149,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.032,
+    "real": 45,
     "stderr": ""
    },
    "devicen_veinte": {
@@ -95913,6 +125283,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.012,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.033,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.151,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 8.22,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.341,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.469,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.548,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.079,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.147,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.139,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.027,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 21.936,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 35.569,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 35.479,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.153,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.253,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.212,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.321,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.011,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.485,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.799,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.605,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.7,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.68,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.031,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 41.656,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.612,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.153,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.037,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.454,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.041,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.18,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.593,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.014,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.011,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.033,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.044,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.054,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.236,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.33,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.351,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.019,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.049,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.066,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
     "stderr": ""
    }
   },
@@ -97251,7 +127083,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.011,
+    "real": 45,
     "stderr": ""
    },
    "funciones_cosidas": {
@@ -97392,6 +127224,468 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.02,
+    "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.018,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.05,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.236,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.17,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.309,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 11.294,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.426,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.044,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.11,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.165,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.505,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 27.895,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 16.405,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.278,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.526,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.009,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 10.77,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.034,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.023,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.032,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.283,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.052,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.48,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.139,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 20.42,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.221,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.606,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.069,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.255,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.911,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.648,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.025,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 13.394,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.017,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.029,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.225,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.097,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.03,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "memoria",
+    "senal": null,
+    "sanitizer": false,
+    "real": 7.746,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.036,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.944,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.051,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.869,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.118,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
     "stderr": ""
    }
   },
@@ -98142,7 +128436,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 45.014,
+    "real": 45,
     "stderr": ""
    },
    "funciones_abanico": {
@@ -98872,6 +129166,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.246,
     "stderr": "página 1: 3884 problemas; el primero: No se pudo aplicar /SMask en el estado gráfico /B: No se pudo crear la máscara suave: Se agotó el presupuesto de memoria de transparencia de la página"
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.216,
+    "stderr": "página 1: 1 problemas; el primero: La anidación de patrones supera el límite de 16"
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.635,
+    "stderr": "página 1: 1 problemas; el primero: La anidación de patrones supera el límite de 16"
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.36,
+    "stderr": "página 1: 1 problemas; el primero: La anidación de patrones supera el límite de 16"
+   },
+   "patrones_dobles": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.205,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.453,
+    "stderr": "página 1: 12 problemas; el primero: No se pudo crear el grupo de transparencia: Se agotó el presupuesto de memoria de transparencia de la página"
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.53,
+    "stderr": "página 1: 8562 problemas; el primero: No se pudo crear el grupo de transparencia: Se agotó el presupuesto de memoria de transparencia de la página"
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 19.863,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.048,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.676,
+    "stderr": "página 1: 269 problemas; el primero: No se pudo crear el grupo de transparencia: Se agotó el presupuesto de memoria de transparencia de la página"
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.125,
+    "stderr": "página 1: 307 problemas; el primero: No se pudo crear el grupo de transparencia: Se agotó el presupuesto de memoria de transparencia de la página"
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.147,
+    "stderr": "página 1: 282 problemas; el primero: No se pudo crear el grupo de transparencia: Se agotó el presupuesto de memoria de transparencia de la página"
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.256,
+    "stderr": "página 1: 1 problemas; el primero: No se pudo crear el grupo de transparencia: Se agotó el presupuesto de memoria de transparencia de la página"
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.099,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.619,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 9.966,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 3.343,
+    "stderr": "página 1: 927 problemas; el primero: No se pudo crear el grupo de transparencia: Se agotó el presupuesto de memoria de transparencia de la página"
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.492,
+    "stderr": "página 1: 4236 problemas; el primero: No se pudo aplicar /SMask en el estado gráfico /B: No se pudo crear la máscara suave: Se agotó el presupuesto de memoria de transparencia de la página"
+   },
+   "forms_diez_veces": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.641,
+    "stderr": "página 1: 125 problemas; el primero: No se pudo crear el grupo de transparencia: Se agotó el presupuesto de memoria de transparencia de la página"
+   },
+   "forms_cuartos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 15.258,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 23.834,
+    "stderr": "página 1: 51261 problemas; el primero: La expresión /VE de contenido opcional no es válida"
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.205,
+    "stderr": "página 1: 1 problemas; el primero: La expresión /VE de contenido opcional no es válida"
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.196,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.068,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.109,
+    "stderr": "página 1: 1 problemas; el primero: Espacio de color no admitido: /DeviceN: El número de tintas no es válido: 49"
+   },
+   "devicen_muestras": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.345,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.18,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.095,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.536,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.84,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.133,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.022,
+    "stderr": "página 1: 2 problemas; el primero: El path supera el tope de 8388608 segmentos"
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 12.174,
+    "stderr": "página 1: 3 problemas; el primero: Una tinta supera el tope de 10000 trazos"
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.338,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.114,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.668,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "cuelgue",
+    "senal": null,
+    "sanitizer": false,
+    "real": 45,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 22.376,
+    "stderr": "página 1: 12 problemas; el primero: Se esperaba un diccionario en /G0"
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 5.85,
+    "stderr": "página 1: 100 problemas; el primero: La salida de Flate supera el tope de 268435456 bytes"
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.043,
+    "stderr": "página 1: 1 problemas; el primero: El programa de la fuente /X está dañado: El FDSelect CFF apunta a un Font DICT fuera de rango: 205"
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.587,
+    "stderr": "página 1: 1 problemas; el primero: La fuente /X tiene glifos ilegibles que se omiten (el primero, el 1: La charstring supera el tope de 200000 operaciones)"
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": "página 1: 1 problemas; el primero: No se pudo leer el programa de la fuente /X: Longitud de charstring Type 1 inválida: 4294967290"
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.259,
+    "stderr": "página 1: 2 problemas; el primero: No se pudo leer el programa de la fuente /N0: La salida de Flate supera el tope de 268435456 bytes; se usa una fuente sustituta"
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.176,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.285,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.089,
+    "stderr": "página 1: 1 problemas; el primero: No se pudo dibujar la imagen: El stream JPEG está truncado"
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.147,
+    "stderr": "página 1: 1 problemas; el primero: JBIG2: segmento 22: JBIG2: se agotó el presupuesto de trabajo"
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.028,
+    "stderr": "página 1: 1 problemas; el primero: Imagen /Im inválida: JPX: demasiados cambios de progresión"
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.109,
+    "stderr": "página 1: 1 problemas; el primero: La expresión /VE de contenido opcional no es válida"
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 14.257,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.882,
+    "stderr": "página 1: 1 problemas; el primero: Un operador del content stream ocupa más de 67108864 bytes"
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 27.122,
+    "stderr": "página 1: 1 problemas; el primero: El contenido leído por partes supera el tope de 4294967296 bytes"
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": "página 1: 1 problemas; el primero: Imagen /I0: dimensiones fuera de los límites: 268435456 × 1000"
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.061,
+    "stderr": "página 1: 1 problemas; el primero: No se pudo dibujar la imagen: Marcador inesperado 0xda dentro del scan JPEG"
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.613,
+    "stderr": "página 1: 1 problemas; el primero: Una anotación /Squiggly supera el tope de 80000 coordenadas"
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.022,
+    "stderr": "página 1: 1 problemas; el primero: La función de tipo 4 anida más de 64 llaves"
    }
   },
   "tizona": {
@@ -100351,6 +131107,468 @@ window.ARENA_ESTABILIDAD = {
     "sanitizer": false,
     "real": 0.012,
     "stderr": ""
+   },
+   "patrones_triangulo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "patrones_trazo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.026,
+    "stderr": ""
+   },
+   "patrones_plantilla": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "patrones_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.031,
+    "stderr": ""
+   },
+   "celda_grupos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "mascara_texturas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "grupos_diminutos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.043,
+    "stderr": ""
+   },
+   "grupo_trazos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.32,
+    "stderr": ""
+   },
+   "mosaico_solapado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.068,
+    "stderr": ""
+   },
+   "grupo_trescientas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.228,
+    "stderr": ""
+   },
+   "grupo_multiplicado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.388,
+    "stderr": ""
+   },
+   "grupo_colocado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.006,
+    "stderr": ""
+   },
+   "grupos_multiplicados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.104,
+    "stderr": ""
+   },
+   "copias_distintas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "copias_giradas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.067,
+    "stderr": ""
+   },
+   "lineas_en_grupo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.11,
+    "stderr": ""
+   },
+   "copias_colores": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.035,
+    "stderr": ""
+   },
+   "recortes_mascara": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.057,
+    "stderr": ""
+   },
+   "forms_diez_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.906,
+    "stderr": ""
+   },
+   "forms_curva": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.071,
+    "stderr": ""
+   },
+   "forms_fusion": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.5,
+    "stderr": ""
+   },
+   "forms_cuartos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.097,
+    "stderr": ""
+   },
+   "do_millon": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.196,
+    "stderr": ""
+   },
+   "form_blancos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 4.119,
+    "stderr": ""
+   },
+   "form_blancos_flate": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.508,
+    "stderr": ""
+   },
+   "ocmd_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 6.205,
+    "stderr": ""
+   },
+   "ocmd_not": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "fuentes_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.083,
+    "stderr": ""
+   },
+   "forms_todos_con_todos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.043,
+    "stderr": ""
+   },
+   "devicen_cuarenta": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.008,
+    "stderr": ""
+   },
+   "devicen_muestras": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 30.012,
+    "stderr": ""
+   },
+   "funciones_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.046,
+    "stderr": ""
+   },
+   "rango_al_reves": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "mallas_miles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.851,
+    "stderr": ""
+   },
+   "trazos_doblados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.518,
+    "stderr": ""
+   },
+   "trazos_anchos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.193,
+    "stderr": ""
+   },
+   "trazo_lejano": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.439,
+    "stderr": ""
+   },
+   "guiones_cruzados": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.013,
+    "stderr": ""
+   },
+   "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.751,
+    "stderr": ""
+   },
+   "tinta_repetida": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.016,
+    "stderr": ""
+   },
+   "tinta_guiones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.939,
+    "stderr": ""
+   },
+   "en_linea_ei": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "blancos_entre": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.021,
+    "stderr": ""
+   },
+   "endstream_repetido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.012,
+    "stderr": ""
+   },
+   "objetos_en_contenido": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "objstm_doce": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.329,
+    "stderr": ""
+   },
+   "objstm_cien": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.976,
+    "stderr": ""
+   },
+   "cff_fdselect": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.003,
+    "stderr": ""
+   },
+   "cid_glifos_vacios": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 2.189,
+    "stderr": ""
+   },
+   "type1_exponente": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.005,
+    "stderr": ""
+   },
+   "type1_largo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.004,
+    "stderr": ""
+   },
+   "tt_voltea": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.007,
+    "stderr": ""
+   },
+   "fuentes_infladas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.175,
+    "stderr": ""
+   },
+   "differences_enorme": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.158,
+    "stderr": ""
+   },
+   "jpeg_rellenos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.024,
+    "stderr": ""
+   },
+   "jpeg_cortado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.015,
+    "stderr": ""
+   },
+   "jbig2_dobles": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.041,
+    "stderr": ""
+   },
+   "jpx_tramos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.1,
+    "stderr": ""
+   },
+   "ocmd_ramas": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "letras_enormes": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.234,
+    "stderr": ""
+   },
+   "letras_en_su_sitio": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.179,
+    "stderr": ""
+   },
+   "flate_dos_veces": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 1.696,
+    "stderr": ""
+   },
+   "ccitt_ancho": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.01,
+    "stderr": ""
+   },
+   "jpeg_barridos": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.06,
+    "stderr": ""
+   },
+   "ondulado": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.159,
+    "stderr": ""
+   },
+   "ps4_hondo": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 0.02,
+    "stderr": ""
    }
   }
  },
@@ -101247,58 +132465,59 @@ window.ARENA_ESTABILIDAD = {
   }
  },
  "notas": {
-  "pdfium": "Se cuelga en fase_guion (líneas de guiones con una fase de 36 cifras). Se cuelga además en capas_ciclo. Se cuelga además en patron_propio. Se queda además sin memoria en form_doble. Se cuelga en jbig2_exporta_nada. Se queda sin memoria en type1_subrs. De los 199 casos del 27-12-2026 aguanta 186. De los 211 casos del 28-12-2026 aguanta 197. De los nuevos se le resisten: recortes_curvos.",
-  "asscii": "Arnés: aguanta los 74 casos de entonces. Asignador con tope de 512 MiB. Catalogado en la revisión: pages.c escribe estructuras internas de MuPDF (fwd_page_map, map_page_count) para recorrer árboles de más de 8192 páginas, correcto con la 1.28.7 pero peligroso con otra versión. Los 199 casos del 27-12-2026 los aguanta todos. Los 211 casos del 28-12-2026 los aguanta todos.",
-  "sumatrapdf": "Se cae en ocmd_cadena, con cien mil capas opcionales en cadena. De los 199 casos del 27-12-2026 aguanta 193. De los nuevos se le resisten: blancos_dobles, mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 203. De los nuevos se le resisten: patrones_sin_color, mosaico_sin_paso.",
-  "pdfjs": "Se cuelga en clip_hondo (200.000 recortes anidados), en guion_q (40.000 q sin Q y un patrón de guiones de 100.000 números), en contenidos_miles (un /Contents de 300.000 streams) y en diccionario_ancho (400.000 nombres en los recursos de la página). Con la bomba de descompresión va justo: la aguanta por unos segundos. El fuzzing, 149/150: un cuelgue. Se cuelga además en capas_ciclo. Se cuelga en jbig2_exporta_nada. Se queda sin memoria en un_bloque. De los 199 casos del 27-12-2026 aguanta 179. De los nuevos se le resisten: blancos_dobles, trazos_tenues, w2_tope, smask_ramas, runlength_gigante. De los 211 casos del 28-12-2026 aguanta 188. De los nuevos se le resisten: recortes_texto, patrones_sin_color, mascara_cambiada.",
-  "pdfkit": "Se cuelga en fase_guion (líneas de guiones con una fase de 36 cifras) y se cae en longitud_cadena (60.000 streams cuyo /Length apunta al siguiente). Se cuelga en runlength_cuatro y jbig2_exporta_nada. Se queda sin memoria en type1_subrs. De los 199 casos del 27-12-2026 aguanta 185. De los nuevos se le resisten: codigos_rangos, ida_y_vuelta, triangulos_largos, recorte_miles. De los 211 casos del 28-12-2026 aguanta 196. De los nuevos se le resisten: recortes_curvos.",
-  "poppler": "Arnés: se queda sin memoria con 40.000 q sin Q y un patrón de guiones de 100.000 números (guion_q): copia el estado gráfico entero, guiones incluidos, en cada q, sin tope de anidamiento. Se cuelga además en guion_absurdo, capas_ciclo y trailer_miles. Se cuelga en diccionario_hondo y jbig2_exporta_nada. De los 199 casos del 27-12-2026 aguanta 182. De los nuevos se le resisten: trazos_tenues, smask_ramas, recursos_repetidos, capas_mosaico. De los 211 casos del 28-12-2026 aguanta 191. De los nuevos se le resisten: patrones_sin_color, guiones_minimos, mosaico_sin_paso.",
-  "ghostscript": "Se cuelga en fuente_directa (una fuente directa con un /W de un cuarto de millón de entradas y un millón de `Tf`): vuelve a leer la fuente en cada `Tf`. Se cuelga además en guion_absurdo. De los 199 casos del 27-12-2026 aguanta 187. De los nuevos se le resisten: trazos_tenues, smask_ramas, ida_y_vuelta, capas_mosaico, funciones_cosidas. De los 211 casos del 28-12-2026 aguanta 200. De los nuevos se le resisten: mosaico_sin_paso.",
-  "xpdf": "Se cae (SIGSEGV) con un árbol de páginas de 50.000 niveles (arbol_hondo): lo recorre con recursión y desborda la pila. Hasta el 23-12-2026 nuestro adaptador lo contaba como un error limpio. Se queda sin memoria en guion_q (40.000 q sin Q y un patrón de guiones de 100.000 números): copia el estado gráfico entero, guiones incluidos, en cada q, sin tope de anidamiento. Se cuelga además en capas_ciclo y trailer_miles. Se cuelga en diccionario_hondo y ccitt_filas. De los 199 casos del 27-12-2026 aguanta 190. De los nuevos se le resisten: mosaico_lejisimos, ida_y_vuelta. De los 211 casos del 28-12-2026 aguanta 202.",
-  "puntillista": "La versión 5 (PR n.º 100) es KriptaPDF por dentro y aguanta lo mismo: 139 de los 142 casos y el fuzzing, 150/150. Se le resisten los mismos dos, resaltado_lista y bbox_repetida, donde pide más de 10 GB, porque guarda cada lectura de una lista repetida hasta el final de la página. Se queda sin memoria en bbox_nombre. De los 199 casos del 27-12-2026 aguanta 195. Con ASan y UBSan cae además en: mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 207.",
-  "laminapdf": "La v0.10.2 (PR n.º 164) aguanta los 211 casos y el fuzzing (150/150), también con ASan y UBSan. De la revisión: arregla la máscara suave que cambia debajo de un recorte grande (5.000 cambios, de 6,6 GB a 43 MB, aunque tarda 20 s), pero con 3.000 recortes seguidos encima sigue sin acabar en 40 s. Siguen dos de antes: 60.000 imágenes en línea en ASCII85 sin su marca de final la cuelgan (a PDFium también), y 33 imágenes de 64.000 filas aplastadas en una sola línea la tienen más de un minuto.",
-  "kret-pdf-engine": "La arena-d2bdff5 (PR n.º 117) aguanta en la versión normal todos los casos menos uno: se cae con glifo_compuesto, una letra hecha de sí misma, porque stb_truetype la sigue hasta desbordar la pila. Los sanitizers destapan tres números descomunales convertidos a entero (union_enorme, curva_enorme y ps4_copia_doble), y con ellos glifos_cadena no acaba a tiempo. El fuzzing, 150/150; con los sanitizers, 147. De la revisión, y serio: una región JBIG2 colocada en el borde del rango de enteros le hace escribir fuera de la memoria y se cae. Además se cuelga con un diccionario JBIG2 que no exporta nada y con una fuente Type 1 cuyas subrutinas se llaman en cadena. Se cuelga en jbig2_exporta_nada y type1_subrs. Se cae en jbig2_region_lejos. Se queda sin memoria en runlength_cuatro y un_bloque. De los 199 casos del 27-12-2026 aguanta 186. De los nuevos se le resisten: recursos_repetidos. Con ASan y UBSan cae además en: t1_othersubr, tt_tabla_lejos, cmap12_vuelta, cmap_lejos. De los 211 casos del 28-12-2026 aguanta 198.",
-  "boquitapdf": "La v3.2.1 (PR n.º 69) aguanta 70 de los 74 casos de entonces y el fuzzing (150/150), también con ASan y UBSan. Corrige los cinco en los que caía la v3.2.0: cff_indice_desordenado, malla_fila_enorme, ps4_cuadrados, ccitt_tramos_cero y guion_lejano. Leídos en el código, sin caso: glifos compuestos y subrutinas de fuente sin tope de trabajo, y llaves anidadas en funciones tipo 4 sin tope de profundidad. Se cuelga además en capas_ciclo y trailer_miles. Se queda además sin memoria en guion_nulo. Se cuelga además en glifo_compuesto. Se cuelga además en guiones_gruesos y bbox_repetida. Se cuelga en bbox_nombre. De los 199 casos del 27-12-2026 aguanta 187. De los nuevos se le resisten: cmap_lejos, recursos_repetidos. De los 211 casos del 28-12-2026 aguanta 198. De los nuevos se le resisten: objeto_sin_cerrar.",
-  "kriptapdf": "«The Two Towers» 235fad5 (PR n.º 108) aguanta 141 de los 142 casos y el fuzzing, 150/150, también con ASan y UBSan. Los dos que se le resistían, resaltado_lista y bbox_repetida, ya no le cuestan nada: recuerda las listas de números que se repiten. Si la lista lleva algo que no sea un número, sigue guardando cada lectura y se queda sin memoria. Se queda sin memoria en bbox_nombre. De los 199 casos del 27-12-2026 aguanta 197. Con ASan y UBSan cae además en: mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 209.",
-  "quijote": "Se queda sin memoria o se cuelga en guion_lejano (líneas de guiones que se salen de la página y acaban a 10⁹ pt). Los otros 71 casos los aguanta. Bajo UBSan, el fuzzing (148/150) destapa comportamiento indefinido al leer números: xref_tabla convierte -1 a unsigned long long (fichero.c:687) y leer_objeto, 1e12 a int (objetos.c:280). Y bajo UBSan, malla_fila_enorme convierte a entero un /VerticesPerRow que no cabe (sombra.c:68), callado en la versión normal. Se queda además sin memoria en guion_absurdo. Se cuelga además en guiones_gruesos. Y bajo UBSan, objeto_da_la_vuelta convierte a int un número de objeto que no cabe (objetos.c:279), callado en la versión normal. De los 199 casos del 27-12-2026 aguanta 193. De los 211 casos del 28-12-2026 aguanta 205.",
-  "sioyek": "Se cae en ocmd_cadena, con cien mil capas opcionales en cadena. De los 199 casos del 27-12-2026 aguanta 196. De los nuevos se le resisten: mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 208.",
-  "churro": "La v2.2 (PR n.º 112) aguanta 136 de los 142 casos y el fuzzing (150/150). Con una lista anidada sin fin (lista_honda) y con un `copy` que duplica la pila (ps4_copia_doble) PHP se cierra; con grupos knockout anidados (knockout_anidado) se queda sin memoria, y con códigos de 24 cifras en un /ToUnicode (tounicode_largo) entra en un bucle. Son los cuatro que quedan de la 2.1. De la revisión: si un formulario o una máscara suave no se pueden decodificar, la capa se queda abierta y la página sale en negro o en blanco sin avisar (nuevo; la 2.1 lo llevaba mejor). Se cuelga en diccionario_hondo. Se queda sin memoria en un_bloque. Se cierra además en a85_zetas: 1,2 gigas de ceros que salen de un montón de letras z. De los 199 casos del 27-12-2026 aguanta 190. De los nuevos se le resisten: codigos_rangos. De los 211 casos del 28-12-2026 aguanta 202.",
-  "anacleto": "La 0.7.0 (PR n.º 171) aguanta los 211 casos y el fuzzing (150/150), también con ASan y UBSan. De la revisión, comprobado con ASan: siguen los dos fallos de la 0.6.0 (con 40 tintas lee fuera de la pila, y una cadena de más de veinte patrones le hace usar memoria que ya había soltado), y aparece otro del mismo estilo con muchos formularios transparentes dentro de un patrón. Además, 20.000 líneas dentro de un grupo semitransparente, que la 0.6.0 pintaba en menos de un segundo, ahora le cuestan 15.",
-  "pdfinitivo": "La v0.1.5 aguanta 67 de los 74 casos de entonces y el fuzzing (150/150). Se queda sin memoria en motas_colores, el caso dirigido a ella: junta en lotes los trazos de longitud cero seguidos y reserva unos 64 KB por cada cambio de color. Se cae en longitud_cadena (desborda la pila) y se cuelga en diccionario_ancho (400.000 nombres en los recursos de la página). Anotado en la revisión, sin caso: juntar_guiones de coste cuadrático, mosaicos anidados hasta 192 niveles y un JPEG con muchos marcadores SOS, que decodifica entero en cada uno. Se cuelga además en objstm_propio (un object stream que guarda dentro el número de sus objetos). Se cuelga además en trailer_miles. Se cuelga además en form_doble. Se queda además sin memoria en patron_propio. Se queda sin memoria en runlength_cuatro. De los 199 casos del 27-12-2026 aguanta 188. De los nuevos se le resisten: mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 199. De los nuevos se le resisten: objeto_sin_cerrar.",
-  "darkline": "La v1.6.1 (commit 11331522, PR n.º 133) aguanta los 152 casos y el fuzzing (150/150), también jbig2_exporta_nada, en el que se colgaba la 1.5.22. De la revisión, comprobado: se cuelga con cien mil formularios repetidos cuyos recursos son un diccionario enorme (MuPDF tarda 0,6 s) y con miles de funciones que comparten una lista larguísima. Y, nuevo, guarda el contorno de cada trazo curvo fino que se repite: con 200 grosores gasta 3 GB y 23 s (antes, 0,6 GB y 7 s). De los 199 casos del 27-12-2026 aguanta 197. De los nuevos se le resisten: recursos_repetidos, bi_repetido. De los 211 casos del 28-12-2026 aguanta 209.",
-  "onlyoffice": "Arnés: se cierra con SIGSEGV ante un árbol de páginas de 50.000 niveles (arbol_hondo), se cuelga con 200.000 recortes anidados sin cerrar (clip_hondo) y se queda sin memoria con 40.000 q sin Q y un patrón de guiones de 100.000 números (guion_q): copia el estado gráfico entero, guiones incluidos, en cada q. Además, se cuelga en guion_lejano. Se cierra además en objstm_propio (un object stream que guarda dentro el número de sus objetos). Se cuelga además en guion_absurdo, capas_ciclo y trailer_miles. Se cierra además en patron_propio. De los 199 casos del 27-12-2026 aguanta 180. De los nuevos se le resisten: trazos_tenues, mosaico_lejisimos, runlength_gigante, ccitt_ampliado. De los 211 casos del 28-12-2026 aguanta 188. De los nuevos se le resisten: recortes_texto, recortes_curvos, patrones_sin_color, guiones_minimos.",
-  "galgo": "Arnés: aguanta 73 de los 74 casos de entonces. Con PDFs hostiles solo provoca pánicos, abortos y crecimiento de memoria sin tope (zonas de Deflate, Trozos; desbordamiento del predictor en documento.rs:628), no corrupción. Se cuelga además en arbol_ciclo_ancho. Se queda sin memoria en un_bloque. De los 199 casos del 27-12-2026 aguanta 196. De los 211 casos del 28-12-2026 aguanta 207. De los nuevos se le resisten: predictor_vacio.",
-  "centollo": "La v2.0.0 (PR n.º 159) aguanta los 199 casos y el fuzzing (150/150). De la revisión, comprobado: una imagen de 8000×8000 usada setenta veces en posiciones con decimales le agota el presupuesto y deja la página sin dibujar, porque la descomprime entera cada vez (nuevo; la 1.9.0 lo hacía en 0,2 s; src/native/images.rs). Un JPEG con 230 MB de metadatos le hace pedir 2,5 GB (nuevo). Los 40.000 trazos anchos y tenuísimos le cuestan 17 s, algo menos que antes. Y sigue de la 1.7.0: con más de 4.096 rectángulos rellenos y trazados a la vez, las esquinas salen en punta aunque se pidan redondas (crates/raster/src/boxes.rs). De los 211 casos del 28-12-2026 aguanta 210. De los nuevos se le resisten: mosaico_sin_paso.",
-  "tinta": "La v0.5.0 (PR n.º 131) aguanta 149 de los 152 casos (la 0.4.0, 141) y el fuzzing (150/150). Se queda sin memoria en jpx_lado_enorme y ccitt_filas, y se cuelga en forms_cruzados. De la revisión, comprobado: desborda la pila si un patrón y un formulario comparten el mismo diccionario de recursos, se cuelga con doce formularios que lo comparten y con un mosaico de celda descomunal, y acaba en pánico con una máscara de transparencia que cae fuera de la página. MuPDF y PDFium aguantan los cuatro. De los 199 casos del 27-12-2026 aguanta 192. De los nuevos se le resisten: smask_ramas, mosaico_lejisimos, recursos_comunes, forms_diez_nombres. De los 211 casos del 28-12-2026 aguanta 203. De los nuevos se le resisten: patrones_sin_color.",
-  "teseo": "La versión en Blood (bdffa87, PR n.º 120) aguanta 141 de los 142 casos y el fuzzing (150/150). De la revisión: se queda sin memoria con una imagen comprimida en un solo bloque Deflate que se hincha sin fin. Los otros trece PDFs hostiles que han tumbado a otros lectores, sin despeinarse. Si una página lo hace tropezar, da un error y sigue vivo. Se queda sin memoria en un_bloque. De los 199 casos del 27-12-2026 aguanta 198. De los 211 casos del 28-12-2026 aguanta 210.",
-  "gopdf": "La v0.1.8 (PR n.º 136) aguanta los 152 casos y el fuzzing (150/150). Corrige los tres en los que caía la 0.1.7: el programa sin fin de una fuente TrueType, la imagen que se hincha en un solo bloque Deflate y las cuatro capas de RunLength. De los 199 casos del 27-12-2026 aguanta 198. De los nuevos se le resisten: ccitt_ampliado. De los 211 casos del 28-12-2026 aguanta 210.",
-  "reader-core": "La v0.5.1 (PR n.º 96) aguanta 137 de los 142 casos y el fuzzing (150/150). Los cuatro que se le resisten nacen de su revisión: se cuelga con listas de funciones anidadas en abanico (funciones_listas, work_limits.rs) y con millones de marcas abiertas (marcas_abiertas), y se queda sin memoria con un color larguísimo copiado por miles de `q` (color_largo) y con guiones que acaban a mil millones de puntos dentro de un mosaico (guiones_mosaico, pdf_fast.rs). Se queda sin memoria en un_bloque. Se cuelga además en forms_cruzados (miles de formularios que se nombran entre sí). De los 199 casos del 27-12-2026 aguanta 192. De los nuevos se le resisten: recursos_repetidos. De los 211 casos del 28-12-2026 aguanta 204.",
-  "cotapdf": "Arnés: se cuelga con un /Contents de 300.000 streams pequeños (contenidos_miles), el caso dirigido a él: descomprime los streams de /Contents con un hilo del sistema por stream, sin tope (render/content.rs: page_contents). Catalogados en la revisión, solo DoS: CCITT sin tope de filas, presupuesto de Inflate que se comprueba tarde, funciones de costura exponenciales, predictor PNG de 2 GB, JBIG2 a un byte por píxel y un pánico por desbordamiento en las object streams. Se cuelga además en fuente_directa (una fuente directa con un /W de un cuarto de millón de entradas y un millón de `Tf`). Se cuelga además en diccionario_ancho (400.000 nombres en los recursos de la página). Se cuelga además en fuentes_alias (lo mismo que fuente_directa, después de usar otros 200 nombres de fuente). Se cuelga además en capas_ciclo y trailer_miles. Se cuelga además en glifo_compuesto. Se cuelga en jbig2_exporta_nada. Se queda sin memoria en type1_subrs. De los 199 casos del 27-12-2026 aguanta 182. De los nuevos se le resisten: patrones_formularios, recursos_repetidos. De los 211 casos del 28-12-2026 aguanta 194.",
-  "parrocha": "La v0.1.13 (PR n.º 75) aguanta 68 de los 74 casos de entonces y el fuzzing (150/150, también con ASan y UBSan), y corrige tres en los que caía la v0.1.12: jpx_componente_vacio, funciones_lista y union_enorme. Cae en los cuatro nacidos de su revisión: escribe fuera de su memoria si el primer stream de /Contents se infla más de 64 veces (inflado_doble), aborta con /Resources tras 50 referencias (recursos_cadena) y, con ASan, lee memoria ya liberada (bbox_referencias) y fuera de la pila (dominio_ancho). Se cuelga en trailer_miles y en glifo_compuesto. Se queda sin memoria en type1_subrs. De los 199 casos del 27-12-2026 aguanta 185. De los nuevos se le resisten: blancos_dobles. Con ASan y UBSan cae además en: patrones_formularios, w2_tope, devicen_veinte. De los 211 casos del 28-12-2026 aguanta 197.",
-  "goodhartpdf": "De los 199 casos del 27-12-2026 aguanta 197. De los nuevos se le resisten: capas_mosaico. De los 211 casos del 28-12-2026 aguanta 209.",
-  "zigzagpdf": "La v0.2.0 (PR n.º 165) aguanta los 211 casos y el fuzzing (150/150), también compilada con comprobación de límites (ReleaseSafe). Arregla los quince formularios en cadena con diez nombres cada uno, que colgaban a la 0.1.11. De la revisión: esa misma cadena, con un relleno que cruza la página entera en la última hoja, la sigue colgando. Y trae topes por página que callan: a partir de 4.096 máscaras suaves pinta sin máscara, y a partir de 4.096 grupos o anotaciones deja de pintarlos.",
-  "legio": "v0.2.1 (PR n.º 81). Aguanta los 74 casos de entonces, también con ASan y UBSan: arreglados los tres en que caía la v0.1.0 (ps4_negada, puntos_grosor y capas_ciclo). En el fuzzing, 150/150; con sanitizers, 149/150, por un número infinito convertido a entero al leer el índice, en el código de MuPDF que le sirve de reserva (pdf-xref.c). De la revisión: un operador `sc` sin operandos junto a un flujo de más de 4 MB lee un puntero nulo (vuelo.c), y los TJ de millones de letras, las líneas degeneradas y un contenido repetido cientos de veces gastan memoria sin tope. Se queda además sin memoria en guiones_gruesos. De los 199 casos del 27-12-2026 aguanta 194. De los nuevos se le resisten: blancos_dobles. Con ASan y UBSan cae además en: jpeg_tabla_quince, jbig2_delgado. De los 211 casos del 28-12-2026 aguanta 204. Con ASan y UBSan cae además en: patrones_sin_color, mosaico_sin_paso.",
-  "solstice": "La v0.9.0 (PR n.º 163) aguanta los 211 casos y el fuzzing (150/150), como la 0.8.1. De la revisión: un mismo grupo transparente grande, llamado 300 veces, lo tiene más de 20 s dibujando (ya pasaba en la 0.8.1; a los maduros les cuesta una décima). Sigue el tope que calla: con muchos glifos Type 3 deja de pintar a los 50.000 sin avisar.",
-  "corchete": "La 0.21 (PR n.º 162) aguanta 206 de los 211 casos y el fuzzing entero (150/150): nada lo cierra ni lo deja sin memoria. Los cinco que faltan lo tienen más de 45 s pensando: contenidos_miles, fuentes_alias, flujo_repetido, ps4_if_suelto y ve_ramas. Con form_rejilla y mascara_cambiada ya puede. De la revisión: un contenido que se hincha de 120 KB a 120 MB lo deja colgado, como a la 0.19.",
-  "thorpedf": "Aguanta el fuzzing (150/150) y 71 de los 74 casos de entonces: en union_enorme, bajo UBSan, convierte a entero una coordenada que no cabe (thp_trazador_2d.c:2268), callado en la versión normal. Aparte, en el corpus de PDFs reales se cae en 36 de las 815 páginas. Anotado en la revisión: ASCII85 con la abreviatura z y los Forms anidados. Bajo UBSan cae además en guion_absurdo, callado en la versión normal. Se cierra además en patron_propio. Con ASan, en jpeg_muestreo (un JPEG con factores de muestreo raros) se sale de un búfer de la pila, callado en la versión normal. De los 199 casos del 27-12-2026 aguanta 193. De los nuevos se le resisten: blancos_dobles. Con ASan y UBSan cae además en: grupo_dos_veces. De los 211 casos del 28-12-2026 aguanta 205.",
-  "azahar": "La v0.2.0 (PR n.º 172) aguanta los 211 casos y el fuzzing entero (150/150): ya puede con las 40 capas de mosaicos y con los recursos heredados, que se comían los 24 GB. De la revisión: una función con el rango al revés todavía lo hace saltar con un pánico. Y sigue con topes que callan: lo que pasa de dos millones de órdenes dentro de formularios no se dibuja ni se avisa, los guiones se cortan a los 50.000 y, desde la máscara suave 65, pinta sin máscara.",
-  "bloodpdf": "Aguanta 70 de los 74 casos de entonces y el fuzzing (150/150). Desborda la pila con un espacio de color y con un JBIG2 que se tienen a sí mismos como base (indexed_ciclo, jbig2_ciclo) y con un mosaico relleno de sí mismo (patron_propio), y se cuelga con un Form que se llama dos veces (form_doble), porque solo corta por profundidad. Se queda sin memoria en type1_subrs. De los 199 casos del 27-12-2026 aguanta 180. De los nuevos se le resisten: codigos_rangos, smask_ramas, mosaico_lejisimos, ps4_larga. De los 211 casos del 28-12-2026 aguanta 191. De los nuevos se le resisten: mascara_cambiada.",
-  "cobolpdf": "La v0.6.2 (PR n.º 99) aguanta 141 de los 142 casos y el fuzzing (150/150), como la v0.6.1. No siempre dibuja lo mismo: en la v0.6.1, una página de PDFs reales salía sin sus degradados unas 7 veces de cada 1.000, y el autor avisa de que sigue sin resolver. Se cuelga en jbig2_exporta_nada. De los 199 casos del 27-12-2026 aguanta 195. De los nuevos se le resisten: trazos_tenues, jpeg_progresivos, smask_ramas. De los 211 casos del 28-12-2026 aguanta 206. De los nuevos se le resisten: mascara_cambiada.",
-  "colibri": "La v1.3.0 (PR n.º 139) aguanta los 152 casos y el fuzzing (150/150), como la 1.2.2. De la revisión, comprobado: si un mismo mosaico se usa a dos escalas en la página, el motor entra en pánico y da la página por perdida, con un error limpio (interp.rs:347); con la celda girada es nuevo de esta versión. Su adaptador sigue abandonando por su cuenta a los 42 s o a los 16 GB, por debajo de los límites de la arena. Los 199 casos del 27-12-2026 los aguanta todos. Los 211 casos del 28-12-2026 los aguanta todos.",
-  "cove": "La versión del 27-12-2026 (PR n.º 149) aguanta los 152 casos y el fuzzing (150/150). De la revisión, comprobado: si la página tiene mucho contenido y un recorte que no es un rectángulo cruza su borde inferior, se le desborda una resta y sale en blanco (clip.rs:77); capas opcionales con una /VE de 900 condiciones, y así cinco niveles, la cuelgan; y un formulario con un recorte de cien mil puntos y cien mil rellenos se come la memoria, porque guarda una copia del recorte con cada relleno. De los 199 casos del 27-12-2026 aguanta 198. De los nuevos se le resisten: mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 210.",
-  "emipdf": "La v1.2.0 (PR n.º 167) aguanta los 211 casos y el fuzzing (150/150), también con ASan y UBSan. Arregla lo que le señalamos: el formulario de 17 MB usado 500 veces, que agotaba sus 28 segundos, sale en dos décimas, y los 70 formularios uno dentro de otro ya se dibujan (a partir de 254, en blanco otra vez). De la revisión: con más de 32 MB de contenido, si el corte cae dentro de un texto, lo que hay en él lo toma por órdenes y lo dibuja.",
-  "fiuuboom": "La v0.5.0 (PR n.º 175) aguanta los 211 casos y el fuzzing (150/150), también con ASan y UBSan, y arregla jpeg_de_mas, que le hacía pedir 11 GB. De la revisión, comprobado: una imagen en línea puede engañarla. Si sus datos llevan « EI » en un trozo sin comprimir que no sea el primero, se cree que la imagen acaba ahí y pinta lo que venga detrás; y tras unos 256 MB de esas imágenes en una página, en las siguientes también se lo cree en el primero.",
-  "graimitopdf": "La v0.1.6 (PR n.º 153) aguanta los 199 casos y el fuzzing (150/150). Cada proceso se vigila a sí mismo: si un paso pasa de 30 s o de 4 GB, acaba con un error limpio. Los 211 casos del 28-12-2026 los aguanta todos.",
-  "h1st0ry": "La v0.1.13 (PR n.º 147) aguanta los 152 casos y el fuzzing (150/150). De la revisión, comprobado: si un grupo de transparencia solo coloca formularios y uno de ellos se repite y pesa mucho, lo vuelve a ejecutar entero en cada tira y se le acaba el tiempo, con la página en blanco (formtex.rs, desde la 0.1.10). Ahora lee a la vez todas las imágenes de la página: 48 JPEG progresivos enormes que se ven diminutos los dibuja seis veces antes que la 0.1.10, pero con 2,1 GB en vez de 0,4. Los 199 casos del 27-12-2026 los aguanta todos. Los 211 casos del 28-12-2026 los aguanta todos.",
-  "lectorjavaphpero": "Aguanta 138 de los 142 casos y el fuzzing (150/150). De la revisión: se cuelga con una imagen CCITT de 2^28 filas sin datos (también Xpdf), con un diccionario JBIG2 que no exporta ningún símbolo (también PDFium y Poppler) y con un objeto que son treinta millones de «<<» (también Poppler y Xpdf), y agota la memoria con un object stream de cuatro RunLength encadenados o con un predictor de 2^24 columnas. En los dos últimos, los maduros se plantan enseguida. Se cuelga en ccitt_filas y jbig2_exporta_nada. Se queda sin memoria en runlength_cuatro y objstm_predictor. De los 199 casos del 27-12-2026 aguanta 194. De los nuevos se le resisten: smask_ramas. De los 211 casos del 28-12-2026 aguanta 206.",
-  "lince": "30f7ffb (PR n.º 151) aguanta 198 de los 199 casos y el fuzzing (150/150). Se le resiste `jpx_cajas`: un JPEG 2000 minúsculo con miles de cajas unas dentro de otras le desborda la pila. De la revisión, comprobado: con un mosaico cuyas celdas se pisan pintado 120 veces, o con la misma máscara suave usada 7.000, sigue pidiendo más de 5 GB en unos segundos. De los 211 casos del 28-12-2026 aguanta 210.",
-  "nova": "La v0.1.0 (PR n.º 173) aguanta los 211 casos y el fuzzing entero (150/150), el que más en 4,1 s. No tiene ni una línea de `unsafe`, y cuando algo se pasa de sus topes lo dice con un error limpio. De la revisión: a veces se rinde antes de tiempo. Una página con 20.000 formularios en grupo se queda sin dibujar (los hay que la hacen), y un mosaico más pequeño que un píxel con modo de fusión, también.",
-  "orwinkpdf": "La v0.1.1 (PR n.º 144) aguanta los 152 casos y el fuzzing (150/150); con ASan y UBSan, los 152 y 149 de 150 (un infinito convertido a entero, render.cpp:720). De la revisión, comprobado con PDFs hostiles aparte: fuentes con tablas o CMaps fuera del fichero, JPEG con demasiados códigos Huffman o tablas de más, perfiles ICC recortados y Type 1 con índices desmedidos le hacen salirse de su memoria. Además, de vez en cuando muere con un PDF sano: el reparto entre hilos avisa con un mutex que ya puede no existir (base.hpp). De los 199 casos del 27-12-2026 aguanta 190. De los nuevos se le resisten: tt_tabla_lejos, cmap12_vuelta, cmap_lejos, jpeg_huffman_muchos, bi_repetido. Con ASan y UBSan cae además en: t1_othersubr, jpeg_tabla_quince, icc_lejos, w2_tope. De los 211 casos del 28-12-2026 aguanta 201.",
-  "pdfcer": "La v0.206.0 (PR n.º 174) aguanta 207 de los 211 casos y el fuzzing entero (150/150): ocho más que la 0.204.0, porque ya no se cae con smask_propia ni se cuelga con las máscaras, las subrutinas y los guiones que la dejaban frita. Se le resisten sin_endstream, objeto_sin_cerrar y xref_al_mismo, que la cuelgan, y recursos_heredados, que se come 9,5 GB en 12 s. Cuando una página pasa de sus topes, la entrega a medias; ahora al menos lo suele decir por la salida de errores.",
-  "pelicanopdf": "La v0.6.1 (PR n.º 157) aguanta los 199 casos y el fuzzing (150/150). De la revisión, comprobado: un grupo que coloca quince formularios distintos del tamaño de la página, dos veces cada uno, le pide casi 6 GB y sale en blanco a los 24 s; la 0.5.0 lo dibujaba en una décima. Los 211 casos del 28-12-2026 los aguanta todos.",
-  "sangria": "La v0.1.1 (PR n.º 76) aguanta los 74 casos de entonces y el fuzzing (150/150). De la revisión, sin caso propio todavía: una cadena de funciones de tipo 3 con muchos trozos que son la siguiente se carga entera cada vez y crece sin tope (res.blood), y un JPEG 2000 o un JPEG progresivo que dicen medir 32.000 píxeles de lado reservan muchos gigas sin mirar cuántos datos traen. De los 199 casos del 27-12-2026 aguanta 198. De los nuevos se le resisten: funciones_cosidas. De los 211 casos del 28-12-2026 aguanta 210.",
-  "sanguina": "La v0.1.9 (PR n.º 135) aguanta 151 de los 152 casos y el fuzzing (150/150): con un JBIG2 que cita mil veces un símbolo enorme (jbig2_citado) pide más de 24 GB. De la revisión, comprobado: un fax de 80.000 × 80.000 que MuPDF y PDFium abren sin inmutarse le hace pedir más de 9 GB en dos segundos, y una función PostScript mal cerrada la deja colgada. De los 199 casos del 27-12-2026 aguanta 196. De los nuevos se le resisten: ccitt_ampliado, ps4_if_suelto. De los 211 casos del 28-12-2026 aguanta 208.",
-  "tartesopdf": "Aguanta 210 de los 211 casos y el fuzzing entero (150/150). Se cuelga con mosaico_estirado, que no suelta hasta su propio corte, a los 84 s. De la revisión, dos cuelgues más, con PDFs que MuPDF, PDFium y Poppler abren al instante: un contenido con la palabra endstream repetida miles de veces en una línea y un fichero sin tabla xref lleno de «1 0 obj (». Y topes que solo cuenta por la salida de errores: a partir de 128 MB de grupos en una página no pinta los que quedan (de ahí la página corriente que falla), más de 16 patrones anidados salen en blanco, igual que un recorte de más de 250.000 segmentos.",
-  "tizona": "La v0.1.3 (PR n.º 145) aguanta los 152 casos y el fuzzing (150/150). De la revisión, comprobado: una anotación a mano alzada sin apariencia, con 20.000 puntos y guiones de medio punto, le hace dar por perdida la página entera (un error limpio), y 400 listas de formulario con una selección de 65.536 números la tienen 11 segundos ocupada. Los 199 casos del 27-12-2026 los aguanta todos. Los 211 casos del 28-12-2026 los aguanta todos."
+  "pdfium": "Se cuelga en fase_guion (líneas de guiones con una fase de 36 cifras). Se cuelga además en capas_ciclo. Se cuelga además en patron_propio. Se queda además sin memoria en form_doble. Se cuelga en jbig2_exporta_nada. Se queda sin memoria en type1_subrs. De los 199 casos del 27-12-2026 aguanta 186. De los 211 casos del 28-12-2026 aguanta 197. De los nuevos se le resisten: recortes_curvos. De los 277 casos del 29-12-2026 aguanta 247. De los nuevos se le resisten: patrones_dobles, grupo_multiplicado, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, funciones_cien, recorte_millones, tinta_repetida, objstm_doce, objstm_cien, cid_glifos_vacios, fuentes_infladas, jbig2_dobles, ocmd_ramas, flate_dos_veces.",
+  "mupdf": "De los 277 casos del 29-12-2026 aguanta 260. De los nuevos se le resisten: patrones_dobles, mosaico_solapado, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, trazo_lejano, recorte_millones, tinta_repetida, tinta_guiones, objstm_doce, cid_glifos_vacios, fuentes_infladas, letras_en_su_sitio, flate_dos_veces, ondulado.",
+  "asscii": "Arnés: aguanta los 74 casos de entonces. Asignador con tope de 512 MiB. Catalogado en la revisión: pages.c escribe estructuras internas de MuPDF (fwd_page_map, map_page_count) para recorrer árboles de más de 8192 páginas, correcto con la 1.28.7 pero peligroso con otra versión. Los 199 casos del 27-12-2026 los aguanta todos. Los 211 casos del 28-12-2026 los aguanta todos. De los 277 casos del 29-12-2026 aguanta 275. De los nuevos se le resisten: cid_glifos_vacios, flate_dos_veces.",
+  "sumatrapdf": "Se cae en ocmd_cadena, con cien mil capas opcionales en cadena. De los 199 casos del 27-12-2026 aguanta 193. De los nuevos se le resisten: blancos_dobles, mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 203. De los nuevos se le resisten: patrones_sin_color, mosaico_sin_paso. De los 277 casos del 29-12-2026 aguanta 250. De los nuevos se le resisten: patrones_dobles, mosaico_solapado, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, form_blancos_flate, forms_todos_con_todos, trazo_lejano, recorte_millones, tinta_repetida, tinta_guiones, objstm_doce, cid_glifos_vacios, fuentes_infladas, letras_en_su_sitio, flate_dos_veces, ccitt_ancho, ondulado.",
+  "pdfjs": "Se cuelga en clip_hondo (200.000 recortes anidados), en guion_q (40.000 q sin Q y un patrón de guiones de 100.000 números), en contenidos_miles (un /Contents de 300.000 streams) y en diccionario_ancho (400.000 nombres en los recursos de la página). Con la bomba de descompresión va justo: la aguanta por unos segundos. El fuzzing, 149/150: un cuelgue. Se cuelga además en capas_ciclo. Se cuelga en jbig2_exporta_nada. Se queda sin memoria en un_bloque. De los 199 casos del 27-12-2026 aguanta 179. De los nuevos se le resisten: blancos_dobles, trazos_tenues, w2_tope, smask_ramas, runlength_gigante. De los 211 casos del 28-12-2026 aguanta 188. De los nuevos se le resisten: recortes_texto, patrones_sin_color, mascara_cambiada. De los 277 casos del 29-12-2026 aguanta 236. De los nuevos se le resisten: patrones_dobles, recortes_mascara, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, form_blancos, ocmd_miles, fuentes_miles, funciones_cien, recorte_millones, tinta_repetida, objstm_doce, objstm_cien, cid_glifos_vacios, letras_en_su_sitio, flate_dos_veces, ondulado.",
+  "pdfkit": "Se cuelga en fase_guion (líneas de guiones con una fase de 36 cifras) y se cae en longitud_cadena (60.000 streams cuyo /Length apunta al siguiente). Se cuelga en runlength_cuatro y jbig2_exporta_nada. Se queda sin memoria en type1_subrs. De los 199 casos del 27-12-2026 aguanta 185. De los nuevos se le resisten: codigos_rangos, ida_y_vuelta, triangulos_largos, recorte_miles. De los 211 casos del 28-12-2026 aguanta 196. De los nuevos se le resisten: recortes_curvos. De los 277 casos del 29-12-2026 aguanta 245. De los nuevos se le resisten: grupos_diminutos, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, devicen_muestras, funciones_cien, trazos_anchos, recorte_millones, tinta_repetida, en_linea_ei, objstm_doce, fuentes_infladas, jbig2_dobles, letras_en_su_sitio, flate_dos_veces, ps4_hondo.",
+  "poppler": "Arnés: se queda sin memoria con 40.000 q sin Q y un patrón de guiones de 100.000 números (guion_q): copia el estado gráfico entero, guiones incluidos, en cada q, sin tope de anidamiento. Se cuelga además en guion_absurdo, capas_ciclo y trailer_miles. Se cuelga en diccionario_hondo y jbig2_exporta_nada. De los 199 casos del 27-12-2026 aguanta 182. De los nuevos se le resisten: trazos_tenues, smask_ramas, recursos_repetidos, capas_mosaico. De los 211 casos del 28-12-2026 aguanta 191. De los nuevos se le resisten: patrones_sin_color, guiones_minimos, mosaico_sin_paso. De los 277 casos del 29-12-2026 aguanta 230. De los nuevos se le resisten: patrones_dobles, grupos_diminutos, mosaico_solapado, recortes_mascara, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, form_blancos, form_blancos_flate, fuentes_miles, funciones_cien, trazos_anchos, guiones_cruzados, recorte_millones, tinta_repetida, tinta_guiones, objstm_doce, objstm_cien, cid_glifos_vacios, fuentes_infladas, jbig2_dobles, ocmd_ramas, letras_en_su_sitio, flate_dos_veces, ondulado, ps4_hondo.",
+  "ghostscript": "Se cuelga en fuente_directa (una fuente directa con un /W de un cuarto de millón de entradas y un millón de `Tf`): vuelve a leer la fuente en cada `Tf`. Se cuelga además en guion_absurdo. De los 199 casos del 27-12-2026 aguanta 187. De los nuevos se le resisten: trazos_tenues, smask_ramas, ida_y_vuelta, capas_mosaico, funciones_cosidas. De los 211 casos del 28-12-2026 aguanta 200. De los nuevos se le resisten: mosaico_sin_paso. De los 277 casos del 29-12-2026 aguanta 251. De los nuevos se le resisten: mosaico_solapado, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, form_blancos_flate, funciones_cien, trazos_anchos, trazo_lejano, recorte_millones, tinta_repetida, cid_glifos_vacios, fuentes_infladas, letras_enormes, flate_dos_veces.",
+  "xpdf": "Se cae (SIGSEGV) con un árbol de páginas de 50.000 niveles (arbol_hondo): lo recorre con recursión y desborda la pila. Hasta el 23-12-2026 nuestro adaptador lo contaba como un error limpio. Se queda sin memoria en guion_q (40.000 q sin Q y un patrón de guiones de 100.000 números): copia el estado gráfico entero, guiones incluidos, en cada q, sin tope de anidamiento. Se cuelga además en capas_ciclo y trailer_miles. Se cuelga en diccionario_hondo y ccitt_filas. De los 199 casos del 27-12-2026 aguanta 190. De los nuevos se le resisten: mosaico_lejisimos, ida_y_vuelta. De los 211 casos del 28-12-2026 aguanta 202. De los 277 casos del 29-12-2026 aguanta 253. De los nuevos se le resisten: mosaico_solapado, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, fuentes_miles, funciones_cien, trazos_anchos, trazo_lejano, objstm_doce, cid_glifos_vacios, jbig2_dobles, ocmd_ramas, letras_enormes, ps4_hondo.",
+  "puntillista": "La versión 5 (PR n.º 100) es KriptaPDF por dentro y aguanta lo mismo: 139 de los 142 casos y el fuzzing, 150/150. Se le resisten los mismos dos, resaltado_lista y bbox_repetida, donde pide más de 10 GB, porque guarda cada lectura de una lista repetida hasta el final de la página. Se queda sin memoria en bbox_nombre. De los 199 casos del 27-12-2026 aguanta 195. Con ASan y UBSan cae además en: mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 207. De los 277 casos del 29-12-2026 aguanta 269. De los nuevos se le resisten: patrones_dobles, do_millon, recorte_millones, objstm_doce.",
+  "laminapdf": "La v0.10.2 (PR n.º 164) aguanta los 211 casos y el fuzzing (150/150), también con ASan y UBSan. De la revisión: arregla la máscara suave que cambia debajo de un recorte grande (5.000 cambios, de 6,6 GB a 43 MB, aunque tarda 20 s), pero con 3.000 recortes seguidos encima sigue sin acabar en 40 s. Siguen dos de antes: 60.000 imágenes en línea en ASCII85 sin su marca de final la cuelgan (a PDFium también), y 33 imágenes de 64.000 filas aplastadas en una sola línea la tienen más de un minuto. De los 277 casos del 29-12-2026 aguanta 270. De los nuevos se le resisten: forms_diez_veces, forms_curva, forms_fusion, objstm_doce, objstm_cien, cid_glifos_vacios, fuentes_infladas.",
+  "kret-pdf-engine": "La arena-d2bdff5 (PR n.º 117) aguanta en la versión normal todos los casos menos uno: se cae con glifo_compuesto, una letra hecha de sí misma, porque stb_truetype la sigue hasta desbordar la pila. Los sanitizers destapan tres números descomunales convertidos a entero (union_enorme, curva_enorme y ps4_copia_doble), y con ellos glifos_cadena no acaba a tiempo. El fuzzing, 150/150; con los sanitizers, 147. De la revisión, y serio: una región JBIG2 colocada en el borde del rango de enteros le hace escribir fuera de la memoria y se cae. Además se cuelga con un diccionario JBIG2 que no exporta nada y con una fuente Type 1 cuyas subrutinas se llaman en cadena. Se cuelga en jbig2_exporta_nada y type1_subrs. Se cae en jbig2_region_lejos. Se queda sin memoria en runlength_cuatro y un_bloque. De los 199 casos del 27-12-2026 aguanta 186. De los nuevos se le resisten: recursos_repetidos. Con ASan y UBSan cae además en: t1_othersubr, tt_tabla_lejos, cmap12_vuelta, cmap_lejos. De los 211 casos del 28-12-2026 aguanta 198. De los 277 casos del 29-12-2026 aguanta 255. De los nuevos se le resisten: patrones_dobles, grupos_diminutos, mosaico_solapado, do_millon, forms_todos_con_todos, funciones_cien, recorte_millones, objstm_doce, flate_dos_veces.",
+  "boquitapdf": "La v3.2.1 (PR n.º 69) aguanta 70 de los 74 casos de entonces y el fuzzing (150/150), también con ASan y UBSan. Corrige los cinco en los que caía la v3.2.0: cff_indice_desordenado, malla_fila_enorme, ps4_cuadrados, ccitt_tramos_cero y guion_lejano. Leídos en el código, sin caso: glifos compuestos y subrutinas de fuente sin tope de trabajo, y llaves anidadas en funciones tipo 4 sin tope de profundidad. Se cuelga además en capas_ciclo y trailer_miles. Se queda además sin memoria en guion_nulo. Se cuelga además en glifo_compuesto. Se cuelga además en guiones_gruesos y bbox_repetida. Se cuelga en bbox_nombre. De los 199 casos del 27-12-2026 aguanta 187. De los nuevos se le resisten: cmap_lejos, recursos_repetidos. De los 211 casos del 28-12-2026 aguanta 198. De los nuevos se le resisten: objeto_sin_cerrar. De los 277 casos del 29-12-2026 aguanta 252. De los nuevos se le resisten: patrones_dobles, recortes_mascara, forms_fusion, do_millon, ocmd_miles, fuentes_miles, devicen_muestras, recorte_millones, tinta_repetida, fuentes_infladas, ocmd_ramas, ps4_hondo.",
+  "kriptapdf": "«The Two Towers» 235fad5 (PR n.º 108) aguanta 141 de los 142 casos y el fuzzing, 150/150, también con ASan y UBSan. Los dos que se le resistían, resaltado_lista y bbox_repetida, ya no le cuestan nada: recuerda las listas de números que se repiten. Si la lista lleva algo que no sea un número, sigue guardando cada lectura y se queda sin memoria. Se queda sin memoria en bbox_nombre. De los 199 casos del 27-12-2026 aguanta 197. Con ASan y UBSan cae además en: mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 209. De los 277 casos del 29-12-2026 aguanta 271. De los nuevos se le resisten: patrones_dobles, do_millon, recorte_millones, objstm_doce.",
+  "quijote": "Se queda sin memoria o se cuelga en guion_lejano (líneas de guiones que se salen de la página y acaban a 10⁹ pt). Los otros 71 casos los aguanta. Bajo UBSan, el fuzzing (148/150) destapa comportamiento indefinido al leer números: xref_tabla convierte -1 a unsigned long long (fichero.c:687) y leer_objeto, 1e12 a int (objetos.c:280). Y bajo UBSan, malla_fila_enorme convierte a entero un /VerticesPerRow que no cabe (sombra.c:68), callado en la versión normal. Se queda además sin memoria en guion_absurdo. Se cuelga además en guiones_gruesos. Y bajo UBSan, objeto_da_la_vuelta convierte a int un número de objeto que no cabe (objetos.c:279), callado en la versión normal. De los 199 casos del 27-12-2026 aguanta 193. De los 211 casos del 28-12-2026 aguanta 205. De los 277 casos del 29-12-2026 aguanta 257. De los nuevos se le resisten: mosaico_solapado, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, recorte_millones, tinta_repetida, tinta_guiones, objstm_doce, cid_glifos_vacios, fuentes_infladas, letras_en_su_sitio, flate_dos_veces, ondulado.",
+  "sioyek": "Se cae en ocmd_cadena, con cien mil capas opcionales en cadena. De los 199 casos del 27-12-2026 aguanta 196. De los nuevos se le resisten: mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 208. De los 277 casos del 29-12-2026 aguanta 257. De los nuevos se le resisten: patrones_dobles, mosaico_solapado, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, forms_todos_con_todos, trazo_lejano, recorte_millones, tinta_repetida, objstm_doce, cid_glifos_vacios, fuentes_infladas, letras_en_su_sitio, flate_dos_veces, ondulado, ps4_hondo.",
+  "churro": "La v2.2 (PR n.º 112) aguanta 136 de los 142 casos y el fuzzing (150/150). Con una lista anidada sin fin (lista_honda) y con un `copy` que duplica la pila (ps4_copia_doble) PHP se cierra; con grupos knockout anidados (knockout_anidado) se queda sin memoria, y con códigos de 24 cifras en un /ToUnicode (tounicode_largo) entra en un bucle. Son los cuatro que quedan de la 2.1. De la revisión: si un formulario o una máscara suave no se pueden decodificar, la capa se queda abierta y la página sale en negro o en blanco sin avisar (nuevo; la 2.1 lo llevaba mejor). Se cuelga en diccionario_hondo. Se queda sin memoria en un_bloque. Se cierra además en a85_zetas: 1,2 gigas de ceros que salen de un montón de letras z. De los 199 casos del 27-12-2026 aguanta 190. De los nuevos se le resisten: codigos_rangos. De los 211 casos del 28-12-2026 aguanta 202. De los 277 casos del 29-12-2026 aguanta 255. De los nuevos se le resisten: patrones_dobles, grupos_multiplicados, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, do_millon, funciones_cien, recorte_millones, objstm_doce, cid_glifos_vacios, fuentes_infladas, flate_dos_veces.",
+  "anacleto": "La 0.7.0 (PR n.º 171) aguanta los 211 casos y el fuzzing (150/150), también con ASan y UBSan. De la revisión, comprobado con ASan: siguen los dos fallos de la 0.6.0 (con 40 tintas lee fuera de la pila, y una cadena de más de veinte patrones le hace usar memoria que ya había soltado), y aparece otro del mismo estilo con muchos formularios transparentes dentro de un patrón. Además, 20.000 líneas dentro de un grupo semitransparente, que la 0.6.0 pintaba en menos de un segundo, ahora le cuestan 15. De los 277 casos del 29-12-2026 aguanta 260. De los nuevos se le resisten: patrones_dobles, mascara_texturas, forms_diez_veces, forms_curva, forms_fusion, funciones_cien, trazos_anchos, trazo_lejano, recorte_millones, en_linea_ei, objstm_doce, letras_en_su_sitio. Con ASan y UBSan cae además en: patrones_triangulo, patrones_trazo, patrones_plantilla, celda_grupos, devicen_cuarenta.",
+  "pdfinitivo": "La v0.1.5 aguanta 67 de los 74 casos de entonces y el fuzzing (150/150). Se queda sin memoria en motas_colores, el caso dirigido a ella: junta en lotes los trazos de longitud cero seguidos y reserva unos 64 KB por cada cambio de color. Se cae en longitud_cadena (desborda la pila) y se cuelga en diccionario_ancho (400.000 nombres en los recursos de la página). Anotado en la revisión, sin caso: juntar_guiones de coste cuadrático, mosaicos anidados hasta 192 niveles y un JPEG con muchos marcadores SOS, que decodifica entero en cada uno. Se cuelga además en objstm_propio (un object stream que guarda dentro el número de sus objetos). Se cuelga además en trailer_miles. Se cuelga además en form_doble. Se queda además sin memoria en patron_propio. Se queda sin memoria en runlength_cuatro. De los 199 casos del 27-12-2026 aguanta 188. De los nuevos se le resisten: mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 199. De los nuevos se le resisten: objeto_sin_cerrar. De los 277 casos del 29-12-2026 aguanta 252. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, do_millon, devicen_muestras, funciones_cien, objetos_en_contenido, objstm_doce, fuentes_infladas, letras_en_su_sitio, flate_dos_veces.",
+  "darkline": "La v1.6.1 (commit 11331522, PR n.º 133) aguanta los 152 casos y el fuzzing (150/150), también jbig2_exporta_nada, en el que se colgaba la 1.5.22. De la revisión, comprobado: se cuelga con cien mil formularios repetidos cuyos recursos son un diccionario enorme (MuPDF tarda 0,6 s) y con miles de funciones que comparten una lista larguísima. Y, nuevo, guarda el contorno de cada trazo curvo fino que se repite: con 200 grosores gasta 3 GB y 23 s (antes, 0,6 GB y 7 s). De los 199 casos del 27-12-2026 aguanta 197. De los nuevos se le resisten: recursos_repetidos, bi_repetido. De los 211 casos del 28-12-2026 aguanta 209. De los 277 casos del 29-12-2026 aguanta 265. De los nuevos se le resisten: patrones_dobles, ocmd_miles, fuentes_miles, devicen_muestras, tinta_repetida, en_linea_ei, objstm_cien, fuentes_infladas, jbig2_dobles, letras_en_su_sitio.",
+  "onlyoffice": "Arnés: se cierra con SIGSEGV ante un árbol de páginas de 50.000 niveles (arbol_hondo), se cuelga con 200.000 recortes anidados sin cerrar (clip_hondo) y se queda sin memoria con 40.000 q sin Q y un patrón de guiones de 100.000 números (guion_q): copia el estado gráfico entero, guiones incluidos, en cada q. Además, se cuelga en guion_lejano. Se cierra además en objstm_propio (un object stream que guarda dentro el número de sus objetos). Se cuelga además en guion_absurdo, capas_ciclo y trailer_miles. Se cierra además en patron_propio. De los 199 casos del 27-12-2026 aguanta 180. De los nuevos se le resisten: trazos_tenues, mosaico_lejisimos, runlength_gigante, ccitt_ampliado. De los 211 casos del 28-12-2026 aguanta 188. De los nuevos se le resisten: recortes_texto, recortes_curvos, patrones_sin_color, guiones_minimos. De los 277 casos del 29-12-2026 aguanta 234. De los nuevos se le resisten: patrones_dobles, mosaico_solapado, recortes_mascara, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, fuentes_miles, forms_todos_con_todos, funciones_cien, recorte_millones, objstm_doce, objstm_cien, cid_glifos_vacios, fuentes_infladas, jbig2_dobles, ocmd_ramas, letras_enormes, letras_en_su_sitio, ccitt_ancho.",
+  "galgo": "Arnés: aguanta 73 de los 74 casos de entonces. Con PDFs hostiles solo provoca pánicos, abortos y crecimiento de memoria sin tope (zonas de Deflate, Trozos; desbordamiento del predictor en documento.rs:628), no corrupción. Se cuelga además en arbol_ciclo_ancho. Se queda sin memoria en un_bloque. De los 199 casos del 27-12-2026 aguanta 196. De los 211 casos del 28-12-2026 aguanta 207. De los nuevos se le resisten: predictor_vacio. De los 277 casos del 29-12-2026 aguanta 267. De los nuevos se le resisten: forms_diez_veces, forms_curva, forms_fusion, funciones_cien, recorte_millones, objstm_doce.",
+  "centollo": "La v2.0.0 (PR n.º 159) aguanta los 199 casos y el fuzzing (150/150). De la revisión, comprobado: una imagen de 8000×8000 usada setenta veces en posiciones con decimales le agota el presupuesto y deja la página sin dibujar, porque la descomprime entera cada vez (nuevo; la 1.9.0 lo hacía en 0,2 s; src/native/images.rs). Un JPEG con 230 MB de metadatos le hace pedir 2,5 GB (nuevo). Los 40.000 trazos anchos y tenuísimos le cuestan 17 s, algo menos que antes. Y sigue de la 1.7.0: con más de 4.096 rectángulos rellenos y trazados a la vez, las esquinas salen en punta aunque se pidan redondas (crates/raster/src/boxes.rs). De los 211 casos del 28-12-2026 aguanta 210. De los nuevos se le resisten: mosaico_sin_paso. De los 277 casos del 29-12-2026 aguanta 269. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, fuentes_miles, tinta_repetida.",
+  "tinta": "La v0.5.0 (PR n.º 131) aguanta 149 de los 152 casos (la 0.4.0, 141) y el fuzzing (150/150). Se queda sin memoria en jpx_lado_enorme y ccitt_filas, y se cuelga en forms_cruzados. De la revisión, comprobado: desborda la pila si un patrón y un formulario comparten el mismo diccionario de recursos, se cuelga con doce formularios que lo comparten y con un mosaico de celda descomunal, y acaba en pánico con una máscara de transparencia que cae fuera de la página. MuPDF y PDFium aguantan los cuatro. De los 199 casos del 27-12-2026 aguanta 192. De los nuevos se le resisten: smask_ramas, mosaico_lejisimos, recursos_comunes, forms_diez_nombres. De los 211 casos del 28-12-2026 aguanta 203. De los nuevos se le resisten: patrones_sin_color. De los 277 casos del 29-12-2026 aguanta 250. De los nuevos se le resisten: patrones_triangulo, patrones_trazo, patrones_dobles, mosaico_solapado, forms_diez_veces, forms_curva, forms_fusion, forms_todos_con_todos, trazos_anchos, recorte_millones, tinta_repetida, tinta_guiones, objstm_doce, cid_glifos_vacios, fuentes_infladas, letras_en_su_sitio, flate_dos_veces, ccitt_ancho, ondulado.",
+  "teseo": "La versión en Blood (bdffa87, PR n.º 120) aguanta 141 de los 142 casos y el fuzzing (150/150). De la revisión: se queda sin memoria con una imagen comprimida en un solo bloque Deflate que se hincha sin fin. Los otros trece PDFs hostiles que han tumbado a otros lectores, sin despeinarse. Si una página lo hace tropezar, da un error y sigue vivo. Se queda sin memoria en un_bloque. De los 199 casos del 27-12-2026 aguanta 198. De los 211 casos del 28-12-2026 aguanta 210. De los 277 casos del 29-12-2026 aguanta 267. De los nuevos se le resisten: grupo_trescientas, grupo_multiplicado, lineas_en_grupo, ocmd_miles, fuentes_miles, recorte_millones, objstm_doce, objstm_cien, letras_en_su_sitio.",
+  "gopdf": "La v0.1.8 (PR n.º 136) aguanta los 152 casos y el fuzzing (150/150). Corrige los tres en los que caía la 0.1.7: el programa sin fin de una fuente TrueType, la imagen que se hincha en un solo bloque Deflate y las cuatro capas de RunLength. De los 199 casos del 27-12-2026 aguanta 198. De los nuevos se le resisten: ccitt_ampliado. De los 211 casos del 28-12-2026 aguanta 210. De los 277 casos del 29-12-2026 aguanta 271. De los nuevos se le resisten: recorte_millones, tinta_repetida, objstm_doce, cid_glifos_vacios, flate_dos_veces.",
+  "reader-core": "La v0.5.1 (PR n.º 96) aguanta 137 de los 142 casos y el fuzzing (150/150). Los cuatro que se le resisten nacen de su revisión: se cuelga con listas de funciones anidadas en abanico (funciones_listas, work_limits.rs) y con millones de marcas abiertas (marcas_abiertas), y se queda sin memoria con un color larguísimo copiado por miles de `q` (color_largo) y con guiones que acaban a mil millones de puntos dentro de un mosaico (guiones_mosaico, pdf_fast.rs). Se queda sin memoria en un_bloque. Se cuelga además en forms_cruzados (miles de formularios que se nombran entre sí). De los 199 casos del 27-12-2026 aguanta 192. De los nuevos se le resisten: recursos_repetidos. De los 211 casos del 28-12-2026 aguanta 204. De los 277 casos del 29-12-2026 aguanta 263. De los nuevos se le resisten: patrones_dobles, fuentes_miles, en_linea_ei, objstm_cien, fuentes_infladas, letras_en_su_sitio, flate_dos_veces.",
+  "cotapdf": "Arnés: se cuelga con un /Contents de 300.000 streams pequeños (contenidos_miles), el caso dirigido a él: descomprime los streams de /Contents con un hilo del sistema por stream, sin tope (render/content.rs: page_contents). Catalogados en la revisión, solo DoS: CCITT sin tope de filas, presupuesto de Inflate que se comprueba tarde, funciones de costura exponenciales, predictor PNG de 2 GB, JBIG2 a un byte por píxel y un pánico por desbordamiento en las object streams. Se cuelga además en fuente_directa (una fuente directa con un /W de un cuarto de millón de entradas y un millón de `Tf`). Se cuelga además en diccionario_ancho (400.000 nombres en los recursos de la página). Se cuelga además en fuentes_alias (lo mismo que fuente_directa, después de usar otros 200 nombres de fuente). Se cuelga además en capas_ciclo y trailer_miles. Se cuelga además en glifo_compuesto. Se cuelga en jbig2_exporta_nada. Se queda sin memoria en type1_subrs. De los 199 casos del 27-12-2026 aguanta 182. De los nuevos se le resisten: patrones_formularios, recursos_repetidos. De los 211 casos del 28-12-2026 aguanta 194. De los 277 casos del 29-12-2026 aguanta 247. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_curva, forms_fusion, fuentes_miles, funciones_cien, objstm_doce, objstm_cien, cid_glifos_vacios, fuentes_infladas, ocmd_ramas, letras_en_su_sitio, flate_dos_veces.",
+  "parrocha": "La v0.1.13 (PR n.º 75) aguanta 68 de los 74 casos de entonces y el fuzzing (150/150, también con ASan y UBSan), y corrige tres en los que caía la v0.1.12: jpx_componente_vacio, funciones_lista y union_enorme. Cae en los cuatro nacidos de su revisión: escribe fuera de su memoria si el primer stream de /Contents se infla más de 64 veces (inflado_doble), aborta con /Resources tras 50 referencias (recursos_cadena) y, con ASan, lee memoria ya liberada (bbox_referencias) y fuera de la pila (dominio_ancho). Se cuelga en trailer_miles y en glifo_compuesto. Se queda sin memoria en type1_subrs. De los 199 casos del 27-12-2026 aguanta 185. De los nuevos se le resisten: blancos_dobles. Con ASan y UBSan cae además en: patrones_formularios, w2_tope, devicen_veinte. De los 211 casos del 28-12-2026 aguanta 197. De los 277 casos del 29-12-2026 aguanta 253. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_curva, do_millon, funciones_cien, objstm_doce, objstm_cien, fuentes_infladas, letras_en_su_sitio, flate_dos_veces.",
+  "goodhartpdf": "De los 199 casos del 27-12-2026 aguanta 197. De los nuevos se le resisten: capas_mosaico. De los 211 casos del 28-12-2026 aguanta 209. De los 277 casos del 29-12-2026 aguanta 274. De los nuevos se le resisten: devicen_muestras.",
+  "zigzagpdf": "La v0.2.0 (PR n.º 165) aguanta los 211 casos y el fuzzing (150/150), también compilada con comprobación de límites (ReleaseSafe). Arregla los quince formularios en cadena con diez nombres cada uno, que colgaban a la 0.1.11. De la revisión: esa misma cadena, con un relleno que cruza la página entera en la última hoja, la sigue colgando. Y trae topes por página que callan: a partir de 4.096 máscaras suaves pinta sin máscara, y a partir de 4.096 grupos o anotaciones deja de pintarlos. De los 277 casos del 29-12-2026 aguanta 274. De los nuevos se le resisten: forms_curva, trazo_lejano, recorte_millones.",
+  "legio": "v0.2.1 (PR n.º 81). Aguanta los 74 casos de entonces, también con ASan y UBSan: arreglados los tres en que caía la v0.1.0 (ps4_negada, puntos_grosor y capas_ciclo). En el fuzzing, 150/150; con sanitizers, 149/150, por un número infinito convertido a entero al leer el índice, en el código de MuPDF que le sirve de reserva (pdf-xref.c). De la revisión: un operador `sc` sin operandos junto a un flujo de más de 4 MB lee un puntero nulo (vuelo.c), y los TJ de millones de letras, las líneas degeneradas y un contenido repetido cientos de veces gastan memoria sin tope. Se queda además sin memoria en guiones_gruesos. De los 199 casos del 27-12-2026 aguanta 194. De los nuevos se le resisten: blancos_dobles. Con ASan y UBSan cae además en: jpeg_tabla_quince, jbig2_delgado. De los 211 casos del 28-12-2026 aguanta 204. Con ASan y UBSan cae además en: patrones_sin_color, mosaico_sin_paso. De los 277 casos del 29-12-2026 aguanta 257. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, ocmd_miles, recorte_millones, tinta_repetida, tinta_guiones, cid_glifos_vacios, fuentes_infladas, letras_en_su_sitio, flate_dos_veces.",
+  "solstice": "La v0.9.0 (PR n.º 163) aguanta los 211 casos y el fuzzing (150/150), como la 0.8.1. De la revisión: un mismo grupo transparente grande, llamado 300 veces, lo tiene más de 20 s dibujando (ya pasaba en la 0.8.1; a los maduros les cuesta una décima). Sigue el tope que calla: con muchos glifos Type 3 deja de pintar a los 50.000 sin avisar. De los 277 casos del 29-12-2026 aguanta 273. De los nuevos se le resisten: patrones_dobles, mosaico_solapado, recorte_millones, tinta_repetida.",
+  "corchete": "La 0.21 (PR n.º 162) aguanta 206 de los 211 casos y el fuzzing entero (150/150): nada lo cierra ni lo deja sin memoria. Los cinco que faltan lo tienen más de 45 s pensando: contenidos_miles, fuentes_alias, flujo_repetido, ps4_if_suelto y ve_ramas. Con form_rejilla y mascara_cambiada ya puede. De la revisión: un contenido que se hincha de 120 KB a 120 MB lo deja colgado, como a la 0.19. De los 277 casos del 29-12-2026 aguanta 261. De los nuevos se le resisten: forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, form_blancos, ocmd_miles, fuentes_miles, recorte_millones, cid_glifos_vacios, differences_enorme, ocmd_ramas.",
+  "thorpedf": "Aguanta el fuzzing (150/150) y 71 de los 74 casos de entonces: en union_enorme, bajo UBSan, convierte a entero una coordenada que no cabe (thp_trazador_2d.c:2268), callado en la versión normal. Aparte, en el corpus de PDFs reales se cae en 36 de las 815 páginas. Anotado en la revisión: ASCII85 con la abreviatura z y los Forms anidados. Bajo UBSan cae además en guion_absurdo, callado en la versión normal. Se cierra además en patron_propio. Con ASan, en jpeg_muestreo (un JPEG con factores de muestreo raros) se sale de un búfer de la pila, callado en la versión normal. De los 199 casos del 27-12-2026 aguanta 193. De los nuevos se le resisten: blancos_dobles. Con ASan y UBSan cae además en: grupo_dos_veces. De los 211 casos del 28-12-2026 aguanta 205. De los 277 casos del 29-12-2026 aguanta 261. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_curva, en_linea_ei, flate_dos_veces. Con ASan y UBSan cae además en: celda_grupos, copias_distintas, copias_giradas, copias_colores, forms_cuartos.",
+  "azahar": "La v0.2.0 (PR n.º 172) aguanta los 211 casos y el fuzzing entero (150/150): ya puede con las 40 capas de mosaicos y con los recursos heredados, que se comían los 24 GB. De la revisión: una función con el rango al revés todavía lo hace saltar con un pánico. Y sigue con topes que callan: lo que pasa de dos millones de órdenes dentro de formularios no se dibuja ni se avisa, los guiones se cortan a los 50.000 y, desde la máscara suave 65, pinta sin máscara. De los 277 casos del 29-12-2026 aguanta 271. De los nuevos se le resisten: patrones_dobles, grupos_diminutos, forms_curva, fuentes_miles, trazos_anchos, fuentes_infladas.",
+  "bloodpdf": "Aguanta 70 de los 74 casos de entonces y el fuzzing (150/150). Desborda la pila con un espacio de color y con un JBIG2 que se tienen a sí mismos como base (indexed_ciclo, jbig2_ciclo) y con un mosaico relleno de sí mismo (patron_propio), y se cuelga con un Form que se llama dos veces (form_doble), porque solo corta por profundidad. Se queda sin memoria en type1_subrs. De los 199 casos del 27-12-2026 aguanta 180. De los nuevos se le resisten: codigos_rangos, smask_ramas, mosaico_lejisimos, ps4_larga. De los 211 casos del 28-12-2026 aguanta 191. De los nuevos se le resisten: mascara_cambiada. De los 277 casos del 29-12-2026 aguanta 243. De los nuevos se le resisten: grupos_diminutos, recortes_mascara, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, do_millon, fuentes_miles, funciones_cien, trazos_anchos, cid_glifos_vacios, letras_enormes, letras_en_su_sitio, ps4_hondo.",
+  "cobolpdf": "La v0.6.2 (PR n.º 99) aguanta 141 de los 142 casos y el fuzzing (150/150), como la v0.6.1. No siempre dibuja lo mismo: en la v0.6.1, una página de PDFs reales salía sin sus degradados unas 7 veces de cada 1.000, y el autor avisa de que sigue sin resolver. Se cuelga en jbig2_exporta_nada. De los 199 casos del 27-12-2026 aguanta 195. De los nuevos se le resisten: trazos_tenues, jpeg_progresivos, smask_ramas. De los 211 casos del 28-12-2026 aguanta 206. De los nuevos se le resisten: mascara_cambiada. De los 277 casos del 29-12-2026 aguanta 263. De los nuevos se le resisten: patrones_dobles, grupo_multiplicado, recortes_mascara, forms_curva, forms_fusion, ocmd_miles, fuentes_miles, recorte_millones, jpeg_barridos.",
+  "colibri": "La v1.3.0 (PR n.º 139) aguanta los 152 casos y el fuzzing (150/150), como la 1.2.2. De la revisión, comprobado: si un mismo mosaico se usa a dos escalas en la página, el motor entra en pánico y da la página por perdida, con un error limpio (interp.rs:347); con la celda girada es nuevo de esta versión. Su adaptador sigue abandonando por su cuenta a los 42 s o a los 16 GB, por debajo de los límites de la arena. Los 199 casos del 27-12-2026 los aguanta todos. Los 211 casos del 28-12-2026 los aguanta todos. Los 277 casos del 29-12-2026 los aguanta todos.",
+  "cove": "La versión del 27-12-2026 (PR n.º 149) aguanta los 152 casos y el fuzzing (150/150). De la revisión, comprobado: si la página tiene mucho contenido y un recorte que no es un rectángulo cruza su borde inferior, se le desborda una resta y sale en blanco (clip.rs:77); capas opcionales con una /VE de 900 condiciones, y así cinco niveles, la cuelgan; y un formulario con un recorte de cien mil puntos y cien mil rellenos se come la memoria, porque guarda una copia del recorte con cada relleno. De los 199 casos del 27-12-2026 aguanta 198. De los nuevos se le resisten: mosaico_lejisimos. De los 211 casos del 28-12-2026 aguanta 210. De los 277 casos del 29-12-2026 aguanta 266. De los nuevos se le resisten: patrones_dobles, ocmd_miles, recorte_millones, tinta_repetida, tinta_guiones, objstm_doce, cid_glifos_vacios, fuentes_infladas, letras_en_su_sitio, flate_dos_veces.",
+  "emipdf": "La v1.2.0 (PR n.º 167) aguanta los 211 casos y el fuzzing (150/150), también con ASan y UBSan. Arregla lo que le señalamos: el formulario de 17 MB usado 500 veces, que agotaba sus 28 segundos, sale en dos décimas, y los 70 formularios uno dentro de otro ya se dibujan (a partir de 254, en blanco otra vez). De la revisión: con más de 32 MB de contenido, si el corte cae dentro de un texto, lo que hay en él lo toma por órdenes y lo dibuja. Los 277 casos del 29-12-2026 los aguanta todos.",
+  "fiuuboom": "La v0.5.0 (PR n.º 175) aguanta los 211 casos y el fuzzing (150/150), también con ASan y UBSan, y arregla jpeg_de_mas, que le hacía pedir 11 GB. De la revisión, comprobado: una imagen en línea puede engañarla. Si sus datos llevan « EI » en un trozo sin comprimir que no sea el primero, se cree que la imagen acaba ahí y pinta lo que venga detrás; y tras unos 256 MB de esas imágenes en una página, en las siguientes también se lo cree en el primero. Los 277 casos del 29-12-2026 los aguanta todos.",
+  "graimitopdf": "La v0.1.6 (PR n.º 153) aguanta los 199 casos y el fuzzing (150/150). Cada proceso se vigila a sí mismo: si un paso pasa de 30 s o de 4 GB, acaba con un error limpio. Los 211 casos del 28-12-2026 los aguanta todos. Los 277 casos del 29-12-2026 los aguanta todos.",
+  "h1st0ry": "La v0.1.13 (PR n.º 147) aguanta los 152 casos y el fuzzing (150/150). De la revisión, comprobado: si un grupo de transparencia solo coloca formularios y uno de ellos se repite y pesa mucho, lo vuelve a ejecutar entero en cada tira y se le acaba el tiempo, con la página en blanco (formtex.rs, desde la 0.1.10). Ahora lee a la vez todas las imágenes de la página: 48 JPEG progresivos enormes que se ven diminutos los dibuja seis veces antes que la 0.1.10, pero con 2,1 GB en vez de 0,4. Los 199 casos del 27-12-2026 los aguanta todos. Los 211 casos del 28-12-2026 los aguanta todos. Los 277 casos del 29-12-2026 los aguanta todos.",
+  "lectorjavaphpero": "Aguanta 138 de los 142 casos y el fuzzing (150/150). De la revisión: se cuelga con una imagen CCITT de 2^28 filas sin datos (también Xpdf), con un diccionario JBIG2 que no exporta ningún símbolo (también PDFium y Poppler) y con un objeto que son treinta millones de «<<» (también Poppler y Xpdf), y agota la memoria con un object stream de cuatro RunLength encadenados o con un predictor de 2^24 columnas. En los dos últimos, los maduros se plantan enseguida. Se cuelga en ccitt_filas y jbig2_exporta_nada. Se queda sin memoria en runlength_cuatro y objstm_predictor. De los 199 casos del 27-12-2026 aguanta 194. De los nuevos se le resisten: smask_ramas. De los 211 casos del 28-12-2026 aguanta 206. De los 277 casos del 29-12-2026 aguanta 262. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, ocmd_miles, recorte_millones, objstm_doce, cid_glifos_vacios, flate_dos_veces.",
+  "lince": "30f7ffb (PR n.º 151) aguanta 198 de los 199 casos y el fuzzing (150/150). Se le resiste `jpx_cajas`: un JPEG 2000 minúsculo con miles de cajas unas dentro de otras le desborda la pila. De la revisión, comprobado: con un mosaico cuyas celdas se pisan pintado 120 veces, o con la misma máscara suave usada 7.000, sigue pidiendo más de 5 GB en unos segundos. De los 211 casos del 28-12-2026 aguanta 210. De los 277 casos del 29-12-2026 aguanta 270. De los nuevos se le resisten: patrones_dobles, forms_curva, recorte_millones, tinta_repetida, objstm_doce, cid_glifos_vacios.",
+  "nova": "La v0.1.0 (PR n.º 173) aguanta los 211 casos y el fuzzing entero (150/150), el que más en 4,1 s. No tiene ni una línea de `unsafe`, y cuando algo se pasa de sus topes lo dice con un error limpio. De la revisión: a veces se rinde antes de tiempo. Una página con 20.000 formularios en grupo se queda sin dibujar (los hay que la hacen), y un mosaico más pequeño que un píxel con modo de fusión, también. De los 277 casos del 29-12-2026 aguanta 276. De los nuevos se le resisten: recorte_millones.",
+  "orwinkpdf": "La v0.1.1 (PR n.º 144) aguanta los 152 casos y el fuzzing (150/150); con ASan y UBSan, los 152 y 149 de 150 (un infinito convertido a entero, render.cpp:720). De la revisión, comprobado con PDFs hostiles aparte: fuentes con tablas o CMaps fuera del fichero, JPEG con demasiados códigos Huffman o tablas de más, perfiles ICC recortados y Type 1 con índices desmedidos le hacen salirse de su memoria. Además, de vez en cuando muere con un PDF sano: el reparto entre hilos avisa con un mutex que ya puede no existir (base.hpp). De los 199 casos del 27-12-2026 aguanta 190. De los nuevos se le resisten: tt_tabla_lejos, cmap12_vuelta, cmap_lejos, jpeg_huffman_muchos, bi_repetido. Con ASan y UBSan cae además en: t1_othersubr, jpeg_tabla_quince, icc_lejos, w2_tope. De los 211 casos del 28-12-2026 aguanta 201. De los 277 casos del 29-12-2026 aguanta 255. De los nuevos se le resisten: patrones_dobles, grupos_diminutos, forms_diez_veces, forms_curva, forms_fusion, do_millon, fuentes_miles, funciones_cien, trazos_anchos, recorte_millones, jbig2_dobles, letras_en_su_sitio.",
+  "pdfcer": "La v0.206.0 (PR n.º 174) aguanta 207 de los 211 casos y el fuzzing entero (150/150): ocho más que la 0.204.0, porque ya no se cae con smask_propia ni se cuelga con las máscaras, las subrutinas y los guiones que la dejaban frita. Se le resisten sin_endstream, objeto_sin_cerrar y xref_al_mismo, que la cuelgan, y recursos_heredados, que se come 9,5 GB en 12 s. Cuando una página pasa de sus topes, la entrega a medias; ahora al menos lo suele decir por la salida de errores. De los 277 casos del 29-12-2026 aguanta 268. De los nuevos se le resisten: grupos_diminutos, recorte_millones, tinta_repetida, objetos_en_contenido, objstm_doce.",
+  "pelicanopdf": "La v0.6.1 (PR n.º 157) aguanta los 199 casos y el fuzzing (150/150). De la revisión, comprobado: un grupo que coloca quince formularios distintos del tamaño de la página, dos veces cada uno, le pide casi 6 GB y sale en blanco a los 24 s; la 0.5.0 lo dibujaba en una décima. Los 211 casos del 28-12-2026 los aguanta todos. Los 277 casos del 29-12-2026 los aguanta todos.",
+  "sangria": "La v0.1.1 (PR n.º 76) aguanta los 74 casos de entonces y el fuzzing (150/150). De la revisión, sin caso propio todavía: una cadena de funciones de tipo 3 con muchos trozos que son la siguiente se carga entera cada vez y crece sin tope (res.blood), y un JPEG 2000 o un JPEG progresivo que dicen medir 32.000 píxeles de lado reservan muchos gigas sin mirar cuántos datos traen. De los 199 casos del 27-12-2026 aguanta 198. De los nuevos se le resisten: funciones_cosidas. De los 211 casos del 28-12-2026 aguanta 210. De los 277 casos del 29-12-2026 aguanta 275. De los nuevos se le resisten: funciones_cien.",
+  "sanguina": "La v0.1.9 (PR n.º 135) aguanta 151 de los 152 casos y el fuzzing (150/150): con un JBIG2 que cita mil veces un símbolo enorme (jbig2_citado) pide más de 24 GB. De la revisión, comprobado: un fax de 80.000 × 80.000 que MuPDF y PDFium abren sin inmutarse le hace pedir más de 9 GB en dos segundos, y una función PostScript mal cerrada la deja colgada. De los 199 casos del 27-12-2026 aguanta 196. De los nuevos se le resisten: ccitt_ampliado, ps4_if_suelto. De los 211 casos del 28-12-2026 aguanta 208. De los 277 casos del 29-12-2026 aguanta 268. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_fusion, objstm_doce, jbig2_dobles, ps4_hondo.",
+  "tartesopdf": "Aguanta 210 de los 211 casos y el fuzzing entero (150/150). Se cuelga con mosaico_estirado, que no suelta hasta su propio corte, a los 84 s. De la revisión, dos cuelgues más, con PDFs que MuPDF, PDFium y Poppler abren al instante: un contenido con la palabra endstream repetida miles de veces en una línea y un fichero sin tabla xref lleno de «1 0 obj (». Y topes que solo cuenta por la salida de errores: a partir de 128 MB de grupos en una página no pinta los que quedan (de ahí la página corriente que falla), más de 16 patrones anidados salen en blanco, igual que un recorte de más de 250.000 segmentos. De los 277 casos del 29-12-2026 aguanta 266. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_curva, forms_cuartos, form_blancos, form_blancos_flate, devicen_muestras, trazos_anchos, endstream_repetido, objetos_en_contenido.",
+  "tizona": "La v0.1.3 (PR n.º 145) aguanta los 152 casos y el fuzzing (150/150). De la revisión, comprobado: una anotación a mano alzada sin apariencia, con 20.000 puntos y guiones de medio punto, le hace dar por perdida la página entera (un error limpio), y 400 listas de formulario con una selección de 65.536 números la tienen 11 segundos ocupada. Los 199 casos del 27-12-2026 los aguanta todos. Los 211 casos del 28-12-2026 los aguanta todos. Los 277 casos del 29-12-2026 los aguanta todos."
  }
 };
