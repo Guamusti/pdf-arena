@@ -694,7 +694,7 @@ function seccionPrueba(p) {
       <p class="meta">${esc(textoSesion(s))}</p>
       <div class="sesion">
         ${refFig}
-        ${ls.length ? `<div class="desliza"><table>
+        ${ls.length ? `<div class="tabla-sesion"><div class="desliza"><table>
           <thead><tr>
             ${cabeceraOrdenable(id, 'lector', t('lector'), 'izq')}
             <th scope="col" class="centro">${t('dibujo')}</th>
@@ -705,7 +705,7 @@ function seccionPrueba(p) {
             ${conRef ? cabeceraOrdenable(id, 'dif', `<span title="${esc(t('difTitulo'))}">${t('diferencia')}</span>`) : ''}
           </tr></thead>
           <tbody>${cuerpo}</tbody>
-        </table></div>` : sinLectores()}
+        </table></div></div>` : sinLectores()}
       </div>`;
   }).join('');
   const generar = `python3 generar.py ${p.id} --semilla ${A.semilla}`;
@@ -2649,7 +2649,8 @@ window.addEventListener('hashchange', () => alMoverse());
 window.addEventListener('resize', () => { if ($('#ficha').open) dibujarHistorial(); });
 
 // La cabecera de las tablas largas se queda a la vista al bajar. No puede ser `sticky` sin más: la tabla se desplaza a lo
-// ancho dentro de .desliza, y dentro de ella se queda. Se pone una copia encima, que va a la par.
+// ancho dentro de .desliza, y dentro de ella se queda. Se pone una copia encima, que va a la par. Por eso .desliza no puede ser
+// hija directa de una rejilla: la copia ocuparía su celda (.tabla-sesion, en los monstruos).
 function cabeceraPegada(d) {
   const thead = d.querySelector('thead'), tope = $('header').offsetHeight;
   let copia = d.previousElementSibling;

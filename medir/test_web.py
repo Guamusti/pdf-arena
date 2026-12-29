@@ -130,6 +130,22 @@ addEventListener('load', async () => {
       if (copia() && !copia().hidden) fallos.push(a + ': la cabecera pegada no se quita al subir');
     } catch (e) { fallos.push(a + ', cabecera: ' + e.message); }
   }
+  // En ninguna sección, monstruos incluidos, la cabecera pegada mueve ni estrecha su tabla (29-12-2026: en los monstruos la
+  // echaba a la columna de la respuesta).
+  for (const a of secciones) {
+    try {
+      history.replaceState(null, '', DISCO ? '#' + a : enlace(a));
+      pintar(true);
+      document.querySelectorAll('#contenido .desliza').forEach((d, i) => {
+        baja(0);
+        const sitio = () => { const c = d.getBoundingClientRect(); return [c.left, c.width, c.top + window.scrollY, c.height]; }, antes = sitio();
+        baja(antes[2] + Math.min(600, antes[3] / 2));
+        if (sitio().some((x, k) => Math.abs(x - antes[k]) > 1.5)) fallos.push(`${a}: al bajar, la tabla ${i + 1} se descoloca`);
+        const c = d.previousElementSibling;
+        if (antes[3] > 1200 && !(c && c.matches('.cab-pegada') && !c.hidden)) fallos.push(`${a}: al bajar, la tabla ${i + 1} se queda sin cabecera`);
+      });
+    } catch (e) { fallos.push(a + ', tablas al bajar: ' + e.message); }
+  }
   // Las muestras de Páginas corrientes: con cada lector, todas las páginas, una vez.
   try {
     history.replaceState(null, '', DISCO ? '#corrientes' : enlace('corrientes'));
