@@ -133,7 +133,7 @@ Rasgos nuevos en los monstruos, sacados de los PDFs con los que se vio quién so
   - Las funciones `gen_*` sin `pluma` dan la forma original, byte a byte. La línea de comandos siempre usa semilla.
   - Al cambiar un monstruo: pasar sus contenidos por `p.c()` y `p.contenidos()`, comparar varias semillas con la forma original y **cronometrar el monstruo entero** con los lectores que van cerca del límite.
   - `python3 generar.py {fractal|abismo|gigapixel|infinito|malla|babel|oraculo|firmamento|enigma|guiones|ovillo|cebolla|pergamino|helipuerto|todos} [--semilla N] [--out DIR] [--sufijo S]`, más los parámetros de cada uno (`--help`).
-- **`hostil.py`**: el corpus de ESTABILIDAD (`out/hostil/`): PDFs hostiles, muchos inválidos a propósito, más `fuzz` (150 mutaciones de cinco PDFs semilla). Solo librería estándar. Los casos dirigidos nacen de fallos vistos en los PRs, y su comentario dice de cuál. **Medir si se caen, nunca cómo colarse.**
+- **`hostil.py`**: el corpus de ESTABILIDAD (`out/hostil/`): PDFs hostiles, muchos inválidos a propósito, más `fuzz` (150 mutaciones de cinco PDFs semilla). Solo librería estándar. Los casos dirigidos nacen de fallos vistos en los PRs, y su comentario dice de cuál. Los nuevos van en `hostil_fallos.py` (`@caso`), cada uno con su propio azar. **Medir si se caen, nunca cómo colarse.**
 - **`conforme.py`**: el corpus de CONFORMIDAD (`out/conforme/`): PDFs válidos y minúsculos, una feature del ISO 32000 cada uno, que deben salir de un color liso conocido. Trae sus propios codificadores (LZW, CCITT, JPEG normal y progresivo, fuentes, cifrado). `jbig2/` son flujos de SerenityOS, sin tocar.
 - **`fuentes/`**: Noto Sans sin hinting y su licencia (OFL).
 - **`out/`**: los PDFs generados (unos 3 GB) y las medidas. Fuera de git.
@@ -202,7 +202,7 @@ Las cifras están en la web. Lo que conviene saber al medir y al juzgar (el rest
 
 ## Estabilidad (sección aparte, decidida el 20-12-2026)
 
-Premia aguantar PDFs hostiles: 211 casos y 150 mutaciones, con 45 s y 24 GB de tope. `aguanta` es dar un error limpio o dibujar algo; lo demás es `cierre`, `cuelgue` o `memoria`. **Solo sanitizers, nunca exploits que funcionen.**
+Premia aguantar PDFs hostiles: 277 casos y 150 mutaciones, con 45 s y 24 GB de tope. `aguanta` es dar un error limpio o dibujar algo; lo demás es `cierre`, `cuelgue` o `memoria`. **Solo sanitizers, nunca exploits que funcionen.**
 
 - Los motores que compilamos en C pasan también con ASan y UBSan (`--asan`, binarios de `bin-asan`): un informe del sanitizer cuenta como `cierre` aunque el proceso no muera.
 - Los hallazgos por lector van en `medir/estabilidad_notas.json` (la web los lista en «Fallos encontrados»); el relato, en `HISTORIAL.md` y `LECTORES.md`.
@@ -211,11 +211,12 @@ Premia aguantar PDFs hostiles: 211 casos y 150 mutaciones, con 45 s y 24 GB de t
 
 ## Conformidad (tercer eje, decidido el 20-12-2026)
 
-Mide la amplitud: cuántas de las 124 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
+Mide la amplitud: cuántas de las 236 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
 
 - **Manda la norma, no la mayoría.** Solo entran casos que ISO 32000-1 decide sin ambigüedad.
 - **Descartados, con su porqué en `HISTORIAL.md`**: ICCBased, CalRGB y CalGray, `/Rotate`, sobreimpresión, AES-256, anotaciones sin `/AP`, `/Interpolate false`, fuentes CJK sin incrustar, extracción de texto. Pendientes: `JPXDecode` y AcroForm.
 - **`jpeg_progresivo`** (rehecha el 23-12-2026): antes, saltarse los barridos de refinamiento cambiaba 2 niveles y nadie lo notaba. Ahora los dos últimos bits de cada coeficiente llegan en ellos y pesan al menos 25. La página es la esquina de una imagen de 64×64 porque `stb_image` (kret, KriptaPDF) se salta los bloques que caen en los últimos 32 bits de cada barrido: en una de 16×16 serían todos. Contrastada píxel a píxel con libjpeg en 40 semillas. La suspenden BoquitaPDF, Anacleto, PDFinitivo, Galgo y GoodhartPDF.
+- **Las pruebas nuevas van en `conforme_fallos.py`** (`@prueba`): cada una devuelve su objetivo y los errores típicos. `ZONAS` juzga trozos en vez del centro, `PAGINAS`, la última página de varias, y `TAMBIEN`, los objetivos de las políticas de dibujo legítimas.
 - Al añadir una prueba: comprobarla con todos los lectores y varias semillas, y mirar que quien suspende lo haga por esa feature y no por otra cosa. Los errores típicos van en `_MALOS`, y la semilla se sortea hasta que queden a 25 o más del objetivo.
 - Para repetir: `python3 conforme.py todos --semilla N`, `python3 medir/conformidad.py medir` y `python3 medir/conformidad.py web`.
 

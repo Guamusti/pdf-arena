@@ -705,3 +705,27 @@ El usuario, al ver `/corrientes/` recién puesta a la vista: el listado de lo qu
 ## Varias semillas a la vez (29-12-2026)
 
 Las pruebas de Fiuu-Boom generan varios Enigmas a la vez, y en un clon recién hecho de la arena `generar.py` fallaba: todos los procesos escribían los registros de `out/` (`gemelos.json` y los demás) con el mismo fichero temporal, y uno se llevaba el del otro. También se podían perder apuntes sin que nada fallara, y una semilla sin apuntar se juzga con la respuesta de las rondas de antes. Ahora cada registro se escribe con un cerrojo (`cerrojo`, `apuntar` y `apuntar_en`, en `generar.py`; vale en macOS, Linux y Windows), y también la clave de la ronda. Comprobado con doce semillas a la vez (las doce, en los cinco registros) y con cinco monstruos, que salen iguales byte a byte. A nuestras rondas no les afecta: generan una semilla cada vez.
+
+## Todos los fallos, dentro (29-12-2026)
+
+El usuario preguntó si los fallos nuevos vistos en los PRs estaban ya en las pruebas. No lo estaban: seguían apuntados, y unos cuantos se habían descartado porque los fallaban los lectores maduros o porque eran errores de memoria sin arreglar. Decidió la regla que hay ahora en `CLAUDE.md`: **todo fallo nuevo entra, y solo se queda fuera lo que no sea legal**. Y que se mida a todos los lectores, pero solo con las pruebas nuevas.
+
+### Conformidad: de 124 a 236
+
+- **112 pruebas en `conforme_fallos.py`**, sacadas de las revisiones de los PRs n.º 100 a 175. La descripción de cada función dice de qué lector viene y qué hacía mal.
+- **Muchas son de cantidad**: setenta mil `q`, un cuarto de millón de parches, un `/Contents` con ciento veinte mil trozos, un JPEG de 256 megapíxeles. Aquí no se mide la velocidad: se mide que el dibujo salga entero cuando el documento pasa de un tope del lector. Un tope que se salta sin avisar es un fallo de dibujo.
+- **Tres maneras nuevas de juzgar**, porque hay fallos que no caben en un color liso en el centro: `ZONAS` (trozos de la página), `PAGINAS` (se dibujan varias y se juzga la última) y `TAMBIEN` (los colores que dan las políticas de dibujo legítimas).
+- **Cinco descartadas en su día vuelven**, porque la norma es clara aunque las fallen casi todos los maduros: `espacios_por_defecto` (`/DefaultRGB` y compañía), `mascara_cmyk` (máscara de luminosidad en CMYK sin `/BC`), `mosaico_estrecho`, `mosaico_subpixel` y `triangulos_pegados`.
+
+### Estabilidad: de 211 a 277
+
+- **66 casos en `hostil_fallos.py`**: 58 salen de las listas de fallos pendientes y 8, de lo que se había descartado porque tumbaba a los maduros (`ocmd_ramas`, `letras_enormes`, `letras_en_su_sitio`, `flate_dos_veces`, `ccitt_ancho`, `jpeg_barridos`, `ondulado` y `ps4_hondo`).
+- **Ya no hace falta que los aguanten cuatro maduros.** Se pasan por los siete para saber qué hacen con ellos y para que el tamaño no deje a nadie al filo de los 45 s.
+- **Los tamaños que deciden el resultado no se sortean** (`fijo`): `forms_cuartos` se queda en doce niveles, porque con once unos maduros acababan en 34 s y la semilla habría decidido quién aprueba. Por lo mismo están fijos `form_blancos`, `flate_dos_veces`, `fuentes_infladas` y `ondulado`.
+- Los de memoria piden lo que un lector sensato rechaza o hace por partes; ninguno es un exploit.
+
+### Lo que sigue fuera
+
+- El JPEG 2000 dibujado a dos tamaños de Solstice: no se ha conseguido reproducir.
+- Los que ya tenían un caso igual (máscaras en ramas, capas de un mosaico, cajas de JPEG 2000 y listas de opciones).
+- Lo que la norma deja abierto: el patrón que un Form hereda de la página y el `/Background` de un sombreado con `/BBox`.

@@ -21,9 +21,11 @@ Reutiliza arena.comando/leer_ppm y estabilidad.ejecutar (límite de tiempo y top
 """
 import argparse
 import datetime
+import fcntl
 import json
 import os
 import sys
+import tempfile
 
 MEDIR = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(MEDIR)
@@ -170,13 +172,16 @@ def cargar():
 
 
 def guardar(nuevas):
-    """Conserva una línea por (lector, prueba): la última corrida de cada una."""
-    reg = {(r["lector"], r["prueba"]): r for r in cargar()}
-    for r in nuevas:
-        reg[(r["lector"], r["prueba"])] = r
-    with open(RESULTADOS, "w") as f:
-        for k in sorted(reg):
-            f.write(json.dumps(reg[k], ensure_ascii=False) + "\n")
+    """Conserva una línea por (lector, prueba): la última corrida de cada una. Con cerrojo, porque puede haber varias mediciones a la vez."""
+    with open(os.path.join(tempfile.gettempdir(), "pdf-arena-conformidad.lock"), "w") as cerrojo:
+        fcntl.flock(cerrojo, fcntl.LOCK_EX)
+        reg = {(r["lector"], r["prueba"]): r for r in cargar()}
+        for r in nuevas:
+            reg[(r["lector"], r["prueba"])] = r
+        with open(RESULTADOS + ".tmp", "w") as f:
+            for k in sorted(reg):
+                f.write(json.dumps(reg[k], ensure_ascii=False) + "\n")
+        os.replace(RESULTADOS + ".tmp", RESULTADOS)
 
 
 def ultimos():
@@ -192,8 +197,8 @@ def medir(args):
             tambien = json.load(f).get("tambien", {})
     arena.LADO = arena._generar().lado_de(semilla)   # con semilla, 992 o 1008, como los monstruos; sin ella, 1000
     pedidas = args.pruebas or list(pruebas)
-    nuevas = []
     for lector in args.lectores:
+        nuevas = []
         for nombre in pedidas:
             if nombre not in pruebas:
                 raise SystemExit("prueba desconocida: %s" % nombre)
@@ -207,10 +212,9 @@ def medir(args):
                 continue
             nuevas.append(r)
             extra = "" if r["dif"] is None else " dif=%s %s" % (r["dif"], r.get("casillas") or r["medio"])
-            print("%-16s %-18s %-10s %5.1fs%s" % (lector, nombre, r["clase"], r["real"], extra))
-    if nuevas:
-        guardar(nuevas)
-        print("guardado en %s" % os.path.relpath(RESULTADOS, RAIZ))
+            print("%-16s %-18s %-10s %5.1fs%s" % (lector, nombre, r["clase"], r["real"], extra), flush=True)
+        if nuevas:
+            guardar(nuevas)
 
 
 def tabla(_args):
