@@ -1,7 +1,7 @@
 {
   "id": "tartesopdf",
   "orden": 99,
-  "nota": "motor propio en TypeScript, sin dependencias; de raloonsoc y angelmsz",
+  "nota": "motor propio en TypeScript, con los bucles críticos en Rust, sin dependencias; de raloonsoc y angelmsz",
   "autor": "raloonsoc",
   "repo": "https://github.com/raloonsoc/TartesoPDF",
   "comando": "estandar"
