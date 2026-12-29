@@ -122,8 +122,8 @@ FIUUBOOM_TAG = 'v0.4.0'
 H1ST0RY_TAG = 'v0.1.13'
 # Lince: cargo install descarga el adaptador y el motor de la misma revisión.
 LINCE_COMMIT = '30f7ffbc56583da7f1a60d432a5279ce702375f3'
-# pdfcer: cargo install descarga el adaptador y el motor de la misma revisión (la etiqueta v0.204.0).
-PDFCER_COMMIT = '1bafedc9084e0e8aff5634ce99aa3ddd8d732fd7'
+# pdfcer: cargo install descarga el adaptador y el motor de la misma revisión (la etiqueta v0.206.0).
+PDFCER_COMMIT = '086b173eec0b942f1c5bd0cd712921f886c04f41'
 # Etiqueta de GraimitoPDF que se compila (ver compilar), commit f9da181; su binario `graimito` ya es el adaptador.
 GRAIMITO_TAG = 'v0.1.6'
 # Etiqueta de Tizona que se compila (ver compilar), commit 80fd121; su binario `tizona` ya es el adaptador.
