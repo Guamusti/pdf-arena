@@ -429,6 +429,8 @@ def main():
                 url, presupuesto = (*resto[nombre], 15000)[:2]
                 hechas[k] = nombre, chrome(tmp, url, 2 * presupuesto)
         mal = sum(contar(nombre, inf) for nombre, inf in hechas)
+    # Las imágenes para compartir se dibujan al publicar: si falta una letra, la web se queda sin ellas (29-12-2026).
+    mal += subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "compartir", "imagenes.js"), "--comprobar"]).returncode
     sys.exit(1 if mal else 0)
 
 

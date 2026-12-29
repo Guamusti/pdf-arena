@@ -8,7 +8,7 @@
 //   SALIDA/t/<idioma>/<lector>.json   los títulos y textos del lector y de sus duelos: los lee functions/_middleware.js
 //
 // Las notas, los puestos y las frases salen del propio visor.js. Con --glifos solo escribe los caracteres que usa cada
-// idioma, y se para si a alguno le falta la letra en fuentes/ (el chino lleva solo las que hacen falta: fuentes.py).
+// idioma, y con --comprobar solo mira que no falte ninguna letra en fuentes/ (el chino lleva solo las que hacen falta: fuentes.py).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), os = require('os'), crypto = require('crypto');
 const { Worker, isMainThread, workerData, parentPort } = require('worker_threads');
@@ -143,8 +143,8 @@ function pintor() {
 // ------------------------------------------------------------------
 
 async function principal() {
-  const args = process.argv.slice(2), solo = args.includes('--glifos'), salida = args.find(a => !a.startsWith('--'));
-  if (!solo && !salida) { console.error('Uso: node imagenes.js SALIDA | --glifos'); process.exit(2); }
+  const args = process.argv.slice(2), solo = args.includes('--glifos'), mira = args.includes('--comprobar'), salida = args.find(a => !a.startsWith('--'));
+  if (!solo && !mira && !salida) { console.error('Uso: node imagenes.js SALIDA | --glifos | --comprobar'); process.exit(2); }
   const { tareas, textos } = preparar();
   const letras = {};
   for (const t of tareas) {
@@ -157,6 +157,7 @@ async function principal() {
   if (solo) { console.log(JSON.stringify(letras)); return; }
   const faltan = [...new Set(Object.values(letras).join(''))].filter(c => !/[\s\u200b]/.test(c) && !hay.has(c));
   if (faltan.length) throw new Error(`Faltan letras en medir/compartir/fuentes: «${faltan.join('')}». Repetir fuentes.py`);
+  if (mira) return;
 
   for (const d of new Set(tareas.map(t => path.dirname(t.img)))) fs.mkdirSync(path.join(salida, d), { recursive: true });
   const n = Math.min(Number(process.env.HILOS) || os.availableParallelism(), 8), huellas = {};
