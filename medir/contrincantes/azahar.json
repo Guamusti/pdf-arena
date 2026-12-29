@@ -11,12 +11,6 @@
       "tipo": "piezas",
       "que": "los decodificadores de JBIG2 y JPEG 2000",
       "prueba": "https://github.com/fgabriel78/Azahar-PDF-Reader/blob/v0.2.0/crates/velopdf-engine/Cargo.toml"
-    },
-    {
-      "de": "pdfium",
-      "tipo": "piezas",
-      "que": "fuentes PDF Standard-14 (vía pdf-standard-fonts, BSD-3-Clause) y tabla LUT CMYK 9×9×9×9",
-      "prueba": "https://github.com/fgabriel78/Azahar-PDF-Reader/blob/v0.2.0/crates/velopdf-engine/src/cmyk_lut.rs"
     }
   ]
 }

@@ -55,7 +55,6 @@
  "tartesopdf:fractal:1": "Se corta solo a los 84 s y entrega la página a medias",
  "tartesopdf:ovillo:1": "Se corta solo a los 84 s y entrega la página a medias",
  "tartesopdf:babel:2": "No pasa de 16 patrones anidados: de lejos no se nota, pero aquí, ampliado, el mosaico sale en blanco",
- "azahar:malla:1": "Solo dibuja una franja de las mallas, abajo: el resto de la página sale en blanco",
  "pdfcer:malla:1": "Solo dibuja una franja de las mallas, abajo: el resto de la página sale en blanco",
  "pdfcer:babel:1": "Corta los mosaicos anidados: faltan los niveles de dentro y el cielo de las celdas sale casi negro en vez de azul",
  "pdfcer:oraculo:1": "Evalúa la función en una rejilla gruesa e interpola: el borde del conjunto sale borroso, a bloques, y se pierden los filamentos y los discos pequeños",
