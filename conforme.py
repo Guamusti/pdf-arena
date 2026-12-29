@@ -3317,6 +3317,8 @@ def _valida(nombre, colores):
         return all(_distancia(obj, c) >= 25 for c in colores)           # deja uno de los dos colores tal cual
     if nombre == "imagen_inline":
         return not set(_INLINE) & _RAROS
+    if nombre == "mascara_jpeg":        # con dos grises parecidos, la máscara quita las dos mitades
+        return abs(_mj_gris(_MJ_DC[0]) - _mj_gris(_MJ_DC[1])) >= 25
     if nombre == "grupo_knockout":      # sin knockout: 0,25·fondo + 0,25·P1 + 0,5·P2
         sin = tuple(round(0.25 * a + 0.25 * b + 0.5 * c) for a, b, c in zip(_KO_FONDO, _KO_P1, _KO_P2))
         return _distancia(obj, sin) >= 25

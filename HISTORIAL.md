@@ -657,6 +657,7 @@ Al revisar los PRs n.º 100 a 160 se escribieron 528 PDFs pequeños para comprob
 - **Capas**: `ocmd_ve` y `ocmd_politica`. **Color**: `separation_none`, `nombre_abreviado`, `funcion_not_entero` y `funcion_trece`. **Transparencia**: `smask_manda`, `smask_decode`, `imagen_matte`, `knockout_anidado`, `knockout_transparente` y `mascara_misma`. **Filtros**: `mascara_jpeg`, `jpeg_colortransform`, `predictor_bits` y `predictor_16`. **Sombreados**: `malla_relleno`, `axial_nulo` y `patron_bbox`. **Otras**: `type3_grosor`, `inline_ei`, `inline_detras` y `anotacion_matriz`.
 - **Los maduros también suspenden**: `knockout_anidado` solo lo aprueban MuPDF y Ghostscript, y `knockout_transparente`, Xpdf y Ghostscript. Se quedan, porque la norma es clara (§11.4.6).
 - **Descartadas por ambiguas**: el patrón que un Form hereda de la página (la norma se puede leer de dos formas) y el `/Background` de un sombreado con `/BBox`.
+- **`mascara_jpeg`, corregida el 29-12-2026** (con Anacleto 0.7.0): la semilla podía dar el mismo gris a las dos mitades, y entonces la máscara las quita las dos y suspendía quien acertaba. Ahora se separan al menos 25. Solo pasaba con la semilla 850051309, sin nada publicado: los corpus de las otras tres medidas salen byte a byte iguales.
 - Con semilla, los errores típicos de cada prueba (`_MALOS`) quedan a 25 o más del objetivo. En `ocmd_politica` hay que mirar todas las combinaciones, porque dos errores juntos se compensaban.
 
 ### Páginas corrientes: de 320 a 400
