@@ -528,14 +528,14 @@ def compilar(_args):
             '--git', 'https://github.com/KenM76/pdfcer.git', '--rev', PDFCER_COMMIT,
             '--locked', '--force', '--root', dir_pdfcer, '--bin', 'pdf-arena-adapter', 'pdf-arena-adapter']) + ' && ' +
             shlex.join(['cp', os.path.join(dir_pdfcer, 'bin', 'pdf-arena-adapter'), os.path.join(BIN, 'pdfcer')])]))
-        # Azahar: motor propio en Rust; velopdf-arena implementa el protocolo de comun.h.
+        # Azahar: motor propio en Rust; azahar-arena implementa el protocolo de comun.h.
         dir_azahar = os.path.join(LECT, 'azahar')
         trabajos.append(('azahar', ['sh', '-c', shlex.join([
             'env', f'CARGO_HOME={os.path.join(LECT, "rust", "cargo")}',
             f'RUSTC={os.path.join(os.path.dirname(cargo), "rustc")}', cargo, 'install',
             '--git', 'https://github.com/fgabriel78/Azahar-PDF-Reader.git', '--rev', AZAHAR_COMMIT,
-            '--locked', '--force', '--root', dir_azahar, '--bin', 'velopdf-arena', 'velopdf-arena']) + ' && ' +
-            shlex.join(['cp', os.path.join(dir_azahar, 'bin', 'velopdf-arena'), os.path.join(BIN, 'azahar')])]))
+            '--locked', '--force', '--root', dir_azahar, '--bin', 'azahar-arena', 'azahar-arena']) + ' && ' +
+            shlex.join(['cp', os.path.join(dir_azahar, 'bin', 'azahar-arena'), os.path.join(BIN, 'azahar')])]))
         # GraimitoPDF: motor propio en Rust sin dependencias; su binario `graimito` ya es el adaptador.
         dir_graimito = os.path.join(LECT, 'graimitopdf')
         trabajos.append(('graimitopdf', ['sh', '-c', shlex.join([
@@ -1276,7 +1276,7 @@ TEXTO_LECTORES = """\
 
 **Cómo se mide cada lector.** Cada uno tiene un adaptador en `medir/adaptadores/` que usa su librería directamente. Los lectores se buscan en `lectores/`, fuera de git.
 
-- **[Azahar](https://github.com/fgabriel78/Azahar-PDF-Reader)** (MIT): motor propio en Rust puro (`#![forbid(unsafe_code)]`), sin MuPDF ni PDFium, con paralelismo mediante Rayon. Cargo instala el adaptador `velopdf-arena` desde el commit fijado en `medir/arena.py`; se copia a `lectores/bin/azahar`. Usa `flate2` (`zlib-rs`), los decodificadores JBIG2 y JPEG 2000 de Hayro (MIT/Apache-2.0), las fuentes estándar de PDFium (BSD-3-Clause) y su tabla de CMYK, y escribe cada PPM fuera del tiempo de dibujo.
+- **[Azahar](https://github.com/fgabriel78/Azahar-PDF-Reader)** (MIT): motor propio en Rust puro (`#![forbid(unsafe_code)]`), sin MuPDF ni PDFium, con paralelismo mediante Rayon. Cargo instala el adaptador `azahar-arena` desde el commit fijado en `medir/arena.py`; se copia a `lectores/bin/azahar`. Usa `flate2` (`zlib-rs`), los decodificadores JBIG2 y JPEG 2000 de Hayro (MIT/Apache-2.0), las fuentes estándar de PDFium (BSD-3-Clause) y su tabla de CMYK, y escribe cada PPM fuera del tiempo de dibujo.
 - **[GoodhartPDF](https://github.com/XMihura/GoodhartPDF)**: motor propio en C11 (sin MuPDF ni PDFium), que compilamos desde su código. Su nombre alude a la ley de Goodhart: nace con la intención de aprobar este benchmark. Tiene una ruta rápida por cada monstruo que lee la geometría y los colores del propio PDF, valida su forma y, si no encaja, cae a un intérprete general. Varias de esas rutas copiaban el modelo con que `referencia.py` calcula la respuesta (la cobertura del ovillo, el tono de los guiones, el muestreo de 4×4 de la cebolla, el helipuerto y babel) o reconocían las plantillas de PostScript del oráculo, el firmamento y el Enigma; desde el endurecimiento del 21-12-2026 (dibujo por semilla, semilla oculta, testigos y referencias más finas) ya no encajan, y su intérprete general no dibuja esos monstruos. Aproxima las curvas, los glifos sin incrustar y la cobertura subpíxel. Dibuja con todos los núcleos.
 - **PDFium y Xpdf**: binarios oficiales ([PDFium](https://github.com/bblanchon/pdfium-binaries), [Xpdf](https://www.xpdfreader.com/download.html)). Xpdf no tiene librería: cada paso es un proceso nuevo (`pdfinfo` para abrir y `pdftoppm` para cada página), que vuelve a abrir el documento.
 - **[Cove](https://github.com/AOE-234/cove)** (AGPL v3): lector para macOS con MuPDF 1.27.2 modificado y rutinas propias en Rust para imágenes, vectores, sombreados, formularios y patrones. El adaptador abre el PDF una vez y dibuja páginas enteras en bandas paralelas en sRGB. La etiqueta del motor se fija en `medir/adaptadores/cove/Cargo.toml`. Las funciones PostScript (tipo 4) largas las calcula en la GPU (Metal) y repite en doble precisión, en la CPU, los píxeles que se separan mucho de sus vecinos. Es el motor de un lector con ventana para macOS, que nació de [prev](https://github.com/scrambletoolsllc/prev); aquí no se abre la ventana.
