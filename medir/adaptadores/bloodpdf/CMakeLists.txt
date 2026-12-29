@@ -12,7 +12,7 @@ cmake_minimum_required(VERSION 3.22)
 project(arena_bloodpdf NONE)
 
 set(BLOODPDF_GIT https://github.com/ikurotime/blood-pdf.git CACHE STRING "Repositorio de blood-pdf")
-set(BLOODPDF_REF 8062fdb0929d217e2cb8e64684f9dde87f600bfd CACHE STRING "Commit de blood-pdf")
+set(BLOODPDF_REF 9d3a08c93944e149a41fbf1019f8d4eb0635f2c2 CACHE STRING "Commit de blood-pdf")
 set(BLOODPDF_FUENTE "" CACHE PATH "Código local de blood-pdf (en lugar de descargarlo)")
 set(BLOOD "" CACHE FILEPATH "Ejecutable de Blood 0.0.19")
 set(BLOOD_VERSION 0.0.19)
