@@ -1,0 +1,8 @@
+{
+  "id": "nova",
+  "orden": 99,
+  "nota": "motor propio en Rust puro (std, sin dependencias ni unsafe)",
+  "autor": "alvarosh15",
+  "repo": "https://github.com/alvarosh15/Nova",
+  "comando": "estandar"
+}
