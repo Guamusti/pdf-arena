@@ -1,7 +1,7 @@
 {
   "id": "azahar",
   "orden": 99,
-  "nota": "motor propio en Rust (MIT), en paralelo con Rayon",
+  "nota": "motor propio en Rust puro (MIT), en paralelo con Rayon",
   "autor": "fgabriel78",
   "repo": "https://github.com/fgabriel78/Azahar-PDF-Reader",
   "comando": "estandar",
@@ -10,7 +10,13 @@
       "de": "hayro",
       "tipo": "piezas",
       "que": "los decodificadores de JBIG2 y JPEG 2000",
-      "prueba": "https://github.com/fgabriel78/Azahar-PDF-Reader/blob/1541224d6d7adeaf8067bafc9d70e54f2c841365/crates/velopdf-engine/Cargo.toml"
+      "prueba": "https://github.com/fgabriel78/Azahar-PDF-Reader/blob/v0.2.0/crates/velopdf-engine/Cargo.toml"
+    },
+    {
+      "de": "pdfium",
+      "tipo": "piezas",
+      "que": "fuentes PDF Standard-14 (vía pdf-standard-fonts, BSD-3-Clause) y tabla LUT CMYK 9×9×9×9",
+      "prueba": "https://github.com/fgabriel78/Azahar-PDF-Reader/blob/v0.2.0/crates/velopdf-engine/src/cmyk_lut.rs"
     }
   ]
 }
