@@ -12,8 +12,9 @@ descartan los de más de MAX_MB. Los PDFs son de sus autores: no van al reposito
 
 `bajar` los descarga a out/internet (cerca de 1 GB) y comprueba sus huellas. `consenso` los dibuja con los cuatro jueces de
 reales.py (MuPDF, PDFium, Poppler y PDFKit), decide qué páginas se juzgan (las que tres dibujan igual) y cronometra a los
-maduros; escribe medir/internet_corpus.json. `medir` pasa a un lector por todo y deja una línea en medir/internet.jsonl, de
-la que salen parte de los ejes de PDFs reales (reales.py) y de Interactividad (interactividad.py).
+maduros; escribe medir/internet_corpus.json. `medir` pasa a un lector por todo y deja una línea en medir/internet.jsonl.
+Los tiempos dan tres cuartas partes de la Interactividad (interactividad.py). El acierto, desde el 29-12-2026, ya no puntúa: la
+lista es pública y se puede estudiar, así que cuenta el de los PDFs sorpresa (sorpresa.py) y este se enseña a su lado.
 
 Los PDFs son de cualquiera, así que los lectores los abren encerrados (`encerrado`): sin red y sin poder escribir fuera de las
 carpetas temporales.
@@ -75,7 +76,11 @@ PRUEBAS = {
 }
 SEGUIDAS = 24
 REPETICIONES = 3
-FLUIDO = 8.0            # ms: un fotograma a 120 Hz. Ir más deprisa no se nota, así que no puntúa más
+# ms en los que una persona nota la respuesta como inmediata (29-12-2026; antes, frente al maduro más rápido en cada página,
+# y sacaba mejor nota quien iba más deprisa de lo que nadie nota): un fotograma a 60 Hz al pasar páginas, una décima al abrir y
+# 50 ms al ampliar. Por debajo, un 1; a las CERO veces, un 0.
+INMEDIATO = {"pasar": 16.0, "abrir": 100.0, "ampliar": 50.0}
+CERO = 20
 PEORES = 0.1            # la parte de las páginas, las más lentas de cada lector, que pesa la mitad de la nota
 
 
@@ -394,11 +399,10 @@ def corpus():
 
 # ------------------------------------------------------------------------------------------------- medir y puntuar
 
-def nota_pagina(ms, maduro):
-    """De 0 a 1. Un 1 es ir el doble de rápido que el maduro más rápido en esa página, o no pasar de FLUIDO; un 0, tardar
-    veinte veces más que eso. Entre medias, en escala logarítmica."""
-    bueno = max(FLUIDO, maduro / 2)
-    return min(1.0, max(0.0, 1 - math.log(max(ms, bueno) / bueno) / math.log(20)))
+def nota_pagina(ms, prueba):
+    """De 0 a 1: un 1 es no pasar de lo INMEDIATO; un 0, tardar CERO veces más. Entre medias, en escala logarítmica."""
+    bueno = INMEDIATO[prueba]
+    return min(1.0, max(0.0, 1 - math.log(max(ms, bueno) / bueno) / math.log(CERO)))
 
 
 def nota_prueba(notas):
@@ -516,7 +520,7 @@ def puntuar(reg, c):
     res = {}
     for p in PRUEBAS:
         vel, ms, mal = c["velocidad"][p], reg["ms"][p], reg["mal"][p]
-        notas = [0.0 if q in mal or q not in ms else nota_pagina(ms[q], v) for q, v in vel.items()]
+        notas = [0.0 if q in mal or q not in ms else nota_pagina(ms[q], p) for q in vel]
         ts = sorted(ms[q] for q in vel if q in ms and q not in mal)
         res[p] = {"nota": round(nota_prueba(notas), 4), "mediana": ts[len(ts) // 2] if ts else None,
                   "p90": ts[min(len(ts) - 1, len(ts) * 9 // 10)] if ts else None, "paginas": len(vel), "mal": len(vel) - len(ts)}

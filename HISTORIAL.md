@@ -741,3 +741,23 @@ Diez pruebas acabaron bien dentro de la gracia, entre los 45,3 y los 48,0 s: Qui
 - **Conformidad, 112 pruebas nuevas (6.048 resultados)**: 5.046 bien, 859 mal, 115 sin dibujo, 25 cuelgues, 2 cierres (OrwinkPDF en `decode_gigante` y `gigante_repetida`) y 1 por memoria (BloodPDF en `vueltas_65536`). Las que más aciertan: Tizona, GraimitoPDF y emiPDF, 108; Legio, 105; Darkline y goPDF, 104. Los 15 primeros de la tabla bajan del 97,4 % en las 124 de antes al 89,2 en las nuevas; los diez veteranos se quedan igual (88,2 y 87,7). Las nuevas nacen de fallos de los lectores de los PRs, y eso explica parte.
 - **Estabilidad, 66 casos nuevos (3.564 resultados)**: 3.081 aguantan, 371 se cuelgan, 105 pasan de 24 GB y 7 se caen (Anacleto en `mascara_texturas`; BoquitaPDF, Sioyek y BloodPDF en `ps4_hondo`; pdf.js en `funciones_cien` y `objstm_doce`; reader-core en `letras_en_su_sitio`). Aguantan los 66: Tizona, PelicanoPDF, H1st0ry, GraimitoPDF, Fiuu-Boom, emiPDF y Colibrí. MuPDF y PDFium, 50; Poppler, 39. Los que más cuestan: `forms_curva`, `patrones_dobles` y `recorte_millones` (aguantan 23 lectores).
 - **Los 66 casos con ASan y UBSan (15 lectores, 990 resultados)**: 14 informes. Anacleto, seis (`patrones_triangulo`, `patrones_trazo`, `patrones_plantilla`, `celda_grupos`, `mascara_texturas` y `devicen_cuarenta`); BoquitaPDF, `ps4_hondo`; y Thorpedf 1.0.0, siete, todos del mismo fallo, que no se conocía: al dibujar Forms dentro de Forms libera el contenido de uno que aún está leyendo. Su binario de `bin-asan` se recompiló ese día con el código publicado. Los otros doce, ninguno.
+
+## La nota, otra vez: PDFs sorpresa, los monstruos una vez y lo que nota una persona (29-12-2026)
+
+El usuario sospechaba que muchos lectores de arriba no lo eran de verdad, sino código pegado para aprobar nuestras pruebas: diez lectores de una semana sacaban un 98 y los diez maduros, un 49. Pidió un análisis a fondo, y de él aprobó tres cambios, después de ver la tabla:
+
+- **Los monstruos contaban dos veces**, como Rendimiento y como Fidelidad: de los 48,6 puntos de distancia, 33 salían de ahí. Ahora son un solo eje, Monstruos (`monBien`). Las tablas de tiempos y de dibujos siguen.
+- **La Interactividad premiaba correr más de lo que se nota**: un 1 era tardar la mitad que el maduro más rápido, u 8 ms. Ahora el listón es una persona: 16 ms al pasar página, 100 al abrir, 50 al ampliar y un segundo el abismo; cero a las veinte veces. Se recalcula al leer, sin volver a medir.
+- **La lista de internet es pública** y los de arriba la dibujaban entera. Desde ahora puntúan 600 PDFs sorteados en cada medición (`sorpresa.py`).
+
+| | 10 primeros | 10 maduros | distancia |
+|---|---|---|---|
+| Antes | 98,0 | 49,2 | 48,8 |
+| Solo la sorpresa | 97,8 | 49,0 | 48,8 |
+| Solo los monstruos una vez | 97,6 | 58,0 | 39,6 |
+| Solo los límites de una persona | 98,2 | 54,4 | 43,7 |
+| Los tres | 97,7 | 64,3 | 33,4 |
+
+**Lo que dijo la sorpresa** (semilla 402783011, 599 documentos, los 54 lectores, de uno en uno): la sospecha no se confirma con los de arriba. Con PDFs que no conocían, los diez primeros aciertan entre el 99,5 y el 99,8 %, como MuPDF (99,5) y PDFium (99,8). Los que no saben abrir PDFs normales ya estaban abajo: Thorpedf 4 %, Galgo 3, ASSCII 1, BloodPDF 44 y GoodhartPDF 65. Casi todos los fallos de los primeros caían en las mismas diez páginas, y en varias también fallaba MuPDF: por eso solo cuentan las páginas en las que coinciden todos los jueces (1.234 de 1.542).
+
+El historial de las fichas se rehízo entero con la fórmula nueva (`historial.py --todo`); las notas de antes del 29-12-2026 llevan el acierto de la lista fija, porque no había otro.

@@ -140,8 +140,8 @@ const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, L().num.mil);
 const U = k => (L().num.u || {})[k] || k;
 const PCT = ['en', 'zh'].includes(idioma) ? '%' : '\u00a0%';
 const pct = (x, d = 0) => (x == null ? '—' : `${d ? coma(x * 100, d) : Math.round(x * 100)}${PCT}`);
-// Con un decimal cuando el redondeo engañaría: 99,8 no es 100, ni 0,3 es 0.
-const pctFino = x => pct(x, x != null && ((x > 0.995 && x < 1) || (x > 0 && x < 0.005)) ? 1 : 0);
+// Con un decimal cuando el redondeo engañaría: 99,8 no es 100, ni 0,3 es 0. El 100 es solo para quien no falla ninguna.
+const pctFino = x => (x > 0.995 && x < 1 ? pct(Math.min(x, 0.999), 1) : pct(x, x > 0 && x < 0.005 ? 1 : 0));
 
 function fmtS(s) {
   if (s < 0.001) return `< 1\u00a0${U('ms')}`;
@@ -208,7 +208,7 @@ const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify([...ocu
 const visibles = () => A.lectores.filter(l => !ocultos.has(l.id));
 
 let metrica = 'pagina';
-let radarModo = 'media'; // el radar del Resumen arranca en Top 5 por Media ('media'|'rend'|'fid'|'estab'|'conf'|'todos')
+let radarModo = 'media'; // el radar del Resumen arranca en Top 5 por Media ('media'|'rend'|'estab'|'conf'|'todos')
 const radarOcultos = new Set(); // lectores tachados en la leyenda del radar
 const orden = {}; // por tabla: { col, asc }
 
@@ -315,19 +315,18 @@ const confBien = l => {
   if (!C || !C.lectores.some(x => x.id === l.id)) return null;
   return C.pruebas.filter(p => { const c = (C.resultados[l.id] || {})[p.id]; return c && c.clase === 'bien'; }).length;
 };
-// Fidelidad: cómo de cerca de la respuesta correcta dibuja, en todas las páginas que tienen una. Cada una vale
-// max(0, 1 - dif/FID_D) si se dibujó bien, y cero si no (error, cierre, límite o N/A): no dibujar no puede salir
-// mejor que dibujar mal. No depende de lo que tarde, mientras llegue a tiempo.
-const SES_REF = SESIONES.filter(s => s.referencia);
+// Monstruos: cada prueba vale lo cerca que queda el dibujo de la respuesta calculada, max(0, 1 - dif/FID_D); un 1 si sale
+// bien y no tiene respuesta (abismo y malla), y cero si no sale bien a tiempo (error, cierre, límite o N/A): no dibujar no
+// puede salir mejor que dibujar mal. Hasta el 29-12-2026 eran dos ejes, Rendimiento y Fidelidad, y contaban dos veces.
 const FID_D = 16;
-const fidBien = l => {
-  if (l.emoji || !SES_REF.length) return null;
-  const rs = SES_REF.map(s => res(l.id, s.pdf, s.id)).filter(Boolean);
-  if (!rs.length) return null;
-  const buenas = rs.filter(r => r.clase === 'ok' && r.dif != null);
-  return { media: buenas.reduce((a, r) => a + Math.max(0, 1 - r.dif / FID_D), 0) / SES_REF.length, att: buenas.length };
+const monBien = l => {
+  if (l.emoji || !SESIONES.some(s => res(l.id, s.pdf, s.id))) return null;
+  return SESIONES.reduce((a, s) => {
+    const r = res(l.id, s.pdf, s.id);
+    return a + (!r || r.clase !== 'ok' ? 0 : s.referencia && r.dif != null ? Math.max(0, 1 - r.dif / FID_D) : 1);
+  }, 0) / SESIONES.length;
 };
-// Interactividad: nota 0..1 (media de scroll/salto/zoom/gigante), calculada por interactividad.py.
+// Interactividad: nota 0..1, calculada por interactividad.py.
 const interBien = l => (I && I.resultados[l.id]) ? I.resultados[l.id].inter : null;
 // PDFs reales: qué parte de las páginas juzgadas dibuja como los lectores maduros (reales.py). A cada juez y a sus
 // derivados se les juzga con los otros tres, así que el total de cada uno puede ser menor.
@@ -354,7 +353,6 @@ const ejesRadar = () => [
   ...(V ? [{ key: 'real', label: t('ejeReal') }] : []),
   { key: 'rend', label: t('ejeRend') },
   ...(I ? [{ key: 'inter', label: t('ejeInter') }] : []),
-  { key: 'fid', label: t('ejeFid') },
   ...(E ? [{ key: 'estab', label: t('ejeEstab') }] : []),
   ...(C ? [{ key: 'conf', label: t('ejeConf') }] : []),
 ];
@@ -398,10 +396,10 @@ function seccionResumen() {
   const celdaEje = (n, tot, href) => n == null
     ? '<td class="centro lim">—</td>'
     : `<td class="centro bien"><a href="${href}">${n}/${tot}</a></td>`;
-  // Celda de fidelidad: porcentaje de cercanía a la respuesta correcta (lo que no dibuja bien vale cero).
-  const celdaFid = fn => fn == null
+  // Celda de monstruos: porcentaje de cercanía a la respuesta correcta (lo que no dibuja bien vale cero).
+  const celdaMon = (mo, r) => mo == null
     ? '<td class="centro lim">—</td>'
-    : `<td class="centro media" title="${esc(t('fidTitulo', fn.att, SES_REF.length))}">${pctFino(fn.media)}</td>`;
+    : `<td class="centro media"><a href="#rendimiento" title="${esc(t('monTitulo', r, RTOT))}">${pctFino(mo)}</a></td>`;
   // Celda de interactividad: porcentaje (nota media de fluidez al desplazarse y ampliar).
   const celdaInter = iv => iv == null
     ? '<td class="centro lim">—</td>'
@@ -413,31 +411,29 @@ function seccionResumen() {
   // Nota: la media de los ejes de lucimiento, multiplicada por lo básico (la media de páginas corrientes y PDFs reales).
   // Dibujar una página normal es la condición para que lo demás cuente, no un mérito más que se compense corriendo.
   const promedio = xs => { const p = xs.filter(x => x != null); return p.length ? p.reduce((a, b) => a + b, 0) / p.length : null; };
-  const nota = (r, e, c, fn, iv, v, co) => {
-    const luce = promedio([r == null ? null : r / RTOT, e == null ? null : e / ETOT, c == null ? null : c / CTOT,
-                           fn == null ? null : fn.media, iv]);
+  const nota = (mo, e, c, iv, v, co) => {
+    const luce = promedio([mo, e == null ? null : e / ETOT, c == null ? null : c / CTOT, iv]);
     const basico = promedio([v == null ? null : v.media, co == null ? null : co / PTOT]);
     return luce == null ? { m: null } : { m: luce * (basico == null ? 1 : basico), luce, basico };
   };
   const filas = ls.map((l, indice) => {
     const r = l.emoji ? null : rendBien(l);
-    const e = estBien(l), c = confBien(l), fn = fidBien(l), iv = interBien(l), v = realBien(l), co = corrBien(l);
+    const e = estBien(l), c = confBien(l), mo = monBien(l), iv = interBien(l), v = realBien(l), co = corrBien(l);
     // Un lector sin medir (con emoji) no tiene nota aunque tenga algún eje, igual que en la portada.
-    const { m, luce, basico } = l.emoji ? { m: null } : nota(r, e, c, fn, iv, v, co);
+    const { m, luce, basico } = l.emoji ? { m: null } : nota(mo, e, c, iv, v, co);
     const claves = {
       lector: l.nombre,
       media: m == null ? null : -m,
-      rend: r == null ? null : -r,
+      rend: mo == null ? null : -mo,
       est: e == null ? null : -e,
       conf: c == null ? null : -c,
-      fid: fn == null ? null : -fn.media,
       inter: iv == null ? null : -iv,
       real: v == null ? null : -v.media,
       corr: co == null ? null : -co,
     };
-    const frac = { rend: (r || 0) / RTOT, estab: E ? (e || 0) / ETOT : 0, conf: C ? (c || 0) / CTOT : 0,
-                   fid: fn ? fn.media : 0, inter: iv != null ? iv : 0, real: v ? v.media : 0, corr: P ? (co || 0) / PTOT : 0 };
-    return { l, r, e, c, fn, iv, v, co, m, luce, basico, frac, claves, indice };
+    const frac = { rend: mo || 0, estab: E ? (e || 0) / ETOT : 0, conf: C ? (c || 0) / CTOT : 0,
+                   inter: iv != null ? iv : 0, real: v ? v.media : 0, corr: P ? (co || 0) / PTOT : 0 };
+    return { l, r, e, c, mo, iv, v, co, m, luce, basico, frac, claves, indice };
   });
   const ordenadas = ordenar(id, filas, { col: 'media', asc: true });
   const sm = t('sinMedir');
@@ -446,9 +442,8 @@ function seccionResumen() {
       ${f.m == null ? celdaEmoji(f.l, sm) : `<td class="centro media"${f.basico == null ? '' : ` title="${esc(t('notaTitulo', pct(f.luce, 1), pct(f.basico, 1)))}"`}>${pct(f.m, 1)}</td>`}
       ${P ? (f.l.emoji ? celdaEmoji(f.l, sm) : celdaEje(f.co, PTOT, '#corrientes')) : ''}
       ${V ? (f.l.emoji ? celdaEmoji(f.l, sm) : celdaReal(f.v)) : ''}
-      ${f.l.emoji ? celdaEmoji(f.l, sm) : celdaEje(f.r, RTOT, '#rendimiento')}
+      ${f.l.emoji ? celdaEmoji(f.l, sm) : celdaMon(f.mo, f.r)}
       ${I ? (f.l.emoji ? celdaEmoji(f.l, sm) : celdaInter(f.iv)) : ''}
-      ${f.l.emoji ? celdaEmoji(f.l, sm) : celdaFid(f.fn)}
       ${E ? celdaEje(f.e, ETOT, '#estabilidad') : ''}
       ${C ? celdaEje(f.c, CTOT, '#conformidad') : ''}
     </tr>`).join('');
@@ -456,7 +451,7 @@ function seccionResumen() {
   const cifras = {
     I: !!I, E: !!E, C: !!C, RTOT, ETOT, CTOT, nEjes,
     maxRend: Math.max(0, ...A.lectores.map(l => (l.emoji ? 0 : rendBien(l)))),
-    maxFid: pct(Math.max(0, ...A.lectores.map(l => { const fn = fidBien(l); return fn ? fn.media : 0; }))),
+    maxMon: pct(Math.max(0, ...A.lectores.map(l => monBien(l) || 0))),
     maxInter: pct(Math.max(0, ...A.lectores.map(l => interBien(l) || 0))),
     confPlenos: C ? A.lectores.filter(l => confBien(l) === CTOT).length : 0,
     estPlenos: E ? A.lectores.filter(l => estBien(l) === ETOT).length : 0,
@@ -477,7 +472,6 @@ function seccionResumen() {
       <ul>
         <li>${t('resumenRend', RTOT)}</li>
         ${I ? `<li>${t('resumenInter')}</li>` : ''}
-        <li>${t('resumenFid')}</li>
         ${E ? `<li>${t('resumenEstab', ETOT)}</li>` : ''}
         ${C ? `<li>${t('resumenConf', CTOT)}</li>` : ''}
       </ul>
@@ -492,7 +486,6 @@ function seccionResumen() {
           ${V ? cabeceraOrdenable(id, 'real', t('ejeReal'), 'centro') : ''}
           ${cabeceraOrdenable(id, 'rend', t('ejeRend'), 'centro')}
           ${I ? cabeceraOrdenable(id, 'inter', t('ejeInter'), 'centro') : ''}
-          ${cabeceraOrdenable(id, 'fid', t('ejeFid'), 'centro')}
           ${E ? cabeceraOrdenable(id, 'est', t('ejeEstab'), 'centro') : ''}
           ${C ? cabeceraOrdenable(id, 'conf', t('ejeConf'), 'centro') : ''}
         </tr>
@@ -505,9 +498,8 @@ function seccionResumen() {
       const modo = hayTop ? radarModo : 'todos';
       const valor = {
         media: f => f.m,
-        rend: f => f.r == null ? -1 : f.r,
+        rend: f => f.mo == null ? -1 : f.mo,
         inter: f => f.iv == null ? -1 : f.iv,
-        fid: f => f.fn ? f.fn.media : -1,
         real: f => f.v ? f.v.media : -1,
         corr: f => f.co == null ? -1 : f.co,
         estab: f => f.e == null ? -1 : f.e,
@@ -522,7 +514,6 @@ function seccionResumen() {
         ...(V ? [{ id: 'real', label: t('ejeReal') }] : []),
         { id: 'rend', label: t('ejeRend') },
         ...(I ? [{ id: 'inter', label: t('ejeInter') }] : []),
-        { id: 'fid', label: t('ejeFid') },
         ...(E ? [{ id: 'estab', label: t('ejeEstab') }] : []),
         ...(C ? [{ id: 'conf', label: t('ejeConf') }] : []),
       ];
@@ -539,7 +530,7 @@ function seccionResumen() {
     })() : ''}
     <ul class="leyenda">
       <li><span class="bien" style="padding:0 .3em">N/M</span> ${t('leyResumenNM')} · <span class="lim">—</span> ${t('leyResumenNoMide')}</li>
-      <li>${t('leyResumenFid')}</li>
+      <li>${t('leyResumenMon')}</li>
       ${I ? `<li>${t('leyResumenInter')}</li>` : ''}
       ${V ? `<li>${t('leyResumenReal')}</li>` : ''}
       <li>${t('leyResumenMedia')}</li>
@@ -977,10 +968,11 @@ function seccionReales() {
     const r = V.resultados[l.id], c = r.cuenta, b = realBien(l);
     return `<tr>
       <th scope="row" class="izq lector fija">${conAutor(l)}${V.jueces.includes(l.id) ? ` <span class="est-badge juez">${t('realJuez')}</span>` : ''}</th>
-      <td class="bien">${coma(100 * b.media, 1)} %</td>
+      <td class="bien">${b.bien === b.tot ? 100 : coma(Math.min(99.9, 100 * b.media), 1)} %</td>
       <td class="centro">${b.bien}/${b.tot}</td>
       <td class="centro">${r.pdfjs.join('/')}</td>
-      <td class="centro">${r.internet.join('/')}</td>
+      <td class="centro">${(r.sorpresa || r.internet).join('/')}</td>
+      <td class="centro lim">${r.fija ? r.fija.join('/') : '—'}</td>
       ${num(c.mal)}${num(c.blanco)}${num(c.error)}${num((c.cierre || 0) + (c.cuelgue || 0))}
     </tr>`;
   }).join('');
@@ -990,8 +982,8 @@ function seccionReales() {
     <h1>${t('navReales')}</h1>
     <p class="meta">${esc(V.generado)} · ${esc(V.maquina)}</p>
     <div class="entrada">
-      <p>${t('realIntro1', V.corpus, V.lista)}</p>
-      <p>${t('realIntro2', V.juzgadas, V.total)}</p>
+      <p>${t('realIntro1', V.corpus, V.listas, V.lista)}</p>
+      <p>${t('realIntro2', V.pdfjs, V.total, V.sorpresa)}</p>
     </div>
     ${ls.length ? `<div class="desliza"><table class="resumen estabilidad">
       <thead><tr>
@@ -999,7 +991,8 @@ function seccionReales() {
         <th scope="col">${t('ejeReal')}</th>
         <th scope="col">${t('realPaginas')}</th>
         <th scope="col">pdf.js</th>
-        <th scope="col">${t('realDeInternet')}</th>
+        <th scope="col">${t('realSorpresa')}</th>
+        <th scope="col" title="${esc(t('realFijaTit'))}">${t('realFija')}</th>
         <th scope="col">${t('realMal')}</th>
         <th scope="col">${t('realBlanco')}</th>
         <th scope="col">${t('realError')}</th>
@@ -1113,7 +1106,7 @@ function seccionInteractividad() {
       }).join('')}
     </tr>`;
   }).join('');
-  const cab = sp.map(s => `<th scope="col" class="est-col"><span title="${esc(td('subpruebas', s.id, s.desc))} · ${esc(s.internet ? t('interFrente') : t('interPresupuesto', s.bueno, s.malo))}">${esc(t(`sub_${s.id}`))}</span></th>`).join('');
+  const cab = sp.map(s => `<th scope="col" class="est-col"><span title="${esc(td('subpruebas', s.id, s.desc))} · ${esc(t('interPresupuesto', s.bueno, s.malo))}">${esc(t(`sub_${s.id}`))}</span></th>`).join('');
   return `
     <h1>${t('navInteractividad')}</h1>
     <p class="meta">${esc(I.generado)} · ${esc(I.maquina)}</p>
@@ -1259,7 +1252,7 @@ const nomM = nombrePrueba;
 const etiquetaSes = s => nomM(s.pdf) + (s.id === 'portada' ? '' : s.id === 'zoom' ? ` · ${t('zoomCorto')}` : ` · ${t('pagCorta', miles(s.pagina))}`);
 const anclaSes = s => (A.pruebas.find(p => p.id === s.pdf).sesiones.length > 1 ? `#${s.pdf}-${s.id}` : `#${s.pdf}`);
 
-// Una vez por página: la nota y los siete ejes de cada lector, con las mismas cuentas que la tabla de notas.
+// Una vez por página: la nota y los ejes de cada lector, con las mismas cuentas que la tabla de notas.
 let PORTADA = null;
 function datosPortada() {
   if (PORTADA) return PORTADA;
@@ -1269,12 +1262,12 @@ function datosPortada() {
     const o = { id: l.id, n: l.nombre, d: notaLector(l), a: l.autor, r: REPOS[l.id], e: l.emoji || null, m: null, ax: {}, cu: {} };
     o.s = SESIONES.map(s => res(l.id, s.pdf, s.id) || null);
     if (l.emoji) return o;
-    const rend = rendBien(l), est = estBien(l), conf = confBien(l), fid = fidBien(l), iv = interBien(l), real = realBien(l), corr = corrBien(l);
-    const luce = prom([rend / RTOT, est == null ? null : est / ETOT, conf == null ? null : conf / CTOT, fid ? fid.media : null, iv]);
+    const rend = rendBien(l), est = estBien(l), conf = confBien(l), mon = l.emoji ? null : monBien(l), iv = interBien(l), real = realBien(l), corr = corrBien(l);
+    const luce = prom([mon, est == null ? null : est / ETOT, conf == null ? null : conf / CTOT, iv]);
     const bas = prom([real ? real.media : null, corr == null ? null : corr / PTOT]);
     Object.assign(o, {
       luce, bas, m: luce == null ? null : luce * (bas == null ? 1 : bas),
-      ax: { rend: rend / RTOT, inter: iv, fid: fid ? fid.media : null, corr: corr == null ? null : corr / PTOT,
+      ax: { rend: mon, inter: iv, corr: corr == null ? null : corr / PTOT,
             real: real ? real.media : null, estab: est == null ? null : est / ETOT, conf: conf == null ? null : conf / CTOT },
       cu: { rend, est, conf, corr },
       it: I && I.resultados[l.id] ? I.resultados[l.id] : null,
@@ -1287,9 +1280,8 @@ function datosPortada() {
   const AX = [
     P && { k: 'corr', b: 1, n: t('navCorrientes'), nc: t('ejeCorr'), href: '#corrientes', d: t('ejeDescCorr', PTOT, P.tipos.length), c: l => `${l.cu.corr}/${PTOT}` },
     V && { k: 'real', b: 1, n: t('navReales'), nc: t('ejeReal'), href: '#reales', d: t('ejeDescReal', miles(V.juzgadas)), c: l => pctFino(l.ax.real) },
-    { k: 'rend', n: t('ejeRend'), nc: t('ejeRend'), href: '#rendimiento', d: t('ejeDescRend', RTOT, A.limite, A.memoria_gb), c: l => `${l.cu.rend}/${RTOT}` },
+    { k: 'rend', n: t('ejeRend'), nc: t('ejeRend'), href: '#rendimiento', d: t('ejeDescRend', RTOT, A.limite, A.memoria_gb), c: l => pctFino(l.ax.rend) },
     I && { k: 'inter', n: t('ejeInter'), nc: t('ejeInter'), href: '#interactividad', d: t('ejeDescInter'), c: l => pctFino(l.ax.inter) },
-    { k: 'fid', n: t('ejeFid'), nc: t('ejeFid'), href: '#dibujos', d: t('ejeDescFid'), c: l => pctFino(l.ax.fid) },
     E && { k: 'estab', n: t('ejeEstab'), nc: t('ejeEstab'), href: '#estabilidad', d: t('ejeDescEstab', ETOT, nFuzz), c: l => `${l.cu.est}/${ETOT}` },
     C && { k: 'conf', n: t('ejeConf'), nc: t('ejeConf'), href: '#conformidad', d: t('ejeDescConf', CTOT), c: l => `${l.cu.conf}/${CTOT}` },
   ].filter(Boolean);
@@ -1615,6 +1607,7 @@ function tarjetasResultados(D) {
     panorama: () => D.rank[0] && [pc(D.rank[0].m, 1), esc(corto(D.rank[0].n))],
     arbol: () => [D.L.filter(l => ((F.de || {})[l.id] || []).length).length, t('resArbol')],
     metodo: () => [D.AX.length, t('statEjes')],
+    dibujos: () => { const l = D.rank.slice().sort((x, y) => y.cu.rend - x.cu.rend)[0]; return l && [`${l.cu.rend}/${D.RTOT}`, esc(corto(l.n))]; },
   };
   for (const a of D.AX) {
     dato[a.href.slice(1)] = () => {
@@ -2262,7 +2255,7 @@ function pintarCabecera() {
     ${A.pruebas.map(p => `<a class="sub" href="#${p.id}" data-sec="${p.id}">${esc(nomM(p.id))}</a>`).join('')}`);
   // Las tablas, a la vista en todas las páginas, debajo de la cabecera.
   $('#tira').setAttribute('aria-label', t('menuTablas'));
-  $('#tira').innerHTML = enlazar(`<div>${tablas().map(([h, n]) => `<a href="#${h}" data-sec="${h}">${h === 'dibujos' ? t('ejeFid') : n}</a>`).join('')}</div>`);
+  $('#tira').innerHTML = enlazar(`<div>${tablas().map(([h, n]) => `<a href="#${h}" data-sec="${h}">${h === 'dibujos' ? t('dibujo') : n}</a>`).join('')}</div>`);
   $('#pie').outerHTML = enlazar(pie());
   enlacesIdioma();
   // Aviso de patrocinio: quien lo cierra no lo vuelve a ver en este navegador.

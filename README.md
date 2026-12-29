@@ -36,14 +36,13 @@ Así que vamos por partes:
 
 1. **Lo básico: ¿esto es un lector?** [Páginas corrientes](#páginas-corrientes), con lo que lleva cualquier documento, y
    [PDFs reales](#pdfs-reales), que no hemos escrito nosotros. No hay nada difícil: solo hay que saber dibujar.
-2. **Lo demás: ¿cómo de bueno es?** Rendimiento con los [monstruos](#los-monstruos), [Interactividad](#interactividad),
-   Fidelidad (cuánto se acerca el dibujo de los monstruos a la respuesta exacta), [Estabilidad](#estabilidad) y
-   [Conformidad](#conformidad).
+2. **Lo demás: ¿cómo de bueno es?** Los [monstruos](#los-monstruos) (dibujarlos a tiempo y cerca de la respuesta exacta),
+   [Interactividad](#interactividad), [Estabilidad](#estabilidad) y [Conformidad](#conformidad).
 
 Y lo básico no suma, **multiplica**:
 
 ```
-nota = media(Rendimiento, Interactividad, Fidelidad, Estabilidad, Conformidad)
+nota = media(Monstruos, Interactividad, Estabilidad, Conformidad)
        × media(Páginas corrientes, PDFs reales)
 ```
 
@@ -173,7 +172,7 @@ El ejemplo más corto es el adaptador de MuPDF, [medir/adaptadores/mupdf.c](medi
 
 Los pesos cambian un poco con la semilla.
 
-Todos menos `abismo` y `malla` tienen respuesta correcta calculada en `medir/referencia.py`, con numpy y sin ningún lector de PDF. No hay excusas. De ahí sale la **Fidelidad**: cómo de cerca de esa respuesta queda cada dibujo. Lo que no se dibuja, o se dibuja mal, vale cero.
+Todos menos `abismo` y `malla` tienen respuesta correcta calculada en `medir/referencia.py`, con numpy y sin ningún lector de PDF. No hay excusas. De ahí sale la nota de los **Monstruos**: cada prueba vale lo cerca que queda el dibujo de esa respuesta. Lo que no se dibuja a tiempo, o se dibuja mal, vale cero.
 
 **Y ningún monstruo viene solo.** Cada uno trae once figuras de andar por casa: un relleno, un trazo, unos guiones, unas palabras, una imagen, un par de degradados, una transparencia, un recorte... Tres van por debajo y se ven por los agujeros con que se recorta el monstruo; las otras ocho, por encima. Para un lector no cuestan nada. Para un truco que solo sabe dibujar nuestro monstruo, y que da por hecho que en la página no hay nada más, son una tragedia: si faltan, la página no cuenta. (El `infinito` lleva solo las de encima, y el `pergamino`, ninguna.)
 
@@ -217,9 +216,9 @@ Los resultados se publican en [la web de la arena](https://pdf-arena.com/).
 
 ## Interactividad
 
-Abrir rápido una vez no basta: lo que se nota es lo que tarda el lector en responder cuando te mueves por el documento. Tres cuartas partes de la nota salen de documentos normales, los [PDFs de internet](#pdfs-de-internet): pasar 24 páginas seguidas, abrir un documento por una página cualquiera y ampliar a 4000 px. Cada página se compara con el lector maduro más rápido en ella: un 1 es tardar la mitad que él, o menos de 8 ms, que ya no se nota; un 0, veinte veces más que eso. De cada prueba cuentan a partes iguales la media de todas las páginas y la del 10 % más lento, porque un tirón se nota más que la media.
+Abrir rápido una vez no basta: lo que se nota es lo que tarda el lector en responder cuando te mueves por el documento. Tres cuartas partes de la nota salen de documentos normales, los [PDFs de internet](#pdfs-de-internet): pasar 24 páginas seguidas, abrir un documento por una página cualquiera y ampliar a 4000 px. El listón es lo que nota una persona: un 1 es no pasar de 16 ms al pasar página, de 100 al abrir y de 50 al ampliar, y un 0, veinte veces más que eso. Correr más de lo que se nota no da puntos. De cada prueba cuentan a partes iguales la media de todas las páginas y la del 10 % más lento, porque un tirón se nota más que la media.
 
-El otro cuarto son los gigantes: pasar páginas seguidas, saltar a una zona nueva y ampliar a 4 veces el tamaño en `pergamino`, y dibujar un plano enorme (`abismo`). Solo cuenta lo que se dibuja bien: responder al momento con otra cosa vale cero.
+El otro cuarto son los gigantes: pasar páginas seguidas, saltar a una zona nueva y ampliar a 4 veces el tamaño en `pergamino`, y dibujar un plano enorme (`abismo`, que tiene un segundo). Solo cuenta lo que se dibuja bien: responder al momento con otra cosa vale cero.
 
 ```sh
 python3 medir/internet.py medir               # los documentos de internet
@@ -254,15 +253,25 @@ python3 medir/reales.py sospechas             # páginas en las que quizá se eq
 
 ### PDFs de internet
 
-El corpus de pdf.js son casos raros. Para saber cómo le va a un lector con lo que hay ahí fuera, a esas páginas se suman las de mil PDFs de internet elegidos por sorteo entre los ocho millones de [CC-MAIN-2021-31-PDF-UNTRUNCATED](https://digitalcorpora.org/corpora/file-corpora/cc-main-2021-31-pdf-untruncated/), que Common Crawl encontró por la web. La lista es pública y la misma para todos ([medir/internet_lista.json](medir/internet_lista.json), con el sitio y la huella de cada uno), y la sortea `medir/internet.py elegir` con una semilla fija: cualquiera puede repetir el sorteo y la medición. Los PDFs son de sus autores, así que no van en este repositorio.
+El corpus de pdf.js son casos raros. Para saber cómo le va a un lector con lo que hay ahí fuera hay mil PDFs de internet elegidos por sorteo entre los ocho millones de [CC-MAIN-2021-31-PDF-UNTRUNCATED](https://digitalcorpora.org/corpora/file-corpora/cc-main-2021-31-pdf-untruncated/), que Common Crawl encontró por la web. La lista es pública y la misma para todos ([medir/internet_lista.json](medir/internet_lista.json), con el sitio y la huella de cada uno), y la sortea `medir/internet.py elegir` con una semilla fija: cualquiera puede repetir el sorteo y la medición. Los PDFs son de sus autores, así que no van en este repositorio.
 
-De cada uno se dibujan la primera página, la segunda, la del medio y la última, y las juzgan los mismos cuatro jueces. Con una parte de ellos se mide también la [Interactividad](#interactividad). Como son de cualquiera, los lectores los abren sin red y sin poder escribir fuera de las carpetas temporales.
+De cada uno se dibujan la primera página, la segunda, la del medio y la última, y las juzgan los mismos cuatro jueces. Con una parte de ellos se mide la [Interactividad](#interactividad). El acierto se enseña, pero no puntúa: una lista pública se puede estudiar. Como son de cualquiera, los lectores los abren sin red y sin poder escribir fuera de las carpetas temporales.
 
 ```sh
 python3 medir/internet.py bajar               # los descarga a ./out/internet (1 GB)
 python3 medir/internet.py consenso            # los dibuja con los cuatro jueces y cronometra al más rápido
 python3 medir/internet.py medir --lectores X  # se lo pasa a un lector
 python3 medir/internet.py tabla               # resumen en texto
+```
+
+### PDFs sorpresa
+
+Los que sí puntúan. Son seiscientos documentos de la misma colección, sorteados de nuevo en cada medición, y su lista no se publica hasta después de medir ([medir/sorpresas](medir/sorpresas)): no hay nada que estudiarse, solo queda saber dibujar PDFs. Solo cuentan las páginas en las que están de acuerdo todos los jueces.
+
+```sh
+python3 medir/sorpresa.py nueva --semilla N               # los sortea, los baja (600 MB) y los pasa por los jueces
+python3 medir/sorpresa.py medir --semilla N --lectores X  # se los pasa a un lector
+python3 medir/sorpresa.py tabla                           # resumen en texto
 ```
 
 ¿Crees que en alguno tu lector acierta y los jueces no? Abre una incidencia.
@@ -284,7 +293,7 @@ Terminar sin error no es dibujar bien. Lo que devolvió cada lector, prueba a pr
 
 `python3 medir/arena.py ronda` hace una ronda completa con una semilla nueva. `python3 medir/arena.py web` regenera los datos de la web (en `docs/`) y `python3 medir/arena.py tabla`, el resumen del README.
 
-**Qué se permite.** Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la Fidelidad y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.
+**Qué se permite.** Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la comparación con la respuesta y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.
 
 **La semilla.** Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.
 

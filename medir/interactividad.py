@@ -3,12 +3,13 @@
 en abrir. Es el eje alineado con el objetivo del proyecto (scroll y zoom fluidos en PDFs gigantes).
 
 Desde el 25-12-2026, tres cuartas partes de la nota salen de documentos normales, los PDFs de internet de una lista
-pública: pasar páginas, abrir y ampliar (`pasar`, `abrir` y `ampliar`; las mide y las puntúa internet.py, frente al lector
-maduro más rápido en cada página). Antes solo contaban el pergamino y el abismo, y quien los tenía bien estudiados salía el
+pública: pasar páginas, abrir y ampliar (`pasar`, `abrir` y `ampliar`; las mide y las puntúa internet.py, frente a lo
+que una persona nota). Antes solo contaban el pergamino y el abismo, y quien los tenía bien estudiados salía el
 más fluido aunque fuera más lento que MuPDF con cualquier otro PDF.
 
 El otro cuarto son las cuatro subpruebas de este fichero, cada una una latencia (ms) que se convierte en una nota de 0 a 1
-(presupuesto en escala logarítmica):
+(presupuesto en escala logarítmica; desde el 29-12-2026, un 1 es lo que una persona nota como inmediato y un 0, veinte veces
+más: correr más de lo que se nota no da puntos):
 
   scroll    pasar páginas: la mediana de la latencia por página al dibujar páginas seguidas del pergamino
             (un PDF SANO de 1000 páginas normales); lo que se siente al desplazarse de forma continua.
@@ -54,10 +55,10 @@ UMBRAL_DIBUJO = 8.0   # diferencia media con la respuesta del pergamino; los que
 
 # Cada subprueba: (descripción corta, medida, presupuesto bueno->1.0 y malo->0.0 en ms, en escala log).
 SUBPRUEBAS = {
-    "scroll":  ("Pasar páginas (mediana por página, pergamino)", 2.0, 50.0),
-    "salto":   ("Saltar a una zona nueva (primera página fría)", 10.0, 300.0),
-    "zoom":    ("Ampliar (pergamino a 4000 px)", 15.0, 500.0),
-    "gigante": ("Documento gigante (abismo a 1000 px)", 300.0, 15000.0),
+    "scroll":  ("Pasar páginas (mediana por página, pergamino)", 16.0, 320.0),
+    "salto":   ("Saltar a una zona nueva (primera página fría)", 100.0, 2000.0),
+    "zoom":    ("Ampliar (pergamino a 4000 px)", 50.0, 1000.0),
+    "gigante": ("Documento gigante (abismo a 1000 px)", 1000.0, 20000.0),
 }
 DE_INTERNET = {     # las de internet.py
     "pasar":   "Pasar páginas (24 documentos de internet, 24 páginas seguidas de cada uno)",
@@ -343,7 +344,8 @@ def web(_args):
         raise SystemExit("no hay resultados: python3 medir/interactividad.py medir")
     reg_nombres = arena.ultimos()
     import internet
-    subpruebas = [{"id": k, "desc": d, "internet": True} for k, d in DE_INTERNET.items()] + [
+    subpruebas = [{"id": k, "desc": d, "internet": True, "bueno": internet.INMEDIATO[k], "malo": internet.CERO * internet.INMEDIATO[k]}
+                  for k, d in DE_INTERNET.items()] + [
         {"id": k, "desc": SUBPRUEBAS[k][0], "bueno": SUBPRUEBAS[k][1], "malo": SUBPRUEBAS[k][2]} for k in SUBPRUEBAS]
     ajenas = con_internet()
     lectores, resultados = [], {}

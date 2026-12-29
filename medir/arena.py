@@ -1178,11 +1178,11 @@ MONSTRUOS = {
                'función PostScript que se evalúa por píxel. En una esquina, la hoja del fractal va dibujada una vez en '
                'grande sobre un cuadro blanco: tiene que salir nítida, como la calculada; quien guarda cada forma en una '
                'textura pequeña y la amplía la saca borrosa. La página entera tiene respuesta calculada (cada nivel '
-               'compuesto con las fórmulas de fusión del estándar), que cuenta para la Fidelidad.',
+               'compuesto con las fórmulas de fusión del estándar), que cuenta para la nota.',
     'gigapixel': 'Una imagen RGB de 46.341 × 46.341 px: más de 2^31 píxeles (desborda contadores de 32 bits), '
                  '6 GB sin comprimir. Va con margen y con piezas lisas encima: hay que leer el contenido de la página, '
                  'no basta con estirar la imagen. Dentro de la imagen hay una zona de ajedrez de un píxel, que reducida '
-                 'promediando sale lisa; la respuesta calculada (reducción con filtro de caja) cuenta para la Fidelidad. '
+                 'promediando sale lisa; la respuesta calculada (reducción con filtro de caja) cuenta para la nota. '
                  'Las filas llevan predictor PNG, cada una con uno de sus cinco filtros, como las de cualquier '
                  'exportador.'
                  ' El fichero comprimido mezcla las clases de bloque que escribe cualquier compresor (rápidos, sin comprimir, con códigos fijos, sin repeticiones, uno solo de varios megas) y la imagen lleva una franja lisa que se comprime muchísimo, como los blancos de un escaneo: quien reparte la descompresión entre núcleos no puede dar por hecho cómo son los trozos.',
@@ -1201,7 +1201,7 @@ MONSTRUOS = {
                 '`/Resources` heredados de nodos lejanos, un fractal distinto en cada página, tamaños de 30 × 30 pt '
                 'a 381 km y 1.000.000 de marcadores. El rótulo de cada página va en Noto Sans incrustada, y cada '
                 'página medida tiene respuesta calculada (con su caja, su giro heredado y su fractal), que cuenta para '
-                'la Fidelidad.',
+                'la nota.',
     'babel': 'Patrones de mosaico dentro de patrones de mosaico, 42 niveles: 10^84 celdas, más que átomos hay en el '
              'universo observable. Las últimas son más pequeñas que la longitud de Planck. Cada nivel usa dos '
              'patrones del siguiente, así que dibujar una sola celda de cada uno tampoco te salva: son 2^42 caminos. '
@@ -1271,7 +1271,7 @@ TEXTO_LECTORES = """\
 
 `python3 medir/arena.py ronda` hace una ronda completa con una semilla nueva. `python3 medir/arena.py web` regenera los datos de la web (en `docs/`) y `python3 medir/arena.py tabla`, el resumen del README.
 
-**Qué se permite.** Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la Fidelidad y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.
+**Qué se permite.** Cualquier técnica, mientras el dibujo salga bien: hilos, SIMD, JIT (aunque la App Store no lo deje en iOS: aquí se mide en macOS) y GPU, siempre que el adaptador devuelva los píxeles y el tiempo incluya leerlos de vuelta. Que la GPU no dé el mismo resultado byte a byte en otra máquina no importa: todos se miden en la misma, y la comparación con la respuesta y los testigos ya admiten las diferencias de suavizado. Las rutas rápidas valen si comprueban sus condiciones y, si no se cumplen, vuelven al camino normal.
 
 **La semilla.** Cada ronda tiene una semilla que no se publica hasta después. Cambia el dibujo de cada monstruo (y su respuesta), los colores y los parámetros de las pruebas de conformidad, los tamaños de los casos de estabilidad y el lado al que se dibuja todo: 992 o 1008 px, nunca 1000, tan cerca que el coste no cambia. Nada se puede precalcular ni reconocer por su huella.
 
@@ -2119,49 +2119,49 @@ def md_bloques(texto):
 PAGINAS = {
     'es': {'nombre': 'Español', 'carpeta': '', 'html': 'es', 'og_locale': 'es_ES',
            'titulo': 'Aquí hemos venido a medirnos los lectores',
-           'descripcion': 'Buscamos el mejor lector de PDFs del mundo. MuPDF, PDFium, pdf.js, Poppler y los lectores que nos mandáis, medidos con PDFs monstruosos, páginas corrientes y PDFs reales, en siete ejes.',
+           'descripcion': 'Buscamos el mejor lector de PDFs del mundo. MuPDF, PDFium, pdf.js, Poppler y los lectores que nos mandáis, medidos con PDFs monstruosos, páginas corrientes y PDFs reales, en seis ejes.',
            'noscript': 'Esta página necesita JavaScript para mostrar los resultados.',
            'saltar': 'Saltar al contenido', 'og_alt': 'PDF Arena: la clasificación de los lectores de PDF',
            'no_encontrada': ('Página no encontrada', 'Aquí no hay nada. Ni siquiera un PDF roto.', 'Volver a la arena')},
     'en': {'nombre': 'English', 'carpeta': 'en/', 'html': 'en', 'og_locale': 'en_US',
            'titulo': 'We came here to see whose reader is bigger',
-           'descripcion': "We're looking for the best PDF reader in the world. MuPDF, PDFium, pdf.js, Poppler and the readers you send us, measured with monstrous PDFs, everyday pages and real PDFs across seven axes.",
+           'descripcion': "We're looking for the best PDF reader in the world. MuPDF, PDFium, pdf.js, Poppler and the readers you send us, measured with monstrous PDFs, everyday pages and real PDFs across six axes.",
            'noscript': 'This page needs JavaScript to show the results.',
            'saltar': 'Skip to content', 'og_alt': 'PDF Arena: the PDF reader leaderboard',
            'no_encontrada': ('Page not found', 'Nothing here. Not even a broken PDF.', 'Back to the arena')},
     'zh': {'nombre': '中文', 'carpeta': 'zh/', 'html': 'zh-Hans', 'og_locale': 'zh_CN',
            'titulo': '我们是来比谁的阅读器更大的',
-           'descripcion': '我们在寻找世界上最好的 PDF 阅读器。MuPDF、PDFium、pdf.js、Poppler 以及你们提交的阅读器，用怪物级 PDF、普通页面和真实 PDF 在七个维度上接受测量。',
+           'descripcion': '我们在寻找世界上最好的 PDF 阅读器。MuPDF、PDFium、pdf.js、Poppler 以及你们提交的阅读器，用怪物级 PDF、普通页面和真实 PDF 在六个维度上接受测量。',
            'noscript': '本页面需要 JavaScript 才能显示结果。',
            'saltar': '跳到正文', 'og_alt': 'PDF Arena：PDF 阅读器排行榜',
            'no_encontrada': ('页面不存在', '这里什么都没有，连一个坏掉的 PDF 都没有。', '返回竞技场')},
     'pt': {'nombre': 'Português', 'carpeta': 'pt/', 'html': 'pt', 'og_locale': 'pt_PT',
            'titulo': 'Viemos aqui para ver quem tem o leitor maior',
-           'descripcion': 'Andamos à procura do melhor leitor de PDF do mundo. MuPDF, PDFium, pdf.js, Poppler e os leitores que nos enviam, medidos com PDFs monstruosos, páginas correntes e PDFs reais, em sete eixos.',
+           'descripcion': 'Andamos à procura do melhor leitor de PDF do mundo. MuPDF, PDFium, pdf.js, Poppler e os leitores que nos enviam, medidos com PDFs monstruosos, páginas correntes e PDFs reais, em seis eixos.',
            'noscript': 'Esta página precisa de JavaScript para mostrar os resultados.',
            'saltar': 'Saltar para o conteúdo', 'og_alt': 'PDF Arena: a classificação dos leitores de PDF',
            'no_encontrada': ('Página não encontrada', 'Aqui não há nada. Nem sequer um PDF partido.', 'Voltar à arena')},
     'fr': {'nombre': 'Français', 'carpeta': 'fr/', 'html': 'fr', 'og_locale': 'fr_FR',
            'titulo': 'On est venus comparer la taille de nos lecteurs',
-           'descripcion': 'On cherche le meilleur lecteur de PDF du monde. MuPDF, PDFium, pdf.js, Poppler et les lecteurs que vous nous envoyez, mesurés avec des PDF monstrueux, des pages ordinaires et de vrais PDF, sur sept axes.',
+           'descripcion': 'On cherche le meilleur lecteur de PDF du monde. MuPDF, PDFium, pdf.js, Poppler et les lecteurs que vous nous envoyez, mesurés avec des PDF monstrueux, des pages ordinaires et de vrais PDF, sur six axes.',
            'noscript': 'Cette page a besoin de JavaScript pour afficher les résultats.',
            'saltar': 'Aller au contenu', 'og_alt': 'PDF Arena : le classement des lecteurs de PDF',
            'no_encontrada': ('Page introuvable', "Il n'y a rien ici. Pas même un PDF cassé.", "Retour à l'arène")},
     'de': {'nombre': 'Deutsch', 'carpeta': 'de/', 'html': 'de', 'og_locale': 'de_DE',
            'titulo': 'Wir sind hier, um zu sehen, wessen Reader größer ist',
-           'descripcion': 'Wir suchen den besten PDF-Reader der Welt. MuPDF, PDFium, pdf.js, Poppler und die Reader, die ihr uns schickt, gemessen mit monströsen PDFs, gewöhnlichen Seiten und echten PDFs auf sieben Achsen.',
+           'descripcion': 'Wir suchen den besten PDF-Reader der Welt. MuPDF, PDFium, pdf.js, Poppler und die Reader, die ihr uns schickt, gemessen mit monströsen PDFs, gewöhnlichen Seiten und echten PDFs auf sechs Achsen.',
            'noscript': 'Diese Seite braucht JavaScript, um die Ergebnisse anzuzeigen.',
            'saltar': 'Zum Inhalt springen', 'og_alt': 'PDF Arena: die Rangliste der PDF-Reader',
            'no_encontrada': ('Seite nicht gefunden', 'Hier ist nichts. Nicht einmal ein kaputtes PDF.', 'Zurück in die Arena')},
     'it': {'nombre': 'Italiano', 'carpeta': 'it/', 'html': 'it', 'og_locale': 'it_IT',
            'titulo': "Siamo qui per vedere chi ce l'ha… il lettore più grande",
-           'descripcion': 'Stiamo cercando il miglior lettore di PDF del mondo. MuPDF, PDFium, pdf.js, Poppler e i lettori che ci mandate, misurati con PDF mostruosi, pagine normali e PDF reali, su sette assi.',
+           'descripcion': 'Stiamo cercando il miglior lettore di PDF del mondo. MuPDF, PDFium, pdf.js, Poppler e i lettori che ci mandate, misurati con PDF mostruosi, pagine normali e PDF reali, su sei assi.',
            'noscript': 'Questa pagina ha bisogno di JavaScript per mostrare i risultati.',
            'saltar': 'Vai al contenuto', 'og_alt': 'PDF Arena: la classifica dei lettori di PDF',
            'no_encontrada': ('Pagina non trovata', "Qui non c'è niente. Nemmeno un PDF rotto.", "Torna all'arena")},
     'ru': {'nombre': 'Русский', 'carpeta': 'ru/', 'html': 'ru', 'og_locale': 'ru_RU',
            'titulo': 'Мы пришли сюда померяться читалками',
-           'descripcion': 'Мы ищем лучшую в мире программу для чтения PDF. MuPDF, PDFium, pdf.js, Poppler и присланные вами читалки проходят испытание чудовищными PDF, обычными страницами и настоящими PDF по семи осям.',
+           'descripcion': 'Мы ищем лучшую в мире программу для чтения PDF. MuPDF, PDFium, pdf.js, Poppler и присланные вами читалки проходят испытание чудовищными PDF, обычными страницами и настоящими PDF по шести осям.',
            'noscript': 'Чтобы показать результаты, этой странице нужен JavaScript.',
            'saltar': 'Перейти к содержимому', 'og_alt': 'PDF Arena: рейтинг программ для чтения PDF',
            'no_encontrada': ('Страница не найдена', 'Здесь ничего нет. Даже битого PDF.', 'Вернуться на арену')},
@@ -2672,7 +2672,7 @@ def limpiar_medidas(args):
     """Las carpetas de MEDICIONES que no usa ningún resultado de los que se publican. Solo las lista, si no se pide
     --borrar: pueden ser de un PR que se está midiendo en su rama."""
     usadas = {(r['lector'], r.get('carpeta')) for r in ultimos().values()}
-    for nombre in ('paginas_corrientes.jsonl', 'internet.jsonl', 'versiones.jsonl'):
+    for nombre in ('paginas_corrientes.jsonl', 'internet.jsonl', 'sorpresa.jsonl', 'versiones.jsonl'):
         ruta = os.path.join(MEDIR, nombre)
         if os.path.exists(ruta):
             with open(ruta) as f:
@@ -2702,7 +2702,7 @@ def ronda(args):
         subprocess.run([sys.executable, os.path.join(RAIZ, gen), 'todos', '--semilla', str(semilla)], check=True)
         subprocess.run([sys.executable, os.path.join(MEDIR, arnes), 'medir', '--lectores', *lectores], check=True)
         subprocess.run([sys.executable, os.path.join(MEDIR, arnes), 'web'], check=True)
-    # los PDFs de internet, de los que salen parte de la interactividad y de los PDFs reales
+    # los PDFs de internet, de los que salen los tiempos de la interactividad, y los sorpresa, que cuentan en los PDFs reales
     subprocess.run([sys.executable, os.path.join(MEDIR, 'internet.py'), 'medir', '--lectores', *lectores], check=True)
     subprocess.run([sys.executable, os.path.join(MEDIR, 'interactividad.py'), 'medir', '--lectores', *lectores],
                    check=True)
@@ -2712,6 +2712,8 @@ def ronda(args):
     subprocess.run([sys.executable, os.path.join(MEDIR, 'paginas_corrientes.py'), 'web'], check=True)
     # los PDFs reales no dependen de la semilla, pero sí de la versión de cada lector
     subprocess.run([sys.executable, os.path.join(MEDIR, 'reales.py'), 'medir', '--lectores', *lectores], check=True)
+    subprocess.run([sys.executable, os.path.join(MEDIR, 'sorpresa.py'), 'nueva', '--semilla', str(semilla)], check=True)
+    subprocess.run([sys.executable, os.path.join(MEDIR, 'sorpresa.py'), 'medir', '--semilla', str(semilla), '--lectores', *lectores], check=True)
     subprocess.run([sys.executable, os.path.join(MEDIR, 'reales.py'), 'web'], check=True)
     hoja(args)
     web(args)

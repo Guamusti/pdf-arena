@@ -32,7 +32,7 @@
 
     lector: 'Lecteur',
     media: 'Note',
-    notaTitulo: (a, b) => `${a} en moyenne sur les cinq autres axes × ${b} sur les bases (Ordinaires et Réels)`,
+    notaTitulo: (a, b) => `${a} en moyenne sur les quatre autres axes × ${b} sur les bases (Ordinaires et Réels)`,
     bien: 'Bon',
     dibujar: 'Dessiner',
     abrir: 'Ouvrir',
@@ -89,10 +89,9 @@
     motivoTestigoFractalBorroso: n => `La grande feuille du carré témoin sort floue (netteté ${n} de la bonne) : réutilise une petite texture de la forme et l'agrandit`,
 
     // Vue d'ensemble
-    ejeRend: 'Performance',
+    ejeRend: 'Monstres',
     ejeConf: 'Conformité',
     ejeInter: 'Interactivité',
-    ejeFid: 'Fidélité',
     ejeCorr: "Ordinaires",
     ejeReal: 'Réels',
     ejeEstab: 'Stabilité',
@@ -100,33 +99,32 @@
     resumenBasico: "<strong>D'abord, les bases : est-ce bien un lecteur de PDF ?</strong> Ce sont les deux épreuves qui pèsent le plus, car elles multiplient toutes les autres.",
     resumenResto: "<strong>Ensuite, le reste : que vaut-il ?</strong> Vitesse, endurance et précision, là où les bons se détachent des autres.",
     notaExplica: "<strong>Tout ne compte pas pareil.</strong> On cherche ici la vitesse, l'endurance et la précision, mais chez de vrais lecteurs : des programmes qui ouvrent n'importe quel PDF et le dessinent. Un code qui ne sait qu'expédier nos monstres n'est pas un lecteur, aussi vite qu'il coure. Les bases ne s'ajoutent donc pas, elles multiplient : qui dessine bien les pages normales et les PDF réels garde toute sa note, qui en dessine bien la moitié n'en garde que la moitié, et qui n'en dessine aucune a zéro, même en brillant face aux monstres.",
-    notaFormula: "Note = moyenne de Performance, Interactivité, Fidélité, Stabilité et Conformité × moyenne d'Ordinaires et de Réels",
-    resumenRend: tot => `<a href="#rendimiento"><strong>Performance</strong></a> : vitesse et endurance face aux <em>monstres</em>, des PDF valides gigantesques conçus pour torturer le visionneur. Compte combien de pages il dessine bien et dans les temps (sur ${tot}).`,
-    resumenInter: `<a href="#interactividad"><strong>Interactivité</strong></a> : la raison d'être du projet, <em>se déplacer avec fluidité dans un PDF</em>. Mesure le temps qu'il met à tourner les pages, ouvrir et zoomer des documents ordinaires trouvés sur internet, face au lecteur mature le plus rapide sur chaque page ; et, avec moins de poids, le défilement et le zoom dans nos PDF géants.`,
-    resumenFid: '<strong>Fidélité</strong> : sur les pages à réponse calculable, à quel point le dessin s’en approche. Ce qu’il ne dessine pas (erreur, plantage, manque de temps) ou dessine mal vaut zéro. Elle récompense celui qui <em>dessine juste</em>, pas celui qui sprinte ; bien des moteurs chevronnés approximent ces monstres et récoltent une note minable.',
+    notaFormula: "Note = moyenne de Monstres, Interactivité, Stabilité et Conformité × moyenne d'Ordinaires et de Réels",
+    resumenRend: tot => `<a href="#rendimiento"><strong>Monstres</strong></a> : vitesse, endurance et précision face à des PDF valides gigantesques, conçus pour torturer le visionneur. Il y a ${tot} épreuves, et chacune vaut ce que le dessin a de proche de la réponse calculée ; ce qui arrive trop tard, plante ou sort faux vaut zéro.`,
+    resumenInter: `<a href="#interactividad"><strong>Interactivité</strong></a> : la raison d'être du projet, <em>se déplacer avec fluidité dans un PDF</em>. Mesure le temps qu'il met à tourner les pages, ouvrir et zoomer des documents ordinaires trouvés sur internet, face à ce qu'une personne remarque ; et, avec moins de poids, le défilement et le zoom dans nos PDF géants.`,
     resumenCorr: tot => `<a href="#corrientes"><strong>Ordinaires</strong></a> : des pages <em>tout ce qu'il y a de plus banal</em>, avec ce que contient n'importe quel document (formes, texte, dégradés, images, transparence), placé au hasard. Compte combien, sur ${tot}, sortent comme il faut, en entier. Rien de tout cela n'est difficile : il suffit de savoir dessiner.`,
-    resumenReal: tot => `<a href="#reales"><strong>Réels</strong></a> : ce qu'il fait des PDF que <em>nous n'avons pas écrits</em>. Compte combien de pages sur ${tot}, tirées du corpus de pdf.js et de mille PDF d'internet, il dessine comme les lecteurs matures. C'est là qu'on voit qui sait ouvrir des PDF et qui ne sait ouvrir que les nôtres.`,
+    resumenReal: tot => `<a href="#reales"><strong>Réels</strong></a> : ce qu'il fait des PDF que <em>nous n'avons pas écrits</em>. Compte combien de pages sur ${tot}, tirées du corpus de pdf.js et de PDF surprise d'internet, il dessine comme les lecteurs matures. C'est là qu'on voit qui sait ouvrir des PDF et qui ne sait ouvrir que les nôtres.`,
     resumenEstab: tot => `<a href="#estabilidad"><strong>Stabilité</strong></a> : ce qui se passe avec des PDF <em>hostiles</em>, malformés exprès. Compte combien il en survit sur ${tot} sans planter, sans se figer et sans engloutir toute la mémoire.`,
     resumenConf: tot => `<a href="#conformidad"><strong>Conformité</strong></a> : combien de fonctionnalités d'ISO 32000 il dessine vraiment, avec des PDF minuscules et valides (sur ${tot}). C'est l'<em>étendue</em>, ce qui sépare un moteur de 20 ans d'un moteur écrit en un week-end.`,
-    resumenCifras: o => `En chiffres : le champion dessine bien <strong>${o.maxRend}</strong> des ${o.RTOT} épreuves ; le plus fidèle décroche <strong>${o.maxFid}</strong>`
+    resumenCifras: o => `En chiffres : le champion dessine bien <strong>${o.maxRend}</strong> des ${o.RTOT} épreuves des monstres, et la meilleure note face à eux est <strong>${o.maxMon}</strong>`
       + (o.I ? `; le plus fluide obtient <strong>${o.maxInter}</strong> en interactivité` : '')
       + (o.C && o.confPlenos ? `; <strong>${o.confPlenos}</strong> ${o.confPlenos === 1 ? 'lecteur dessine' : 'lecteurs dessinent'} les ${o.CTOT} fonctionnalités` : '')
       + (o.E && o.estPlenos ? `; <strong>${o.estPlenos}</strong> ${o.estPlenos === 1 ? 'survit' : 'survivent'} aux ${o.ETOT} cas hostiles` : '')
-      + `. Trié par <strong>Note</strong>, la moyenne des cinq autres axes multipliée par les bases (Ordinaires et Réels) ; cliquez sur le nom d'une colonne pour trier par elle, ou sur un chiffre pour sauter à son tableau complet.`,
+      + `. Trié par <strong>Note</strong>, la moyenne des quatre autres axes multipliée par les bases (Ordinaires et Réels) ; cliquez sur le nom d'une colonne pour trier par elle, ou sur un chiffre pour sauter à son tableau complet.`,
     radarExplica: ejes => `Chaque concurrent est un polygone avec un axe par dimension (${ejes}), chacun allant de 0 au centre à 100 % de son total à la pointe. Plus le polygone est grand, meilleur est le moteur ; sa forme trahit les points faibles. Cliquez sur un nom de la légende pour le masquer, ou filtrez les lecteurs dans « Lecteurs », en haut.`,
     radarAria: 'Graphique radar des axes par lecteur',
     radarLeyendaTitulo: 'Cliquez pour afficher ou masquer sur le graphique',
     radarSelectorAria: 'Quels lecteurs afficher sur le radar',
     top5: 'Top 5 par',
     verTodos: 'Tout afficher',
-    fidTitulo: (n, tot) => `Proximité moyenne avec la bonne réponse : dessine bien ${n} des ${tot} pages qui en ont une ; les autres valent zéro`,
+    monTitulo: (n, tot) => `Dessine bien ${n} des ${tot} épreuves ; chacune vaut sa proximité avec la bonne réponse, et les autres valent zéro`,
     interTitulo: `Fluidité quand on tourne les pages, qu'on ouvre et qu'on zoome des documents ordinaires et géants`,
     leyResumenNM: 'tests réussis sur cet axe (plus il y en a, mieux c\'est)',
     leyResumenNoMide: 'pas mesuré sur cet axe',
-    leyResumenFid: '<strong>Fidélité</strong> : proximité avec la bonne réponse, en pourcentage ; ce qu’il ne dessine pas ou dessine mal vaut zéro',
+    leyResumenMon: '<strong>Monstres</strong> : proximité avec la bonne réponse, en pourcentage ; ce qui n’est pas dessiné, l’est mal ou arrive trop tard vaut zéro',
     leyResumenInter: `<strong>Interactivité</strong> : note de fluidité pour tourner les pages, ouvrir et zoomer des documents ordinaires et géants (plus il y en a, mieux c'est)`,
     leyResumenReal: '<strong>Réels</strong> : pourcentage de pages de PDF écrits par d\'autres qu\'il dessine comme les lecteurs matures',
-    leyResumenMedia: "<strong>Note</strong> : la moyenne de Performance, Interactivité, Fidélité, Stabilité et Conformité, multipliée par les bases (la moyenne d'Ordinaires et de Réels). Courir vite ne rachète pas une page normale mal dessinée",
+    leyResumenMedia: "<strong>Note</strong> : la moyenne de Monstres, Interactivité, Stabilité et Conformité, multipliée par les bases (la moyenne d'Ordinaires et de Réels). Courir vite ne rachète pas une page normale mal dessinée",
 
     // Performance
     rendIntro1: (lado, lim, gb) => `Chaque test démarre le lecteur dans un processus neuf, ouvre l'un des PDF et dessine une page avec son plus grand côté à ${lado} px.
@@ -273,16 +271,18 @@
     realTitulo: (n, tot) => `${n} pages de PDF réels sur ${tot}, dessinées comme le font les lecteurs matures`,
     realJuez: 'juge',
     realPaginas: 'Pages',
-    realDeInternet: 'Internet',
+    realSorpresa: 'Surprise',
+    realFija: 'Liste fixe',
+    realFijaTit: 'Les mille PDF de la liste publique, que chacun peut étudier : ils ne comptent pas dans la note',
     realMal: 'Dessine autre chose',
     realBlanco: 'Page blanche',
     realError: 'Erreur',
     realCae: 'Plante ou se fige',
-    realIntro1: (corpus, lista) => `Les monstres, la conformité et la stabilité, c'est nous qui les avons écrits, et un moteur peut finir par connaître notre examen par cœur. Ici, on lui donne ceux des autres : les <a href="${corpus}">PDF de test de pdf.js</a>, presque tous issus de rapports de bugs de gens qui voulaient juste ouvrir une facture, et <a href="${lista}">mille PDF d'internet tirés au sort</a>, les mêmes pour tous. Des premiers, on dessine la première page ; des seconds, jusqu'à quatre : la première, la deuxième, celle du milieu et la dernière. On récompense qui montre ce qui doit s'y trouver. La vitesse ne compte pas.`,
-    realIntro2: (n, tot) => `La réponse ne se calcule pas, alors quatre lecteurs matures font office de juges : MuPDF, PDFium, Poppler et PDFKit. On ne juge que les pages où au moins trois sont d'accord (${n} sur ${tot}), et chaque juge, comme les moteurs bâtis sur son code, est jugé par les trois autres ; c'est pourquoi leur total est plus petit. Le lissage et les lettres décalées d'un pixel ne comptent pas comme des différences. Laisser blanche une feuille presque vide, si.`,
+    realIntro1: (corpus, listas, fija) => `Les monstres, la conformité et la stabilité, c'est nous qui les avons écrits, et un moteur peut finir par connaître notre examen par cœur. Ici, on lui donne ceux des autres : les <a href="${corpus}">PDF de test de pdf.js</a>, presque tous issus de rapports de bugs de gens qui voulaient juste ouvrir une facture, et six cents <strong>PDF surprise</strong> tirés au sort sur internet. Chaque mesure a les siens, et <a href="${listas}">la liste</a> n'est publiée qu'après, quand il est trop tard pour bachoter. Des premiers, on dessine la première page ; des seconds, jusqu'à quatre : la première, la deuxième, celle du milieu et la dernière. On récompense qui montre ce qui doit s'y trouver. La vitesse ne compte pas. À côté, ce que chacun fait de <a href="${fija}">la liste fixe</a>, qui est publique et ne rapporte rien : s'il y brille et cale sur la surprise, vous savez pourquoi.`,
+    realIntro2: (n, tot, s) => `La réponse ne se calcule pas, alors quatre lecteurs matures font office de juges : MuPDF, PDFium, Poppler et PDFKit. Pour pdf.js, on ne juge que les pages où au moins trois sont d'accord (${n} sur ${tot}) ; pour les PDF surprise, les ${s} où tous sont d'accord. Chaque juge, comme les moteurs bâtis sur son code, est jugé par les trois autres ; c'est pourquoi leur total est différent. Le lissage et les lettres décalées d'un pixel ne comptent pas comme des différences. Laisser blanche une feuille presque vide, si.`,
     realSinFallos: n => `Rien ne lui reste en travers de la gorge : les ${n}, réussies.`,
     realFallosTitulo: 'Ce qui reste en travers de la gorge de chacun',
-    realFallosIntro: `Les noms viennent du corpus de pdf.js et renvoient au PDF. Les nombres viennent d'internet, document et page : <code>python3 medir/internet.py bajar</code> les télécharge tous. Les juges se trompent aussi : si vous pensez que votre lecteur en dessine un correctement et pas eux, ouvrez une issue.`,
+    realFallosIntro: `Les noms viennent du corpus de pdf.js et renvoient au PDF. Les nombres viennent des PDF surprise, document et page : <code>python3 medir/sorpresa.py nueva --semilla N</code> les télécharge tous, avec la graine de leur liste. Les juges se trompent aussi : si vous pensez que votre lecteur en dessine un correctement et pas eux, ouvrez une issue.`,
 
     // Interactivité
     interCorto: 'Inter.',
@@ -292,13 +292,12 @@
     sub_ampliar: 'agrandir',
     sub_abrir: 'ouvrir',
     sub_pasar: 'tourner',
-    interFrente: 'chaque page, face au lecteur mature le plus rapide sur celle-ci',
     interCeldaNet: (nota, ms, p90, mal, tot) => `note ${nota}/100 · médiane de ${ms} ms · une page sur dix dépasse ${p90} ms${mal ? ` · ${mal} sur ${tot} ne sortent pas bien` : ''}`,
     sub_scroll: 'défilement',
     sub_salto: 'saut',
     sub_zoom: 'zoom',
     sub_gigante: 'géant',
-    interIntro1: lista => `La raison d'être du projet : <strong>se déplacer avec fluidité dans un PDF</strong>. Les trois quarts de la note viennent de documents ordinaires, <a href="${lista}">tirés au sort sur internet</a> et les mêmes pour tous : <strong>tourner les pages</strong> à la suite, <strong>ouvrir</strong> un document à une page quelconque et <strong>zoomer</strong>. Chaque page est comparée au lecteur mature le plus rapide sur celle-ci, et le dixième le plus lent pèse autant que toutes les autres réunies, car un à-coup se sent plus qu'une moyenne. En dessous de 8 ms, personne ne remarque plus rien : aller plus vite ne rapporte rien.`,
+    interIntro1: lista => `La raison d'être du projet : <strong>se déplacer avec fluidité dans un PDF</strong>. Les trois quarts de la note viennent de documents ordinaires, <a href="${lista}">tirés au sort sur internet</a> et les mêmes pour tous : <strong>tourner les pages</strong> à la suite, <strong>ouvrir</strong> un document à une page quelconque et <strong>zoomer</strong>. La barre, c'est ce qu'une personne remarque : 16 ms pour tourner une page, 100 pour ouvrir et 50 pour zoomer. En dessous, personne ne remarque plus rien : aller plus vite ne rapporte rien ; à vingt fois plus, zéro. Le dixième le plus lent pèse autant que toutes les pages réunies, car un à-coup se sent plus qu'une moyenne.`,
     interIntro2: `Le dernier quart, ce sont nos deux géants : le <strong>parchemin</strong> (un PDF parfaitement sain de 1000 pages denses, avec une bordure partagée qui punit quiconque ne met pas les ressources en cache), pour défiler, sauter et zoomer, et l'<strong>abîme</strong> (une page de 381 km). Ce qui est mal dessiné vaut zéro, si vite que ça sorte.`,
     leyInter1: 'Chaque cellule est la latence mesurée ; <span class="it-bien">● vert</span> fluide, <span class="it-medio">◐ ambre</span> moyen, <span class="it-mal">○ rouge</span> poussif (la note est dans l\'infobulle)',
     leyInter2: `<strong>tourner, ouvrir et agrandir</strong> documents d'internet, médiane par page · <strong>défilement</strong> parchemin, médiane par page · <strong>saut</strong> parchemin, première page à froid · <strong>zoom</strong> parchemin à ≈4000 px · <strong>géant</strong> abîme à ≈1000 px`,
@@ -366,11 +365,10 @@
     monstruoTit: n => `${n} : un PDF pour torturer les lecteurs`,
     noSeMide: 'pas mesuré',
     radarDe: n => `Radar des axes de ${n}`,
-    ejeDescRend: (tot, lim, gb) => `Dessiner juste les ${tot} tests des monstres, chacun en ${lim} s et ${gb} Go maximum.`,
+    ejeDescRend: (tot, lim, gb) => `Les ${tot} épreuves des monstres, chacune en ${lim} s et ${gb} Go maximum. Chacune vaut ce que le dessin a de proche de la réponse calculée ; pas dessiné, ou mal dessiné, c'est zéro.`,
     ejeDescInter: `Tourner les pages, ouvrir et zoomer des documents d'internet et, avec moins de poids, deux PDF géants : sept latences converties en note.`,
-    ejeDescFid: "À quel point chaque dessin colle à la réponse calculée. Ce qui n'est pas dessiné, ou mal dessiné, vaut zéro.",
     ejeDescCorr: (tot, tipos) => `${tot} pages normales avec ${tipos} éléments de base : remplissages, traits, texte, dégradés, images…`,
-    ejeDescReal: tot => `${tot} pages du corpus de tests de pdf.js et de mille PDF d'internet, jugées par MuPDF, PDFium, Poppler et PDFKit.`,
+    ejeDescReal: tot => `${tot} pages du corpus de tests de pdf.js et de PDF surprise d'internet, différents à chaque mesure, jugées par MuPDF, PDFium, Poppler et PDFKit.`,
     ejeDescEstab: (tot, fuzz) => `${tot} PDF hostiles et ${fuzz} mutations. Tenir, c'est renvoyer une erreur propre ou dessiner quelque chose, jamais planter.`,
     ejeDescConf: tot => `${tot} fonctionnalités d'ISO 32000, une par PDF, chacune avec une couleur connue d'avance.`,
 
@@ -389,7 +387,7 @@
     limiteCorto: 'limite',
 
     notaTit: 'Courir ne sert à rien si on ne sait pas dessiner une page normale',
-    notaTexto: 'La note est la moyenne des cinq axes difficiles multipliée par la moyenne des bases. Un lecteur qui file face aux monstres mais ne sait pas peindre un triangle finit avec des miettes.',
+    notaTexto: 'La note est la moyenne des quatre axes difficiles multipliée par la moyenne des bases. Un lecteur qui file face aux monstres mais ne sait pas peindre un triangle finit avec des miettes.',
     notaEjemplo: (n, luce, bas) => `${n} : ${luce} sur le difficile × ${bas} sur les bases.`,
     notaCaida: (n, luce, bas, m) => `En revanche, ${n} brille avec ${luce} sur le difficile, mais n'obtient que ${bas} sur les bases, et retombe à ${m}.`,
     loDificil: 'Le difficile',
@@ -608,11 +606,11 @@
     },
 
     monstruos: {
-      fractal: "11 niveaux de Form XObjects imbriqués : 48,8 millions de rosaces, 29 milliards de courbes de Bézier et 12 millions de groupes de transparence, avec des modes de fusion, des masques doux et un shading dont la fonction PostScript est évaluée pixel par pixel. Des tortues jusqu'en bas. Dans un coin, la feuille du fractal est dessinée une fois en grand sur un carré blanc : elle doit sortir nette, comme celle calculée ; qui garde chaque forme dans une petite texture et l'agrandit la sort floue. La page entière a une réponse calculée (chaque niveau composé avec les formules de fusion de la norme), qui compte pour la Fidélité.",
-      gigapixel: "Une image RVB de 46 341 × 46 341 px : plus de 2^31 pixels (elle fait déborder les compteurs 32 bits), 6 Go non compressée. Elle vient avec une marge et des pièces unies par-dessus : il faut vraiment lire le contenu de la page, étirer l'image ne suffira pas. Dans l'image, une zone en damier d'un pixel doit ressortir unie une fois réduite en moyennant ; la réponse calculée (réduction par filtre boîte) compte pour la Fidélité. Les lignes utilisent la prédiction PNG, chacune avec l'un de ses cinq filtres, comme celles de n'importe quel exportateur. Le fichier compressé mélange toutes les sortes de blocs qu'écrit un compresseur (rapides, non compressés, à codes fixes, sans répétitions, un seul de plusieurs mégaoctets) et l'image porte une bande unie qui se compresse énormément, comme les blancs d'un scan : qui répartit la décompression entre les cœurs ne peut rien supposer de la forme des morceaux.",
+      fractal: "11 niveaux de Form XObjects imbriqués : 48,8 millions de rosaces, 29 milliards de courbes de Bézier et 12 millions de groupes de transparence, avec des modes de fusion, des masques doux et un shading dont la fonction PostScript est évaluée pixel par pixel. Des tortues jusqu'en bas. Dans un coin, la feuille du fractal est dessinée une fois en grand sur un carré blanc : elle doit sortir nette, comme celle calculée ; qui garde chaque forme dans une petite texture et l'agrandit la sort floue. La page entière a une réponse calculée (chaque niveau composé avec les formules de fusion de la norme), qui compte pour la note.",
+      gigapixel: "Une image RVB de 46 341 × 46 341 px : plus de 2^31 pixels (elle fait déborder les compteurs 32 bits), 6 Go non compressée. Elle vient avec une marge et des pièces unies par-dessus : il faut vraiment lire le contenu de la page, étirer l'image ne suffira pas. Dans l'image, une zone en damier d'un pixel doit ressortir unie une fois réduite en moyennant ; la réponse calculée (réduction par filtre boîte) compte pour la note. Les lignes utilisent la prédiction PNG, chacune avec l'un de ses cinq filtres, comme celles de n'importe quel exportateur. Le fichier compressé mélange toutes les sortes de blocs qu'écrit un compresseur (rapides, non compressés, à codes fixes, sans répétitions, un seul de plusieurs mégaoctets) et l'image porte une bande unie qui se compresse énormément, comme les blancs d'un scan : qui répartit la décompression entre les cœurs ne peut rien supposer de la forme des morceaux.",
       abismo: "Une page de 381 km × 381 km (`/UserUnit 75000`, le maximum que la spec autorise). Un plan de ville en quadtree avec du détail à chaque niveau de zoom : 1,4 million de blocs dans un seul chemin, 1 million de bâtiments et 1,4 million d'étiquettes. Une chaîne de zoom plonge jusqu'à des cellules d'environ 0,1 mm, là où la précision float32 jette l'éponge. Les gros blocs ont leurs côtés écrits comme des courbes de Bézier rectilignes (`v`, `y`) et les trois premières couches sont en tirets. Les étiquettes sont en Noto Sans, incorporée au PDF, et par-dessus trône un carré témoin de texte : un grand glyphe que seule cette police possède, et des cases de texte de 1,6 px dont le ton exact découle de l'aire de leurs glyphes. Et le plan entier est tourné de quelques degrés : pas une seule ligne horizontale ni verticale à laquelle se raccrocher.",
       malla: "36 millions de triangles dans deux shadings à maillage de Gouraud repliés sur eux-mêmes ; l'un d'eux sert aussi de masque de luminosité à l'autre.",
-      infinito: "1 000 000 de pages dans un labyrinthe : un arbre de pages profond de 1 000 000 de niveaux, des dictionnaires compressés dans des object streams éparpillés au hasard, `/MediaBox`, `/Rotate` et `/Resources` hérités de nœuds lointains, une fractale différente sur chaque page, des tailles de 30 × 30 pt à 381 km, et 1 000 000 de signets pour faire bonne mesure. L'étiquette de chaque page est en Noto Sans incorporée, et chaque page mesurée a une réponse calculée (avec sa boîte, sa rotation héritée et son fractal), qui compte pour la Fidélité.",
+      infinito: "1 000 000 de pages dans un labyrinthe : un arbre de pages profond de 1 000 000 de niveaux, des dictionnaires compressés dans des object streams éparpillés au hasard, `/MediaBox`, `/Rotate` et `/Resources` hérités de nœuds lointains, une fractale différente sur chaque page, des tailles de 30 × 30 pt à 381 km, et 1 000 000 de signets pour faire bonne mesure. L'étiquette de chaque page est en Noto Sans incorporée, et chaque page mesurée a une réponse calculée (avec sa boîte, sa rotation héritée et son fractal), qui compte pour la note.",
       babel: "Des motifs de pavage dans des motifs de pavage, imbriqués sur 42 niveaux : 10^84 cellules, plus qu'il n'y a d'atomes dans l'univers observable. Les plus profondes sont plus petites que la longueur de Planck. Chaque niveau utilise deux motifs du suivant, donc dessiner une seule cellule de chacun ne vous sauvera pas non plus : ça fait 2^42 chemins. Le motif remplit un carré troué, et des pièces unies se posent par-dessus. Chaque cellule porte une tour de boîtes, un disque et un triangle.",
       oraculo: "Un ensemble de Mandelbrot calculé par le PDF lui-même : une fonction PostScript sans boucle avec 10 000 itérations déroulées (plus de 410 000 opérateurs), évaluée à chaque pixel, et de nouveau à chaque zoom. Ce n'est pas celui des manuels : à chaque ronde la formule reçoit un autre coefficient et une valeur absolue glissée au milieu, donc un raccourci taillé pour z² + c ne sert à rien.",
       firmamento: "L'oracle cadré sur sa cardioïde, avec une grille de pièges minuscules qui ne se déclenchent qu'après 400 itérations : toute orbite qui tombe dans l'un s'échappe en couleur. Dans le noir, un ciel d'étoiles d'un ou deux pixels apparaît. Quiconque remplit un bloc parce que tout son bord atteint le plafond d'itérations, au lieu de calculer chaque pixel, se retrouve sans la moindre étoile. La formule n'est pas non plus celle de Mandelbrot : elle change à chaque ronde, comme celle de l'oracle.",
@@ -691,7 +689,7 @@
         + "2. `python3 medir/arena.py compilar` compile les adaptateurs.\n"
         + "3. `python3 medir/arena.py medir` mesure (`--help` pour choisir lecteurs et PDF) et enregistre les résultats dans `medir/resultados.jsonl`.\n\n"
         + "`python3 medir/arena.py ronda` lance une manche complète avec une nouvelle graine. `python3 medir/arena.py web` régénère les données du site (dans `docs/`) et `python3 medir/arena.py tabla`, le résumé du README.\n\n"
-        + "**Ce qui est permis.** Toute technique, du moment que le dessin est juste : threads, SIMD, JIT (même si l'App Store l'interdit sur iOS : ici on mesure sur macOS) et GPU, à condition que l'adaptateur rende les pixels et que le temps inclue leur relecture. Que le GPU ne donne pas le même résultat octet par octet sur une autre machine n'a pas d'importance : tout le monde est mesuré sur la même, et la Fidélité et les témoins tolèrent déjà les différences d'anticrénelage. Les raccourcis sont permis s'ils vérifient leurs conditions et reviennent au chemin normal quand elles ne sont pas remplies.\n\n"
+        + "**Ce qui est permis.** Toute technique, du moment que le dessin est juste : threads, SIMD, JIT (même si l'App Store l'interdit sur iOS : ici on mesure sur macOS) et GPU, à condition que l'adaptateur rende les pixels et que le temps inclue leur relecture. Que le GPU ne donne pas le même résultat octet par octet sur une autre machine n'a pas d'importance : tout le monde est mesuré sur la même, et la comparaison avec la réponse et les témoins tolèrent déjà les différences d'anticrénelage. Les raccourcis sont permis s'ils vérifient leurs conditions et reviennent au chemin normal quand elles ne sont pas remplies.\n\n"
         + "**La graine.** Chaque manche a une graine qui n'est publiée qu'après coup. Elle change le dessin de chaque monstre (et sa réponse), les couleurs et les paramètres des tests de conformité, la taille des cas de stabilité et le côté auquel tout est dessiné : 992 ou 1008 px, jamais 1000, assez proche pour que le coût ne change pas. Rien ne peut être précalculé ni reconnu à son empreinte.\n\n"
         + "**Les mille visages de chaque monstre.** Chaque monstre qu'un lecteur dessine bien lui est redonné trois fois, écrit autrement, au gré de la graine : le même dessin, avec d'autres opérateurs, un autre ordre, d'autres noms, une autre enveloppe, découpé en plus de morceaux ou glissé dans un formulaire ou un groupe. Un vrai lecteur s'en moque. Celui qui reconnaît notre façon d'écrire les PDF, au lieu de les lire, trébuche sur l'un d'eux, et ce monstre devient N/A. Le temps affiché est celui de la plus lente, avec sa graine et sa combinaison, pour que chacun puisse la générer et réparer son lecteur (ce que fait chaque trait est dans `figuras.py`).\n\n"
         + "**Comment chaque lecteur est mesuré.** Chacun a un adaptateur dans `medir/adaptadores/` qui appelle directement sa bibliothèque. Les lecteurs vivent dans `lectores/`, hors de git.\n\n"

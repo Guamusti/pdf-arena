@@ -5,7 +5,8 @@
 
 Recorre los commits de la rama (solo la línea principal) que cambian los datos de la web desde DESDE, el primero con la
 fórmula de hoy (lo básico multiplica la nota), y con cada uno pinta la web en un Chrome sin ventana: los datos de
-entonces con el visor.js de ahora, que calcula la nota (datosPortada). Así la nota sale siempre con las reglas de hoy;
+entonces con el visor.js de ahora, que calcula la nota (datosPortada), y la Interactividad, que viene calculada en los datos,
+se rehace con los límites de ahora (`rehacer_inter`). Así la nota sale siempre con las reglas de hoy;
 lo que cambia es lo medido entonces (y las pruebas de entonces: más páginas corrientes, monstruos nuevos…).
 
 Guarda lo calculado en medir/historial.json, por commit, para no repetirlo: solo pinta los commits nuevos (con --todo,
@@ -18,6 +19,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import interactividad  # noqa: E402
+import internet  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(RAIZ, "docs")
@@ -51,6 +57,23 @@ def commits():
     return [tuple(x.split(" ", 1)) for x in salida.splitlines() if x.strip()]
 
 
+def rehacer_inter(h, texto):
+    """El interactividad.js de ese commit, con la nota que darían hoy sus mediciones. Antes de los PDFs de internet no hay con
+    qué: se queda la de entonces."""
+    try:
+        medidas, ajenas = ({r["lector"]: r for r in sorted(map(json.loads, git("show", f"{h}:medir/{f}.jsonl").splitlines()),
+                                                           key=lambda r: r["fecha"])} for f in ("interactividad", "internet"))
+        corpus = json.loads(git("show", f"{h}:medir/internet_corpus.json"))
+    except subprocess.CalledProcessError:
+        return texto
+    cabeza, datos = texto.split("window.ARENA_INTERACTIVIDAD = ", 1)
+    datos = json.loads(datos.rstrip().rstrip(";"))
+    for l, r in datos["resultados"].items():
+        if l in medidas and l in ajenas:
+            r["inter"] = round(interactividad.puntuar(medidas[l], internet.puntuar(ajenas[l], corpus))[1], 4)
+    return cabeza + "window.ARENA_INTERACTIVIDAD = " + json.dumps(datos) + ";\n"
+
+
 def pintar(tmp, h):
     web = os.path.join(tmp, h[:12])
     shutil.copytree(DOCS, web, ignore=shutil.ignore_patterns("img", "*.webp", "*.jpg", "*.png"))
@@ -62,6 +85,8 @@ def pintar(tmp, h):
             if os.path.exists(destino):
                 os.remove(destino)
             continue
+        if f == "interactividad.js":
+            contenido = rehacer_inter(h, contenido.decode()).encode()
         with open(destino, "wb") as fh:
             fh.write(contenido)
     pagina = os.path.join(web, "index.html")
@@ -69,7 +94,7 @@ def pintar(tmp, h):
         html = fh.read()
     with open(pagina, "w", encoding="utf-8") as fh:
         fh.write(html.replace("</body>", SACA + "</body>"))
-    r = subprocess.run([CHROME, "--headless", "--disable-gpu", "--user-data-dir=" + os.path.join(tmp, "perfil"),
+    r = subprocess.run([CHROME, "--headless", "--disable-gpu", "--user-data-dir=" + os.path.join(tmp, "perfil-" + h[:12]),
                         "--virtual-time-budget=5000", "--dump-dom", "file://" + pagina],
                        capture_output=True, text=True, timeout=120)
     shutil.rmtree(web, ignore_errors=True)
@@ -88,8 +113,9 @@ def main():
     lista = commits()
     nuevos = [(h, fecha) for h, fecha in lista if h not in cache]
     with tempfile.TemporaryDirectory() as tmp:
-        for i, (h, fecha) in enumerate(nuevos, 1):
-            r = pintar(tmp, h)
+        with ThreadPoolExecutor(4) as ex:       # no se miden tiempos: varios Chrome a la vez
+            hechos = list(ex.map(lambda x: pintar(tmp, x[0]), nuevos))
+        for i, ((h, fecha), r) in enumerate(zip(nuevos, hechos), 1):
             if isinstance(r, dict):
                 print(f"{h[:9]} {fecha[:10]}: {r['error']}; no cuenta")
                 continue

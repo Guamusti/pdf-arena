@@ -32,7 +32,7 @@
 
     lector: 'Reader',
     media: 'Score',
-    notaTitulo: (a, b) => `${a} on average across the other five axes × ${b} on the basics (Everyday and Real)`,
+    notaTitulo: (a, b) => `${a} on average across the other four axes × ${b} on the basics (Everyday and Real)`,
     bien: 'Good',
     dibujar: 'Render',
     abrir: 'Open',
@@ -89,10 +89,9 @@
     motivoTestigoFractalBorroso: n => `The big leaf in the witness square comes out blurry (sharpness ${n} of the correct one): it reuses a small texture of the form and enlarges it`,
 
     // Overview
-    ejeRend: 'Performance',
+    ejeRend: 'Monsters',
     ejeConf: 'Conformance',
     ejeInter: 'Interactivity',
-    ejeFid: 'Fidelity',
     ejeCorr: "Everyday",
     ejeReal: 'Real',
     ejeEstab: 'Stability',
@@ -100,33 +99,32 @@
     resumenBasico: "<strong>First, the basics: is this a PDF reader at all?</strong> These two tests weigh the most, because they multiply all the others.",
     resumenResto: "<strong>Then, everything else: how good is it?</strong> Speed, endurance and precision, where the good ones pull away from the rest.",
     notaExplica: "<strong>Not everything counts the same.</strong> We're after speed, endurance and precision, but in real readers: programs that open whatever PDF you throw at them and draw it. Code that only knows how to polish off our monsters is not a reader, however fast it runs. That's why the basics don't add, they multiply: draw ordinary pages and real PDFs well and you keep your whole score, draw half of them well and you keep half, draw none and you get a zero, even if you ace the monsters.",
-    notaFormula: "Score = average of Performance, Interactivity, Fidelity, Stability and Conformance × average of Everyday and Real",
-    resumenRend: tot => `<a href="#rendimiento"><strong>Performance</strong></a>: speed and stamina against the <em>monsters</em>, gigantic valid PDFs designed to torture the viewer. Counts how many pages it draws right and on time (out of ${tot}).`,
-    resumenInter: '<a href="#interactividad"><strong>Interactivity</strong></a>: the whole reason this project exists, <em>moving smoothly through a PDF</em>. Measures how long it takes to flip pages, open and zoom ordinary documents found on the internet, against the fastest mature reader on each page; and, with less weight, scrolling and zooming in our own giant PDFs.',
-    resumenFid: '<strong>Fidelity</strong>: on the pages with a computable answer, how close the drawing gets. Whatever it fails to draw (error, crash, out of time) or draws wrong is worth zero. It rewards whoever <em>gets the picture right</em>, not whoever sprints; plenty of mature engines approximate these monsters and score low.',
+    notaFormula: "Score = average of Monsters, Interactivity, Stability and Conformance × average of Everyday and Real",
+    resumenRend: tot => `<a href="#rendimiento"><strong>Monsters</strong></a>: speed, stamina and aim against gigantic valid PDFs designed to torture the viewer. There are ${tot} tests, and each is worth how close the drawing gets to the computed answer; whatever runs late, crashes or comes out wrong is worth zero.`,
+    resumenInter: '<a href="#interactividad"><strong>Interactivity</strong></a>: the whole reason this project exists, <em>moving smoothly through a PDF</em>. Measures how long it takes to flip pages, open and zoom ordinary documents found on the internet, against what a person can actually notice; and, with less weight, scrolling and zooming in our own giant PDFs.',
     resumenCorr: tot => `<a href="#corrientes"><strong>Everyday</strong></a>: perfectly <em>ordinary</em> pages, with what any document carries (shapes, text, gradients, images, transparency), placed at random. Counts how many of ${tot} come out right, whole. None of it is hard: you just have to know how to draw.`,
-    resumenReal: tot => `<a href="#reales"><strong>Real</strong></a>: what it does with PDFs <em>we didn't write</em>. Counts how many of ${tot} pages, from the pdf.js corpus and from a thousand internet PDFs, it draws the way the mature readers do. This is where you see who can open PDFs and who can only open ours.`,
+    resumenReal: tot => `<a href="#reales"><strong>Real</strong></a>: what it does with PDFs <em>we didn't write</em>. Counts how many of ${tot} pages, from the pdf.js corpus and from surprise internet PDFs, it draws the way the mature readers do. This is where you see who can open PDFs and who can only open ours.`,
     resumenEstab: tot => `<a href="#estabilidad"><strong>Stability</strong></a>: what happens with <em>hostile</em> PDFs, broken on purpose. Counts how many of ${tot} it survives without crashing, hanging or gobbling up all the memory.`,
     resumenConf: tot => `<a href="#conformidad"><strong>Conformance</strong></a>: how many ISO 32000 features it really draws, using tiny valid PDFs (out of ${tot}). This is <em>breadth</em>, what separates a 20-year-old engine from one written over a weekend.`,
-    resumenCifras: o => `By the numbers: the champion draws <strong>${o.maxRend}</strong> of ${o.RTOT} tests right; the most faithful scores <strong>${o.maxFid}</strong>`
+    resumenCifras: o => `By the numbers: the champion draws <strong>${o.maxRend}</strong> of the ${o.RTOT} monster tests right, and the best score with them is <strong>${o.maxMon}</strong>`
       + (o.I ? `; the smoothest gets <strong>${o.maxInter}</strong> on interactivity` : '')
       + (o.C && o.confPlenos ? `; <strong>${o.confPlenos}</strong> ${o.confPlenos === 1 ? 'reader draws' : 'readers draw'} all ${o.CTOT} features` : '')
       + (o.E && o.estPlenos ? `; <strong>${o.estPlenos}</strong> ${o.estPlenos === 1 ? 'survives' : 'survive'} all ${o.ETOT} hostile cases` : '')
-      + `. Sorted by <strong>Score</strong>, the average of the other five axes multiplied by the basics (Everyday and Real); click a column name to sort by it, or a number to jump to its full table.`,
+      + `. Sorted by <strong>Score</strong>, the average of the other four axes multiplied by the basics (Everyday and Real); click a column name to sort by it, or a number to jump to its full table.`,
     radarExplica: ejes => `Each contender is a polygon with one axis per dimension (${ejes}), each running from 0 at the center to 100 % of its total at the tip. The bigger the polygon, the better the engine; its shape gives away the weak spots. Click a name in the legend to hide it, or filter readers under “Readers”, at the top.`,
     radarAria: 'Radar chart of the axes per reader',
     radarLeyendaTitulo: 'Click to show or hide on the chart',
     radarSelectorAria: 'Which readers to show on the radar',
     top5: 'Top 5 by',
     verTodos: 'Show all',
-    fidTitulo: (n, tot) => `Average closeness to the correct answer: draws ${n} of the ${tot} pages that have one correctly; the rest are worth zero`,
+    monTitulo: (n, tot) => `Draws ${n} of the ${tot} tests right; each is worth how close it gets to the correct answer, and the rest are worth zero`,
     interTitulo: 'Smoothness when flipping pages, opening and zooming ordinary and giant documents',
     leyResumenNM: 'tests passed on that axis (more is better)',
     leyResumenNoMide: 'not measured on that axis',
-    leyResumenFid: '<strong>Fidelity</strong>: closeness to the correct answer, in percent; anything not drawn or drawn wrong is worth zero',
+    leyResumenMon: '<strong>Monsters</strong>: closeness to the correct answer, in percent; anything not drawn, drawn wrong or late is worth zero',
     leyResumenInter: '<strong>Interactivity</strong>: smoothness score for flipping pages, opening and zooming ordinary and giant documents (more is better)',
     leyResumenReal: '<strong>Real</strong>: percentage of pages from other people\'s PDFs drawn the way the mature readers do',
-    leyResumenMedia: "<strong>Score</strong>: the average of Performance, Interactivity, Fidelity, Stability and Conformance, multiplied by the basics (the average of Everyday and Real). Being fast doesn't make up for botching an ordinary page",
+    leyResumenMedia: "<strong>Score</strong>: the average of Monsters, Interactivity, Stability and Conformance, multiplied by the basics (the average of Everyday and Real). Being fast doesn't make up for botching an ordinary page",
 
     // Performance
     rendIntro1: (lado, lim, gb) => `Every test starts the reader in a fresh process, opens one of the PDFs and draws a page with its longest side at ${lado} px.
@@ -273,16 +271,18 @@
     realTitulo: (n, tot) => `${n} of ${tot} pages from real PDFs, drawn the way the mature readers do`,
     realJuez: 'judge',
     realPaginas: 'Pages',
-    realDeInternet: 'Internet',
+    realSorpresa: 'Surprise',
+    realFija: 'Fixed list',
+    realFijaTit: 'The thousand PDFs on the public list, which anyone can study: they do not count towards the score',
     realMal: 'Draws something else',
     realBlanco: 'Blank',
     realError: 'Error',
     realCae: 'Crashes or hangs',
-    realIntro1: (corpus, lista) => `We wrote the monsters, the conformance tests and the hostile files ourselves, and an engine can end up knowing our exam by heart. So here it sits other people's: the <a href="${corpus}">pdf.js test PDFs</a>, mostly from bug reports by people who just wanted to open an invoice, and <a href="${lista}">a thousand internet PDFs picked by lottery</a>, the same for everyone. From the former, the first page gets drawn; from the latter, up to four: first, second, middle and last. The prize goes to whoever shows what should be there. Speed doesn't count.`,
-    realIntro2: (n, tot) => `The answer can't be computed, so four mature readers act as judges: MuPDF, PDFium, Poppler and PDFKit. Only pages where at least three of them agree are judged (${n} of ${tot}), and each judge, along with any engine built from its code, is judged by the other three; that's why their totals are lower. Antialiasing and letters nudged by a pixel don't count as differences. Leaving a nearly empty page blank does.`,
+    realIntro1: (corpus, listas, fija) => `We wrote the monsters, the conformance tests and the hostile files ourselves, and an engine can end up knowing our exam by heart. So here it sits other people's: the <a href="${corpus}">pdf.js test PDFs</a>, mostly from bug reports by people who just wanted to open an invoice, and six hundred <strong>surprise PDFs</strong> drawn by lottery from the internet. Every measurement gets its own, and <a href="${listas}">the list</a> is published afterwards, when it's too late to cram. From the former, the first page gets drawn; from the latter, up to four: first, second, middle and last. The prize goes to whoever shows what should be there. Speed doesn't count. Next to it you'll find how each one does on <a href="${fija}">the fixed list</a>, which is public and earns nothing: if a reader aces it and trips over the surprise, now you know why.`,
+    realIntro2: (n, tot, s) => `The answer can't be computed, so four mature readers act as judges: MuPDF, PDFium, Poppler and PDFKit. From pdf.js, only pages where at least three of them agree are judged (${n} of ${tot}); from the surprise PDFs, the ${s} where they all agree. Each judge, along with any engine built from its code, is judged by the other three; that's why their totals differ. Antialiasing and letters nudged by a pixel don't count as differences. Leaving a nearly empty page blank does.`,
     realSinFallos: n => `Chokes on nothing: all ${n} right.`,
     realFallosTitulo: 'What each one chokes on',
-    realFallosIntro: `Names come from the pdf.js corpus and link to the PDF. Numbers come from the internet, document and page: <code>python3 medir/internet.py bajar</code> fetches them all. Judges get it wrong too: if you think your reader draws one of these right and they don't, open an issue.`,
+    realFallosIntro: `Names come from the pdf.js corpus and link to the PDF. Numbers come from the surprise PDFs, document and page: <code>python3 medir/sorpresa.py nueva --semilla N</code> fetches them all, with the seed of their list. Judges get it wrong too: if you think your reader draws one of these right and they don't, open an issue.`,
 
     // Interactivity
     interCorto: 'Inter.',
@@ -292,13 +292,12 @@
     sub_ampliar: 'enlarge',
     sub_abrir: 'open',
     sub_pasar: 'flip',
-    interFrente: 'each page, against the fastest mature reader on it',
     interCeldaNet: (nota, ms, p90, mal, tot) => `score ${nota}/100 · median ${ms} ms · one page in ten takes over ${p90} ms${mal ? ` · ${mal} of ${tot} don't come out right` : ''}`,
     sub_scroll: 'scroll',
     sub_salto: 'jump',
     sub_zoom: 'zoom',
     sub_gigante: 'giant',
-    interIntro1: lista => `The reason this project exists: <strong>moving smoothly through a PDF</strong>. Three quarters of the score come from ordinary documents, <a href="${lista}">drawn by lottery from the internet</a> and the same for everyone: <strong>flipping pages</strong> in a row, <strong>opening</strong> a document at any old page and <strong>zooming in</strong>. Each page is compared with the fastest mature reader on it, and the slowest tenth weighs as much as all of them together, because a hiccup is felt more than an average. Below 8 ms nobody notices a thing, so running faster earns nothing extra.`,
+    interIntro1: lista => `The reason this project exists: <strong>moving smoothly through a PDF</strong>. Three quarters of the score come from ordinary documents, <a href="${lista}">drawn by lottery from the internet</a> and the same for everyone: <strong>flipping pages</strong> in a row, <strong>opening</strong> a document at any old page and <strong>zooming in</strong>. The bar is what a person notices: 16 ms to flip a page, 100 to open and 50 to zoom. Below that nobody notices a thing, so running faster earns nothing extra; at twenty times that, zero. The slowest tenth weighs as much as all the pages together, because a hiccup is felt more than an average.`,
     interIntro2: `The other quarter is our two giants: the <strong>parchment</strong> (a perfectly healthy PDF of 1000 dense pages, with a shared border that punishes anyone who doesn't cache resources), for scrolling, jumping and zooming, and the <strong>abyss</strong> (a 381 km page). Whatever is drawn wrong is worth zero, however fast it comes out.`,
     leyInter1: 'Each cell is the measured latency; <span class="it-bien">● green</span> smooth, <span class="it-medio">◐ amber</span> so-so, <span class="it-mal">○ red</span> sluggish (the score is in the tooltip)',
     leyInter2: '<strong>flip, open and enlarge</strong> internet documents, median per page · <strong>scroll</strong> parchment, median per page · <strong>jump</strong> parchment, first cold page · <strong>zoom</strong> parchment at ≈4000 px · <strong>giant</strong> abyss at ≈1000 px',
@@ -366,11 +365,10 @@
     monstruoTit: n => `${n}: a PDF built to torture readers`,
     noSeMide: 'not measured',
     radarDe: n => `Radar of ${n}'s axes`,
-    ejeDescRend: (tot, lim, gb) => `Draw the ${tot} monster tests right, each in ${lim} s and ${gb} GB at most.`,
+    ejeDescRend: (tot, lim, gb) => `The ${tot} monster tests, each in ${lim} s and ${gb} GB at most. Each is worth how close the drawing gets to the computed answer; not drawn, or drawn wrong, is zero.`,
     ejeDescInter: 'Flip pages, open and zoom internet documents and, with less weight, two giant PDFs: seven latencies turned into a score.',
-    ejeDescFid: "How close each drawing gets to the computed answer. Whatever isn't drawn, or is drawn wrong, is worth zero.",
     ejeDescCorr: (tot, tipos) => `${tot} ordinary pages with ${tipos} basic elements: fills, strokes, text, gradients, images…`,
-    ejeDescReal: tot => `${tot} pages from the pdf.js test corpus and a thousand internet PDFs, judged by MuPDF, PDFium, Poppler and PDFKit.`,
+    ejeDescReal: tot => `${tot} pages from the pdf.js test corpus and from surprise internet PDFs, different in every measurement, judged by MuPDF, PDFium, Poppler and PDFKit.`,
     ejeDescEstab: (tot, fuzz) => `${tot} hostile PDFs and ${fuzz} mutations. Surviving means a clean error or drawing something, never crashing.`,
     ejeDescConf: tot => `${tot} ISO 32000 features, one per PDF, each with a color known in advance.`,
 
@@ -389,7 +387,7 @@
     limiteCorto: 'limit',
 
     notaTit: "Speed is worthless if you can't draw an ordinary page",
-    notaTexto: "The score is the average of the five hard axes multiplied by the average of the basics. A reader that flies through the monsters but can't paint a triangle properly ends up with nothing.",
+    notaTexto: "The score is the average of the four hard axes multiplied by the average of the basics. A reader that flies through the monsters but can't paint a triangle properly ends up with nothing.",
     notaEjemplo: (n, luce, bas) => `${n}: ${luce} on the hard stuff times ${bas} on the basics.`,
     notaCaida: (n, luce, bas, m) => `${n}, on the other hand, shines with ${luce} on the hard stuff but only gets ${bas} on the basics, and ends up with ${m}.`,
     loDificil: 'The hard stuff',
@@ -608,11 +606,11 @@
     },
 
     monstruos: {
-      fractal: "11 levels of nested Form XObjects: 48.8 million rosettes, 29 billion Bézier curves and 12 million transparency groups, with blend modes, soft masks and a shading whose PostScript function is evaluated per pixel. Turtles all the way down. In one corner, the fractal's leaf is drawn once at large size on a white square: it has to come out sharp, like the computed one; whoever stores each form in a small texture and blows it up gets it blurry. The whole page has a computed answer (each level composited with the standard's blend formulas), which counts towards Fidelity.",
-      gigapixel: "An RGB image of 46,341 × 46,341 px: more than 2^31 pixels (it overflows 32-bit counters), 6 GB uncompressed. It comes with a margin and flat pieces on top: you have to actually read the page content, just stretching the image won't cut it. Inside the image there is a one-pixel checkerboard zone that comes out flat when downscaled by averaging; the computed answer (a box-filter downscale) counts towards Fidelity. The rows use PNG prediction, each with one of its five filters, just like any exporter's. The compressed file mixes every kind of block any compressor writes (fast ones, uncompressed ones, fixed codes, no repeats, a single one several megabytes long), and the image has a flat band that compresses enormously, like the white areas of a scan: anyone splitting the decompression across cores can't assume what the chunks look like.",
+      fractal: "11 levels of nested Form XObjects: 48.8 million rosettes, 29 billion Bézier curves and 12 million transparency groups, with blend modes, soft masks and a shading whose PostScript function is evaluated per pixel. Turtles all the way down. In one corner, the fractal's leaf is drawn once at large size on a white square: it has to come out sharp, like the computed one; whoever stores each form in a small texture and blows it up gets it blurry. The whole page has a computed answer (each level composited with the standard's blend formulas), which counts towards the score.",
+      gigapixel: "An RGB image of 46,341 × 46,341 px: more than 2^31 pixels (it overflows 32-bit counters), 6 GB uncompressed. It comes with a margin and flat pieces on top: you have to actually read the page content, just stretching the image won't cut it. Inside the image there is a one-pixel checkerboard zone that comes out flat when downscaled by averaging; the computed answer (a box-filter downscale) counts towards the score. The rows use PNG prediction, each with one of its five filters, just like any exporter's. The compressed file mixes every kind of block any compressor writes (fast ones, uncompressed ones, fixed codes, no repeats, a single one several megabytes long), and the image has a flat band that compresses enormously, like the white areas of a scan: anyone splitting the decompression across cores can't assume what the chunks look like.",
       abismo: "A page measuring 381 km × 381 km (`/UserUnit 75000`, the maximum the spec allows). A quadtree city map with detail at every zoom level: 1.4 million blocks in a single path, 1 million buildings and 1.4 million labels. A zoom chain dives down to cells of ~0.1 mm, where float32 precision throws in the towel. The big blocks have their sides written as straight Bézier curves (`v`, `y`) and the first three layers are dashed. The labels use Noto Sans, embedded in the PDF, and on top sits a text witness square: a big glyph only that font has, and cells of 1.6 px text whose exact shade comes from the area of their glyphs. And the whole map is rotated a few degrees: not a single horizontal or vertical line to hold on to.",
       malla: "36 million triangles in two Gouraud mesh shadings folded over themselves; one of them doubles as the luminosity mask of the other.",
-      infinito: "1,000,000 pages in a labyrinth: a page tree 1,000,000 levels deep, dictionaries compressed into randomly scattered object streams, `/MediaBox`, `/Rotate` and `/Resources` inherited from faraway nodes, a different fractal on every page, sizes from 30 × 30 pt to 381 km, and 1,000,000 bookmarks for good measure. Each page's label is set in embedded Noto Sans, and every measured page has a computed answer (with its box, its inherited rotation and its fractal), which counts towards Fidelity.",
+      infinito: "1,000,000 pages in a labyrinth: a page tree 1,000,000 levels deep, dictionaries compressed into randomly scattered object streams, `/MediaBox`, `/Rotate` and `/Resources` inherited from faraway nodes, a different fractal on every page, sizes from 30 × 30 pt to 381 km, and 1,000,000 bookmarks for good measure. Each page's label is set in embedded Noto Sans, and every measured page has a computed answer (with its box, its inherited rotation and its fractal), which counts towards the score.",
       babel: "Tiling patterns inside tiling patterns, 42 levels deep: 10^84 cells, more than there are atoms in the observable universe. The innermost ones are smaller than the Planck length. Each level uses two patterns from the next one, so drawing a single cell of each won't save you either: that's 2^42 paths. The pattern fills a square with a hole in it, and flat pieces sit on top. Every cell holds a tower of boxes, a disc and a triangle.",
       oraculo: "A Mandelbrot set computed by the PDF itself: a loop-free PostScript function with 10,000 unrolled iterations (over 410,000 operators), evaluated at every pixel, and all over again at every zoom. It's not the textbook one: every round the formula gets another coefficient and an absolute value stuck in the middle, so a shortcut built for z² + c is worth nothing.",
       firmamento: "The oracle framed on its cardioid, with a grid of tiny traps that only spring after 400 iterations: any orbit that falls into one escapes in color. Inside the black, a sky of one- or two-pixel stars appears. Anyone who fills in a block because its whole border hits the iteration cap, instead of computing every pixel, ends up with no stars at all. The formula isn't the Mandelbrot one either: it changes every round, like the oracle's.",
@@ -691,7 +689,7 @@
         + "2. `python3 medir/arena.py compilar` builds the adapters.\n"
         + "3. `python3 medir/arena.py medir` measures (`--help` to pick readers and PDFs) and saves the results to `medir/resultados.jsonl`.\n\n"
         + "`python3 medir/arena.py ronda` runs a full round with a new seed. `python3 medir/arena.py web` regenerates the website data (in `docs/`) and `python3 medir/arena.py tabla`, the README summary.\n\n"
-        + "**What's allowed.** Any technique, as long as the drawing comes out right: threads, SIMD, JIT (even though the App Store won't allow it on iOS: here we measure on macOS) and GPU, provided the adapter hands back the pixels and the time includes reading them back. That a GPU doesn't give the same result byte for byte on another machine doesn't matter: everyone is measured on the same one, and Fidelity and the witnesses already allow for antialiasing differences. Fast paths are fine if they check their conditions and fall back to the normal path when those don't hold.\n\n"
+        + "**What's allowed.** Any technique, as long as the drawing comes out right: threads, SIMD, JIT (even though the App Store won't allow it on iOS: here we measure on macOS) and GPU, provided the adapter hands back the pixels and the time includes reading them back. That a GPU doesn't give the same result byte for byte on another machine doesn't matter: everyone is measured on the same one, and the comparison with the answer and the witnesses already allow for antialiasing differences. Fast paths are fine if they check their conditions and fall back to the normal path when those don't hold.\n\n"
         + "**The seed.** Each round has a seed that is only published afterwards. It changes the drawing of every monster (and its answer), the colours and parameters of the conformance tests, the sizes of the stability cases and the side everything is drawn at: 992 or 1008 px, never 1000, close enough that the cost doesn't change. Nothing can be precomputed or recognised by its fingerprint.\n\n"
         + "**The thousand faces of every monster.** Every monster a reader draws well is handed to it three more times, written in other ways drawn by the seed: the same drawing, with other operators, another order, other names, another wrapping, split into more pieces, or tucked inside a form or a group. A real reader couldn't care less. One that recognises how we write our PDFs, instead of reading them, trips over one of them, and then that monster is N/A. The time shown is the slowest one's, with its seed and its combination, so anyone can generate it and fix their reader (what each trait does is in `figuras.py`).\n\n"
         + "**How each reader is measured.** Each one has an adapter in `medir/adaptadores/` that calls its library directly. The readers live in `lectores/`, outside git.\n\n"
