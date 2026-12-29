@@ -2674,7 +2674,11 @@ function cabeceraPegada(d) {
     copia.dataset.ancho = tabla.offsetWidth;
     const suya = copia.querySelector('table');
     suya.style.width = `${tabla.offsetWidth}px`;
-    suya.querySelector('colgroup').innerHTML = [...tabla.querySelector('tbody tr').cells].map(c => `<col style="width:${c.getBoundingClientRect().width}px">`).join('');
+    const ancho = c => c.getBoundingClientRect().width, anchos = [...tabla.querySelector('tbody tr').cells].map(ancho);
+    suya.querySelector('colgroup').innerHTML = anchos.map(a => `<col style="width:${a}px">`).join('');
+    // El navegador ensancha un pelín algunas columnas de la copia, y con más de doscientas se nota: se les descuenta.
+    const cols = [...suya.querySelectorAll('col')], sobra = cols.map((c, i) => ancho(c) - anchos[i]);
+    cols.forEach((c, i) => { if (sobra[i]) c.style.width = `${anchos[i] - sobra[i]}px`; });
   }
   copia.firstChild.scrollLeft = d.scrollLeft;
 }
