@@ -682,6 +682,7 @@
       pdfcer: "自研 Rust 引擎（MIT），不用 MuPDF 也不用 PDFium",
       azahar: "纯 Rust 自研引擎（MIT），使用 Rayon 并行",
       tartesopdf: "用 TypeScript 写的自研引擎，零依赖；作者 raloonsoc 和 angelmsz",
+      nova: "纯 Rust 自研引擎（只用 std，零依赖，无 unsafe）",
     },
 
     metodo: {
@@ -751,6 +752,7 @@
         '- **[BloodPDF](https://github.com/ikurotime/blood-pdf)**：用 Blood 0.0.19（MIT）自研引擎，不依赖 MuPDF 或 PDFium；解析器基于 Anomaly 的 `pkg/pdf`（MIT），并加入 RC4/AES-128 加密和限制，唯一依赖是 Anomaly 的 `pkg/image`（MIT，用于 JPEG）。CMake 从固定提交下载源码，并用 Blood 0.0.19（PATH 中的版本或 GitHub 官方二进制，SHA-256 已固定）编译；其 `bloodpdf` 二进制本身就是适配器。它的 CCITT 解码器和曲面片网格移植自 Anacleto（MIT），JPEG 2000 和 JBIG2 解码器移植自 pdf.js（Apache-2.0）。使用所有核心绘制。它为本竞技场的活儿准备了快速路径，其中三条（超过 200,000 段的 path、重复的裁剪和零散的点）没有检查全部条件：出了这里，可能会丢掉一部分图形。未嵌入的 14 种标准字体用其真实度量以方框近似。',
         '- **[lectorJavaPhpero](medir/adaptadores/lectorjavaphpero/README.md)**：自研引擎，不依赖 MuPDF 或 PDFium，也没有任何依赖，由 PHP 和 Java 分工，谁也离不开谁：PHP 打开文档（xref、对象、加密、页面和字体），Java 解释内容并绘制，每个对象、每个字母都通过管道向 PHP 要。测量时两个进程一起算：时间包含启动 Java 虚拟机。绘制时用上所有核心。',
         '- **[OrwinkPDF](https://github.com/dafmdev/orwinkpdf)** （作者 [dafmdev](https://github.com/dafmdev)）：用 C++23 自研的引擎（MIT），不含 MuPDF 和 PDFium，也没有外部依赖（只用标准库和 POSIX）：解析器、扁平 XRef 表和页面树并行索引、带向量化 PNG 反滤波的增量 Inflate 解压、自写的编解码器（JPEG、CCITT、JBIG2；JPEG 2000 还没有）、RC4/AES 加密、字体（TrueType、CFF、Type 1、Type 3、CID/Type0）、编译成 SSA 寄存器的 PostScript 4 型函数（快速求值器只在有 AVX2 时可用，苹果芯片的 Mac 上没有）、渐变、透明，以及按覆盖面积计算的并行光栅化器。CMake 按适配器里固定的标签下载并编译；它的二进制 `orwinkpdf` 本身就是适配器。',
+        '- **[Nova](https://github.com/alvarosh15/Nova)**（作者 [alvarosh15](https://github.com/alvarosh15)）：纯 Rust 自研引擎（MIT），不用 MuPDF 或 PDFium，没有外部依赖（只用 `std`），所有 crate 都写了 `#![forbid(unsafe_code)]`。Cargo 按 `medir/arena.py` 里锁定的标签下载；它的程序 `nova` 本身就是适配器。自己写的有：惰性解析器（`pread`）、Deflate（顺序、带 PNG/TIFF 预测器的流式，以及限制内存的并行版）、编解码器（LZW、RLE、ASCIIHex/85、CCITT G3/G4、渐进式和 CMYK 的 JPEG（IDCT 内缩放 1/2–1/8）、JBIG2、JPEG 2000）、RC4/AES-128/256 加密、字体（带受限字节码虚拟机的 TrueType、CFF、Type 1、Type 3 和 CMap）、带 Brent 循环检测的 PostScript（4 型）函数 SSA 编译器、颜色（ICC 配置文件和 16 种混合模式）、1–7 型渐变、透明度，以及用上所有核心、按条带计算覆盖面积的光栅化器（不用 GPU，也没有 JIT）。快速路径都会检查自己的条件，不满足就走通用路径；远小于一个像素的虚线或成堆的图形，用受限的覆盖率或确定性的超采样来画，由几何尺寸决定，从不看时钟。同一次会话的页面之间会重复使用字体、图像和表单。它带有 Adobe 的公开表格（BSD-3，见其 `NOTICE`），没有嵌入的字体从系统已安装的字体里找，没有配置文件的 `DeviceCMYK` 按 FOGRA39L 目标值换算。如果某一页需要的工作量或内存超出上限，它会报错，而不是交上画了一半的页面。',
         '',
       ].join('\n'),
     },
@@ -1047,6 +1049,7 @@
     },
 
     notasEst: {
+      nova: "v0.1.0（PR #173）扛住了全部 211 个用例和全部模糊测试（150/150），最慢的一个用了 4.1 秒。代码里一行 `unsafe` 都没有，超出上限时会干干净净地报错。审查中发现：它有时放弃得太早。一页里有 20,000 个成组的表单，它就不画了（别的阅读器画得出来）；比一个像素还小、又带混合模式的平铺图案，也一样。",
       tartesopdf: "211 个用例扛住 210 个，模糊测试全过（150/150）。遇到 mosaico_estirado 会卡死，一直要等到它自己 84 秒的截断才松手。审查中又发现两处卡死，而这些 PDF 用 MuPDF、PDFium 和 Poppler 瞬间就能打开：一行里把 endstream 重复几千次的内容流，以及没有 xref 表、塞满“1 0 obj (”的文件。还有几个只在标准错误里提一句的上限：一页的组超过 128 MB，剩下的就不画了（那张没过的日常页面就是这么来的）；嵌套图案超过 16 层画成空白，超过 250,000 段的裁剪也一样。",
       azahar: "v0.2.0（PR #172）扛住了全部 211 个用例和全部模糊测试（150/150）：40 层平铺和原来会吃光 24 GB 的继承资源，现在都应付得来。审查中发现：函数的值域写反了，它还是会直接 panic。不吭声的上限也还在：表单里超过两百万条命令的部分既不画也不说，虚线画到 50,000 段就停，从第 65 个软遮罩起不带遮罩直接画。",
       pdfcer: "v0.204.0（PR #158）扛住了 199 个用例中的 193 个和模糊测试（150/150）。遇到 smask_propia 会崩溃（栈耗尽），遇到 jbig2_exporta_nada、trazos_tenues、smask_ramas、subrs_ramas 和 type1_subrs 会卡死，最后两个还要 6 到 12 GB 内存。审查中发现并已验证：数组套数组的 /Contents、扇形展开的拼接函数，以及被 5,000 页继承的巨大资源，都会吃掉 12 GB；30 万条 xref 条目指向同一个对象会让它卡死。到达上限时，它会把页面截断，而且不吭声。2026-12-28 的 211 个案例中扛住 199 个。新案例中没扛住的:guiones_minimos、objeto_sin_cerrar、contenidos_ramas、recursos_heredados、xref_al_mismo。",
