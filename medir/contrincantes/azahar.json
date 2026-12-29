@@ -10,7 +10,7 @@
       "de": "hayro",
       "tipo": "piezas",
       "que": "los decodificadores de JBIG2 y JPEG 2000",
-      "prueba": "https://github.com/fgabriel78/Azahar-PDF-Reader/blob/1da7b27ef42b064d3ea7de51e40c81bcfa9a651f/crates/azahar-engine/Cargo.toml"
+      "prueba": "https://github.com/fgabriel78/Azahar-PDF-Reader/blob/424526a7dce4f5de328a4972703bc1703580f29c/crates/azahar-engine/Cargo.toml"
     }
   ]
 }
