@@ -131,7 +131,7 @@ TIZONA_TAG = 'v0.1.3'
 # Commit de PelicanoPDF que se compila (ver compilar), la 0.6.1; su binario `pelicanopdf` ya es el adaptador.
 PELICANOPDF_COMMIT = '3e537c40ce96a9783191c5be0d73cfdb896c4967'
 # Commit de Azahar que se compila (ver compilar), la 0.3.0.
-AZAHAR_COMMIT = '3e5a6b28d368b864acd1d42555b0f2d26c30920d'
+AZAHAR_COMMIT = '3911cbc20cdd7c686c9477bb8e17cc65767b40ff'
 # Etiqueta de Nova que se compila (ver compilar), commit 9dade91; su binario `nova` ya es el adaptador.
 NOVA_TAG = 'v0.1.0'
 # Etiqueta de COBOL PDF que se compila (ver compilar); su binario `cobolpdf` ya es el adaptador.
