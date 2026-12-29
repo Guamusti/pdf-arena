@@ -36,6 +36,7 @@ Hay **siete ejes**, y no pesan igual (decidido por el usuario el 24-12-2026): **
     - en el ovillo, MuPDF y sus derivados (~222 s), y pdf.js (246 s);
     - en las páginas hondas del infinito, MuPDF y El Puntillista (~210 s): ya no las dibuja nadie, como el fractal.
   - **Los otros arneses**, con sus límites: Conformidad 30 s, Estabilidad 45 s e Interactividad 120 s.
+- **Las pruebas, de una en una y una sola vez** (decidido el 29-12-2026): nunca varios lectores a la vez, en ningún arnés, ni con un tope de memoria menor que el de verdad para luego repetir. Cada prueba tiene **5 s de gracia** tras su límite (`arena.GRACIA`, `estabilidad.con_gracia`): el tiempo se recorta al límite, y lo que acaba en la gracia se apunta (`al_filo`, con su tiempo real) y se le enseña al usuario para que decida.
 - **La semilla cambia todo lo que se mide** (desde el 22-12-2026, ver «Semillas para todo»): también los corpus de conformidad y de estabilidad, y el lado al que se dibuja (992 o 1008 px). La Interactividad solo cuenta si el dibujo está bien.
 
 ## Endurecimiento anti-Goodhart (21-12-2026)

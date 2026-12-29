@@ -134,7 +134,7 @@ def una(lector, prueba, objetivo, pdf, limite, semilla=None, tambien=()):
         if cmd is None:
             return None
         ctx = arena.contexto(cmd)
-        estado, senal, real, cpu, rss, stderr = estabilidad.ejecutar(cmd, limite)
+        estado, senal, real, cpu, rss, stderr, al_filo = estabilidad.con_gracia(cmd, limite)
         dif, medio, clase, casillas = None, None, None, None
         if estado in ("cierre", "cuelgue", "memoria"):
             clase = estado
@@ -161,7 +161,7 @@ def una(lector, prueba, objetivo, pdf, limite, semilla=None, tambien=()):
             "lector": lector, "prueba": prueba, "semilla": semilla, "lado": arena.LADO, "limite": limite,
             "clase": clase, "dif": dif, **({"casillas": casillas} if casillas else {}),
             "medio": medio, "objetivo": objetivo and list(objetivo), "estado": estado, "senal": senal,
-            "real": real, "rss_mb": rss, "stderr": stderr[-4:], **ctx}
+            **({"al_filo": al_filo} if al_filo else {}), "real": real, "rss_mb": rss, "stderr": stderr[-4:], **ctx}
 
 
 def cargar():
@@ -211,7 +211,8 @@ def medir(args):
                 print("%-16s %-18s no disponible" % (lector, nombre), file=sys.stderr)
                 continue
             nuevas.append(r)
-            extra = "" if r["dif"] is None else " dif=%s %s" % (r["dif"], r.get("casillas") or r["medio"])
+            filo = " AL FILO (%s)" % r["al_filo"] if r.get("al_filo") else ""
+            extra = filo if r["dif"] is None else " dif=%s %s" % (r["dif"], r.get("casillas") or r["medio"])
             print("%-16s %-18s %-10s %5.1fs%s" % (lector, nombre, r["clase"], r["real"], extra), flush=True)
         if nuevas:
             guardar(nuevas)

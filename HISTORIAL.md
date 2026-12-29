@@ -729,3 +729,7 @@ El usuario preguntó si los fallos nuevos vistos en los PRs estaban ya en las pr
 - El JPEG 2000 dibujado a dos tamaños de Solstice: no se ha conseguido reproducir.
 - Los que ya tenían un caso igual (máscaras en ramas, capas de un mosaico, cajas de JPEG 2000 y listas de opciones).
 - Lo que la norma deja abierto: el patrón que un Form hereda de la página y el `/Background` de un sombreado con `/BBox`.
+
+### De una en una (29-12-2026)
+
+Los 66 casos nuevos de Estabilidad se empezaron a medir con cinco lectores a la vez, cortando justo a los 45 s y con 5 GB de tope en la primera pasada. Con el Mac cargado, un corte a los 45,0 s no dice si el lector iba a acabar a los 45,2 o a los cuatro minutos, y hubo que preparar 440 repeticiones (216 colgados y 224 de más de 5 GB). El usuario lo paró: las pruebas van de una en una, una sola vez, con el tope de memoria de verdad y 5 s de gracia tras el límite. Lo que acaba en la gracia no aprueba solo: queda apuntado (`al_filo`) con su tiempo real y lo decide el usuario. Lo ya resuelto (lo que aguantó o se cayó, y lo que seguía colgado a los 75 s) se conservó; las 349 pendientes y 140 cortes a los 45 s justos se midieron de una en una. Páginas corrientes, PDFs reales y PDFs de internet, que iban de cuatro en cuatro o de cinco en cinco, van también de una en una desde entonces.

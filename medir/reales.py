@@ -54,7 +54,7 @@ DOCS = os.path.join(RAIZ, "docs")
 
 LADO = 800
 LIMITE = 25            # segundos por PDF: casi todos se dibujan en milésimas
-A_LA_VEZ = 5           # procesos a la vez: aquí no se compara la velocidad
+A_LA_VEZ = 1           # de uno en uno, como todo (29-12-2026): con varios a la vez no se sabe de quién es un cuelgue
 BLOQUE = 8
 NIVELES = 32           # un bloque es distinto si algún canal se va más de esto
 UMBRAL = 0.01          # y dos páginas, si lo son más de este tanto de sus bloques
@@ -129,18 +129,20 @@ def dibujar(lector, ruta, limite=LIMITE):
             return None
         t0 = time.time()
         p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd=tmp, start_new_session=True)
-        clase = None
+        clase, salida = None, b""
         terminado = threading.Event()
         threading.Thread(target=vigilar, args=(p, terminado), daemon=True).start()
         try:
-            salida = p.communicate(timeout=limite)[0]
+            salida = p.communicate(timeout=limite + arena.GRACIA)[0]
+            if time.time() - t0 > limite:      # al filo: no cuenta, pero queda su tiempo
+                clase = "cuelgue"
         except subprocess.TimeoutExpired:
             clase = "cuelgue"
         terminado.set()
         # también los hijos que dejen vivos
         arena.matar_grupo(p.pid)
         if clase:
-            salida = p.communicate()[0]
+            salida = salida if p.returncode is not None else p.communicate()[0]
         elif p.returncode < 0:
             clase = "cierre"
         error, px = "", None

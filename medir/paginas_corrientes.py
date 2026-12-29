@@ -41,7 +41,7 @@ TIRA = "corrientes.webp"                                         # la de cada le
 DOCS = os.path.join(RAIZ, "docs")
 RESULTADOS = os.path.join(MEDIR, "paginas_corrientes.jsonl")
 LIMITE = 30             # segundos por página: son diminutas, sobra (las cargadas traen el suyo en el índice)
-A_LA_VEZ = 4            # el tiempo no se mide; las cargadas van de una en una, y con el Mac libre
+A_LA_VEZ = 1            # de una en una, como todo (29-12-2026): con varias a la vez no se sabe de quién es un cuelgue
 MEMORIA_GB = 6          # por página: van cuatro a la vez, y ninguna necesita ni uno
 MUESTRA = 40            # páginas que se enseñan en la web: las justas para que salgan todos los elementos
 POR_FILA = 8
@@ -62,7 +62,7 @@ def dibujar(lector, i, pagina, corpus):
     """(clase, % de bloques distintos, el dibujo o None, segundos) de la página i."""
     with tempfile.TemporaryDirectory(prefix="corrientes_") as tmp:
         cmd = arena.comando(lector, os.path.join(corpus, "p%02d.pdf" % i), os.path.join(tmp, "c"), [1])
-        estado, _, seg = estabilidad.ejecutar(cmd, pagina.get("limite", LIMITE), MEMORIA_GB)[:3]
+        estado, _, seg = estabilidad.con_gracia(cmd, pagina.get("limite", LIMITE), MEMORIA_GB)[:3]
         if estado in ("cierre", "cuelgue", "memoria"):
             return estado, None, None, seg
         try:
