@@ -372,6 +372,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "nova",
+   "nombre": "Nova 0.1.0",
+   "nota": "motor propio en Rust puro (std, sin dependencias ni unsafe)",
+   "autor": "alvarosh15",
+   "emoji": null
+  },
+  {
    "id": "orwinkpdf",
    "nombre": "OrwinkPDF 0.1.1",
    "nota": "motor propio en C++23, sin dependencias",
@@ -2655,6 +2662,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 1.75,
    "zoom1000": 2.41,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "nova": {
+   "inter": 0.9985,
+   "ms": {
+    "pasar": 1.61,
+    "abrir": 3.28,
+    "ampliar": 6.01,
+    "scroll": 1.36,
+    "salto": 2.58,
+    "zoom": 4.68,
+    "gigante": 277.2
+   },
+   "p90": {
+    "pasar": 4.3,
+    "abrir": 11.08,
+    "ampliar": 13.42
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     0,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 1.0,
+    "abrir": 0.9938,
+    "ampliar": 1.0,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 1.0
+   },
+   "abrir": 1.0,
+   "zoom1000": 2.49,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
