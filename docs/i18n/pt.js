@@ -280,6 +280,7 @@
     realCae: 'Cai ou pendura',
     realIntro1: (corpus, lista) => `Os monstros, a conformidade e a estabilidade fomos nós que escrevemos, e um motor pode acabar por saber o nosso exame de cor. Aqui leva com os de outros: os <a href="${corpus}">PDFs de teste do pdf.js</a>, quase todos de relatórios de erros de gente que só queria abrir uma fatura, e <a href="${lista}">mil PDFs da internet escolhidos por sorteio</a>, os mesmos para todos. Dos primeiros desenha-se a primeira página; dos segundos, até quatro: a primeira, a segunda, a do meio e a última. Premeia-se que saia o que tem de sair. A velocidade não conta.`,
     realIntro2: (n, tot) => `A resposta não se pode calcular, por isso fazem de juízes quatro leitores maduros: MuPDF, PDFium, Poppler e PDFKit. Só se julgam as páginas em que pelo menos três coincidem (${n} de ${tot}), e cada juiz, tal como os motores feitos com o seu código, é julgado pelos outros três; por isso o total deles é menor. A suavização e as letras desviadas um pixel não contam como diferença. Deixar em branco uma folha quase vazia, sim.`,
+    realSinFallos: n => `Engole tudo: as ${n}, bem.`,
     realFallosTitulo: 'O que cada um não consegue engolir',
     realFallosIntro: 'Os nomes são do corpus do pdf.js e têm ligação ao PDF. Os números são da internet, documento e página: <code>python3 medir/internet.py bajar</code> descarrega-os todos. Os juízes também se enganam: se achas que nalgum deles o teu leitor desenha bem e eles não, abre uma issue.',
 

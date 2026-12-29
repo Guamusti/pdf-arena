@@ -588,6 +588,7 @@ table.estabilidad th.est-cat { text-transform: uppercase; font-size: 10.5px; let
 .est-fallos { margin-top: 20px; max-width: 60em; padding-left: 14px; border-left: 3px solid var(--mag); }
 .est-fallos p { margin: 0; }
 .est-fallos p + p { margin-top: 10px; }
+#real-fallos { margin-top: 20px; }
 .real-fallos { margin: .4rem 0; border-bottom: 1px solid var(--line); padding: 4px 0; }
 .real-fallos summary { cursor: pointer; font-weight: 600; }
 .real-fallos p { margin: .4rem 0 .6rem 1rem; font-size: .88em; overflow-wrap: anywhere; }

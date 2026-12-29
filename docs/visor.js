@@ -958,6 +958,17 @@ function seccionConformidad() {
 
 // ------------------------------------------------------------------ PDFs reales
 
+// Lo que falla un lector, por clases. Las listas larguísimas (hay quien falla miles) salen plegadas.
+let realElegido = null;
+const REAL_CLASES = { mal: 'realMal', blanco: 'realBlanco', error: 'realError' };  // lo demás: se cae, se cuelga o se corta
+function fallosReales(l) {
+  const r = V.resultados[l.id], f = { ...r.fallos, ...r.fallos_internet }, grupos = {};
+  Object.keys(f).forEach(n => { const g = REAL_CLASES[f[n]] || 'realCae'; (grupos[g] = grupos[g] || []).push(n); });
+  const nombre = n => (n in r.fallos ? `<a href="${esc(V.fichero + encodeURIComponent(n))}.pdf">${esc(n)}</a>` : esc(n.replace('|', ':')));
+  return Object.keys(grupos).map(g => `<details class="real-fallos"${grupos[g].length <= 200 ? ' open' : ''}><summary>${t(g)} <span class="lim">${grupos[g].length}</span></summary>
+      <p>${grupos[g].map(nombre).join(', ')}</p></details>`).join('') || `<p>${t('realSinFallos', r.juzgadas)}</p>`;
+}
+
 function seccionReales() {
   const ls = visibles().filter(a => realBien(a) && V.lectores.some(l => l.id === a.id)).map(a => V.lectores.find(l => l.id === a.id));
   const ordenados = ls.slice().sort((a, b) => realBien(b).media - realBien(a).media || ordenTexto(a.nombre, b.nombre));
@@ -973,16 +984,8 @@ function seccionReales() {
       ${num(c.mal)}${num(c.blanco)}${num(c.error)}${num((c.cierre || 0) + (c.cuelgue || 0))}
     </tr>`;
   }).join('');
-  const clases = { mal: 'realMal', blanco: 'realBlanco', error: 'realError', cierre: 'realCae', cuelgue: 'realCae' };
-  const fallos = ordenados.map(l => {
-    const r = V.resultados[l.id], f = { ...r.fallos, ...r.fallos_internet }, grupos = {};
-    Object.keys(f).forEach(n => { (grupos[clases[f[n]]] = grupos[clases[f[n]]] || []).push(n); });
-    if (!Object.keys(grupos).length) return '';
-    return `<details class="real-fallos"><summary>${esc(l.nombre)} <span class="lim">${Object.keys(f).length}</span></summary>
-      ${Object.keys(grupos).map(g => `<p><strong>${t(g)}</strong> (${grupos[g].length}): ${grupos[g].map(n =>
-        n in r.fallos ? `<a href="${esc(V.fichero + encodeURIComponent(n))}.pdf">${esc(n)}</a>` : esc(n.replace('|', ':'))).join(', ')}</p>`).join('')}
-    </details>`;
-  }).join('');
+  // De entrada, el primero de la tabla al que se le atragante algo.
+  const elegido = ordenados.find(l => l.id === realElegido) || ordenados.find(l => realBien(l).bien < realBien(l).tot) || ordenados[0];
   return `
     <h1>${t('navReales')}</h1>
     <p class="meta">${esc(V.generado)} · ${esc(V.maquina)}</p>
@@ -1006,7 +1009,8 @@ function seccionReales() {
     </table></div>
     <h2>${t('realFallosTitulo')}</h2>
     <p class="meta">${t('realFallosIntro')}</p>
-    ${fallos}` : sinLectores()}`;
+    ${eligeLector('real-lector', ordenados, elegido, l => `${realBien(l).bien}/${realBien(l).tot}`)}
+    <div id="real-fallos">${fallosReales(elegido)}</div>` : sinLectores()}`;
 }
 
 // ------------------------------------------------------------------ páginas corrientes
@@ -2552,6 +2556,11 @@ document.addEventListener('change', ev => {
   if (c.id === 'est-lector') {
     estElegido = c.value;
     $('#est-fallos').innerHTML = fallosDe(E.lectores.find(l => l.id === c.value));
+    return;
+  }
+  if (c.id === 'real-lector') {
+    realElegido = c.value;
+    $('#real-fallos').innerHTML = fallosReales(V.lectores.find(l => l.id === c.value));
     return;
   }
   if (!c.matches('#lectores input')) return;

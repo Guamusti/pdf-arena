@@ -157,6 +157,21 @@ addEventListener('load', async () => {
       raroEn('estabilidad, ' + o.value, m.innerHTML);
     }
   } catch (e) { fallos.push('estabilidad, fallos: ' + e.message); }
+  // Y los de PDFs reales: tantos como dice su cuenta.
+  try {
+    history.replaceState(null, '', DISCO ? '#reales' : enlace('reales'));
+    pintar(true);
+    const s = document.querySelector('#real-lector');
+    if (s.options.length !== document.querySelectorAll('#contenido tbody tr').length) fallos.push('reales: al desplegable le faltan lectores');
+    for (const o of [...s.options]) {
+      s.value = o.value;
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+      const m = document.querySelector('#real-fallos'), r = V.resultados[o.value];
+      const n = [...m.querySelectorAll('summary .lim')].reduce((x, e) => x + Number(e.textContent), 0);
+      if (n !== r.juzgadas - (r.cuenta.bien || 0) || !m.textContent.trim()) fallos.push(`reales: a ${o.value} le salen ${n} fallos`);
+      raroEn('reales, ' + o.value, m.innerHTML);
+    }
+  } catch (e) { fallos.push('reales, fallos: ' + e.message); }
   // La navegación de verdad: el ancla, atrás y el foco en el título.
   try {
     history.replaceState(null, '', DISCO ? '#resumen' : enlace('resumen'));
