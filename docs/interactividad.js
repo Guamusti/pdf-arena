@@ -296,8 +296,8 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "azahar",
-   "nombre": "Azahar PDF Reader 0.1.0",
-   "nota": "motor propio en Rust (MIT), en paralelo con Rayon",
+   "nombre": "Azahar PDF Reader 0.2.0",
+   "nota": "motor propio en Rust puro (MIT), en paralelo con Rayon",
    "autor": "fgabriel78",
    "emoji": null
   },
@@ -2131,24 +2131,24 @@ window.ARENA_INTERACTIVIDAD = {
    }
   },
   "azahar": {
-   "inter": 0.292,
+   "inter": 0.483,
    "ms": {
-    "pasar": 26.34,
-    "abrir": 22.48,
-    "ampliar": 103.52,
-    "scroll": 13.21,
-    "salto": 14.76,
-    "zoom": 157.75,
-    "gigante": null
+    "pasar": 11.97,
+    "abrir": 13.85,
+    "ampliar": 49.62,
+    "scroll": 4.92,
+    "salto": 5.92,
+    "zoom": 21.14,
+    "gigante": 3556.02
    },
    "p90": {
-    "pasar": 237.03,
-    "abrir": 143.36,
-    "ampliar": 1451.61
+    "pasar": 45.41,
+    "abrir": 73.16,
+    "ampliar": 194.23
    },
    "malas": {
     "pasar": [
-     16,
+     15,
      575
     ],
     "abrir": [
@@ -2156,21 +2156,21 @@ window.ARENA_INTERACTIVIDAD = {
      57
     ],
     "ampliar": [
-     1,
+     2,
      60
     ]
    },
    "notas": {
-    "pasar": 0.2862,
-    "abrir": 0.3111,
-    "ampliar": 0.1638,
-    "scroll": 0.4135,
-    "salto": 0.8855,
-    "zoom": 0.329,
-    "gigante": 0.0
+    "pasar": 0.5115,
+    "abrir": 0.4237,
+    "ampliar": 0.2493,
+    "scroll": 0.7203,
+    "salto": 1.0,
+    "zoom": 0.9021,
+    "gigante": 0.3679
    },
-   "abrir": 15.3,
-   "zoom1000": 13.83,
+   "abrir": 7.48,
+   "zoom1000": 5.92,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
