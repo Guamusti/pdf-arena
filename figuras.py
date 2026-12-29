@@ -46,12 +46,7 @@ def con_figuras(semilla):
 
 
 def registrar(semilla):
-    if con_figuras(semilla):
-        return
-    lista = json.load(open(REGISTRO)) if os.path.exists(REGISTRO) else []
-    with open(REGISTRO + ".tmp", "w") as f:
-        json.dump(sorted([*lista, semilla]), f, indent=1)
-    os.replace(REGISTRO + ".tmp", REGISTRO)
+    generar.apuntar(REGISTRO, semilla)
 
 
 class _Escena(co.Escena):

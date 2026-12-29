@@ -93,6 +93,7 @@ Sin dependencias salvo numpy.
 """
 import argparse
 import base64
+import contextlib
 import hashlib
 import hmac
 import itertools
@@ -122,6 +123,59 @@ LADOS_SEMILLA = (992, 1008)
 
 
 # --------------------------------------------------------------------------
+# Registros de out/: lo que se apunta de cada semilla
+# --------------------------------------------------------------------------
+@contextlib.contextmanager
+def cerrojo(ruta):
+    """Solo un proceso a la vez con `ruta`, en macOS, Linux y Windows: generar varias semillas a la vez en la misma
+    carpeta hacía fallar a unas («gemelos.json.tmp» no existe) y podía perder lo que apuntaban otras."""
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta + ".lock", "a") as f:
+        if os.name == "nt":
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)      # insiste unos 10 s
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            if os.name == "nt":
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def leer_registro(ruta, vacio):
+    if not os.path.exists(ruta):
+        return vacio
+    with open(ruta) as f:
+        return json.load(f)
+
+
+def apuntar(ruta, semilla):
+    """Añade la semilla a la lista de `ruta`, si no está."""
+    if semilla in leer_registro(ruta, []):
+        return
+    with cerrojo(ruta):
+        escribir_registro(ruta, sorted({*leer_registro(ruta, []), semilla}))
+
+
+def apuntar_en(ruta, clave, valor):
+    """Lo mismo, con un registro de clave y valor."""
+    if leer_registro(ruta, {}).get(clave) == valor:
+        return
+    with cerrojo(ruta):
+        escribir_registro(ruta, {**leer_registro(ruta, {}), clave: valor})
+
+
+def escribir_registro(ruta, datos):
+    with open(ruta + ".tmp", "w") as f:
+        json.dump(datos, f, indent=1)
+    os.replace(ruta + ".tmp", ruta)
+
+
+# --------------------------------------------------------------------------
 # Ronda: lo que lleva el PDF en vez de la semilla
 # --------------------------------------------------------------------------
 def ronda_id(semilla):
@@ -129,21 +183,17 @@ def ronda_id(semilla):
     una clave que se crea una vez en out/.clave_ronda y no sale de esta máquina. Con la semilla, un lector podría
     repetir lo que hace generar.py y sacar el dibujo sin leer el fichero; con esto no. La arena lo traduce a la
     semilla con out/rondas.json, que también escribe esta función."""
-    os.makedirs(os.path.dirname(CLAVE_RONDA), exist_ok=True)
     if not os.path.exists(CLAVE_RONDA):
-        with open(CLAVE_RONDA, "wb") as f:
-            f.write(secrets.token_bytes(32))
+        with cerrojo(CLAVE_RONDA):
+            if not os.path.exists(CLAVE_RONDA):
+                with open(CLAVE_RONDA + ".tmp", "wb") as f:
+                    f.write(secrets.token_bytes(32))
+                os.replace(CLAVE_RONDA + ".tmp", CLAVE_RONDA)
     with open(CLAVE_RONDA, "rb") as f:
         clave = f.read()
     rid = hmac.new(clave, str(semilla).encode(), hashlib.sha256).hexdigest()[:20]
     registrar_lado(semilla)
-    registro = json.load(open(RONDAS)) if os.path.exists(RONDAS) else {}
-    if registro.get(rid) != semilla:
-        registro[rid] = semilla
-        tmp = RONDAS + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump(registro, f, indent=1)
-        os.replace(tmp, RONDAS)
+    apuntar_en(RONDAS, rid, semilla)
     return rid
 
 
@@ -160,13 +210,7 @@ def lado_de(semilla):
 def registrar_lado(semilla):
     """Apunta en out/lados.json el lado de la semilla. Las rondas generadas antes de que el lado dependiera de la
     semilla no están, y se dibujan a 1000 (lado_ronda)."""
-    registro = json.load(open(LADOS)) if os.path.exists(LADOS) else {}
-    if registro.get(str(semilla)) != lado_de(semilla):
-        registro[str(semilla)] = lado_de(semilla)
-        tmp = LADOS + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump(registro, f, indent=1)
-        os.replace(tmp, LADOS)
+    apuntar_en(LADOS, str(semilla), lado_de(semilla))
 
 
 def lado_ronda(semilla):
@@ -190,13 +234,7 @@ def con_gemelos(semilla):
 
 def registrar_gemelos(semilla):
     """Apunta que los PDFs de esa semilla llevan los gemelos. Ojo: regenerar una semilla de antes también la apunta."""
-    registro = json.load(open(GEMELOS_REG)) if os.path.exists(GEMELOS_REG) else []
-    if semilla not in registro:
-        os.makedirs(os.path.dirname(GEMELOS_REG), exist_ok=True)
-        tmp = GEMELOS_REG + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump(sorted(registro + [semilla]), f, indent=1)
-        os.replace(tmp, GEMELOS_REG)
+    apuntar(GEMELOS_REG, semilla)
 
 
 def con_mixto(semilla):
@@ -210,13 +248,7 @@ def con_mixto(semilla):
 
 def registrar_mixto(semilla):
     """Lo apunta. Ojo: regenerar una semilla de antes también la apunta."""
-    registro = json.load(open(MIXTO_REG)) if os.path.exists(MIXTO_REG) else []
-    if semilla not in registro:
-        os.makedirs(os.path.dirname(MIXTO_REG), exist_ok=True)
-        tmp = MIXTO_REG + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump(sorted(registro + [semilla]), f, indent=1)
-        os.replace(tmp, MIXTO_REG)
+    apuntar(MIXTO_REG, semilla)
 
 
 def a_pixel(v, lado, ancho):
@@ -2907,12 +2939,7 @@ def ovillo_con_agujas(semilla):
 def registrar_ovillo_agujas(semilla):
     """Apunta en out/ovillo_agujas.json que el ovillo de esa semilla lleva el cuadro de agujas. Ojo: regenerar el
     ovillo de una semilla de antes también la apunta."""
-    registro = json.load(open(OVILLO_AGUJAS_REG)) if os.path.exists(OVILLO_AGUJAS_REG) else []
-    if semilla not in registro:
-        tmp = OVILLO_AGUJAS_REG + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump(sorted(registro + [semilla]), f, indent=1)
-        os.replace(tmp, OVILLO_AGUJAS_REG)
+    apuntar(OVILLO_AGUJAS_REG, semilla)
 
 
 # Figuras mezcladas entre las agujas (desde el 24-12-2026). BloodPDF, con más de 200.000 segmentos en un path, trataba
@@ -2936,12 +2963,7 @@ def ovillo_con_figuras(semilla):
 
 def registrar_ovillo_figuras(semilla):
     """Apunta que el ovillo de esa semilla lleva figuras. Ojo: regenerar el de una semilla de antes también la apunta."""
-    registro = json.load(open(OVILLO_FIGURAS_REG)) if os.path.exists(OVILLO_FIGURAS_REG) else []
-    if semilla not in registro:
-        tmp = OVILLO_FIGURAS_REG + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump(sorted(registro + [semilla]), f, indent=1)
-        os.replace(tmp, OVILLO_FIGURAS_REG)
+    apuntar(OVILLO_FIGURAS_REG, semilla)
 
 
 def _polar(radios, fase=0.0):
