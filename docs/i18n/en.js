@@ -498,6 +498,7 @@
     fichaDe: autor => `by ${autor}`,
     fichaDetalle: (luce, bas) => `${luce} on the hard stuff × ${bas} on the basics`,
     codigo: 'code',
+    paginaWeb: 'website',
     llevarVs: 'Take it head to head',
     fichaMonstruos: 'The monsters, one by one',
     bienEn: tiempo => `right in ${tiempo}`,

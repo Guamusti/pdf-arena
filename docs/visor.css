@@ -402,6 +402,9 @@ a.mon:hover { border-color: var(--mag); }
 .ficha .top { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; align-items: center; }
 .ficha .top svg { overflow: visible; }
 @media (max-width: 640px) { .ficha .top { grid-template-columns: minmax(0, 1fr); } }
+.ficha .enlaces { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; }
+.ficha .enlaces a::first-letter { text-transform: uppercase; }
+.ficha .enlaces a { display: inline-block; }
 .det .ficha h1 { margin: 0; overflow-wrap: anywhere; }
 .det .ficha h2 { font-size: 22px; margin: 18px 0 0; }
 .ficha .big { font-family: Archivo, sans-serif; font-stretch: 118%; font-weight: 900; font-size: 56px; line-height: 1; color: var(--mag); }

@@ -499,6 +499,7 @@
     fichaDe: autor => `автор: ${autor}`,
     fichaDetalle: (luce, bas) => `${luce} за сложное × ${bas} за основы`,
     codigo: 'код',
+    paginaWeb: 'сайт',
     llevarVs: 'Вызвать на «Один на один»',
     fichaMonstruos: 'Монстры, по одному',
     bienEn: tiempo => `верно за ${tiempo}`,

@@ -322,6 +322,8 @@ addEventListener('load', async () => {
       if (pintada !== s || m.textContent.length < 200) fallos.push(s + ': no se abre');
       raroEn(s, m.innerHTML);
       enlacesDe(s);
+      const l = ARENA.lectores.find(l => l.id === id), van = [...document.querySelectorAll('.ficha .enlaces a')].map(a => a.getAttribute('href'));
+      if (van.join() !== [...new Set([l.web, l.repo].filter(Boolean))].join()) fallos.push(s + ': enlaza a ' + (van.join(', ') || 'nada'));
     }
     hechas.push('lectores');
     abre('resumen');

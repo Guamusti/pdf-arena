@@ -190,6 +190,11 @@ LECTORES = {r['id']: r.get('nota', '') for r in CONTRINCANTES}
 AUTORES = {r['id']: r['autor'] for r in CONTRINCANTES if r.get('autor')}
 # De dónde sale el motor: la web enlaza su nombre ahí (una URL, o una ruta de este repositorio).
 REPOS = {r['id']: r['repo'] for r in CONTRINCANTES if r.get('repo')}
+# Su página web, si tiene una además del repositorio: sale en su ficha. Solo http(s): la escribe cada autor en su PR.
+WEBS = {r['id']: r['web'] for r in CONTRINCANTES if r.get('web')}
+for _l, _u in WEBS.items():
+    if not re.match(r'https?://', _u):
+        sys.exit(f'{_l}: su web tiene que empezar por https://, y es {_u}')
 # Cómo se arma la línea de comandos del adaptador (ver comando()).
 COMANDO = {r['id']: r.get('comando', 'estandar') for r in CONTRINCANTES}
 # Lectores cuyas celdas de resultados se tapan con un emoji en la web y en la hoja (el valor sigue en el título).
@@ -2547,7 +2552,7 @@ def web(_args):
         'actualizado': max(r['fecha'] for r in reg.values() if r['semilla'] == comun)[:10],
         'metodo': md_bloques(TEXTO_LECTORES.format(semilla=comun)),
         'lectores': [{'id': l, 'nombre': nombre_motor(reg, l), 'nota': LECTORES[l], 'autor': AUTORES.get(l),
-                      'repo': url_repo(l), 'emoji': EMOJI.get(l), 'semilla': semillas.get(l)}
+                      'repo': url_repo(l), 'web': WEBS.get(l), 'emoji': EMOJI.get(l), 'semilla': semillas.get(l)}
                      for l in lectores],
         'pruebas': pruebas, 'resultados': resultados,
     }

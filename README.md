@@ -120,7 +120,8 @@ Para que entre en la arena, tu PR trae tres cosas:
 
    `comando` es casi siempre `"estandar"` (un binario normal en `lectores/bin` con el protocolo de arriba); hay otros
    valores para casos raros (meter un intérprete por delante y poco más). El `orden` es solo la posición en las tablas:
-   pon un número alto, ya lo ajusto.
+   pon un número alto, ya lo ajusto. Si tu lector tiene página web, además del repositorio, añade `"web": "https://…"` y
+   saldrá en su ficha.
 
    Si tu lector usa el motor de otro, nace de su código o lleva piezas suyas, dilo en `"parientes"` y saldrá en
    [el árbol genealógico](https://pdf-arena.com/arbol/). Copiar está permitido; callárselo, no.

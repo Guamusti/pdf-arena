@@ -3,6 +3,7 @@
   "orden": 5,
   "nota": "Firefox; medido en Node",
   "repo": "https://github.com/mozilla/pdf.js",
+  "web": "https://mozilla.github.io/pdf.js/",
   "comando": "pdfjs",
   "parientes": [
     {"de": "pdfium", "tipo": "piezas", "que": "el decodificador de JBIG2, compilado a WebAssembly", "prueba": "https://github.com/mozilla/pdf.js/tree/v6.5.438/external/jbig2"}

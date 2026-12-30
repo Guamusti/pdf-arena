@@ -499,6 +499,7 @@
     fichaDe: autor => `di ${autor}`,
     fichaDetalle: (luce, bas) => `${luce} nel difficile × ${bas} nelle basi`,
     codigo: 'codice',
+    paginaWeb: 'sito web',
     llevarVs: 'Porta al testa a testa',
     fichaMonstruos: 'I mostri, uno per uno',
     bienEn: tiempo => `bene in ${tiempo}`,

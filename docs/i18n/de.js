@@ -498,6 +498,7 @@
     fichaDe: autor => `von ${autor}`,
     fichaDetalle: (luce, bas) => `${luce} beim Schweren × ${bas} bei den Grundlagen`,
     codigo: 'Code',
+    paginaWeb: 'Website',
     llevarVs: 'Ins Duell schicken',
     fichaMonstruos: 'Die Monster, eins nach dem anderen',
     bienEn: tiempo => `richtig in ${tiempo}`,

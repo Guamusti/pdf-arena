@@ -4,6 +4,7 @@
   "nota": "deriva de H1st0ry, en Rust; cada letra una vez, y todo repartido entre núcleos",
   "autor": "byneur",
   "repo": "https://github.com/byneur/pelicanopdf",
+  "web": "https://byneur.github.io/pelicanopdf/",
   "comando": "estandar",
   "parientes": [
     {

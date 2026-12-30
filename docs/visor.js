@@ -1296,7 +1296,7 @@ function datosPortada() {
   const RTOT = SESIONES.length, ETOT = E ? E.casos.length : 0, CTOT = C ? C.pruebas.length : 0, PTOT = P ? P.paginas : 0;
   const prom = xs => { const p = xs.filter(x => x != null); return p.length ? p.reduce((a, b) => a + b, 0) / p.length : null; };
   const lectores = A.lectores.map(l => {
-    const o = { id: l.id, n: l.nombre, d: notaLector(l), a: l.autor, r: REPOS[l.id], e: l.emoji || null, m: null, ax: {}, cu: {} };
+    const o = { id: l.id, n: l.nombre, d: notaLector(l), a: l.autor, r: REPOS[l.id], w: l.web, e: l.emoji || null, m: null, ax: {}, cu: {} };
     o.s = SESIONES.map(s => res(l.id, s.pdf, s.id) || null);
     if (l.emoji) return o;
     const rend = rendBien(l), est = estBien(l), conf = confBien(l), mon = l.emoji ? null : monBien(l), iv = interBien(l), real = realBien(l), corr = corrBien(l);
@@ -2150,6 +2150,9 @@ function seccionLector(id) {
   }).join(' · ') : '';
   const autor = l.a ? ` · ${t('fichaDe', `<a href="${enlaceAutor(l.a)}" target="_blank" rel="noopener">@${esc(arroba(l.a))}</a>`)}` : '';
   const falla = l.m == null ? [] : loQueFalla(l);
+  // Su web y su código. En algunos (Xpdf, PDFKit) lo único que hay es la web.
+  const enlaces = [[l.w, 'paginaWeb'], [l.r !== l.w && l.r, 'codigo']].filter(([u]) => u)
+    .map(([u, k]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t(k)}</a>`).join('');
   // El duelo se propone contra el primero; el primero, contra el segundo.
   const rival = D.rank.find(x => x !== l) || l;
   const lector = A.lectores.find(x => x.id === l.id) || {};
@@ -2162,7 +2165,8 @@ python3 medir/arena.py medir --lectores ${l.id}`;
   return `<div class="ficha">
     <div class="top"><div style="display:grid;gap:10px"><span class="mute small">${l.m == null ? esc(t('sinMedir')) : t('fichaPuesto', D.pos.get(l.id), D.L.length)}${autor}</span>
       <h1>${esc(l.n)}</h1><p class="mute">${esc(l.d || '')}</p><div class="big">${l.m == null ? `<span role="img" aria-label="${esc(t('sinMedir'))}">${esc(l.e || '—')}</span>` : pc(l.m, 1)}</div>
-      ${l.m == null ? '' : `<p class="small mute">${t('fichaDetalle', pc(l.luce, 1), pc(l.bas, 1))}${l.r ? ` · <a href="${esc(l.r)}" target="_blank" rel="noopener">${t('codigo')}</a>` : ''}</p>`}
+      ${l.m == null ? '' : `<p class="small mute">${t('fichaDetalle', pc(l.luce, 1), pc(l.bas, 1))}</p>`}
+      ${enlaces ? `<p class="enlaces">${enlaces}</p>` : ''}
       ${tok ? `<p class="small mute">${t('fichaTokens', `<b>${coma(tok.nuevos / 1e6, 1)}</b>`, miles(Math.round((tok.nuevos + tok.cache) / 1e6)))}</p>` : ''}
       <div class="comparte">${l.m != null ? `<a class="btn" href="${esc(carpetaIdioma(idioma) + DISCO + consultaDuelo(l.id, rival.id))}" data-reto="${esc(`${l.id} ${rival.id}`)}">${t('llevarVs')}</a>` : ''}
         <a class="btn pri" id="ficha-x" href="${esc(intentX(textoFicha(l), urlFicha(l)))}">${ICONO_X}${t('compartirX')}</a>

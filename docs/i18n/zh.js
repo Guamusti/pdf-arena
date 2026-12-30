@@ -497,6 +497,7 @@
     fichaDe: autor => `作者 ${autor}`,
     fichaDetalle: (luce, bas) => `硬功夫 ${luce} × 基本功 ${bas}`,
     codigo: '代码',
+    paginaWeb: '官网',
     llevarVs: '拉去单挑',
     fichaMonstruos: '怪兽，一只一只来',
     bienEn: tiempo => `${tiempo} 画对`,
