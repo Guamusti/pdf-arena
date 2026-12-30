@@ -3062,7 +3062,7 @@ def escribir(e, env, caja, giro):
         objs[4] = flujo(texto)
     else:
         objs[4] = flujo(zlib.compress(texto), " /Filter /FlateDecode")
-    objs[1] = b"<< /Type /Catalog /Pages 2 0 R >>"
+    objs[1] = b"<< /Type /Catalog /Pages 2 0 R%s >>" % getattr(e, "catalogo", b"")
     objs[2] = f"<< {padre} >>".encode("latin-1")
     objs[3] = f"<< {pag} >>".encode("latin-1")
     if env in ("stream", "girada_stream"):

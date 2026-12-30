@@ -1226,3 +1226,10 @@ def ei_segunda_pagina(r, a, b, c):
         return pag(gorda * 34, "", ["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << >> /Contents 6 0 R >>", st(_b(R(a)) + _en_linea(b, 64, 64, d))],
                    extra={2: b"<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>"})
     return b, [a, c], hacer
+
+
+@prueba("estructura", "Una línea de guiones cuyo patrón tiene cuarenta números.")
+def guiones_largos(r, a, b):
+    """(Xpdf 4.06, visto con las letras subrayadas una sí y una no: se queda con los veinte primeros y vuelve a empezar.)"""
+    patron = "1 1 " * 19 + "162 1"             # rayas finas hasta el punto 38 y, desde ahí, todo seguido
+    return b, [a, med(a, b)], lambda: pag(f"{R(a)}{rgb(b)} RG 200 w [{patron}] 0 d 0 100 m 200 100 l S")

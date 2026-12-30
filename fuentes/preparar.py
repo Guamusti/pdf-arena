@@ -5,7 +5,9 @@ devanagari. Se ejecuta una vez, al añadir letras o palabras; el generador no lo
 
 Hace falta fontTools (4.66), hb-shape (HarfBuzz 10) y las fuentes, sin hinting, de notofonts.github.io y noto-cjk:
 
-  python3 fuentes/preparar.py CARPETA_CON_LAS_FUENTES
+  python3 fuentes/preparar.py CARPETA_CON_LAS_FUENTES [ligaduras]
+
+Con `ligaduras` hace fuentes/ligaduras.npz, que lleva también Fira Code 6.2 (github.com/tonsky/FiraCode).
 
 Las fuentes son de The Noto Project Authors y de Adobe, con la licencia SIL Open Font License 1.1 (fuentes/OFL.txt).
 """
@@ -142,12 +144,33 @@ def contornos(glifos, nombre):
     return [(round(x), round(y)) for x, y in pts], cl
 
 
+def empaqueta(salida, indice, cara, fichero, f, letras, palabras, extra):
+    """Los contornos y los avances de los glifos que se usan, a mil unidades por eme."""
+    glifos, orden, k = f.getGlyphSet(), f.getGlyphOrder(), 1000 / f["head"].unitsPerEm
+    usados = sorted({0} | set(letras.values()) | {x[0] for v in (*palabras.values(), *extra.values()) for _, g in v for x in g})
+    nuevo = {g: i for i, g in enumerate(usados)}
+    pts, cl, largo, av = [], [], [], []
+    for g in usados:
+        p, c = contornos(glifos, orden[g])
+        pts += [(round(x * k), round(y * k)) for x, y in p]
+        cl += c
+        largo.append(len(p))
+        av.append(round(f["hmtx"][orden[g]][0] * k))
+    re = lambda v: [[p, [[nuevo[g], round(x * k), round(y * k), round(a * k)] for g, x, y, a in gs]] for p, gs in v]
+    salida[cara + ":p"] = np.diff(np.array(pts, np.int16).reshape(-1, 2), axis=0, prepend=np.zeros((1, 2), np.int16)).astype(np.int16)
+    salida[cara + ":c"], salida[cara + ":n"], salida[cara + ":a"] = np.array(cl, np.uint8), np.array(largo, np.uint16), np.array(av, np.uint16)
+    indice[cara] = {"fuente": fichero, "upem": 1000, "sube": round(f["hhea"].ascent * k), "baja": round(f["hhea"].descent * k),
+                    "letras": {u: nuevo[g] for u, g in letras.items()}, "palabras": {a: re(v) for a, v in palabras.items()},
+                    "extra": {k: re(v) for k, v in extra.items()}}
+    print("%-20s %4d glifos %6d puntos %s" % (cara, len(usados), len(pts), list(extra)))
+
+
 def main():
     origen, salida, indice = sys.argv[1], {}, {}
     for cara, (fichero, alfabetos) in CARAS.items():
         ruta = os.path.join(origen, fichero)
         f = TTFont(ruta)
-        cmap, glifos, orden = f.getBestCmap(), f.getGlyphSet(), f.getGlyphOrder()
+        cmap, orden = f.getBestCmap(), f.getGlyphOrder()
         num = {n: i for i, n in enumerate(orden)}
         letras, palabras, extra = {}, {}, {}
         sueltos = (ASCII if cara.split("_")[0] in ("sans", "serif", "mono") else "") + "".join(
@@ -177,22 +200,7 @@ def main():
             t = [p for a in alfabetos for p in PALABRAS[a].split()]
             r = componer(ruta, t, "--direction=ttb")
             extra["vertical"] = [[p, g] for p, g in zip(t, r)]
-        usados = sorted({0} | set(letras.values()) | {x[0] for v in (*palabras.values(), *extra.values()) for _, g in v for x in g})
-        nuevo = {g: i for i, g in enumerate(usados)}
-        pts, cl, largo, av = [], [], [], []
-        for g in usados:
-            p, c = contornos(glifos, orden[g])
-            pts += p
-            cl += c
-            largo.append(len(p))
-            av.append(f["hmtx"][orden[g]][0])
-        re = lambda v: [[p, [[nuevo[g], x, y, a] for g, x, y, a in gs]] for p, gs in v]
-        salida[cara + ":p"] = np.diff(np.array(pts, np.int16).reshape(-1, 2), axis=0, prepend=np.zeros((1, 2), np.int16)).astype(np.int16)
-        salida[cara + ":c"], salida[cara + ":n"], salida[cara + ":a"] = np.array(cl, np.uint8), np.array(largo, np.uint16), np.array(av, np.uint16)
-        indice[cara] = {"fuente": fichero, "upem": f["head"].unitsPerEm, "sube": f["hhea"].ascent, "baja": f["hhea"].descent,
-                        "letras": {u: nuevo[g] for u, g in letras.items()}, "palabras": {a: re(v) for a, v in palabras.items()},
-                        "extra": {k: re(v) for k, v in extra.items()}}
-        print("%-20s %4d glifos %6d puntos %s" % (cara, len(usados), len(pts), list(extra)))
+        empaqueta(salida, indice, cara, fichero, f, letras, palabras, extra)
     indice["parecidas"] = {a: v.split() for a, v in PARECIDAS.items()}
     indice["sueltas"] = {a: "".join(sorted(set(PALABRAS[a]) - {" "})) for a in sorted(SUELTAS)}
     salida["indice"] = np.frombuffer(json.dumps(indice, ensure_ascii=False, separators=(",", ":")).encode(), np.uint8)
@@ -200,5 +208,34 @@ def main():
     print("letras.npz: %.2f MB" % (os.path.getsize(os.path.join(AQUI, "letras.npz")) / 1e6))
 
 
+# Las ligaduras (30-12-2026), en su propio fichero: así las letras de antes no cambian de sitio. Cada palabra, compuesta con ellas y sin ellas.
+CODIGO = "=> != === !== <= >= -> |> www <==> :: ++ /* */ // && || ?? <!-- --> ~~> := ... <- == >>= <$> f(x)=>y a!=b x->y i++ p&&q"
+LIGADAS = {"lig_" + n: (CARAS[n][0], "", "") for n in ("sans", "sans_b", "sans_i", "sans_bi", "sans_negra", "serif", "serif_b", "serif_i", "serif_bi")}
+LIGADAS.update({"lig_codigo" + p: ("FiraCode-%s.ttf" % q, CODIGO, "-calt,-liga") for p, q in (("", "Regular"), ("_b", "Bold"))})
+LIGADAS.update({"lig_naskh" + p: (CARAS["naskh" + p][0], "لا الله سلام لأن الإسلام لآلئ كلام بلا طلاب الأولاد خلاف ثلاثة", "-liga,-rlig,-ccmp") for p in ("", "_b")})
+LIGADAS.update({"lig_" + n: (CARAS[n][0], "մնալ մեծ միս վնաս մխիթար հիմնել ամեն ամիս", "-liga") for n in ("armenio", "armenio_b", "armenio_serif")})
+
+
+def ligaduras():
+    origen, salida, indice = sys.argv[1], {}, {}
+    for cara, (fichero, texto, sin) in LIGADAS.items():
+        ruta = os.path.join(origen, fichero)
+        f = TTFont(ruta)
+        num, cmap, letras, palabras = {n: i for i, n in enumerate(f.getGlyphOrder())}, f.getBestCmap(), {}, {}
+        if texto:
+            t = texto.split()
+            for que, op in (("con", ()), ("sin", ("--features=" + sin,))):
+                palabras[que] = [[p, g] for p, g in zip(t, componer(ruta, t, *op))]
+        else:
+            letras = {u: num[cmap[ord(u)]] for u in ASCII + "áéíóúñüçöäßàèêâîôûøåæÉÑÖÜ"}
+            for u, t in zip("ﬀﬁﬂﬃﬄ", ("ff", "fi", "fl", "ffi", "ffl")):
+                (g,), = componer(ruta, [t])
+                letras[u] = g[0]
+        empaqueta(salida, indice, cara, fichero, f, letras, palabras, {})
+    salida["indice"] = np.frombuffer(json.dumps(indice, ensure_ascii=False, separators=(",", ":")).encode(), np.uint8)
+    np.savez_compressed(os.path.join(AQUI, "ligaduras.npz"), **salida)
+    print("ligaduras.npz: %.2f MB" % (os.path.getsize(os.path.join(AQUI, "ligaduras.npz")) / 1e6))
+
+
 if __name__ == "__main__":
-    main()
+    ligaduras() if sys.argv[2:] == ["ligaduras"] else main()

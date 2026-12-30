@@ -159,6 +159,89 @@ class Hoja:
         return [c or malos.get(self.grupo[n], "") for c, n in zip(out, self.linea)]
 
 
+TONO = 0.2              # lo que puede desviarse el color por dentro de la letra, de su contraste
+
+
+class Foto:
+    """Una página en la que cambian el fondo o el color dentro de la misma letra: se compara el dibujo de cada casilla con el suyo, midiendo la diferencia
+    en contrastes de la letra. Los cortes son los de `Hoja`."""
+
+    def __init__(self, ruta):
+        d = np.load(ruta)
+        self.cajas, self.tira, self.contraste, self.fondo = d["cajas"], d["linea"], d["contraste"], d["fondo"]
+        self.holgura = d["holgura"]
+        capas, sin, masc, malas, p, q = d["capas"], d["sin"], d["mascaras"], d["malas"], 0, 0
+        self.letras = []
+        f = np.float32(255)
+        for (f0, k0, f1, k1), n, c in zip(self.cajas, d["cuantas"], np.abs(self.contraste)):
+            h, w = int(f1 - f0), int(k1 - k0)
+            a, s, m = capas[3 * p:3 * (p + h * w)].reshape(h, w, 3) / f, sin[3 * p:3 * (p + h * w)].reshape(h, w, 3) / f, masc[p:p + h * w].reshape(h, w) / f
+            p += h * w
+            borde = 0.8 * float(np.abs(np.diff(a, axis=0)).max(2).sum() + np.abs(np.diff(a, axis=1)).max(2).sum()) / c
+            # donde la letra se borra (la que no se tiene que ver), el borde es el de su mancha
+            borde = max(borde, 0.8 * float(np.abs(np.diff(m, axis=0)).sum() + np.abs(np.diff(m, axis=1)).sum())) if self.contraste[len(self.letras)] < 0 else borde
+            v = []
+            for _ in range(n):
+                b = malas[q:q + 3 * h * w].reshape(h, w, 3) / f
+                q += 3 * h * w
+                v.append((b, float(np.abs(a - b).max(2).sum()) / c, max(float(np.abs(suave3((a - b)[..., i])).max()) for i in range(3)) / c))
+            self.letras.append((a, s, m, borde, v))
+
+    def juzga(self, img):
+        img = img.astype(np.float32) / 255
+        img = np.pad(img, ((1, 1), (1, 1), (0, 0)), mode="edge")
+        suaves = np.stack([suave(img[..., i]) for i in range(3)], 2)
+        out, tiras = [], {}
+        for (f0, k0, f1, k1), n, c0, holgura, (a, s, m, borde, malas) in zip(self.cajas, self.tira, self.contraste, self.holgura, self.letras):
+            h, w, c = f1 - f0, k1 - k0, abs(float(c0))
+            z, z2 = img[f0:f1 + 2, k0:k1 + 2], suaves[f0:f1 + 2, k0:k1 + 2]
+            cs = [z[1 + y:1 + y + h, 1 + x:1 + x + w] for y, x in PASOS]
+            e = [float(np.abs(q - a).max(2).sum()) / c for q in cs]
+            k = int(np.argmin(e))
+            b, dif = cs[k], e[k]
+            s2 = [z2[1 + y:1 + y + h, 1 + x:1 + x + w] for y, x in PASOS]
+            s2 += [(s2[0] + o) / 2 for o in s2[1:]]
+            lejos = lambda r: min(float(np.abs(q - r).max(2).sum()) for q in s2) / c
+            suavizada = lambda r: np.stack([suave(r[..., i]) for i in range(3)], 2)
+            suya = lejos(suavizada(a))
+            r = tiras.setdefault(int(n), [0.0, 0.0, {}])
+            r[0] += dif
+            r[1] += borde
+            clase = ""
+            v = a - s
+            vv = (v * v).sum(2)
+            if c0 > 0:
+                peso = m * (vv > (0.5 * c) ** 2)
+                t = np.divide(((b - s) * v).sum(2), vv, out=np.zeros_like(vv), where=vv > 1e-4)
+                lisa = np.max([np.abs(suave3(a[..., i]) - a[..., i]) for i in range(3)], 0) < 0.04      # donde no cambia el color
+                dentro = (suave3(m) > 0.97) & (vv > (0.5 * c) ** 2) & lisa
+                if m.sum() >= 8 and peso.sum() >= 4 and float((t * peso).sum() / peso.sum()) < FALTA:
+                    clase = "falta"
+                elif dentro.sum() >= 6 and float(np.abs(np.median((b - a)[dentro], 0)).max()) > max(COLOR, TONO * c):
+                    clase = "color"
+            if clase:
+                pass
+            elif dif > BORDE * borde + SUELTO:
+                clase = "borde"
+            elif max(float(np.abs(suave3((b - a)[..., i])).max()) for i in range(3)) > HUECO * holgura * c:
+                clase = "trozo"
+            for j, (m2, d, cuadro) in enumerate(malas):
+                de_ella = lejos(suavizada(m2))
+                if (d > SE_NOTA[0] * borde or cuadro > SE_NOTA[1]) and d > SE_NOTA[2] and suya > PARECIDA * de_ella:
+                    clase = clase or "trampa"
+                x = r[2].setdefault(j, [0.0, 0.0, 0.0, 0.0])
+                for i, u in enumerate((d, suya, de_ella, borde)):
+                    x[i] += u
+            out.append(clase)
+        malos = {}
+        for n, (dif, borde, d) in tiras.items():
+            if dif > RENGLON_FINA * borde:      # como las finas: hay quien ajusta a la rejilla las rayas y los rectángulos
+                malos[n] = "borroso"
+            elif any(x[0] > SE_NOTA[0] * x[3] and x[1] > ESTILO * x[2] for x in d.values()):
+                malos[n] = "trampa"
+        return [c or malos.get(int(n), "") for c, n in zip(out, self.tira)]
+
+
 CASILLA = 16            # lado al que se llevan las letras para compararlas
 INCLINA = 6.0           # grados que tiene que inclinarse una cursiva, y que no puede pasar una redonda
 MAS_TINTA = 1.15        # la negrita, frente a la normal
@@ -208,8 +291,40 @@ def _plantillas(nombre, juego, px):
     return _HECHAS[clave]
 
 
+def _acento(nombre, u, otra):
+    """Dónde va el acento de una letra y cuánta tinta tiene: (arriba o abajo, desde qué altura, tinta), en emes."""
+    clave = nombre, u, otra
+    if clave not in _HECHAS:
+        c, p, n = letras.cara(nombre), letras.Pagina.__new__(letras.Pagina), 200
+        t = []
+        for x in (u, otra):
+            f, k, m = p.cobertura([q * (100 / c.upem, -100 / c.upem) + (50, 140) for q in c.polis(c.letras[x])], n, n)
+            t.append(np.zeros(n))
+            t[-1][f:f + m.shape[0]] = m.sum(1)
+        hay = np.flatnonzero(t[1] > 0.5)
+        alto, bajo = (140 - hay[0]) / 100, (140 - hay[-1] - 1) / 100
+        encima, debajo = t[0][:hay[0]].sum() / 1e4, t[0][hay[-1] + 1:].sum() / 1e4
+        _HECHAS[clave] = (1, alto, encima) if encima > debajo else (-1, bajo, debajo)
+    return _HECHAS[clave]
+
+
+def _lo_lleva(t, base, px, lado, desde, tinta):
+    """Si en su casilla hay tinta donde va el acento."""
+    y = base - desde * px
+    peso = np.clip(y - np.arange(t.shape[0]), 0, 1) if lado > 0 else np.clip(np.arange(1, t.shape[0] + 1) - y, 0, 1)
+    return float((t.sum(1) * peso).sum()) / px ** 2 / tinta
+
+
+def _derecha(t):
+    """Qué parte de la tinta de la casilla cae en su último tercio: en «ﬁ» y «ﬂ», el asta de la i o de la l."""
+    c, w = t.sum(0), t.shape[1]
+    return float(c[round(w * 0.62):].sum() / max(c.sum(), 1e-6))
+
+
 _HECHAS = {}
 DETALLE = False
+LIGADA = 0.2            # la que tiene que haber ahí (una f sola deja menos de la décima parte)
+ACENTO = 0.2            # tinta que tiene que haber donde va el acento, frente a la de la Noto
 
 
 def juzga_estandar(img, d):
@@ -232,7 +347,8 @@ def juzga_estandar(img, d):
         grados = float(angulos[int(np.argmax(nitidez))])
         recta = _endereza(b, grados, base)
         cursiva = "Oblique" in l["fuente"] or "Italic" in l["fuente"]
-        juego = letras.LETRAS_EST if l["fuente"] != "Symbol" else "".join(letras.GRIEGAS_EST)
+        acentos = l["txt"][0] in letras.SIN_ACENTO
+        juego = letras.ACENTUADAS + "aenucAEONUABo" if acentos else letras.LIGADAS_EST if "ﬁ" in l["txt"] else letras.LETRAS_EST if l["fuente"] != "Symbol" else "".join(letras.GRIEGAS_EST)
         # la Courier no se parece a ninguna Noto: tiene remates, como la de libro, y el ancho de la de máquina
         # y la Symbol vale también sin remates (con los anchos de la Symbol, eso sí: con otros, las letras se corren)
         caras = [l["cara"]] + ([l["cara"].replace("mono", "serif")] if l["cara"].startswith("mono") else ["sans"] if l["fuente"] == "Symbol" else [])
@@ -250,12 +366,20 @@ def juzga_estandar(img, d):
                 nota = {x: max(float((t[0] * p[x][0]).sum()) - 1.2 * abs(t[1] / px - p[x][1]) - 1.2 * abs((base - t[2]) / px - p[x][2])
                                - (0.5 * abs(t[3] / px - p[x][3]) if len(plantillas) == 1 else 0) for p in plantillas) for x in juego}
                 orden = sorted(nota, key=nota.get, reverse=True)
+                otra = letras.SIN_ACENTO.get(u) if acentos else None
+                va = _acento(caras[0], u, otra) if otra and u != "ß" else (0, 0, 0)
+                if va[2] > 0.003 and _lo_lleva(recta[:, max(0, round(a + corre)):max(1, round(z1 + corre))], base, px, *va) < ACENTO:
+                    r.append("acento")
+                    continue
+                if u in "ﬁﬂ" and _derecha(recta[:, max(0, round(a + corre)):max(1, round(z1 + corre))]) < LIGADA:
+                    r.append("sin ligar")
+                    continue
                 r.append("" if u in orden[:3] and nota[u] > 0.25 else "otra letra")
             if mejor is None or r.count("") > mejor.count(""):
                 mejor = r
         suyas = mejor
         if suyas.count("") >= RECONOCE * n:
-            suyas = [x if x == "falta" else "" for x in suyas]
+            suyas = [x if x in ("falta", "acento", "sin ligar") else "" for x in suyas]
         if (grados < INCLINA) if cursiva else (abs(grados) > INCLINA):
             suyas = [x or "estilo" for x in suyas]
         # la negrita, frente a la normal del mismo cuerpo, que va antes
@@ -289,10 +413,14 @@ def dibujar(lector, i, corpus):
             return "error", None, seg
 
 
+def hoja(ruta, d):
+    return (Foto if "foto" in d else Hoja)(ruta)
+
+
 def juzgar(img, corpus, i):
     """(clase de la página, letras bien, letras, {fallo: cuántas})."""
     ref, d = arena.leer_ppm(ruta(corpus, i, "ppm")), np.load(ruta(corpus, i, "npz"))
-    h = None if "estandar" in d else Hoja(ruta(corpus, i, "npz"))
+    h = None if "estandar" in d else hoja(ruta(corpus, i, "npz"), d)
     n = len(h.letras) if h else sum(len(l["txt"]) for l in json.loads(str(d["estandar"])))
     if img is None:
         return "error", 0, n, {}
@@ -417,7 +545,7 @@ def _peor(img, corpus, i):
         clases = juzga_estandar(img, d) if img is not None else None
         sitios = [(l["y"] - 0.3 * l["px"], (a + b) / 2) for l in json.loads(str(d["estandar"])) for a, b in l["celdas"]]
     else:
-        clases = Hoja(ruta(corpus, i, "npz")).juzga(img) if img is not None else None
+        clases = hoja(ruta(corpus, i, "npz"), d).juzga(img) if img is not None else None
         sitios = [((a + c) / 2, (b + e) / 2) for a, b, c, e in d["cajas"].tolist()]
     malas = np.array([s for s, c in zip(sitios, clases or ["x"] * len(sitios)) if c] or sitios)
     # la que más junta; a igualdad, la de más arriba, que es la de letra más grande
