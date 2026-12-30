@@ -336,7 +336,7 @@ def compilar(_args):
                                     os.path.join(rel, 'libmupdf.a'), os.path.join(rel, 'libmupdf-third.a'), '-lm',
                                     '-o', os.path.join(BIN, 'sioyek')]))
     pc = shutil.which('pkg-config') and subprocess.run(
-        ['pkg-config', '--cflags', '--libs', 'poppler-cpp'], capture_output=True, text=True)
+        ['pkg-config', '--cflags', '--libs', 'poppler-cpp', 'fontconfig'], capture_output=True, text=True)
     if pc and pc.returncode == 0:
         trabajos.append(('poppler', ['c++', '-O2', '-std=c++17', '-I', ADAPT, os.path.join(ADAPT, 'poppler.cpp'),
                                      *pc.stdout.split(), '-o', os.path.join(BIN, 'poppler')]))

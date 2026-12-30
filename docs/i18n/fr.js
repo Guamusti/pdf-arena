@@ -214,7 +214,7 @@
     // Páginas corrientes
     corrCelda: (n, m) => `${n} réussies sur les ${m} pages qui en contiennent`,
     corrIntro1: n => `Un moteur peut briller face aux monstres et ne pas savoir peindre un triangle. Voici ${n} petites pages sans malice, chacune avec trois éléments ordinaires placés au hasard, et chaque manche en apporte de nouvelles : ni les formes, ni les couleurs, ni les mots ne se répètent. Qui dessine la boîte autour du triangle, au lieu du triangle, est recalé.`,
-    corrIntro2: (n, s) => `La réponse est calculée à partir de la même scène, sans aucun moteur, et la page est comparée en entier. Le lissage des bords ne compte pas, mais chaque page est tirée de façon que l'absence de n'importe lequel de ses trois éléments se remarque. Et on la regarde aussi de près : un trou, une couture ou un morceau en moins, et elle est ratée. La vitesse ne compte pas non plus, sauf dans les ${n} dernières, les pages chargées : elles portent des milliers de tampons, de masques ou de maillages, comme un plan ou une carte, et il y a ${s} secondes pour rendre chacune.`,
+    corrIntro2: (n, s) => `La réponse est calculée à partir de la même scène, sans aucun moteur, et la page est comparée en entier. Le lissage des bords ne compte pas, mais chaque page est tirée de façon que l'absence de n'importe lequel de ses trois éléments se remarque. Et on la regarde aussi de près : un trou, une couture ou un morceau en moins, et elle est ratée. La vitesse ne compte pas non plus, sauf dans les ${n} pages chargées : elles portent des milliers de tampons, de masques ou de maillages, comme un plan ou une carte, et il y a ${s} secondes pour rendre chacune.`,
     leyCorr: "Chaque colonne est un élément : sur combien des pages qui en contiennent le lecteur réussit (✓, toutes). Une page ratée compte dans ses trois colonnes, donc ce qu'un moteur ne sait pas faire, c'est ce qui a la colonne la plus basse.",
     corrMuestraTitulo: 'Quelques-unes, pour voir',
     corrMuestraIntro: n => `Les mêmes ${n} pages pour tous, et à elles toutes, elles contiennent tous les éléments. Choisissez un lecteur et voyez ce qu’il en a fait.`,
@@ -274,6 +274,7 @@
       fotos: "la même photo",
       parches: "maillages chargés",
       ida: "allers-retours",
+      negrita: "faux gras",
     },
 
     // PDFs reales
@@ -1460,6 +1461,7 @@
       fotos: "La même grande photo, des dizaines de fois.",
       parches: "Des maillages de milliers de carreaux ou de cent mille triangles.",
       ida: "Des traits qui repassent mille fois au même endroit et des motifs qui se chevauchent.",
+      negrita: "De petits caractères chinois avec le faux gras de Word : remplis, puis repassés d'un trait extrêmement fin.",
     },
 
     subpruebas: {

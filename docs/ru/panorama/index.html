@@ -76,8 +76,8 @@
     <div class="entrada">
       <p>Арена измеряет <strong>шесть разных вещей</strong> в каждой читалке PDF, и это совсем не одно и то же: движок может блистать в одном и позорно провалиться в другом.</p>
     </div><details class="explica"><summary>Как это меряют</summary><p><strong>Не всё весит одинаково.</strong> Здесь ищут скорость, выносливость и точность, но у настоящих читалок: программ, которые откроют любой PDF и нарисуют его. Код, который умеет только расправляться с нашими монстрами, — не читалка, как бы быстро он ни бегал. Поэтому основы не складываются, а умножаются: кто хорошо рисует обычные страницы и настоящие PDF, сохраняет всю оценку, кто рисует хорошо половину, сохраняет половину, а кто ни одной — получает ноль, даже если блистает на монстрах.</p><p class="formula">Оценка = среднее Монстров, Интерактивности, Стабильности и Соответствия × среднее Обычных и Настоящих</p><p><strong>Сначала основы: это вообще читалка PDF?</strong> Эти два испытания весят больше всего, потому что на них умножаются все остальные.</p><ul>
-        <li><a href="../../ru/corrientes/"><strong>Обычные</strong></a>: самые <em>заурядные</em> страницы с тем, что есть в любом документе (фигуры, текст, градиенты, картинки, прозрачность), расставленным наугад. Считает, сколько из 400 выходят как надо, целиком. Ничего сложного тут нет: надо просто уметь рисовать.</li>
-        <li><a href="../../ru/reales/"><strong>Настоящие</strong></a>: что читалка делает с PDF, которые <em>писали не мы</em>. Считает, сколько из 2029 страниц корпуса pdf.js и PDF-сюрпризов из интернета она рисует так же, как зрелые читалки. Здесь видно, кто умеет открывать PDF, а кто — только наши.</li>
+        <li><a href="../../ru/corrientes/"><strong>Обычные</strong></a>: самые <em>заурядные</em> страницы с тем, что есть в любом документе (фигуры, текст, градиенты, картинки, прозрачность), расставленным наугад. Считает, сколько из 408 выходят как надо, целиком. Ничего сложного тут нет: надо просто уметь рисовать.</li>
+        <li><a href="../../ru/reales/"><strong>Настоящие</strong></a>: что читалка делает с PDF, которые <em>писали не мы</em>. Считает, сколько из 2081 страниц корпуса pdf.js и PDF-сюрпризов из интернета она рисует так же, как зрелые читалки. Здесь видно, кто умеет открывать PDF, а кто — только наши.</li>
       </ul><p><strong>А потом всё остальное: насколько она хороша?</strong> Скорость, выносливость и точность: здесь хорошие отрываются от обычных.</p><ul>
         <li><a href="../../ru/rendimiento/"><strong>Монстры</strong></a>: скорость, выносливость и меткость против гигантских валидных PDF, созданных, чтобы истязать просмотрщик. Всего тестов: 16, и каждый стоит столько, насколько рисунок близок к вычисленному ответу; что опоздало, упало или вышло неверно, даёт ноль.</li>
         <li><a href="../../ru/interactividad/"><strong>Интерактивность</strong></a>: главная причина существования проекта — <em>плавно двигаться по PDF</em>. Измеряет, сколько времени уходит на листание, открытие и увеличение обычных документов из интернета в сравнении с тем, что замечает человек, а с меньшим весом — прокрутку и зум в наших гигантских PDF.</li>
@@ -101,44 +101,44 @@
       <tbody><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/emidevv/emipdf" target="_blank" rel="noopener" title="Репозиторий движка">emiPDF 1.2.0</a> <a class="autor" href="https://github.com/emidevv" target="_blank" rel="noopener">(emidevv)</a></th>
       <td class="centro media" title="99,2&nbsp;% в среднем по остальным четырём осям × 99,9&nbsp;% по основам (Обычные и Настоящие)">99,1&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="1923 из 1926 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,8&nbsp;%</a></td>
+      <td class="centro bien"><a href="../../ru/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="1979 из 1982 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,8&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99,9&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../ru/conformidad/">232/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/frank-graimito/GraimitoPDF" target="_blank" rel="noopener" title="Репозиторий движка">GraimitoPDF 0.1.6</a> <a class="autor" href="https://github.com/frank-graimito" target="_blank" rel="noopener">(frank-graimito)</a></th>
-      <td class="centro media" title="99,1&nbsp;% в среднем по остальным четырём осям × 100,0&nbsp;% по основам (Обычные и Настоящие)">99,0&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2027 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,9&nbsp;%</a></td>
+      <td class="centro media" title="99,1&nbsp;% в среднем по остальным четырём осям × 99,9&nbsp;% по основам (Обычные и Настоящие)">99,0&nbsp;%</td>
+      <td class="centro bien"><a href="../../ru/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2078 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,9&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99,9&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../ru/conformidad/">232/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/ect2000/tizona" target="_blank" rel="noopener" title="Репозиторий движка">Tizona 0.1.3</a> <a class="autor" href="https://github.com/ect2000" target="_blank" rel="noopener">(ect2000)</a></th>
-      <td class="centro media" title="99,0&nbsp;% в среднем по остальным четырём осям × 100,0&nbsp;% по основам (Обычные и Настоящие)">99,0&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2027 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,9&nbsp;%</a></td>
+      <td class="centro media" title="99,0&nbsp;% в среднем по остальным четырём осям × 99,9&nbsp;% по основам (Обычные и Настоящие)">99,0&nbsp;%</td>
+      <td class="centro bien"><a href="../../ru/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2078 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,9&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99,8&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../ru/conformidad/">232/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/alvarosh15/Nova" target="_blank" rel="noopener" title="Репозиторий движка">Nova 0.1.0</a> <a class="autor" href="https://github.com/alvarosh15" target="_blank" rel="noopener">(alvarosh15)</a></th>
-      <td class="centro media" title="98,4&nbsp;% в среднем по остальным четырём осям × 99,9&nbsp;% по основам (Обычные и Настоящие)">98,3&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2023 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
+      <td class="centro media" title="98,4&nbsp;% в среднем по остальным четырём осям × 99,8&nbsp;% по основам (Обычные и Настоящие)">98,3&nbsp;%</td>
+      <td class="centro bien"><a href="../../ru/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2074 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99,9&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">276/277</a></td>
       <td class="centro bien"><a href="../../ru/conformidad/">227/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/javieratomic/fiuu-boom" target="_blank" rel="noopener" title="Репозиторий движка">Fiuu-Boom 0.5.0</a> <a class="autor" href="https://github.com/javieratomic" target="_blank" rel="noopener">(javieratomic)</a></th>
-      <td class="centro media" title="98,3&nbsp;% в среднем по остальным четырём осям × 99,9&nbsp;% по основам (Обычные и Настоящие)">98,1&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2023 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
+      <td class="centro media" title="98,3&nbsp;% в среднем по остальным четырём осям × 99,8&nbsp;% по основам (Обычные и Настоящие)">98,1&nbsp;%</td>
+      <td class="centro bien"><a href="../../ru/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2074 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99,9&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">277/277</a></td>
@@ -146,8 +146,8 @@
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/felipe9962/h1st0ry-pdf" target="_blank" rel="noopener" title="Репозиторий движка">H1st0ry 0.1.13</a> <a class="autor" href="https://github.com/felipe9962" target="_blank" rel="noopener">(felipe9962)</a></th>
       <td class="centro media" title="98,1&nbsp;% в среднем по остальным четырём осям × 99,8&nbsp;% по основам (Обычные и Настоящие)">97,9&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2022 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
+      <td class="centro bien"><a href="../../ru/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2074 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99,7&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">277/277</a></td>
@@ -155,26 +155,26 @@
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/byneur/pelicanopdf" target="_blank" rel="noopener" title="Репозиторий движка">PelicanoPDF 0.6.1</a> <a class="autor" href="https://github.com/byneur" target="_blank" rel="noopener">(byneur)</a></th>
       <td class="centro media" title="98,0&nbsp;% в среднем по остальным четырём осям × 99,6&nbsp;% по основам (Обычные и Настоящие)">97,6&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">398/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2022 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
+      <td class="centro bien"><a href="../../ru/corrientes/">406/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2074 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99,8&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../ru/conformidad/">222/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/kudedev/centollo-pdf" target="_blank" rel="noopener" title="Репозиторий движка">centollo-pdf 2.0.0</a> <a class="autor" href="https://github.com/kudedev" target="_blank" rel="noopener">(kudedev)</a></th>
-      <td class="centro media" title="96,6&nbsp;% в среднем по остальным четырём осям × 99,6&nbsp;% по основам (Обычные и Настоящие)">96,2&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2011 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99&nbsp;%</a></td>
+      <td class="centro media" title="96,6&nbsp;% в среднем по остальным четырём осям × 99,5&nbsp;% по основам (Обычные и Настоящие)">96,1&nbsp;%</td>
+      <td class="centro bien"><a href="../../ru/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2059 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">97&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">269/277</a></td>
       <td class="centro bien"><a href="../../ru/conformidad/">218/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/rafadc/sanguina" target="_blank" rel="noopener" title="Репозиторий движка">sanguina 0.1.9</a> <a class="autor" href="https://github.com/rafadc" target="_blank" rel="noopener">(rafadc)</a></th>
-      <td class="centro media" title="97,0&nbsp;% в среднем по остальным четырём осям × 99,0&nbsp;% по основам (Обычные и Настоящие)">96,0&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">393/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2023 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
+      <td class="centro media" title="97,0&nbsp;% в среднем по остальным четырём осям × 99,0&nbsp;% по основам (Обычные и Настоящие)">96,1&nbsp;%</td>
+      <td class="centro bien"><a href="../../ru/corrientes/">401/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2075 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">97&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99,9&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">268/277</a></td>
@@ -182,8 +182,8 @@
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/Guamusti/lince" target="_blank" rel="noopener" title="Репозиторий движка">Lince 0.1.0</a> <a class="autor" href="https://github.com/Guamusti" target="_blank" rel="noopener">(Guamusti)</a></th>
       <td class="centro media" title="96,0&nbsp;% в среднем по остальным четырём осям × 99,4&nbsp;% по основам (Обычные и Настоящие)">95,4&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">398/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2016 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99&nbsp;%</a></td>
+      <td class="centro bien"><a href="../../ru/corrientes/">406/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2065 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">270/277</a></td>
@@ -191,21 +191,21 @@
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/antooro/goPDF" target="_blank" rel="noopener" title="Репозиторий движка">goPDF 0.1.8</a> <a class="autor" href="https://github.com/antooro" target="_blank" rel="noopener">(antooro)</a></th>
       <td class="centro media" title="97,1&nbsp;% в среднем по остальным четырём осям × 98,0&nbsp;% по основам (Обычные и Настоящие)">95,1&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">384/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2028 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,9&nbsp;%</a></td>
+      <td class="centro bien"><a href="../../ru/corrientes/">392/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2080 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,9&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">97&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99,8&nbsp;%</a></td>
       <td class="centro bien"><a href="../../ru/estabilidad/">271/277</a></td>
       <td class="centro bien"><a href="../../ru/conformidad/">221/236</a></td>
     </tr><tr>
-      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/albumon/colibri-pdf" target="_blank" rel="noopener" title="Репозиторий движка">Colibrí 1.3.0</a> <a class="autor" href="https://github.com/albumon" target="_blank" rel="noopener">(albumon)</a></th>
-      <td class="centro media" title="96,2&nbsp;% в среднем по остальным четырём осям × 98,3&nbsp;% по основам (Обычные и Настоящие)">94,6&nbsp;%</td>
-      <td class="centro bien"><a href="../../ru/corrientes/">388/400</a></td>
-      <td class="centro media"><a href="../../ru/reales/" title="2022 из 2029 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
-      <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">94&nbsp;%</a></td>
+      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/Somaliadreams/ZigZagPdf" target="_blank" rel="noopener" title="Репозиторий движка">ZigZagPdf 0.2.0</a> <a class="autor" href="https://github.com/Somaliadreams" target="_blank" rel="noopener">(Somaliadreams)</a></th>
+      <td class="centro media" title="95,4&nbsp;% в среднем по остальным четырём осям × 98,3&nbsp;% по основам (Обычные и Настоящие)">93,7&nbsp;%</td>
+      <td class="centro bien"><a href="../../ru/corrientes/">395/408</a></td>
+      <td class="centro media"><a href="../../ru/reales/" title="2075 из 2081 страниц настоящих PDF — так же, как их рисуют зрелые читалки">99,7&nbsp;%</a></td>
+      <td class="centro media"><a href="../../ru/rendimiento/" title="Верно нарисовано тестов: 16 из 16; каждый стоит столько, насколько он близок к правильному ответу, остальные дают ноль">97&nbsp;%</a></td>
       <td class="centro media"><a href="../../ru/interactividad/" title="Плавность при листании, открытии и увеличении обычных и гигантских документов">99&nbsp;%</a></td>
-      <td class="centro bien"><a href="../../ru/estabilidad/">277/277</a></td>
-      <td class="centro bien"><a href="../../ru/conformidad/">216/236</a></td>
+      <td class="centro bien"><a href="../../ru/estabilidad/">274/277</a></td>
+      <td class="centro bien"><a href="../../ru/conformidad/">203/236</a></td>
     </tr></tbody>
     </table></div>
     <p class="meta">Каждый соперник — это многоугольник с одной осью на измерение (Обычные · Настоящие · Монстры · Интерактивность · Стабильность · Соответствие), каждая из которых идёт от 0 в центре до 100 % своего максимума на вершине. Чем больше многоугольник, тем лучше движок; по его форме видны слабые места. Нажмите имя в легенде, чтобы скрыть его, или отфильтруйте читалки в «Читалках» вверху.</p>

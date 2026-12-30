@@ -214,7 +214,7 @@
     // Páginas corrientes
     corrCelda: (n, m) => `${n} richtig von den ${m} Seiten, die es enthalten`,
     corrIntro1: n => `Eine Engine kann bei den Monstern glänzen und trotzdem kein Dreieck malen können. Hier sind ${n} kleine, harmlose Seiten, jede mit drei alltäglichen, zufällig verteilten Elementen, und jede Runde bringt neue: Weder Formen noch Farben noch Wörter wiederholen sich. Wer den Kasten um das Dreieck zeichnet statt des Dreiecks, fällt durch.`,
-    corrIntro2: (n, s) => `Die Antwort wird aus derselben Szene berechnet, ganz ohne Engine, und verglichen wird die ganze Seite. Kantenglättung zählt nicht, aber jede Seite ist so ausgelost, dass es auffällt, wenn eines ihrer drei Elemente fehlt. Und es wird auch aus der Nähe geschaut: Ein Loch, eine Naht oder ein fehlendes Stück, und sie ist durchgefallen. Auch die Geschwindigkeit zählt nicht, außer bei den letzten ${n}, den vollgepackten Seiten: Sie tragen Tausende Stempel, Masken oder Gitter, wie ein Bauplan oder eine Karte, und für jede gibt es ${s} Sekunden.`,
+    corrIntro2: (n, s) => `Die Antwort wird aus derselben Szene berechnet, ganz ohne Engine, und verglichen wird die ganze Seite. Kantenglättung zählt nicht, aber jede Seite ist so ausgelost, dass es auffällt, wenn eines ihrer drei Elemente fehlt. Und es wird auch aus der Nähe geschaut: Ein Loch, eine Naht oder ein fehlendes Stück, und sie ist durchgefallen. Auch die Geschwindigkeit zählt nicht, außer bei den ${n} vollgepackten Seiten: Sie tragen Tausende Stempel, Masken oder Gitter, wie ein Bauplan oder eine Karte, und für jede gibt es ${s} Sekunden.`,
     leyCorr: 'Jede Spalte ist ein Element: auf wie vielen der Seiten, die es enthalten, der Reader richtig liegt (✓: auf allen). Eine misslungene Seite zählt in ihren drei Spalten, also ist das, was eine Engine nicht kann, das mit der niedrigsten Spalte.',
     corrMuestraTitulo: 'Ein paar davon, zum Ansehen',
     corrMuestraIntro: n => `Für alle dieselben ${n} Seiten, und zusammen enthalten sie alle Elemente. Such dir einen Reader aus und sieh nach, was er daraus gemacht hat.`,
@@ -274,6 +274,7 @@
       fotos: "dasselbe Foto",
       parches: "volle Gitter",
       ida: "hin und zurück",
+      negrita: "falsches Fett",
     },
 
     // PDFs reales
@@ -1460,6 +1461,7 @@
       fotos: "Dasselbe große Foto, dutzende Male.",
       parches: "Gitter aus Tausenden Flächenstücken oder hunderttausend Dreiecken.",
       ida: "Linien, die tausendmal über dieselbe Stelle gehen, und Kacheln, die einander überdecken.",
+      negrita: "Kleine chinesische Schrift mit Words falschem Fettdruck: gefüllt und mit einer hauchdünnen Linie nachgezogen.",
     },
 
     subpruebas: {

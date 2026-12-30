@@ -214,7 +214,7 @@
     // Páginas corrientes
     corrCelda: (n, m) => `${n} bem das ${m} páginas que o levam`,
     corrIntro1: n => `Um motor pode brilhar nos monstros e não saber pintar um triângulo. Aqui há ${n} páginas pequenas e sem malícia, cada uma com três elementos correntes colocados ao acaso, e cada ronda estreia outras: nem as formas, nem as cores, nem as palavras se repetem. Quem desenha a caixa à volta do triângulo, em vez do triângulo, chumba.`,
-    corrIntro2: (n, s) => `A resposta calcula-se a partir da mesma cena, sem nenhum motor, e compara-se a página inteira. A suavização das margens não conta, mas cada página é sorteada de forma a notar-se se falta qualquer um dos três elementos. E também se olha de perto: um buraco, uma costura ou um pedaço a menos chumbam-na. A velocidade também não conta, exceto nas últimas ${n}, as páginas carregadas: levam milhares de carimbos, máscaras ou malhas, como uma planta ou um mapa, e há ${s} segundos para entregar cada uma.`,
+    corrIntro2: (n, s) => `A resposta calcula-se a partir da mesma cena, sem nenhum motor, e compara-se a página inteira. A suavização das margens não conta, mas cada página é sorteada de forma a notar-se se falta qualquer um dos três elementos. E também se olha de perto: um buraco, uma costura ou um pedaço a menos chumbam-na. A velocidade também não conta, exceto nas ${n} páginas carregadas: levam milhares de carimbos, máscaras ou malhas, como uma planta ou um mapa, e há ${s} segundos para entregar cada uma.`,
     leyCorr: 'Cada coluna é um elemento: em quantas das páginas que o levam o leitor acerta (✓, em todas). Uma página falhada conta nas suas três colunas, por isso o que um motor não sabe fazer é o que tem a coluna mais baixa.',
     corrMuestraTitulo: 'Umas quantas, para veres',
     corrMuestraIntro: n => `As mesmas ${n} páginas para todos, e entre elas estão todos os elementos. Escolhe um leitor e vê o que fez com elas.`,
@@ -274,6 +274,7 @@
       fotos: "a mesma foto",
       parches: "malhas carregadas",
       ida: "idas e voltas",
+      negrita: "negrito falso",
     },
 
     // PDFs reales
@@ -1460,6 +1461,7 @@
       fotos: "A mesma foto grande, dezenas de vezes.",
       parches: "Malhas de milhares de retalhos ou de cem mil triângulos.",
       ida: "Traços que passam mil vezes pelo mesmo sítio e mosaicos que se pisam.",
+      negrita: "Letra chinesa pequena com o negrito falso do Word: preenchida e com o contorno repassado por uma linha finíssima.",
     },
 
     subpruebas: {

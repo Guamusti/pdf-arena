@@ -10,12 +10,13 @@ nada difícil, pero hay que dibujarlo de verdad.
   stream, contenido partido o comprimido, página girada, recursos heredados...
 - El reparto es fijo (`plan`): con cualquier semilla hay las mismas páginas de cada tipo, así que la dificultad no cambia.
   La semilla cambia las formas, las medidas, los colores, el sitio, las palabras y la escritura.
-- Las últimas (desde CARGADAS) son páginas cargadas: treinta mil sellos, cientos de máscaras o mallas de miles de parches,
+- 48 de ellas (de CARGADAS a CALMADAS) son páginas cargadas: treinta mil sellos, cientos de máscaras o mallas de miles de parches,
   como en un plano o un mapa. Los motores maduros las dan en un segundo o poco más, y hay diez (SEGUNDOS_CARGADA).
 - La respuesta sale de la misma descripción de la escena, dibujada aquí con numpy y 4x4 muestras por píxel, sin ningún
   motor. Se comprueba con los motores maduros, que tienen que coincidir con ella.
-- Solo entra lo que ISO 32000 deja claro y no depende de la política de dibujo: nada de líneas de menos de un píxel, de
-  imágenes con detalle fino, de CMYK ni de fuentes sin incrustar.
+- Solo entra lo que ISO 32000 deja claro y no depende de la política de dibujo: nada de líneas de menos de un píxel
+  (salvo el borde de la negrita falsa, que engordado a uno deja la letra ilegible), de imágenes con detalle fino, de CMYK ni
+  de fuentes sin incrustar.
 
   python3 corrientes.py [--semilla N] [--out DIR]
 """
@@ -40,8 +41,9 @@ import generar  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(RAIZ, "out", "corrientes")
-PAGINAS = 400
+PAGINAS = 408
 CARGADAS = 352          # desde esta, las páginas cargadas: muchas cosas en vez de cosas raras
+CALMADAS = 400          # y desde esta, otra vez de las de siempre
 SEGUNDOS_CARGADA = 10   # y lo que se le espera a cada una
 MUESTRAS = 4            # por píxel y eje
 INTENTOS = 24           # desde la 144, el doble: se les pide más
@@ -265,7 +267,7 @@ class Escena:
     def __init__(self, r, w, h, base, i=0):
         self.i = i
         # cuántas páginas van ya de su tipo nuevo: elige la variante
-        self.vez = ((i - CARGADAS) // (len(TIPOS) - SEXTOS) if i >= CARGADAS else (i - 320) // (SEXTOS - QUINTOS) if i >= 320 else (i - 224) // (QUINTOS - CUARTOS) if i >= 224 else (i - 200) // (CUARTOS - TERCEROS) if i >= 200 else (i - 144) // (TERCEROS - SEGUNDOS) if i >= 144
+        self.vez = ((i - CALMADAS) // (len(TIPOS) - SEPTIMOS) if i >= CALMADAS else (i - CARGADAS) // (SEPTIMOS - SEXTOS) if i >= CARGADAS else (i - 320) // (SEXTOS - QUINTOS) if i >= 320 else (i - 224) // (QUINTOS - CUARTOS) if i >= 224 else (i - 200) // (CUARTOS - TERCEROS) if i >= 200 else (i - 144) // (TERCEROS - SEGUNDOS) if i >= 144
                     else max(0, i - 96) // (SEGUNDOS - DE_SIEMPRE))
         self.mal = False                        # la respuesta de quien cae en la trampa de su tipo nuevo (no cambia el PDF)
         self.r, self.base = r, base             # base: del espacio de la página a las muestras
@@ -2139,6 +2141,53 @@ class Escena:
             return np.array(c) * (1 - u[..., None]) + np.array(c2) * u[..., None], alfa[i, j]
         self.lienzo.pinta(self.zona([np.array([(0, 0), (1, 0), (1, 1), (0, 1)])], mi), color)
 
+    def e_negrita(self, m):
+        """Un párrafo en chino con la negrita que inventa Word cuando la fuente no la tiene: la letra rellena y con el borde repasado
+        (`2 Tr`) con una línea de un tercio de píxel. Engordar esa línea a un píxel entero, como se hace con las rayas finas de un
+        plano, tapa los huecos de la letra. Derecha o girada, con el tamaño en `Tf` o en `Tm`, y en unidades diminutas."""
+        r, clase = self.r, self.vez % 4
+        k = math.hypot(m[0], m[1])
+        if clase != 3:                          # derecha, salvo una de cada cuatro
+            m = (round(k, 5), 0, 0, round(k, 5)) + m[4:]
+        px = 1 / (k * self.escala / MUESTRAS)   # un píxel, en unidades del sitio
+        c = max((self.color([self.fondo]) for _ in range(40)), key=lambda c: max(abs(a - b) for a, b in zip(c, self.fondo)))
+        orden = "".join(r.sample(list(RUNAS), len(RUNAS)))
+        prog, cuadros = fuente_runas(2 * r.randrange(26, 31), orden)
+        ff, base = self.flujo(f"/Length1 {len(prog)}", prog), "/" + "".join(r.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ") for _ in range(6)) + "+Runas"
+        des = self.obj(f"<< /Type /FontDescriptor /FontName {base} /Flags 4 /FontBBox [0 -120 1000 1000] /ItalicAngle 0 /Ascent 880 /Descent -120 "
+                       f"/CapHeight 880 /StemV 60 /FontFile2 {ff} 0 R >>")
+        cid = self.obj(f"<< /Type /Font /Subtype /CIDFontType2 /BaseFont {base} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> "
+                       f"/FontDescriptor {des} 0 R /DW 1000 /CIDToGIDMap /Identity >>")
+        n = self.recurso("/Font", f"<< /Type /Font /Subtype /Type0 /BaseFont {base} /Encoding /Identity-H /DescendantFonts [{cid} 0 R] >>")
+        u = 0.05 if clase == 2 else 1.0         # la unidad en que se escribe todo
+        cuerpo, w = red(r.uniform(*CUERPO) * px / u), round(r.uniform(0.28, 0.34) * px / u, 3)
+        salto = red(cuerpo * r.uniform(1.1, 1.2))
+        letras, filas = int(184 / u / cuerpo), int(184 / u / salto)
+        x0, y0 = red(-letras * cuerpo / 2), red(filas * salto / 2 - cuerpo)
+        texto = [[r.randrange(1, len(orden) + 1) for _ in range(letras)] for _ in range(filas)]
+        lineas = " T* ".join("<" + "".join("%04X" % g for g in t) + "> Tj" for t in texto)
+        if clase == 1:
+            pon = f"{n} 1 Tf {nums(cuerpo, 0, 0, cuerpo, x0, y0)} Tm {salto / cuerpo:.5f} TL"
+        else:
+            pon = f"{n} {num(cuerpo)} Tf {num(salto)} TL {nums(x0, y0)} Td"
+        unidad = "0.05 0 0 0.05 0 0 cm " if clase == 2 else ""
+        self.ops.append(f"q {self.cm(m)} {unidad}{self.pon_color(c)} {self.pon_color(c, True)} {w} w BT 2 Tr {pon} {lineas} ET Q")
+        # la respuesta, con otras tres muestras por muestra y eje: el borde añade medio cuarto de píxel por lado
+        fina, gordo = 3, (max(w, px / u) if self.mal else w) / 2
+        mt = por(por((u, 0, 0, u, 0, 0), m), por(self.base, (fina, 0, 0, fina, 0, 0)))
+        tapa = np.zeros((self.lienzo.h, self.lienzo.w), np.float32)
+        for i, t in enumerate(texto):
+            y = y0 - i * salto
+            cs = np.concatenate([np.array(cuadros[g]) / 1000 * cuerpo + (x0 + j * cuerpo, y, x0 + j * cuerpo, y) for j, g in enumerate(t)])
+            cs += (-gordo, -gordo, gordo, gordo)
+            f, col, z = zona(aplica(mt, cs[:, [0, 1, 0, 3, 2, 3, 2, 1]]).reshape(-1, 4, 2), self.lienzo.w * fina, self.lienzo.h * fina)
+            if z.size:
+                z = np.pad(z, ((f % fina, -(f + z.shape[0]) % fina), (col % fina, -(col + z.shape[1]) % fina)))
+                z = z.reshape(z.shape[0] // fina, fina, -1, fina).mean((1, 3), dtype=np.float32)
+                s = (slice(f // fina, f // fina + z.shape[0]), slice(col // fina, col // fina + z.shape[1]))
+                tapa[s] = np.maximum(tapa[s], z)
+        self.lienzo.pinta((0, 0, tapa), c)
+
     # -- lo de los PRs, 28-12-2026: fallos vistos al revisar un lector y que resultaron tener varios más
     def _puntos(self, pol, paso):
         """Los puntos de una retícula de ese paso que caen dentro de un polígono, por filas."""
@@ -2615,6 +2664,71 @@ class Escena:
             self._repite([fig], (red(p), red(p)), por(mp, self.base), self.mascara(pol, m), c)
 
 
+CUERPO = (14, 18)       # de la negrita falsa, en píxeles
+# Caracteres chinos que solo llevan trazos rectos, en un cuadro de 100 x 100: `h y x0 x1`, `v x y0 y1` y `b x0 x1 y0 y1` (un cuadro).
+RUNAS = {
+    "日": "b 22 78 8 92 h 50 22 78",
+    "目": "b 22 78 6 94 h 35 22 78 h 65 22 78",
+    "田": "b 11 89 10 90 h 50 11 89 v 50 10 90",
+    "国": "b 9 91 6 94 h 74 27 73 h 51 30 70 h 26 25 75 v 50 26 74",
+    "回": "b 9 91 6 94 b 33 67 32 68",
+    "里": "b 18 82 44 93 h 68 18 82 v 50 6 93 h 25 16 84 h 6 6 94",
+    "車": "h 86 10 90 b 20 80 34 71 h 52 20 80 v 50 4 97 h 18 6 94",
+    "重": "h 92 16 84 h 78 6 94 b 20 80 36 64 h 50 20 80 v 50 6 92 h 21 14 86 h 6 6 94",
+    "量": "b 25 75 68 95 h 81 25 75 h 56 6 94 b 22 78 28 45 v 50 5 45 h 17 16 84 h 5 6 94",
+    "書": "v 50 45 98 h 90 20 80 h 78 6 94 h 66 20 80 h 55 14 86 h 44 6 94 b 24 76 4 32 h 18 24 76",
+    "亜": "h 92 8 92 h 6 6 94 b 14 86 34 68 v 37 6 92 v 63 6 92",
+    "高": "v 50 84 98 h 84 6 94 b 30 70 58 73 v 12 3 46 v 88 3 46 h 46 12 88 b 33 67 13 32",
+    "曲": "b 12 88 8 76 v 37 8 96 v 63 8 96 h 42 12 88",
+    "品": "b 28 72 56 94 b 9 43 7 43 b 57 91 7 43",
+    "晶": "b 27 73 54 95 h 74 27 73 b 8 43 6 44 h 25 8 43 b 57 92 6 44 h 25 57 92",
+    "昌": "b 26 74 54 95 h 74 26 74 b 18 82 5 44 h 25 18 82",
+    "冊": "b 14 86 6 90 v 38 6 90 v 62 6 90 h 48 4 96",
+    "問": "v 9 3 94 v 91 3 94 b 9 41 58 94 h 76 9 41 b 59 91 58 94 h 76 59 91 b 33 67 14 40",
+    "直": "h 88 8 92 v 50 74 98 b 28 76 18 74 h 55 28 76 h 37 28 76 v 11 4 62 h 4 11 94",
+    "豊": "b 20 80 60 90 h 75 20 80 v 40 60 98 v 60 60 98 h 49 6 94 b 26 74 19 38 h 5 6 94",
+}
+
+
+@functools.lru_cache(4)
+def fuente_runas(grueso, orden):
+    """Una TrueType con los caracteres de `orden` (del glifo 1 en adelante), de mil unidades: (el programa, {glifo: cuadros})."""
+    q, cuadros = grueso / 2, {}
+    for g, c in enumerate(orden, 1):
+        t, v = RUNAS[c].split(), []
+        while t:
+            k, n = t[0], 5 if t[0] == "b" else 4
+            z, t = [int(x) * 10 for x in t[1:n]], t[n:]
+            if k == "b":
+                a, b, d, e = z
+                v += [(a, b, d, d), (a, b, e, e), (a, a, d, e), (b, b, d, e)]
+            else:
+                v.append((z[1], z[2], z[0], z[0]) if k == "h" else (z[0], z[0], z[1], z[2]))
+        cuadros[g] = [(a - q, d - q, b + q, e + q) for a, b, d, e in v]
+    glyf, loca = b"", [0, 0]
+    for g, v in cuadros.items():
+        p = np.array([[(a, b), (a, d), (c, d), (c, b)] for a, b, c, d in v]).reshape(-1, 2).astype(int)
+        dif = np.diff(p, axis=0, prepend=0)
+        glyf += (struct.pack(">5h", len(v), *p.min(0), *p.max(0)) + struct.pack(f">{len(v)}H", *range(3, 4 * len(v), 4)) + b"\0\0" + b"\1" * len(p)
+                 + dif[:, 0].astype(">i2").tobytes() + dif[:, 1].astype(">i2").tobytes())
+        glyf += b"\0" * (-len(glyf) % 4)
+        loca.append(len(glyf))
+    n, todo = len(cuadros) + 1, np.array([r for v in cuadros.values() for r in v]).astype(int)
+    caja = (*todo[:, :2].min(0), *todo[:, 2:].max(0))
+    cod = sorted((ord(c), g) for g, c in enumerate(orden, 1)) + [(0xFFFF, 0)]
+    s, pot = len(cod), 1 << (len(cod).bit_length() - 1)
+    fmt = (struct.pack(">7H", 4, 16 + 8 * s, 0, 2 * s, 2 * pot, pot.bit_length() - 1, 2 * (s - pot)) + struct.pack(f">{s}H", *(u for u, _ in cod)) + b"\0\0"
+           + struct.pack(f">{s}H", *(u for u, _ in cod)) + struct.pack(f">{s}H", *((g - u) % 65536 for u, g in cod)) + b"\0\0" * s)
+    m = max(map(len, cuadros.values()))
+    return conforme._sfnt({
+        b"glyf": glyf, b"loca": struct.pack(f">{n + 1}I", *loca), b"cmap": struct.pack(">HHHHI", 0, 1, 3, 1, 12) + fmt,
+        b"head": struct.pack(">IIIIHHqqhhhhHHhhh", 0x10000, 0x10000, 0, 0x5F0F3CF5, 0x000B, 1000, 0, 0, *caja, 0, 8, 2, 1, 0),
+        b"maxp": struct.pack(">I14H", 0x10000, n, 4 * m, m, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0),
+        b"hhea": struct.pack(">IhhhHhhhhhhhhhhhH", 0x10000, 880, -120, 0, 1000, int(caja[0]), 0, int(caja[2]), 1, 0, 0, 0, 0, 0, 0, 0, n),
+        b"hmtx": struct.pack(">Hh", 1000, 0) + b"".join(struct.pack(">Hh", 1000, int(min(r[0] for r in v))) for v in cuadros.values()),
+        b"name": struct.pack(">HHH", 0, 0, 6), b"post": struct.pack(">IIhhIIIII", 0x30000, 0, 0, 0, 0, 0, 0, 0, 0)}), cuadros
+
+
 @functools.lru_cache(maxsize=1)
 def _casillas(w, h, valores, clase):
     """Los datos, ya filtrados, de una imagen de casillas lisas."""
@@ -2785,13 +2899,15 @@ TIPOS = {
     "fotos": "La misma foto grande, decenas de veces.",
     "parches": "Mallas de miles de parches o de cien mil triángulos.",
     "ida": "Trazos que pasan mil veces por el mismo sitio y mosaicos que se pisan.",
+    "negrita": "Letra china pequeña con la negrita falsa de Word: rellena y repasada con una línea finísima.",
 }
 DE_SIEMPRE = 15         # los primeros tipos, en las 96 primeras páginas
 SEGUNDOS = 21           # los seis siguientes (24-12-2026), en las 48 siguientes, y otros siete, en las 56 siguientes
 TERCEROS = 28           # los tres siguientes (24-12-2026, por BloodPDF), en las 24 siguientes
 CUARTOS = 31            # los doce siguientes (24-12-2026, por lo visto en las revisiones de los PRs), en las 96 siguientes
 QUINTOS = 43            # los cuatro siguientes (28-12-2026, también de las revisiones), en las 32 siguientes
-SEXTOS = 47             # y los seis de las páginas cargadas, en las 48 últimas
+SEXTOS = 47             # y los seis de las páginas cargadas, en las 48 siguientes
+SEPTIMOS = 53           # la negrita falsa (30-12-2026, de la cata a ojo), en las 8 últimas
 ENVOLTORIOS = ("normal", "partido", "stream", "girada", "caja", "heredada", "ascii85", "lzw", "form", "incremental", "girada_stream", "unidad")
 
 
@@ -2813,7 +2929,8 @@ def plan():
     # las otras: un tipo nuevo, ocho veces cada uno, y dos de siempre, con el nuevo en cualquiera de los tres sitios
     paginas = list(zip(tr, env))
     for clave, nuevos, n in ((2, todos[DE_SIEMPRE:SEGUNDOS], 48), (3, todos[SEGUNDOS:TERCEROS], 56), (4, todos[TERCEROS:CUARTOS], 24),
-                             (5, todos[CUARTOS:QUINTOS], 96), (6, todos[QUINTOS:SEXTOS], 32), (7, todos[SEXTOS:], 48)):
+                             (5, todos[CUARTOS:QUINTOS], 96), (6, todos[QUINTOS:SEXTOS], 32), (7, todos[SEXTOS:SEPTIMOS], 48),
+                             (8, todos[SEPTIMOS:], 8)):
         r = random.Random(f"pdf-arena:corrientes:plan:{clave}")
         while True:
             bolsa = [t for _ in range(-(-2 * n // DE_SIEMPRE)) for t in r.sample(todos[:DE_SIEMPRE], DE_SIEMPRE)]
@@ -3042,7 +3159,7 @@ def main():
     t = sum(x[0] for x in res)
     with open(os.path.join(a.out, "indice.json"), "w") as f:
         json.dump({"semilla": semilla, "lado": lado(semilla),
-                   "paginas": [{"tipos": t, "envoltorio": v, "umbral": umbral(t), **({"limite": SEGUNDOS_CARGADA} if i >= CARGADAS else {}), "visible": round(x[1], 4), "intentos": x[2] + 1}
+                   "paginas": [{"tipos": t, "envoltorio": v, "umbral": umbral(t), **({"limite": SEGUNDOS_CARGADA} if CARGADAS <= i < CALMADAS else {}), "visible": round(x[1], 4), "intentos": x[2] + 1}
                                 for i, ((t, v), x) in enumerate(zip(plan(), res))]}, f, ensure_ascii=False, indent=1)
     print("%d páginas corrientes en %s (%.1f MB), semilla %d, a %d px" % (PAGINAS, os.path.relpath(a.out, RAIZ), t / 2**20, semilla, lado(semilla)))
 

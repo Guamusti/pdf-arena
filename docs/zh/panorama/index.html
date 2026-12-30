@@ -76,8 +76,8 @@
     <div class="entrada">
       <p>竞技场从 <strong>六个不同维度</strong>考察每款 PDF 阅读器，而且它们互不相干：一个引擎完全可能这项封神、那项拉胯。</p>
     </div><details class="explica"><summary>怎么测的</summary><p><strong>各项的分量并不相同。</strong>我们追求速度、耐力和精度，但前提是真正的阅读器：不管扔给它什么 PDF，都能打开并画出来的程序。只会对付我们这些怪兽的代码，跑得再快也不算阅读器。所以基本功不是相加，而是相乘：普通页面和真实 PDF 都画得好，总分全部保留；只画对一半，总分就剩一半；一页都画不对，就算把怪兽收拾得服服帖帖也是零分。</p><p class="formula">总分 = 怪兽、交互性、稳定性、符合度的平均值 × 普通和真实的平均值</p><p><strong>先看基本功：这到底是不是 PDF 阅读器？</strong>这两项分量最重，因为其他各项都要乘以它们。</p><ul>
-        <li><a href="../../zh/corrientes/"><strong>普通</strong></a>：<em>平平无奇</em>的页面，装着任何文档都有的东西（形状、文字、渐变、图像、透明），随机摆放。统计 400 页中有多少页整页画对。没有一样是难的：会画就行。</li>
-        <li><a href="../../zh/reales/"><strong>真实</strong></a>：面对<em>不是我们写的</em> PDF 时表现如何。统计来自 pdf.js 语料库和互联网惊喜 PDF 的 2029 页中，有多少页画得和成熟阅读器一样。谁真会打开 PDF，谁只会打开我们的 PDF，在这里一目了然。</li>
+        <li><a href="../../zh/corrientes/"><strong>普通</strong></a>：<em>平平无奇</em>的页面，装着任何文档都有的东西（形状、文字、渐变、图像、透明），随机摆放。统计 408 页中有多少页整页画对。没有一样是难的：会画就行。</li>
+        <li><a href="../../zh/reales/"><strong>真实</strong></a>：面对<em>不是我们写的</em> PDF 时表现如何。统计来自 pdf.js 语料库和互联网惊喜 PDF 的 2081 页中，有多少页画得和成熟阅读器一样。谁真会打开 PDF，谁只会打开我们的 PDF，在这里一目了然。</li>
       </ul><p><strong>再看其他：它有多好？</strong>速度、耐力和精度，高手在这里拉开差距。</p><ul>
         <li><a href="../../zh/rendimiento/"><strong>怪兽</strong></a>：面对专门为折磨阅读器而设计的巨型合法 PDF，比速度、耐力和准头。共 16 项测试，每项的分数取决于画得离算出来的答案有多近；超时、崩溃或画错的一律零分。</li>
         <li><a href="../../zh/interactividad/"><strong>交互性</strong></a>：本项目存在的意义——<em>在 PDF 里丝滑移动</em>。测量在互联网上找来的普通文档里翻页、打开和放大要花多久，并与人能察觉到的延迟相比；另外以较小的权重，测量在我们的巨型 PDF 里滚动和缩放。</li>
@@ -101,44 +101,44 @@
       <tbody><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/emidevv/emipdf" target="_blank" rel="noopener" title="引擎仓库">emiPDF 1.2.0</a> <a class="autor" href="https://github.com/emidevv" target="_blank" rel="noopener">(emidevv)</a></th>
       <td class="centro media" title="其他四个维度平均 99.2% × 基本功 99.9%（普通和真实）">99.1%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 1926 页中，有 1923 页与成熟阅读器画得一样">99.8%</a></td>
+      <td class="centro bien"><a href="../../zh/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 1982 页中，有 1979 页与成熟阅读器画得一样">99.8%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">98%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99.9%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../zh/conformidad/">232/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/frank-graimito/GraimitoPDF" target="_blank" rel="noopener" title="引擎仓库">GraimitoPDF 0.1.6</a> <a class="autor" href="https://github.com/frank-graimito" target="_blank" rel="noopener">(frank-graimito)</a></th>
-      <td class="centro media" title="其他四个维度平均 99.1% × 基本功 100.0%（普通和真实）">99.0%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2027 页与成熟阅读器画得一样">99.9%</a></td>
+      <td class="centro media" title="其他四个维度平均 99.1% × 基本功 99.9%（普通和真实）">99.0%</td>
+      <td class="centro bien"><a href="../../zh/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2078 页与成熟阅读器画得一样">99.9%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">98%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99.9%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../zh/conformidad/">232/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/ect2000/tizona" target="_blank" rel="noopener" title="引擎仓库">Tizona 0.1.3</a> <a class="autor" href="https://github.com/ect2000" target="_blank" rel="noopener">(ect2000)</a></th>
-      <td class="centro media" title="其他四个维度平均 99.0% × 基本功 100.0%（普通和真实）">99.0%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2027 页与成熟阅读器画得一样">99.9%</a></td>
+      <td class="centro media" title="其他四个维度平均 99.0% × 基本功 99.9%（普通和真实）">99.0%</td>
+      <td class="centro bien"><a href="../../zh/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2078 页与成熟阅读器画得一样">99.9%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">98%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99.8%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../zh/conformidad/">232/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/alvarosh15/Nova" target="_blank" rel="noopener" title="引擎仓库">Nova 0.1.0</a> <a class="autor" href="https://github.com/alvarosh15" target="_blank" rel="noopener">(alvarosh15)</a></th>
-      <td class="centro media" title="其他四个维度平均 98.4% × 基本功 99.9%（普通和真实）">98.3%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2023 页与成熟阅读器画得一样">99.7%</a></td>
+      <td class="centro media" title="其他四个维度平均 98.4% × 基本功 99.8%（普通和真实）">98.3%</td>
+      <td class="centro bien"><a href="../../zh/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2074 页与成熟阅读器画得一样">99.7%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">98%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99.9%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">276/277</a></td>
       <td class="centro bien"><a href="../../zh/conformidad/">227/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/javieratomic/fiuu-boom" target="_blank" rel="noopener" title="引擎仓库">Fiuu-Boom 0.5.0</a> <a class="autor" href="https://github.com/javieratomic" target="_blank" rel="noopener">(javieratomic)</a></th>
-      <td class="centro media" title="其他四个维度平均 98.3% × 基本功 99.9%（普通和真实）">98.1%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2023 页与成熟阅读器画得一样">99.7%</a></td>
+      <td class="centro media" title="其他四个维度平均 98.3% × 基本功 99.8%（普通和真实）">98.1%</td>
+      <td class="centro bien"><a href="../../zh/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2074 页与成熟阅读器画得一样">99.7%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">98%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99.9%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">277/277</a></td>
@@ -146,8 +146,8 @@
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/felipe9962/h1st0ry-pdf" target="_blank" rel="noopener" title="引擎仓库">H1st0ry 0.1.13</a> <a class="autor" href="https://github.com/felipe9962" target="_blank" rel="noopener">(felipe9962)</a></th>
       <td class="centro media" title="其他四个维度平均 98.1% × 基本功 99.8%（普通和真实）">97.9%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2022 页与成熟阅读器画得一样">99.7%</a></td>
+      <td class="centro bien"><a href="../../zh/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2074 页与成熟阅读器画得一样">99.7%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">98%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99.7%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">277/277</a></td>
@@ -155,26 +155,26 @@
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/byneur/pelicanopdf" target="_blank" rel="noopener" title="引擎仓库">PelicanoPDF 0.6.1</a> <a class="autor" href="https://github.com/byneur" target="_blank" rel="noopener">(byneur)</a></th>
       <td class="centro media" title="其他四个维度平均 98.0% × 基本功 99.6%（普通和真实）">97.6%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">398/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2022 页与成熟阅读器画得一样">99.7%</a></td>
+      <td class="centro bien"><a href="../../zh/corrientes/">406/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2074 页与成熟阅读器画得一样">99.7%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">98%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99.8%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../zh/conformidad/">222/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/kudedev/centollo-pdf" target="_blank" rel="noopener" title="引擎仓库">centollo-pdf 2.0.0</a> <a class="autor" href="https://github.com/kudedev" target="_blank" rel="noopener">(kudedev)</a></th>
-      <td class="centro media" title="其他四个维度平均 96.6% × 基本功 99.6%（普通和真实）">96.2%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">400/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2011 页与成熟阅读器画得一样">99%</a></td>
+      <td class="centro media" title="其他四个维度平均 96.6% × 基本功 99.5%（普通和真实）">96.1%</td>
+      <td class="centro bien"><a href="../../zh/corrientes/">408/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2059 页与成熟阅读器画得一样">99%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">97%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">269/277</a></td>
       <td class="centro bien"><a href="../../zh/conformidad/">218/236</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/rafadc/sanguina" target="_blank" rel="noopener" title="引擎仓库">sanguina 0.1.9</a> <a class="autor" href="https://github.com/rafadc" target="_blank" rel="noopener">(rafadc)</a></th>
-      <td class="centro media" title="其他四个维度平均 97.0% × 基本功 99.0%（普通和真实）">96.0%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">393/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2023 页与成熟阅读器画得一样">99.7%</a></td>
+      <td class="centro media" title="其他四个维度平均 97.0% × 基本功 99.0%（普通和真实）">96.1%</td>
+      <td class="centro bien"><a href="../../zh/corrientes/">401/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2075 页与成熟阅读器画得一样">99.7%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">97%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99.9%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">268/277</a></td>
@@ -182,8 +182,8 @@
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/Guamusti/lince" target="_blank" rel="noopener" title="引擎仓库">Lince 0.1.0</a> <a class="autor" href="https://github.com/Guamusti" target="_blank" rel="noopener">(Guamusti)</a></th>
       <td class="centro media" title="其他四个维度平均 96.0% × 基本功 99.4%（普通和真实）">95.4%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">398/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2016 页与成熟阅读器画得一样">99%</a></td>
+      <td class="centro bien"><a href="../../zh/corrientes/">406/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2065 页与成熟阅读器画得一样">99%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">98%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">270/277</a></td>
@@ -191,21 +191,21 @@
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/antooro/goPDF" target="_blank" rel="noopener" title="引擎仓库">goPDF 0.1.8</a> <a class="autor" href="https://github.com/antooro" target="_blank" rel="noopener">(antooro)</a></th>
       <td class="centro media" title="其他四个维度平均 97.1% × 基本功 98.0%（普通和真实）">95.1%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">384/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2028 页与成熟阅读器画得一样">99.9%</a></td>
+      <td class="centro bien"><a href="../../zh/corrientes/">392/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2080 页与成熟阅读器画得一样">99.9%</a></td>
       <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">97%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99.8%</a></td>
       <td class="centro bien"><a href="../../zh/estabilidad/">271/277</a></td>
       <td class="centro bien"><a href="../../zh/conformidad/">221/236</a></td>
     </tr><tr>
-      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/albumon/colibri-pdf" target="_blank" rel="noopener" title="引擎仓库">Colibrí 1.3.0</a> <a class="autor" href="https://github.com/albumon" target="_blank" rel="noopener">(albumon)</a></th>
-      <td class="centro media" title="其他四个维度平均 96.2% × 基本功 98.3%（普通和真实）">94.6%</td>
-      <td class="centro bien"><a href="../../zh/corrientes/">388/400</a></td>
-      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2029 页中，有 2022 页与成熟阅读器画得一样">99.7%</a></td>
-      <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">94%</a></td>
+      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/Somaliadreams/ZigZagPdf" target="_blank" rel="noopener" title="引擎仓库">ZigZagPdf 0.2.0</a> <a class="autor" href="https://github.com/Somaliadreams" target="_blank" rel="noopener">(Somaliadreams)</a></th>
+      <td class="centro media" title="其他四个维度平均 95.4% × 基本功 98.3%（普通和真实）">93.7%</td>
+      <td class="centro bien"><a href="../../zh/corrientes/">395/408</a></td>
+      <td class="centro media"><a href="../../zh/reales/" title="真实 PDF 的 2081 页中，有 2075 页与成熟阅读器画得一样">99.7%</a></td>
+      <td class="centro media"><a href="../../zh/rendimiento/" title="16 项测试中画对了 16 项；每项的分数取决于离正确答案有多近，其余算零分">97%</a></td>
       <td class="centro media"><a href="../../zh/interactividad/" title="在普通文档和巨型文档里翻页、打开和放大的流畅度">99%</a></td>
-      <td class="centro bien"><a href="../../zh/estabilidad/">277/277</a></td>
-      <td class="centro bien"><a href="../../zh/conformidad/">216/236</a></td>
+      <td class="centro bien"><a href="../../zh/estabilidad/">274/277</a></td>
+      <td class="centro bien"><a href="../../zh/conformidad/">203/236</a></td>
     </tr></tbody>
     </table></div>
     <p class="meta">每位选手都是一个多边形，每个维度一条轴（普通 · 真实 · 怪兽 · 交互性 · 稳定性 · 符合度），从中心到顶点代表该项满分的 0 到 100 %。多边形越大，引擎越强；形状一眼暴露短板。点图例里的名字可以把它藏起来，也可以在页面顶部的“阅读器”里筛选。</p>

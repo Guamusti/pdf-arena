@@ -31,7 +31,7 @@ import corrientes  # noqa: E402
 COMPONENTES = ("texto", "trazos", "imagenes", "color", "transparencia", "patrones", "documento")
 
 TIPOS = {t: c for c, ts in {
-    "texto": "texto texto_cid sello estado",
+    "texto": "texto texto_cid sello estado negrita",
     "trazos": "relleno trazo guiones recorte tabla puntos plano escala masa lote suelto engano deforme cruce ajedrez ida",
     "imagenes": "imagen escaneo bits repetida enorme fotos",
     "color": "axial radial funcion malla tramo lista muestras parches",

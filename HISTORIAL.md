@@ -800,3 +800,33 @@ El usuario pidió que al pulsar un lector en la clasificación se fuera a su pro
 - **La ventana desaparece del todo**, no solo en la clasificación: el podio, los navegadores, el mapa, los tiempos y el árbol llevan a la misma página. Son enlaces de verdad, así que se pueden abrir en otra pestaña, y «atrás» vuelve a la tabla por donde iba.
 - **Son ficheros, como los de los monstruos**: 55 lectores en ocho idiomas, ya pintados para los buscadores, con su título y su descripción (la misma frase que se comparte). No llevan el gráfico del historial, su lista ni los comandos, que pone el visor, para que pesen poco.
 - **La imagen al compartir** la sigue poniendo `functions/_middleware.js`, que ahora atiende también `/lector/*`. Los enlaces ya compartidos (`/?lector=nova#clasificacion`) conservan la suya y pasan a la dirección nueva al abrirse.
+
+## La cata a ojo, las fuentes de Poppler y la negrita falsa (30-12-2026)
+
+La última manera de comprobar las notas de arriba: que las mire una persona. Veinte páginas de PDFs de internet, cada una dibujada por seis lectores sin decir cuál es cuál (emiPDF, GraimitoPDF, Tizona, MuPDF, PDFium y Poppler), y el usuario marcó las que veía mal: ninguna de emiPDF, GraimitoPDF ni MuPDF, una de Tizona (idéntica a la de GraimitoPDF, que no marcó), cuatro de Poppler y doce de PDFium. La nota de dibujo de los primeros se sostiene. Los dibujos no se publican: los PDFs son de sus autores. Lo que salió mal en los maduros eran dos cosas de verdad.
+
+### Poppler perdía negritas y cursivas
+
+Con una fuente sin incrustar (Helvetica, Arial, Times, Courier), Poppler la pide a fontconfig, y en un Mac le toca un fichero `.ttc`, que lleva varias dentro. La versión 24.04 dibuja siempre la primera, así que la negrita y la cursiva salían normales. Xpdf no cae. El adaptador (`fuentes_sueltas`) aparta los `.ttc` de letras latinas, y Poppler usa las equivalentes que van en su propio fichero. Las 37 variantes de prueba salen bien.
+
+Importaba porque es uno de los cuatro jueces: 129 de las 308 páginas sorpresa que no puntuaban se caían solo por él. Con el arreglo:
+
+- **PDFs sorpresa**: 1.281 páginas en las que coinciden los cuatro, en vez de 1.234; gana 47 y no pierde ninguna.
+- **pdf.js**: 800 en vez de 795. Entran siete y salen dos (`IdentityToUnicodeMap_charCodeOf` y `bug878026`), páginas diminutas en las que Times New Roman no calca a la Times del sistema.
+
+Poppler se midió entero (semilla 441106482). A los otros 53 no se les repitió todo: solo las 160 páginas de pdf.js y las 352 sorpresa en las que cambia algo de un juez, con el mismo programa de su última medición; el campo `medido` guarda la fecha de lo demás. La lista fija de `internet.py`, que no puntúa, se queda con los dibujos de antes de Poppler. Casi nada cambia de clase, y a los primeros las páginas nuevas les salen bien.
+
+De la subida de Poppler (61,5 a 63,0), algo más de un punto no es del arreglo: la portada del infinito le sale distinta según cómo esté escrita, a 14,9 de media con la semilla 344430630 y a 6,7 con esta, y el corte es 8. A Ghostscript también le pasó con la anterior. Queda por mirar.
+
+### La negrita falsa de Word
+
+Cuando una fuente no tiene negrita, Word rellena la letra y le repasa el borde con una línea de unos 0,3 puntos (`2 Tr`). PDFium engorda toda línea a un píxel como mínimo, y con la letra pequeña el borde tapa los huecos: un 60 % más de tinta que MuPDF. En letras latinas se nota poco; en chino, como vio el usuario, hay caracteres que quedan en un borrón. A cuatro veces el tamaño, los cinco lectores que se probaron dan lo mismo.
+
+Hasta entonces, engordar las líneas finas a un píxel era una política legítima, y lo sigue siendo en las líneas. Con el borde de una letra que deja de leerse, ya no: lo decidió el usuario, sabiendo que suspendía a maduros. De ahí el elemento `negrita` de Páginas corrientes, ocho páginas (400 a 407):
+
+- Veinte caracteres chinos que solo llevan trazos rectos (目, 量, 書…), en una TrueType escrita aquí (`RUNAS`, `fuente_runas`). Así la respuesta es exacta: rectángulos, con el borde añadido, a doce muestras por píxel y eje.
+- Letra de 13,5 a 15,5 px y borde de 0,28 a 0,34. Con letra de hasta 18 px y menos contraste, una semilla dejaba pasar a Ghostscript y a PDFKit: el sorteo no puede decidir un aprobado.
+- Cuatro variantes: la de Word, el tamaño en la matriz del texto (el grosor del borde no se escala con ella), unidades de 0,05 y girada.
+- Contrastada con cuatro semillas: MuPDF, Poppler, Xpdf y pdf.js aciertan todas; PDFium y PDFKit, ninguna; Ghostscript, una de cada ocho como mucho. Las mismas páginas sin el borde las aprueban enteras PDFium y Ghostscript.
+
+**Lo que dijo** (los 54, con la semilla que ya tenían, 552947515): 38 aciertan las ocho, incluidos los once primeros. No aciertan ninguna PDFium, PDFKit, Colibrí, KriptaPDF, El Puntillista, Corchete, pdfcer, ONLYOFFICE, GoodhartPDF, ASSCII, Galgo y Thorpedf; Ghostscript, una; BloodPDF, cinco. Anacleto falla las dos del tamaño en la matriz del texto, un fallo suyo que no se conocía, y PDFinitivo, una. `paginas_corrientes.py medir --nuevas` mide solo las páginas añadidas.

@@ -280,7 +280,7 @@
     // Páginas corrientes
     corrCelda: (n, m) => `bien ${n} de las ${m} páginas que lo llevan`,
     corrIntro1: n => `Un motor puede bordar los monstruos y no saber pintar un triángulo. Aquí hay ${n} páginas pequeñas y sin malicia, cada una con tres elementos corrientes colocados al azar, y cada ronda estrena otras: ni las formas, ni los colores, ni las palabras se repiten. Quien dibuja la caja que envuelve el triángulo, en vez del triángulo, suspende.`,
-    corrIntro2: (n, s) => `La respuesta se calcula a partir de la misma escena, sin ningún motor, y se compara la página entera. El suavizado de los bordes no cuenta, pero cada página está sorteada para que se note si falta cualquiera de sus tres elementos. Y se mira también de cerca: un agujero, una costura o un trozo de menos la dan por mala. La velocidad tampoco cuenta, salvo en las ${n} últimas, las páginas cargadas: llevan miles de sellos, máscaras o mallas, como un plano o un mapa, y hay ${s} segundos para dar cada una.`,
+    corrIntro2: (n, s) => `La respuesta se calcula a partir de la misma escena, sin ningún motor, y se compara la página entera. El suavizado de los bordes no cuenta, pero cada página está sorteada para que se note si falta cualquiera de sus tres elementos. Y se mira también de cerca: un agujero, una costura o un trozo de menos la dan por mala. La velocidad tampoco cuenta, salvo en las ${n} páginas cargadas: llevan miles de sellos, máscaras o mallas, como un plano o un mapa, y hay ${s} segundos para dar cada una.`,
     leyCorr: 'Cada columna es un elemento: en cuántas de las páginas que lo llevan acierta el lector (✓, en todas). Una página que falla cuenta en sus tres columnas, así que lo que un motor no sabe hacer es lo que tiene la columna más baja.',
     corrMuestraTitulo: 'Unas cuantas, para que lo veas',
     corrMuestraIntro: n => `Las mismas ${n} páginas para todos, y entre ellas están todos los elementos. Elige un lector y mira qué ha hecho con ellas.`,
@@ -340,6 +340,7 @@
       fotos: "la misma foto",
       parches: "mallas cargadas",
       ida: "idas y vueltas",
+      negrita: "negrita falsa",
     },
 
     // PDFs reales

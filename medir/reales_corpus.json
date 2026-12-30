@@ -52,7 +52,7 @@
 ]
 },
 "ContentStreamCycleType3insideType3": {
-"detalle": false,
+"detalle": true,
 "jueces": [
 "mupdf",
 "poppler",
@@ -85,18 +85,6 @@
 "px": [
 800,
 618
-]
-},
-"IdentityToUnicodeMap_charCodeOf": {
-"detalle": true,
-"jueces": [
-"mupdf",
-"poppler",
-"pdfkit"
-],
-"px": [
-200,
-800
 ]
 },
 "PDFBOX-3148-2-fuzzed": {
@@ -236,7 +224,7 @@
 "jueces": [
 "mupdf",
 "pdfium",
-"pdfkit"
+"poppler"
 ],
 "px": [
 800,
@@ -1316,7 +1304,7 @@
 "jueces": [
 "mupdf",
 "pdfium",
-"pdfkit"
+"poppler"
 ],
 "px": [
 800,
@@ -1501,6 +1489,30 @@
 "px": [
 800,
 566
+]
+},
+"bug1922766": {
+"detalle": true,
+"jueces": [
+"mupdf",
+"poppler",
+"pdfkit"
+],
+"px": [
+151,
+800
+]
+},
+"bug1934157": {
+"detalle": true,
+"jueces": [
+"mupdf",
+"poppler",
+"pdfkit"
+],
+"px": [
+175,
+800
 ]
 },
 "bug1937438_af_from_latex": {
@@ -1791,6 +1803,18 @@
 566
 ]
 },
+"bug847420": {
+"detalle": true,
+"jueces": [
+"pdfium",
+"poppler",
+"pdfkit"
+],
+"px": [
+200,
+800
+]
+},
 "bug852992_reduced": {
 "detalle": true,
 "jueces": [
@@ -1857,18 +1881,6 @@
 "mupdf",
 "pdfium",
 "poppler"
-],
-"px": [
-200,
-800
-]
-},
-"bug878026": {
-"detalle": true,
-"jueces": [
-"mupdf",
-"poppler",
-"pdfkit"
 ],
 "px": [
 200,
@@ -2961,6 +2973,30 @@
 "mupdf",
 "pdfium",
 "poppler"
+],
+"px": [
+200,
+800
+]
+},
+"issue11403_reduced": {
+"detalle": true,
+"jueces": [
+"pdfium",
+"poppler",
+"pdfkit"
+],
+"px": [
+200,
+800
+]
+},
+"issue11442_reduced": {
+"detalle": true,
+"jueces": [
+"pdfium",
+"poppler",
+"pdfkit"
 ],
 "px": [
 200,
@@ -5088,7 +5124,7 @@
 ],
 "px": [
 800,
-572
+571
 ]
 },
 "issue20489": {
@@ -7023,6 +7059,18 @@
 566
 ]
 },
+"issue7580": {
+"detalle": true,
+"jueces": [
+"pdfium",
+"poppler",
+"pdfkit"
+],
+"px": [
+200,
+800
+]
+},
 "issue7665": {
 "detalle": true,
 "jueces": [
@@ -7153,6 +7201,18 @@
 "px": [
 200,
 800
+]
+},
+"issue8092": {
+"detalle": true,
+"jueces": [
+"mupdf",
+"pdfium",
+"poppler"
+],
+"px": [
+800,
+566
 ]
 },
 "issue8097_reduced": {
@@ -7688,7 +7748,7 @@
 "jueces": [
 "mupdf",
 "pdfium",
-"pdfkit"
+"poppler"
 ],
 "px": [
 800,
@@ -8528,7 +8588,7 @@
 "jueces": [
 "mupdf",
 "pdfium",
-"pdfkit"
+"poppler"
 ],
 "px": [
 800,
@@ -9452,7 +9512,7 @@
 "jueces": [
 "mupdf",
 "pdfium",
-"pdfkit"
+"poppler"
 ],
 "px": [
 780,

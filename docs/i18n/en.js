@@ -214,7 +214,7 @@
     // Páginas corrientes
     corrCelda: (n, m) => `${n} right of the ${m} pages that have it`,
     corrIntro1: n => `An engine can ace the monsters and still not know how to paint a triangle. Here are ${n} small pages with no malice in them, each with three everyday elements placed at random, and every round brings new ones: shapes, colors and words never repeat. Draw the box around the triangle instead of the triangle, and you fail.`,
-    corrIntro2: (n, s) => `The answer is computed from the very same scene, with no engine involved, and the whole page is compared. Edge smoothing doesn't count, but every page is drawn so that you can tell if any of its three elements is missing. It's also checked up close: a hole, a seam or a missing chunk fails it. Speed doesn't count either, except in the last ${n}, the loaded pages: they carry thousands of stamps, masks or meshes, like a blueprint or a map, and there are ${s} seconds to deliver each one.`,
+    corrIntro2: (n, s) => `The answer is computed from the very same scene, with no engine involved, and the whole page is compared. Edge smoothing doesn't count, but every page is drawn so that you can tell if any of its three elements is missing. It's also checked up close: a hole, a seam or a missing chunk fails it. Speed doesn't count either, except in the ${n} loaded pages: they carry thousands of stamps, masks or meshes, like a blueprint or a map, and there are ${s} seconds to deliver each one.`,
     leyCorr: 'Each column is an element: on how many of the pages that have it the reader gets it right (✓, all of them). A failed page counts in its three columns, so what an engine can\'t do is whatever has the lowest column.',
     corrMuestraTitulo: 'A few of them, so you can see',
     corrMuestraIntro: n => `The same ${n} pages for everyone, and between them they carry every element. Pick a reader and see what it made of them.`,
@@ -274,6 +274,7 @@
       fotos: "the same photo",
       parches: "loaded meshes",
       ida: "back and forth",
+      negrita: "fake bold",
     },
 
     // PDFs reales
@@ -1460,6 +1461,7 @@
       fotos: "The same large photo, dozens of times.",
       parches: "Meshes with thousands of patches or a hundred thousand triangles.",
       ida: "Strokes that go over the same spot a thousand times, and tilings that step on themselves.",
+      negrita: "Small Chinese type with Word's fake bold: filled, with its outline traced by a hairline.",
     },
 
     subpruebas: {

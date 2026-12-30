@@ -16,6 +16,7 @@ medias no ven, la clase es `detalle`, y no cuenta.
 
   python3 corrientes.py [--semilla N]              # el corpus, en out/corrientes
   python3 medir/paginas_corrientes.py {medir|tabla|web} [--lectores ...]
+  python3 medir/paginas_corrientes.py medir --nuevas   # tras añadir páginas: solo esas, con el mismo programa y la misma semilla
 """
 import argparse
 import collections
@@ -56,9 +57,10 @@ POR_FILA = 8
 MINI = 200              # y su lado, en píxeles
 
 
-def muestra():
-    """Las páginas que se enseñan: en cada paso, la que lleva más tipos de los que aún faltan. Salen todos."""
-    faltan, sale, plan = set(corrientes.TIPOS), [], corrientes.plan()
+def muestra(n=None):
+    """Las páginas que se enseñan (de las `n` primeras): en cada paso, la que lleva más tipos de los que aún faltan. Salen todos."""
+    plan, sale = corrientes.plan()[:n], []
+    faltan = {t for tipos, _ in plan for t in tipos}
     while len(sale) < MUESTRA:
         i = max((i for i in range(len(plan)) if i not in sale), key=lambda i: (len(faltan & set(plan[i][0])), i))
         sale.append(i)
@@ -101,6 +103,34 @@ def tira(imgs, ruta):
     im.save(ruta, quality=80)
 
 
+def destira(ruta, ver):
+    """{página: su dibujo pequeño} de una tira ya montada."""
+    from PIL import Image
+    im, r = np.asarray(Image.open(ruta).convert("RGB")), {}
+    for k, i in enumerate(ver):
+        y, x = k // POR_FILA * (MINI + 8), k % POR_FILA * (MINI + 8)
+        r[i] = im[y:y + MINI, x:x + MINI]
+    return r
+
+
+def solo_nuevas(l, antes, ctx, semilla, paginas, corpus):
+    """Las páginas añadidas al final desde que se midió ese lector, más las que ahora se enseñan y antes no."""
+    if antes is None or (antes["semilla"], antes["lado"], antes.get("binario")) != (semilla, arena.LADO, ctx.get("binario")):
+        raise SystemExit("%s: lo que hay es de otra semilla o de otro programa: hay que medirlo entero" % l)
+    n, ver = antes["paginas"], muestra()
+    mini = destira(arena.guardado(antes, TIRA, antes["tira"]), muestra(n))
+    res = {}
+    for i in sorted(set(range(n, len(paginas))) | (set(ver) - set(mini))):
+        if "limite" in paginas[i]:
+            arena.esperar_libre()
+        res[i] = dibujar(l, i, paginas[i], corpus)
+        mini[i] = res[i][2]
+        if i < n and res[i][0] != antes["clases"][i]:
+            raise SystemExit("%s: la página %d sale ahora «%s», y antes «%s»" % (l, i, res[i][0], antes["clases"][i]))
+    nuevas = [res[i] for i in range(n, len(paginas))]
+    return antes["clases"] + [r[0] for r in nuevas], antes["dif"] + [r[1] for r in nuevas], [mini[i] for i in ver]
+
+
 def ruta_respuesta(semilla):
     return os.path.join(RESPUESTAS, str(semilla), "referencia.webp")
 
@@ -111,6 +141,21 @@ def cargar():
     with open(RESULTADOS) as f:
         regs = [json.loads(l) for l in f if l.strip()]
     return {r["lector"]: r for r in sorted(regs, key=lambda r: r["fecha"])}
+
+
+def apunta(l, semilla, ctx, clases, difs, dibujos, segundos, ocupado):
+    carpeta = arena.carpeta_nueva(l, semilla, ctx.get("binario"))
+    suya = os.path.join(arena.ruta_medicion(l, carpeta), TIRA)
+    tira(dibujos, suya)
+    reg = {"fecha": datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(), "lector": l,
+           "semilla": semilla, "lado": arena.LADO, "paginas": len(clases), "cuenta": dict(collections.Counter(clases)),
+           "clases": clases, "dif": difs, "segundos": segundos, "ocupado": ocupado,
+           "carpeta": carpeta, "tira": arena.huella(suya), **ctx}
+    datos = cargar()
+    datos[l] = reg
+    with open(RESULTADOS, "w") as f:
+        for k in sorted(datos):
+            f.write(json.dumps(datos[k], ensure_ascii=False) + "\n")
 
 
 def medir(args):
@@ -129,6 +174,14 @@ def medir(args):
             print("%-16s no disponible" % l, file=sys.stderr)
             continue
         ctx = arena.contexto(cmd)
+        if args.nuevas:
+            antes = cargar().get(l)
+            clases, difs, dibujos = solo_nuevas(l, antes, ctx, semilla, paginas, args.corpus)
+            segundos, ocupado, nuevas = antes["segundos"], antes["ocupado"], len(paginas) - antes["paginas"]
+            apunta(l, semilla, ctx, clases, difs, dibujos, segundos, ocupado)
+            print("%-16s %2d de %d nuevas  %s  (%.0f s)" % (l, clases[-nuevas:].count("bien") if nuevas else 0, nuevas,
+                                                             list(zip(clases, difs))[len(clases) - nuevas:], time.time() - t0), flush=True)
+            continue
         con_reloj = [i for i, p in enumerate(paginas) if "limite" in p]
         with ThreadPoolExecutor(A_LA_VEZ) as ex:
             res = dict(ex.map(lambda i: (i, dibujar(l, i, paginas[i], args.corpus)), sorted(set(range(len(paginas))) - set(con_reloj))))
@@ -137,20 +190,9 @@ def medir(args):
             ocupado = max(ocupado, arena.esperar_libre() or 0)
             res[i] = dibujar(l, i, paginas[i], args.corpus)
         res = [res[i] for i in range(len(paginas))]
-        carpeta = arena.carpeta_nueva(l, semilla, ctx.get("binario"))
-        suya = os.path.join(arena.ruta_medicion(l, carpeta), TIRA)
-        tira([res[i][2] for i in ver], suya)
+        apunta(l, semilla, ctx, [r[0] for r in res], [r[1] for r in res], [res[i][2] for i in ver],
+               {str(i): round(res[i][3], 2) for i in con_reloj}, ocupado)
         cuenta = collections.Counter(r[0] for r in res)
-        reg = {"fecha": datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(), "lector": l,
-               "semilla": semilla, "lado": arena.LADO, "paginas": len(paginas), "cuenta": dict(cuenta),
-               "clases": [r[0] for r in res], "dif": [r[1] for r in res],
-               "segundos": {i: round(res[i][3], 2) for i in con_reloj}, "ocupado": ocupado,
-               "carpeta": carpeta, "tira": arena.huella(suya), **ctx}
-        datos = cargar()
-        datos[l] = reg
-        with open(RESULTADOS, "w") as f:
-            for k in sorted(datos):
-                f.write(json.dumps(datos[k], ensure_ascii=False) + "\n")
         print("%-16s %2d de %d  %s  (%.0f s)" % (l, cuenta["bien"], len(paginas), dict(cuenta), time.time() - t0), flush=True)
 
 
@@ -198,7 +240,7 @@ def web(_args):
     semillas = sorted({datos[l]["semilla"] for l in ids})
     ver, plan = muestra(), corrientes.plan()
     salida = {"generado": max(r["fecha"] for r in datos.values())[:10], "maquina": arena.maquina(),
-              "paginas": corrientes.PAGINAS, "cargadas": corrientes.PAGINAS - corrientes.CARGADAS,
+              "paginas": corrientes.PAGINAS, "cargadas": corrientes.CALMADAS - corrientes.CARGADAS,
               "limite": corrientes.SEGUNDOS_CARGADA, "tipos": [{"id": t, "desc": d} for t, d in corrientes.TIPOS.items()],
               "muestra": ver, "muestra_tipos": [list(plan[i][0]) for i in ver],
               "referencias": {s: imagen(ruta_respuesta(s), "referencia_%s" % s) for s in semillas},
@@ -220,6 +262,7 @@ def main():
     m = sub.add_parser("medir")
     m.add_argument("--lectores", nargs="+", default=[l for l in arena.LECTORES if l not in arena.SIN_MEDIR])
     m.add_argument("--corpus", default=CORPUS, help="carpeta del corpus (por defecto, out/corrientes)")
+    m.add_argument("--nuevas", action="store_true", help="solo las páginas añadidas desde la última medición de cada lector")
     m.set_defaults(fn=medir)
     sub.add_parser("tabla").set_defaults(fn=tabla)
     sub.add_parser("web").set_defaults(fn=web)

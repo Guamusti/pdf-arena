@@ -1,5 +1,5 @@
 // Adaptador de Poppler (el motor de Evince, Okular, pdftoppm...), vía poppler-cpp. Protocolo: ver comun.h.
-// Se compila con `medir/arena.py compilar` usando pkg-config poppler-cpp.
+// Se compila con `medir/arena.py compilar` usando pkg-config poppler-cpp y fontconfig.
 #include <cstdlib>
 #include <memory>
 #include <string>
@@ -8,7 +8,26 @@
 #include <poppler-page-renderer.h>
 #include <poppler-image.h>
 #include <poppler-version.h>
+#include <fontconfig/fontconfig.h>
 #include "comun.h"
+
+// Las fuentes que el PDF no trae, Poppler las pide a fontconfig, que en un Mac las encuentra en ficheros .ttc, con varias dentro.
+// Poppler 24.04 dibuja siempre la primera, así que se quedaba sin negritas ni cursivas (visto el 30-12-2026). Sin los .ttc de letras
+// latinas usa las equivalentes que van sueltas (Arial Bold.ttf...). Los demás se quedan: no tienen quien los sustituya.
+static void fuentes_sueltas() {
+    static const char *TTC[] = {"Helvetica", "HelveticaNeue", "Times", "Courier", "Palatino", "Avenir*", "Optima", "Menlo", "LucidaGrande",
+        "Supplemental/AmericanTypewriter", "Supplemental/Athelas", "Supplemental/Baskerville", "Supplemental/Bodoni*", "Supplemental/Chalk*",
+        "Supplemental/Charter", "Supplemental/Cochin", "Supplemental/Copperplate", "Supplemental/Didot", "Supplemental/Futura",
+        "Supplemental/Galvji", "Supplemental/GillSans", "Supplemental/Hoefler*", "Supplemental/Iowan*", "Supplemental/Marion",
+        "Supplemental/PTSans", "Supplemental/PTSerif", "Supplemental/Rockwell", "Supplemental/Seravek", "Supplemental/SnellRoundhand",
+        "Supplemental/SuperClarendon"};
+    std::string x = "<?xml version=\"1.0\"?><fontconfig><selectfont><rejectfont>";
+    for (const char *f : TTC) x += std::string("<glob>/System/Library/Fonts/") + f + ".ttc</glob>";
+    x += "</rejectfont></selectfont></fontconfig>";
+    FcConfig *c = FcInitLoadConfig();
+    if (c && FcConfigParseAndLoadFromMemory(c, reinterpret_cast<const FcChar8 *>(x.c_str()), FcTrue) && FcConfigBuildFonts(c))
+        FcConfigSetCurrent(c);
+}
 
 int main(int argc, char **argv) {
     if (argc < 5) {
@@ -20,6 +39,7 @@ int main(int argc, char **argv) {
     evento_motor("Poppler", poppler::version_string().c_str());
 
     double t = ahora();
+    fuentes_sueltas();
     std::unique_ptr<poppler::document> doc(poppler::document::load_from_file(fichero));
     if (!doc) { evento_error("abrir", 0, "no se pudo abrir el documento"); return 1; }
     int n = doc->pages();

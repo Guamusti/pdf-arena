@@ -214,7 +214,7 @@
     // Páginas corrientes
     corrCelda: (n, m) => `${n} giuste sulle ${m} pagine che lo contengono`,
     corrIntro1: n => `Un motore può brillare con i mostri e non saper dipingere un triangolo. Qui ci sono ${n} paginette senza malizia, ognuna con tre elementi comuni messi a caso, e ogni turno ne porta di nuove: né le forme, né i colori, né le parole si ripetono. Chi disegna il riquadro attorno al triangolo, invece del triangolo, è bocciato.`,
-    corrIntro2: (n, s) => `La risposta si calcola dalla stessa scena, senza alcun motore, e si confronta la pagina intera. L'ammorbidimento dei bordi non conta, ma ogni pagina è estratta in modo che si noti se manca uno qualsiasi dei suoi tre elementi. E si guarda anche da vicino: un buco, una cucitura o un pezzo in meno e la pagina è bocciata. Nemmeno la velocità conta, tranne nelle ultime ${n}, le pagine cariche: portano migliaia di timbri, maschere o mesh, come una planimetria o una mappa, e ci sono ${s} secondi per consegnarne ognuna.`,
+    corrIntro2: (n, s) => `La risposta si calcola dalla stessa scena, senza alcun motore, e si confronta la pagina intera. L'ammorbidimento dei bordi non conta, ma ogni pagina è estratta in modo che si noti se manca uno qualsiasi dei suoi tre elementi. E si guarda anche da vicino: un buco, una cucitura o un pezzo in meno e la pagina è bocciata. Nemmeno la velocità conta, tranne nelle ${n} pagine cariche: portano migliaia di timbri, maschere o mesh, come una planimetria o una mappa, e ci sono ${s} secondi per consegnarne ognuna.`,
     leyCorr: 'Ogni colonna è un elemento: in quante delle pagine che lo contengono il lettore ci azzecca (✓, in tutte). Una pagina sbagliata conta nelle sue tre colonne, quindi quello che un motore non sa fare è ciò che ha la colonna più bassa.',
     corrMuestraTitulo: 'Qualcuna, per farti un\'idea',
     corrMuestraIntro: n => `Le stesse ${n} pagine per tutti, e insieme contengono tutti gli elementi. Scegli un lettore e guarda che cosa ne ha fatto.`,
@@ -274,6 +274,7 @@
       fotos: "la stessa foto",
       parches: "mesh cariche",
       ida: "avanti e indietro",
+      negrita: "neretto finto",
     },
 
     // PDFs reales
@@ -1461,6 +1462,7 @@
       fotos: "La stessa foto grande, decine di volte.",
       parches: "Mesh da migliaia di patch o da centomila triangoli.",
       ida: "Tratti che passano mille volte dallo stesso punto e motivi che si pestano.",
+      negrita: "Piccoli caratteri cinesi con il finto neretto di Word: riempiti e ripassati sul bordo con una linea sottilissima.",
     },
 
     subpruebas: {
