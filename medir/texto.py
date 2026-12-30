@@ -15,7 +15,7 @@ La página está `bien` si no fallan más de dos letras de cada cien y no falta 
 encajar la letra en el píxel) y cazan los fallos provocados: ver HISTORIAL.md.
 
   python3 letras.py [--semilla N]              # el corpus, en out/letras
-  python3 medir/texto.py {medir|tabla} [--lectores ...]
+  python3 medir/texto.py {medir|rejuzgar} [--lectores ...]
 """
 import argparse
 import collections
@@ -82,7 +82,10 @@ class Hoja:
     def __init__(self, ruta):
         d = np.load(ruta)
         self.cajas, self.linea, self.fondo, self.tintas = d["cajas"], d["linea"], d["fondo"], d["tintas"]
-        self.corte = [RENGLON_FINA if "fina" in c else RENGLON for c in d["caras"]]
+        # los renglones de la misma cara y el mismo cuerpo (las columnas de un texto vertical, que son cortas) se juzgan juntos
+        grupo = {}
+        self.grupo = [grupo.setdefault(k, len(grupo)) for k in zip(d["caras"].tolist(), d["px"].tolist())]
+        self.corte = [RENGLON_FINA if "fina" in c else RENGLON for c, _ in grupo]
         tam = [(int(f1 - f0), int(k1 - k0)) for f0, k0, f1, k1 in self.cajas]
         capas, malas, clases, p, q, n = d["capas"], d["malas"], d["clases"], 0, 0, 0
         self.letras = []
@@ -119,7 +122,7 @@ class Hoja:
             dif = float(e[k])
             c2 = _corridas(suave(b), h, w, True)
             suya = float(np.abs(c2 - a2).sum((1, 2)).min())
-            r = renglones.setdefault(int(n), [0.0, 0.0, {}])
+            r = renglones.setdefault(self.grupo[n], [0.0, 0.0, {}])
             r[0] += dif
             r[1] += borde
             clase = ""
@@ -149,7 +152,7 @@ class Hoja:
                 malos[n] = "borroso"
             elif any(s[0] > SE_NOTA[0] * s[3] and s[1] > ESTILO * s[2] for s in d.values()):
                 malos[n] = "estilo"
-        return [c or malos.get(int(n), "") for c, n in zip(out, self.linea)]
+        return [c or malos.get(self.grupo[n], "") for c, n in zip(out, self.linea)]
 
 
 CASILLA = 16            # lado al que se llevan las letras para compararlas
@@ -227,7 +230,8 @@ def juzga_estandar(img, d):
         cursiva = "Oblique" in l["fuente"] or "Italic" in l["fuente"]
         juego = letras.LETRAS_EST if l["fuente"] != "Symbol" else "".join(letras.GRIEGAS_EST)
         # la Courier no se parece a ninguna Noto: tiene remates, como la de libro, y el ancho de la de máquina
-        caras = [l["cara"]] + ([l["cara"].replace("mono", "serif")] if l["cara"].startswith("mono") else [])
+        # y la Symbol vale también sin remates (con los anchos de la Symbol, eso sí: con otros, las letras se corren)
+        caras = [l["cara"]] + ([l["cara"].replace("mono", "serif")] if l["cara"].startswith("mono") else ["sans"] if l["fuente"] == "Symbol" else [])
         plantillas = [_plantillas(k, juego, px) for k in caras]
         aire = letras.AIRE * px * 0.5
         # al enderezar, la letra se mueve un poco respecto a su casilla: se busca el corrimiento común del renglón
@@ -329,8 +333,7 @@ def medir(args):
                 res.append((estado, ex.submit(juzgar, img, args.corpus, i)))
             res = [(e or r.result()[0], *r.result()[1:]) for e, r in res]
         reg = {"fecha": datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(), "lector": l, "semilla": indice["semilla"], "lado": arena.LADO,
-               "paginas": len(res), "bien": sum(r[0] == "bien" for r in res), "letras": sum(r[2] for r in res), "letras_bien": sum(r[1] for r in res),
-               "clases": [r[0] for r in res], "por_pagina": [[r[1], r[2]] for r in res], "fallos": [r[3] for r in res], "carpeta": carpeta, **ctx}
+               **cuentas(res), "carpeta": carpeta, **ctx}
         if args.salida:
             with open(args.salida, "a") as f:
                 f.write(json.dumps(reg, ensure_ascii=False) + "\n")
@@ -339,6 +342,37 @@ def medir(args):
             for i, (c, b, n, d) in zip(cuales, res):
                 if c != "bien" or b < n:
                     print("    %2d %-34s %-8s %d/%d %s" % (i, letras.PLAN[i][1], c, b, n, d))
+
+
+def cuentas(res):
+    return {"paginas": len(res), "bien": sum(r[0] == "bien" for r in res), "letras": sum(r[2] for r in res), "letras_bien": sum(r[1] for r in res),
+            "clases": [r[0] for r in res], "por_pagina": [[r[1], r[2]] for r in res], "fallos": [r[3] for r in res]}
+
+
+def _rejuzga(a):
+    from PIL import Image
+    l, carpeta, i, clase, corpus = a
+    f = os.path.join(arena.ruta_medicion(l, carpeta), "texto_p%02d.webp" % i)
+    if not os.path.exists(f):
+        return clase, 0, juzgar(None, corpus, i)[2], {}
+    return juzgar(np.asarray(Image.open(f).convert("RGB")), corpus, i)
+
+
+def rejuzgar(args):
+    """Tras cambiar el criterio: los dibujos guardados, otra vez, sin volver a medir. El corpus tiene que ser el mismo."""
+    with open(os.path.join(args.corpus, "indice.json")) as f:
+        semilla = json.load(f)["semilla"]
+    datos = cargar()
+    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 3)) as ex:
+        for l, r in datos.items():
+            if r["semilla"] != semilla:
+                raise SystemExit("%s se midió con la semilla %s, y el corpus es de la %s" % (l, r["semilla"], semilla))
+            antes = r["bien"]
+            r.update(cuentas(list(ex.map(_rejuzga, [(l, r["carpeta"], i, c, args.corpus) for i, c in enumerate(r["clases"])]))))
+            print("%-16s %d -> %d" % (l, antes, r["bien"]), flush=True)
+    with open(RESULTADOS, "w") as f:
+        for l in sorted(datos):
+            f.write(json.dumps(datos[l], ensure_ascii=False) + "\n")
 
 
 def main():
@@ -350,6 +384,9 @@ def main():
     m.add_argument("--salida", default=RESULTADOS)
     m.add_argument("--detalle", action="store_true", help="enseña cada página con algo mal")
     m.set_defaults(fn=medir)
+    m = sub.add_parser("rejuzgar")
+    m.add_argument("--corpus", default=CORPUS)
+    m.set_defaults(fn=rejuzgar)
     args = ap.parse_args()
     args.fn(args)
 
