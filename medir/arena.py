@@ -153,6 +153,10 @@ TARTESOPDF_BUN_SHA256 = 'b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe438826164
 SANGUINA_TAG = 'v0.1.9'
 SANGUINA_BLOOD = '0.0.23'
 SANGUINA_BLOOD_SHA256 = 'f211878a859e2c230a952092a10b07979783afc18d68ab321f4ea927c3e34355'  # blood-0.0.23-macos-arm64.tar.gz
+# Commit de Haydee que se compila y el Odin oficial con el que se compila (ver compilar).
+HAYDEE_COMMIT = 'fceaf6ffb21d01e2a33a4df34a81430c9281f9bb'
+HAYDEE_ODIN = 'dev-2026-12a'
+HAYDEE_ODIN_SHA256 = '01f5c5149b86472ada5637d78bd8f21d65ff33c50039516bcc6358f321c138a1'  # odin-macos-arm64-dev-2026-12a-christmas.tar.gz
 
 
 def cargo_bin():
@@ -163,6 +167,11 @@ def cargo_bin():
 def go_bin():
     """Go instalado en lectores/go (ver HISTORIAL.md) o, si no, el del PATH."""
     return primero('go/instalado/bin/go') or shutil.which('go')
+
+
+def odin_bin():
+    """Odin instalado en lectores/odin o, si no, el del PATH."""
+    return primero('odin/*/odin') or shutil.which('odin')
 
 
 def php_bin():
@@ -723,6 +732,25 @@ def compilar(_args):
             ['git', 'clone', '-q', '--depth', '1', '--branch', EMIPDF_TAG, 'https://github.com/emidevv/emipdf.git', dir_emipdf],
             ['make', '-C', dir_emipdf, f'MUPDF={mupdf}', f'LIBDIR={os.path.join(mupdf, "build/release")}'],
             ['cp', os.path.join(dir_emipdf, 'emipdf'), os.path.join(BIN, 'emipdf')]])]))
+    # Haydee: motor propio en Odin puro, sin dependencias externas (solo core: de Odin). Si no hay odin
+    # en lectores/odin ni en el PATH, descarga el binario oficial (SHA-256 fijado) dentro de lectores/odin.
+    dir_haydee = os.path.join(LECT, 'haydee')
+    dir_odin = os.path.join(LECT, 'odin', HAYDEE_ODIN)
+    tar_odin = f'odin-macos-arm64-{HAYDEE_ODIN}-christmas.tar.gz'
+    odin = os.path.join(dir_odin, 'odin')
+    trabajos.append(('haydee', ['sh', '-ec', f'''
+        if [ ! -x {shlex.quote(odin)} ]; then
+            mkdir -p {shlex.quote(dir_odin)} && cd {shlex.quote(dir_odin)}
+            curl -fsSLO https://github.com/odin-lang/Odin/releases/download/{HAYDEE_ODIN}/{tar_odin}
+            echo "{HAYDEE_ODIN_SHA256}  {tar_odin}" | shasum -a 256 -c - >/dev/null
+            tar -xzf {tar_odin} --strip-components=1 && rm {tar_odin}
+        fi
+        rm -rf {shlex.quote(dir_haydee)}
+        git clone -q https://github.com/yabirgb/haydee.git {shlex.quote(dir_haydee)}
+        git -C {shlex.quote(dir_haydee)} checkout -q {HAYDEE_COMMIT}
+        {shlex.quote(odin)} build {shlex.quote(os.path.join(dir_haydee, 'src', 'main_arena.odin'))} -file \\
+            -vet -integer-division-by-zero:trap -o:speed -microarch:native \\
+            -define:MAX_DIMENSIONS=4294836225 -out:{shlex.quote(os.path.join(BIN, 'haydee'))}''']))
     for nombre, cmd in trabajos:
         r = subprocess.run(cmd, capture_output=True, text=True)
         print(f'{nombre}: {"ok" if r.returncode == 0 else "ERROR"}')
@@ -1333,6 +1361,7 @@ TEXTO_LECTORES = """\
 - **[lectorJavaPhpero](medir/adaptadores/lectorjavaphpero/README.md)**: motor propio, sin MuPDF ni PDFium y sin dependencias, repartido entre PHP y Java, que se necesitan el uno al otro: PHP abre el documento (xref, objetos, cifrado, páginas y fuentes) y Java interpreta los contenidos y dibuja, pidiéndole a PHP por una tubería cada objeto y cada letra. Se mide con los dos procesos: el tiempo incluye arrancar la máquina virtual de Java. Dibuja con todos los núcleos.
 - **[OrwinkPDF](https://github.com/dafmdev/orwinkpdf)** (de [dafmdev](https://github.com/dafmdev)): motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias externas (solo librería estándar y POSIX): analizador, tabla XRef plana e indexación paralela de árboles de páginas, descompresor Inflate incremental con desfiltrado PNG vectorial, códecs propios (JPEG, CCITT, JBIG2; JPEG 2000, todavía no), cifrado RC4/AES, fuentes (TrueType, CFF, Type 1, Type 3, CID/Type0), funciones PostScript tipo 4 compiladas a registros SSA (el evaluador rápido, solo con AVX2: no en los Mac con chip de Apple), sombreados, transparencia y rasterizador paralelo por área cubierta. CMake lo descarga y compila desde la etiqueta fijada en su adaptador; su binario `orwinkpdf` ya es el adaptador.
 - **[Nova](https://github.com/alvarosh15/Nova)** (de [alvarosh15](https://github.com/alvarosh15)): motor propio en Rust puro (MIT), sin MuPDF ni PDFium, sin dependencias externas (solo `std`) y con `#![forbid(unsafe_code)]` en todos sus crates. Cargo lo descarga en la etiqueta fijada en `medir/arena.py`; su binario `nova` ya es el adaptador. Son propios el analizador perezoso (`pread`), el Deflate (secuencial, en streaming con predictores PNG/TIFF y en paralelo con memoria acotada), los códecs (LZW, RLE, ASCIIHex/85, CCITT G3/G4, JPEG progresivo/CMYK y escalado 1/2–1/8 en IDCT, JBIG2 T.88, JPEG 2000 T.800), el cifrado RC4/AES-128/256, las fuentes (TrueType con VM de bytecode acotada, CFF, Type 1, Type 3 y CMap), el compilador SSA de funciones PostScript tipo 4 con detección de ciclos de Brent, el color (perfiles ICC y los 16 modos de fusión), las sombras 1–7, la transparencia y el rasterizador de área cubierta por bandas con todos los núcleos (sin GPU ni JIT). Las rutas rápidas comprueban sus precondiciones y, si no se cumplen, siguen el camino general; para trazos con guiones o acumulaciones de figuras muy por debajo del píxel aplica cobertura acotada de fase/unión o supermuestreo determinista según umbrales geométricos (nunca por reloj). Entre páginas de una misma sesión reutiliza fuentes, imágenes y formularios (`RenderSession`). Lleva las tablas públicas BSD-3 de Adobe (AGL, `zapfdingbats.txt`, `cmap-resources` y `mapping-resources-pdf`, documentadas en `NOTICE`), resuelve las fuentes no incrustadas con las instaladas en el sistema operativo (con silueta geométrica de reserva) y convierte el `DeviceCMYK` sin perfil con los objetivos CIELAB FOGRA39L (ISO 12647-2) y compensación de punto negro ISO 18619. Si una página pide más trabajo o memoria de lo permitido, da un error en vez de entregarla a medias.
+- **[Haydee](https://github.com/yabirgb/haydee)** (de [yabirgb](https://github.com/yabirgb)): motor propio en Odin puro (MIT), sin MuPDF ni PDFium y sin dependencias externas (solo la biblioteca estándar `core:` de Odin). Se clona en el commit fijado en `medir/arena.py` y se compila `src/main_arena.odin` directamente a `lectores/bin/haydee` con `-o:speed -microarch:native`. Son propios el analizador perezoso con arenas acotadas e indexación iterativa de árboles de páginas, el Deflate paralelo con desfiltrado PNG SIMD, los códecs (LZW, RLE, ASCIIHex/85, CCITT, JPEG, JBIG2 y JPEG 2000), el cifrado RC4/AES-128/256, las fuentes (TrueType, CFF, Type 1, Type 3 y CMap iterativo, con fuente CJK de reserva documentada en `NOTICE`), las funciones PostScript tipo 4 compiladas a SSA/VM SIMD/AArch64 JIT con poda por aritmética afín reducida (RAA) por baldosa, los perfiles ICC v2/v4, las sombras y transparencia, y el rasterizador SoA por franjas con Shortcut Tree BVH y Sparse Strips en todos los núcleos (con topes duros de recursión, formularios y memoria).
 """
 
 TEXTO_DIBUJOS = (
