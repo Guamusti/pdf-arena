@@ -88,24 +88,57 @@ def cids_de_adobe():
         return json.load(f)
 
 
+@functools.lru_cache(1)
+def cids_altos():
+    """Lo mismo, para los caracteres de los planos 2 y 3: {CMap: {orden, letras: {cara: {letra: [CID]}}}}."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fuentes", "cids_altos.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+TRAMOS = {      # los códigos que hay en cada codificación, byte a byte
+    "utf-8": ("<00> <7F>", "<C280> <DFBF>", "<E08080> <EFBFBF>", "<F0808080> <F4BFBFBF>"),
+    "utf-16-be": ("<0000> <D7FF>", "<D800DC00> <DBFFDFFF>", "<E000> <FFFF>"),
+    "utf-32-be": ("<00000000> <0010FFFF>",)}
+
+
+def codigos_unicode(forma, de):
+    return {g: u.encode(forma, "surrogatepass") for g, u in de.items()}
+
+
+def cmap_unicode(forma, nombre, cids):
+    """Un CMap que pasa de esa codificación a los CID: {código: CID}; o, si los valores son texto, un /ToUnicode."""
+    texto = any(isinstance(v, str) for v in cids.values())
+    que = "bfchar" if texto else "cidchar"
+    filas = [f"<{b.hex()}> " + (f"<{v.encode('utf-16-be').hex()}>" if texto else str(v)) for b, v in cids.items()]
+    trozos = [filas[k:k + 90] for k in range(0, len(filas), 90)]
+    return (f"/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering ({'UCS' if texto else 'Identity'}) /Supplement 0 >> def\n"
+            f"/CMapName {nombre} def\n/CMapType {2 if texto else 1} def\n" + ("" if texto else "/WMode 0 def\n") + f"{len(TRAMOS[forma])} begincodespacerange\n" + "\n".join(TRAMOS[forma])
+            + "\nendcodespacerange\n" + "".join(f"{len(t)} begin{que}\n" + "\n".join(t) + f"\nend{que}\n" for t in trozos) + "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n")
+
+
 class Fuente:
     """Una fuente del PDF, de la clase que se diga, con esas letras. `cod(g)`: los bytes con que se escribe el glifo.
 
     Las raras: `base`, el nombre que lleve; `tabla`, lo que dice su tabla cmap, {glifo: letra}; `avances`, los anchos que da el PDF, {glifo: milésimas},
     si no son los de la fuente; `mas`, lo que se añade al diccionario; `metrica`, las medidas en vertical, de los CID; `tramos`, el /MissingWidth."""
 
-    def __init__(self, e, nombre, ls, clase, vertical=False, base=None, tabla=None, avances=None, mas="", metrica=None, tramos=None, nombra=None, liga=None):
-        """`nombra`: el nombre de algunos glifos. `liga`: las ligaduras que la fuente dice que hay que hacer, {(glifo, glifo...): ligadura}."""
+    def __init__(self, e, nombre, ls, clase, vertical=False, base=None, tabla=None, avances=None, mas="", metrica=None, tramos=None, nombra=None, liga=None, unicode=None, los_cid=None):
+        """`nombra`: el nombre de algunos glifos. `liga`: las ligaduras que la fuente dice que hay que hacer, {(glifo, glifo...): ligadura}.
+        `unicode`: (codificación, {glifo: carácter}), para escribir con sus códigos a través de un CMap propio. `los_cid`: (los CID que tienen que ir, los que se pueden usar)."""
         r, c = e.r, cara(nombre)
+        self.r = r
         adobe = None
         if clase.startswith("adobe:"):          # un CMap de los de Adobe, que no va en el fichero, y los CID de su colección
             clase, cmap = "adobe", clase[6:]
             orden, adobe = next((o, v["letras"]) for o, v in cids_de_adobe().items() if cmap in v["cmaps"])
             col = cids_de_adobe()[orden]["cmaps"].index(cmap)
+        elif clase.startswith("alto:"):         # y los que se escriben con dos códigos, de los planos 2 y 3
+            clase, cmap, col = "adobe", clase[5:], 0
+            orden, adobe = cids_altos()[cmap]["orden"], cids_altos()[cmap]["letras"][nombre]
         usados = sorted({l.g for l in ls if l.g >= 0})
         otros = [g for g in range(1, len(c.av)) if g not in usados]
         usados += sorted(set((liga or {}).values()) - set(usados))
-        glifos = usados + r.sample(otros, min(len(otros), 12)) + sorted({l.g for l in ls if l.g < 0})
+        glifos = usados + r.sample(otros, min(len(otros), 0 if los_cid else 12)) + sorted({l.g for l in ls if l.g < 0})
         r.shuffle(glifos)
         if adobe or clase == "tipo1_montada":   # solo las que tienen letra conocida
             self.de = {l.g: l.de[1] for l in ls if l.g >= 0}
@@ -139,7 +172,7 @@ class Fuente:
             if adobe:
                 cids = [0] + [adobe[self.de[g]][0] for g in glifos[1:]]
             elif clase in ("cid2_mapa", "cid0", "otf_mapa", "subrutinas", "cmap", "partida", "cuentas"):     # el CID no es el número del glifo
-                cids = [0] + sorted(r.sample(range(300, 9000), n - 1))
+                cids = [0] + sorted(r.sample(range(300, 9000), n - 1)) if not los_cid else self._elige(glifos, num, *los_cid)
             else:
                 cids = list(range(n))
             if tt:
@@ -181,7 +214,13 @@ class Fuente:
                     mapa = f"/CIDToGIDMap {e.flujo('', bytes(t))} 0 R"
             cid = e.obj(f"<< /Type /Font /Subtype /CIDFontType{2 if tt else 0} /BaseFont /{base} /CIDSystemInfo << /Registry (Adobe) /Ordering ({orden if adobe else 'Identity'}) /Supplement {6 if adobe else 0} >> "
                         f"/FontDescriptor {descriptor(f)} 0 R {'' if tramos else f'/DW {comun} '}{'/W [' + ' '.join(anchos) + ']' if anchos else ''} {mapa}{metrica(dict(zip(glifos, cids))) if metrica else ''} >>")
-            if clase == "cmap":                 # las treinta primeras, con un byte; las demás, con dos
+            if unicode:
+                forma, de = unicode
+                cod = codigos_unicode(forma, {g: de.get(g) or chr((0xF0000 if g >= 0 else 0x100000) + abs(g)) for g in glifos[1:]})
+                enc = "%d 0 R" % e.flujo(f"/Type /CMap /CMapName /{base[7:]}-H /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /WMode 0",
+                                         cmap_unicode(forma, f"/{base[7:]}-H", {cod[g]: cids[num[g]] for g in glifos[1:]}))
+                self._cod = cod
+            elif clase == "cmap":               # las treinta primeras, con un byte; las demás, con dos
                 cod = {}
                 for k, g in enumerate(glifos[1:]):
                     cod[g] = bytes([0x21 + k]) if k < 30 else bytes([0x81 + (k - 30) // 100, 0x40 + (k - 30) % 100])
@@ -209,7 +248,7 @@ class Fuente:
             glifos = [0] + [g for g in glifos[1:] if g in de or liga and g in liga.values()] + blanco
             num = {g: i for i, g in enumerate(glifos)}
             if clase == "tt_nombres":
-                tabla = {**AFII, **GRIEGAS, **LIGADAS, **{u: u for u in MAYUS + MINUS}}
+                tabla = {**{u: "uni%04X" % ord(u) for u in de.values()}, **AFII, **GRIEGAS, **LIGADAS, **{u: u for u in MAYUS + MINUS}}
                 libres = iter(r.sample(range(130, 250), len(de)))
                 cod = {g: next(libres) for g in de}
                 enc = "<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [" + " ".join(f"{k} /{tabla[de[g]]}" for g, k in cod.items()) + "] >>"
@@ -217,7 +256,7 @@ class Fuente:
                 cod = {g: u.encode("cp1252" if clase == "tt_winansi" else "mac_roman")[0] for g, u in de.items()}
                 enc = "/WinAnsiEncoding" if clase == "tt_winansi" else "/MacRomanEncoding"
             cod.update({g: 32 for g in blanco})
-            prog = tipos_letra.truetype(c, glifos, [((3, 1), [(ord(u), num[g]) for g, u in de.items()] + [(32, num[g]) for g in blanco])], mas=tabla_liga(num))
+            prog = tipos_letra.truetype(c, glifos, [((3, 1), [(ord(u), num[g]) for g, u in de.items()] + [(32, num[g]) for g in blanco])], mas=tabla_liga(num) or self._post(glifos, de))
         else:
             libres = r.sample([k for k in range(33, 255) if k not in (127, 160, 173)], n)
             cod = {g: 32 if g < 0 else libres[k] for k, g in enumerate(glifos)}
@@ -259,6 +298,26 @@ class Fuente:
                                  f"/FirstChar {ini} /LastChar {fin} /Widths [{anchos}] /Resources << >> >>")
             return
         self.res = e.recurso("/Font", f"<< /Type /Font /Subtype /{sub} /BaseFont /{base} /FirstChar {ini} /LastChar {fin} /Widths [{anchos}] /FontDescriptor {descriptor(f)} 0 R {extra}{mas} >>")
+
+    def _elige(self, glifos, num, fijos, otros):
+        """Los CID, de los que se dan: los fijos, siempre, y en letras que se ven."""
+        n = len(glifos) - 1
+        cids = [0] + sorted([*fijos, *self.r.sample(sorted(set(otros) - set(fijos)), n - len(fijos))])
+        libres = [i for i in range(1, n + 1) if glifos[i] >= 0 and cids[i] not in fijos]
+        for i in range(1, n + 1):
+            if glifos[i] < 0 and cids[i] in fijos:
+                j = libres.pop()
+                glifos[i], glifos[j] = glifos[j], glifos[i]
+                num[glifos[i]], num[glifos[j]] = i, j
+        return cids
+
+    def _post(self, glifos, de):
+        """Con nombres que no están en la lista de Adobe (uniXXXX), la norma manda buscarlos en la tabla post: ahí van."""
+        sabidas = {**AFII, **GRIEGAS, **LIGADAS}
+        if self.clase != "tt_nombres" or all(u in sabidas or u.isascii() for u in de.values()):
+            return None
+        nombres = [b".notdef"] + [b"uni%04X" % ord(de[g]) if g in de else b"space" for g in glifos[1:]]
+        return {b"post": struct.pack(">IIhhIIIII", 0x20000, 0, 0, 0, 0, 0, 0, 0, 0) + struct.pack(">H%dH" % len(glifos), len(glifos), *range(258, 258 + len(glifos))) + b"".join(bytes([len(x)]) + x for x in nombres)}
 
     def cod(self, g):
         return self._cod[g]

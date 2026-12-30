@@ -151,11 +151,11 @@ class PaginaFoto(Pagina):
         return " ".join(out)
 
     # -- las tiras
-    def tira(self, alto, celdas, pinta, ops, males=(), fino=False, tolera=1.0):
+    def tira(self, alto, celdas, pinta, ops, males=(), fino=False, tolera=1.0, tono=1.0):
         """Una franja a lo ancho de la página. `celdas`: los polígonos de cada letra que se juzga (o (polígonos, además), con lo que tiene que caber en
-        su casilla). `tolera`: cuánto más de lo normal se perdona en un trozo pequeño. `pinta(lapiz, mal)`: la dibuja, bien o con el fallo que se diga. `ops(B)`: sus operadores; `B`, de la tira a los puntos."""
+        su casilla). `tolera`: cuánto más de lo normal se perdona en un trozo pequeño; `tono`, en el color. `pinta(lapiz, mal)`: la dibuja, bien o con el fallo que se diga. `ops(B)`: sus operadores; `B`, de la tira a los puntos."""
         alto = math.ceil(alto)
-        self.tiras.append(dict(y=round(self.y), alto=alto, celdas=celdas, pinta=pinta, ops=ops, males=males, tolera=tolera))
+        self.tiras.append(dict(y=round(self.y), alto=alto, celdas=celdas, pinta=pinta, ops=ops, males=males, tolera=tolera, tono=tono))
         self.y = round(self.y) + alto + 3
 
     def acaba(self, env):
@@ -177,7 +177,7 @@ class PaginaFoto(Pagina):
     def respuesta(self):
         w, h = self.ancho, self.alto
         img = np.ones((h, w, 3), np.float32) * self.fondo
-        cajas, tira, fotos, sin, mascaras, males, clases, contraste, holgura = [], [], [], [], [], [], [], [], []
+        cajas, tira, fotos, sin, mascaras, males, clases, contraste, holgura, tono = [], [], [], [], [], [], [], [], [], []
         for n, t in enumerate(self.tiras):
             y, a = t["y"], t["alto"]
             m = 8 if a * w < 160000 else 5
@@ -213,12 +213,13 @@ class PaginaFoto(Pagina):
                 tira.append(n)
                 contraste.append(c)
                 holgura.append(t["tolera"])
+                tono.append(t["tono"])
                 fotos.append(A)
                 sin.append(S)
                 mascaras.append(tapado)
                 clases.append(len(malas))
                 males.append([b[s] for b in malas])
-        return img, dict(foto=1, cajas=cajas, linea=tira, capas=fotos, sin=sin, mascaras=mascaras, malas=males, contraste=contraste, holgura=holgura, fondo=self.fondo,
+        return img, dict(foto=1, cajas=cajas, linea=tira, capas=fotos, sin=sin, mascaras=mascaras, malas=males, contraste=contraste, holgura=holgura, tono=tono, fondo=self.fondo,
                          males=[list(t["males"]) for t in self.tiras])
 
     # -- lo que se repite

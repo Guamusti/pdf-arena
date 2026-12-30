@@ -19,7 +19,7 @@ RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fuentes", "letr
 @functools.lru_cache(1)
 def _datos():
     d, ind = {}, {}
-    for ruta in (RUTA, RUTA.replace("letras.npz", "ligaduras.npz")):
+    for ruta in (RUTA, *(RUTA.replace("letras.npz", x) for x in ("ligaduras.npz", "unicode.npz"))):
         with np.load(ruta) as z:
             ind.update(json.loads(z["indice"].tobytes().decode()))
             d.update({k: z[k] for k in z.files if k != "indice"})

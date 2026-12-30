@@ -169,7 +169,7 @@ class Foto:
     def __init__(self, ruta):
         d = np.load(ruta)
         self.cajas, self.tira, self.contraste, self.fondo = d["cajas"], d["linea"], d["contraste"], d["fondo"]
-        self.holgura = d["holgura"]
+        self.holgura, self.tono = d["holgura"], d["tono"] if "tono" in d else np.ones(len(d["holgura"]))
         capas, sin, masc, malas, p, q = d["capas"], d["sin"], d["mascaras"], d["malas"], 0, 0
         self.letras = []
         f = np.float32(255)
@@ -192,7 +192,7 @@ class Foto:
         img = np.pad(img, ((1, 1), (1, 1), (0, 0)), mode="edge")
         suaves = np.stack([suave(img[..., i]) for i in range(3)], 2)
         out, tiras = [], {}
-        for (f0, k0, f1, k1), n, c0, holgura, (a, s, m, borde, malas) in zip(self.cajas, self.tira, self.contraste, self.holgura, self.letras):
+        for (f0, k0, f1, k1), n, c0, holgura, tono, (a, s, m, borde, malas) in zip(self.cajas, self.tira, self.contraste, self.holgura, self.tono, self.letras):
             h, w, c = f1 - f0, k1 - k0, abs(float(c0))
             z, z2 = img[f0:f1 + 2, k0:k1 + 2], suaves[f0:f1 + 2, k0:k1 + 2]
             cs = [z[1 + y:1 + y + h, 1 + x:1 + x + w] for y, x in PASOS]
@@ -217,7 +217,7 @@ class Foto:
                 dentro = (suave3(m) > 0.97) & (vv > (0.5 * c) ** 2) & lisa
                 if m.sum() >= 8 and peso.sum() >= 4 and float((t * peso).sum() / peso.sum()) < FALTA:
                     clase = "falta"
-                elif dentro.sum() >= 6 and float(np.abs(np.median((b - a)[dentro], 0)).max()) > max(COLOR, TONO * c):
+                elif dentro.sum() >= 6 and float(np.abs(np.median((b - a)[dentro], 0)).max()) > max(COLOR, TONO * c) * tono:
                     clase = "color"
             if clase:
                 pass

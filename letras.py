@@ -35,6 +35,7 @@ from letras_base import ESTILO, GORDA, GRIEGAS, MARGEN, MAYUS, MINUS, PARECIDA, 
 from tipos_letra import cara  # noqa: E402
 import letras_ligadas  # noqa: E402
 import letras_mas  # noqa: E402
+import letras_unicode  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(RAIZ, "out", "letras")
@@ -230,6 +231,7 @@ WIN = MAYUS + MINUS + "áéíóúñçüßøåæœŒ€ÀÊÎÕ«»¿¡“”‘�
 MAC = MAYUS + MINUS + "áéíóúñçüßøåæœŒÀÕ«»¿¡“”‘’–—…©®°±ÄÖÉ"
 CIR = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюяЁё"
 
+DENSAS_S, DENSAS_T, DENSAS_J = "齉爨鹰魔囊罐警繁藏赢籍灌饕餮疆麟", "齉爨鷹魔囊罐鍾繁藏籍贏灌饕餮疆麟龍鬱".replace("鬱", ""), "薔薇憂鬱鷹鍵魑魅魍魎顰蹙警響龍靴麺"
 PLAN = [
     # (sección, qué es, lo que se escribe)
     ("alfabetos", "latín", _alfabeto("latin", *LATINAS)),
@@ -408,6 +410,14 @@ PLAN = [
     ("ligaduras", "de programar", letras_ligadas.codigo),
     ("ligaduras", "árabes y armenias", letras_ligadas.otras),
     ("sin incrustar", "Helvetica y Times con fi y fl", _estandar(("Helvetica", "lig_sans"), ("Helvetica-Bold", "lig_sans_b"), ("Times-Roman", "lig_serif"), ("Times-Bold", "lig_serif_b"), juego=LIGADAS_EST)),
+    # la tercera (30-12-2026): Unicode, y más negrita inventada
+    *(("unicode", que, hace) for que, hace in letras_unicode.PAGINAS),
+    ("escritura", "la negrita que inventa Word, en los caracteres más cargados", _operador(*[(c, x, dict(modo=2, grosor=0.026, clase=v, trampa_gorda=True, que=q)) for c, x, v, q in (
+        ("chino_s", 30, "cid0", DENSAS_S), ("chino_t", 26, "cid2", DENSAS_T), ("japones", 24, "cid0", DENSAS_J), ("chino_t_serif", 22, "cid0", DENSAS_T), ("chino_s", 20, "tipo1c", DENSAS_S), ("japones_serif", 18, "cid0", DENSAS_J),
+        ("chino_t", 17, "cid0", DENSAS_T), ("chino_s_serif", 16, "cid2", DENSAS_S), ("japones", 15, "cid0", DENSAS_J), ("chino_s", 14, "cid0", DENSAS_S))])),
+    ("menuda", "chino en negrita, y muy cargado", _operador(*[(c, x, dict(clase=v, que=q)) for c, x, v, q in (
+        ("chino_s_b", 20, "cid0", DENSAS_S), ("chino_t_b", 18, "cid2", DENSAS_T), ("japones_b", 17, "cid0", DENSAS_J), ("chino_t_serif_b", 16, "cid0", DENSAS_T), ("chino_s_b", 15, "tipo1c", DENSAS_S), ("japones_b", 14, "cid2", DENSAS_J),
+        ("chino_t_b", 13, "cid0", DENSAS_T), ("chino_s_serif_b", 13, "cid0", DENSAS_S), ("japones_serif_b", 12, "cid0", DENSAS_J), ("chino_s_b", 12, "cid2", DENSAS_S))])),
 ]
 PAGINAS = len(PLAN)
 # Las de letra clara sobre fondo oscuro. Siempre las mismas, y sin caracteres de muchos trazos: hay motores maduros que ahí engordan la letra.
@@ -431,7 +441,7 @@ def guarda(ruta, d):
     if "foto" in d:                             # el dibujo de cada casilla, sin la letra, su mancha y cada fallo
         b = lambda v: np.concatenate([np.round(np.clip(x, 0, 1) * 255).astype(np.uint8).ravel() for x in v]) if v else np.zeros(0, np.uint8)
         np.savez_compressed(ruta, foto=np.array(1), cajas=np.array(d["cajas"], np.int32), linea=np.array(d["linea"], np.int32), capas=b(d["capas"]), sin=b(d["sin"]), mascaras=b(d["mascaras"]),
-                            malas=b([x for m in d["malas"] for x in m]), cuantas=np.array([len(m) for m in d["malas"]], np.int32), contraste=np.array(d["contraste"], np.float32), holgura=np.array(d["holgura"], np.float32), fondo=np.array(d["fondo"], np.float32))
+                            malas=b([x for m in d["malas"] for x in m]), cuantas=np.array([len(m) for m in d["malas"]], np.int32), contraste=np.array(d["contraste"], np.float32), holgura=np.array(d["holgura"], np.float32), tono=np.array(d["tono"], np.float32), fondo=np.array(d["fondo"], np.float32))
         return
     b = lambda v: np.concatenate([np.round(x * 255).astype(np.uint8).ravel() for x in v]) if v else np.zeros(0, np.uint8)
     np.savez_compressed(ruta, cajas=np.array(d["cajas"], np.int32), linea=np.array(d["linea"], np.int32), capas=b(d["capas"]),

@@ -5,9 +5,10 @@ devanagari. Se ejecuta una vez, al añadir letras o palabras; el generador no lo
 
 Hace falta fontTools (4.66), hb-shape (HarfBuzz 10) y las fuentes, sin hinting, de notofonts.github.io y noto-cjk:
 
-  python3 fuentes/preparar.py CARPETA_CON_LAS_FUENTES [ligaduras]
+  python3 fuentes/preparar.py CARPETA_CON_LAS_FUENTES [ligaduras | unicode]
 
-Con `ligaduras` hace fuentes/ligaduras.npz, que lleva también Fira Code 6.2 (github.com/tonsky/FiraCode).
+Con `ligaduras` hace fuentes/ligaduras.npz, que lleva también Fira Code 6.2 (github.com/tonsky/FiraCode). Con `unicode`, fuentes/unicode.npz: las
+escrituras raras (notofonts.github.io), y los emojis de Noto Emoji y Noto Color Emoji (github.com/google/fonts, ofl/).
 
 Las fuentes son de The Noto Project Authors y de Adobe, con la licencia SIL Open Font License 1.1 (fuentes/OFL.txt).
 """
@@ -237,5 +238,197 @@ def ligaduras():
     print("ligaduras.npz: %.2f MB" % (os.path.getsize(os.path.join(AQUI, "ligaduras.npz")) / 1e6))
 
 
+# Unicode (30-12-2026): símbolos y escrituras de todos los planos, marcas que se amontonan, controles que no se ven y emojis.
+def _de(a, b, paso, n, de=3):
+    """Palabras inventadas con letras de ese tramo, de tres en tres, dando saltos."""
+    v = [chr(a + (k * paso) % (b - a + 1)) for k in range(n * de)]
+    return " ".join("".join(v[k:k + de]) for k in range(0, len(v), de))
+
+
+def _zalgo(base, arriba, abajo):
+    """Cada letra, con varias marcas encima y debajo."""
+    return "".join(u + "".join(arriba[(k * 5 + i * 7) % len(arriba)] for i in range(2 + k % 3)) + "".join(abajo[(k * 3 + i * 5) % len(abajo)] for i in range(1 + k % 3))
+                   for k, u in enumerate(base))
+
+
+ARRIBA = "\u0300\u0301\u0302\u0303\u0304\u0306\u0307\u0308\u030a\u030b\u030c\u030d\u0311\u0312\u033d\u0342\u0346\u034a\u0350\u0357\u035b\u0363\u0364\u0365\u0366\u0367"
+ABAJO = "\u0316\u0317\u0318\u0319\u031c\u031d\u031e\u031f\u0320\u0323\u0324\u0325\u0329\u032a\u032b\u032c\u032d\u032e\u032f\u0330\u0331\u0332\u0333\u0339\u033a\u033b"
+NOTO = "NotoSans%s-Regular.ttf"
+UNICODE = {
+    # escrituras antiguas, casi todas del plano 1
+    "u_jeroglifico": (NOTO % "EgyptianHieroglyphs", "𓀀𓀁𓁐 𓂀𓂋𓃀 𓃒𓃠𓃭 𓄿𓅓𓅱 𓆈𓆓𓆣 𓇋𓇯𓇳 𓈖𓈘𓉐 𓉔𓊖𓊪 𓋴𓋹𓌀 𓍯𓎛𓎡 𓏏𓏛𓐍 𓀭𓁹𓂝 𓂧𓃻𓄣 𓅨𓆑𓇼"),
+    "u_cuneiforme": (NOTO % "Cuneiform", "𒀀𒀭 𒀸𒁀 𒁉𒁹 𒂗𒂍 𒃲𒄀 𒄑𒄿 𒅆𒅗 𒆍𒆠 𒆳𒇻 𒈗𒈠 𒈾𒉌 𒊏𒊕 𒋗𒋻 𒌋𒌓 𒌷𒍑 𒐫 𒀱 𒈙 𒄡"),
+    "u_lineal": (NOTO % "LinearB", "𐀀𐀁𐀂 𐀃𐀄𐀅 𐀆𐀇𐀈 𐀊𐀋𐀍 𐀏𐀐𐀑 𐀒𐀓𐀔 𐀖𐀗𐀘 𐀙𐀚𐀛 𐀞𐀟𐀠 𐀡𐀢𐀣 𐀤𐀥𐀦 𐂀𐂁𐂂 𐂃𐂄𐂅 𐃠𐃡𐃢"),
+    "u_gotico": (NOTO % "Gothic", "𐌰𐍄𐍄𐌰 𐌿𐌽𐍃𐌰𐍂 𐌸𐌿 𐌹𐌽 𐌷𐌹𐌼𐌹𐌽𐌰𐌼 𐍅𐌴𐌹𐌷𐌽𐌰𐌹 𐌽𐌰𐌼𐍉 𐌸𐌴𐌹𐌽 𐌵𐌹𐌼𐌰𐌹 𐍈𐌰𐌽 𐌲𐌿𐌳 𐌱𐍂𐍉𐌸𐌰𐍂 𐌾𐌴𐍂 𐌺𐌰𐌹𐌶𐌰𐍂"),
+    "u_fenicio": (NOTO % "Phoenician", _de(0x10900, 0x10915, 5, 14)),
+    "u_italico": (NOTO % "OldItalic", _de(0x10300, 0x1031E, 7, 14)),
+    "u_deseret": (NOTO % "Deseret", _de(0x10400, 0x1044F, 11, 14, 4)),
+    "u_runas": (NOTO % "Runic", "ᚠᚢᚦᚨᚱᚲ ᚷᚹᚺᚾᛁᛃ ᛇᛈᛉᛊ ᛏᛒᛖᛗᛚᛜ ᛟᛞ ᛋᛁᚷ ᚱᚢᚾᚨᛉ ᛗᛖᚾᚾ ᚠᛖᚺᚢ ᛚᚨᚷᚢ ᛞᚨᚷᚨᛉ"),
+    "u_ogam": (NOTO % "Ogham", "ᚋᚐᚊᚔ ᚁᚂᚃᚄ ᚅᚆᚇᚈ ᚉᚌᚍᚎ ᚏᚑᚒᚓ ᚕᚖᚗ ᚘᚙᚚ"),
+    "u_anatolio": (NOTO % "AnatolianHieroglyphs", _de(0x14400, 0x14640, 37, 14, 2)),
+    # vivas
+    "u_adlam": (NOTO % "Adlam", "𞤀𞤣𞤤𞤢𞤥 𞤆𞤵𞤤𞤢𞤪 𞤖𞤫𞤱𞤼𞤵 𞤅𞤢𞤲𞤺𞤢 𞤃𞤭𞤴𞤮 𞤔𞤢𞤪𞤢𞤥𞤢 𞤚𞤢𞤲𞤣𞤢 𞤑𞤮𞤪𞤲𞤮𞤤 𞤐𞤣𞤭𞤴𞤢𞤥 𞥑𞥒𞥓"),
+    "u_nko": (NOTO % "NKo", "ߒߞߏ ߞߊ߲ߜߍ ߛߏ߯ ߡߊ߲߬ߘߋ߲ ߘߎ߱ ߓߊߡߊ߲ߞߏ߫ ߟߊߡߌߣߊ߬ ߣߌ߫ ߝߘߊ߬ߝߌ߲"),
+    "u_mongol": (NOTO % "Mongolian", "ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ ᠤᠯᠤᠰ ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠰᠠᠶᠢᠨ ᠡᠮᠡᠭᠡᠯ ᠴᠢᠩᠭᠢᠰ ᠲᠠᠯᠠ ᠮᠣᠷᠢ"),
+    "u_tibetano": ("NotoSerifTibetan-Regular.ttf", "བོད་སྐད ༄༅། ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ བཀྲ་ཤིས་བདེ་ལེགས སངས་རྒྱས རྫོགས་ཆེན སྤྱན་རས་གཟིགས བསྒྲུབས ཧཱུྃ ཀྵ རྐྱེན"),
+    "u_javanes": (NOTO % "Javanese", "ꦧꦱꦗꦮ ꦲꦏ꧀ꦱꦫ ꦱꦸꦒꦼꦁ ꦫꦮꦸꦃ ꦏꦿꦠꦺꦴꦤ꧀ ꦥꦿꦩ꧀ꦧꦤꦤ꧀ ꦩꦠꦸꦂꦤꦸꦮꦸꦤ꧀ ꦒꦸꦤꦸꦁ"),
+    "u_balines": (NOTO % "Balinese", "ᬩᬮᬶ ᬅᬓ᭄ᬱᬭ ᬑᬁ ᬲ᭄ᬯᬲ᭄ᬢ᭄ᬬᬲ᭄ᬢᬸ ᬕᬸᬦᬸᬂ ᬰ᭄ᬭᬷ ᬧᬸᬭ ᬓᬾᬘᬓ᭄"),
+    "u_birmano": (NOTO % "Myanmar", "မြန်မာ မင်္ဂလာပါ ကျေးဇူး ရန်ကုန် ဗုဒ္ဓ စာအုပ် ကြောင် မိုးရွာ ဦးလေး ဩဂုတ် ပြည်ထောင်စု ကျွန်တော် သ္မီး"),
+    "u_siriaco": (NOTO % "Syriac", "ܫܠܡܐ ܣܘܪܝܝܐ ܒܪܫܝܬ ܐܠܗܐ ܡܠܟܐ ܟܬܒܐ ܫܡܫܐ ܒܝܬܐ ܡܝܐ ܠܚܡܐ ܝܘܡܐ ܚܒܪܐ"),
+    "u_thaana": (NOTO % "Thaana", "ދިވެހި ރާއްޖެ މާލެ ޝުކުރިއްޔާ ބަސް ކަނޑު ފޮތް ގެދޮރު އިރު ހަނދު"),
+    "u_cheroqui": (NOTO % "Cherokee", "ᏣᎳᎩ ᎦᏬᏂᎯᏍᏗ ᎣᏏᏲ ᏩᏙ ᏍᎩ ᎠᎹ ᏧᏍᏆᏅᏁᎵᏗ ᎤᏃᎴ ᎡᎶᎯ ᏅᏓ ᏪᏌ"),
+    "u_lanna": (NOTO % "TaiTham", "ᨲᩫ᩠ᩅᨾᩮᩬᩥᨦ ᩃ᩶ᩣ᩠ᨶᨶᩣ ᨩ᩠ᨿᨦᩉ᩠ᨾᩲ᩵ ᨻᩕᨬᩣ ᨠᩣᩴᨾᩮᩬᩥᨦ ᩈ᩠ᩅᩢᩈ᩠ᨯᩦ"),
+    "u_vai": (NOTO % "Vai", _de(0xA500, 0xA5FF, 23, 14)), "u_yi": (NOTO % "Yi", _de(0xA000, 0xA48C, 97, 14)), "u_nushu": (NOTO % "Nushu", _de(0x1B170, 0x1B2FB, 31, 14)),
+    "u_silabico": (NOTO % "CanadianAboriginal", "ᐃᓄᒃᑎᑐᑦ ᓄᓇᕗᑦ ᖃᓂᐅᔮᖅᐸᐃᑦ ᐊᓪᓚᖅ ᑕᖅᑭᖅ ᓯᕿᓂᖅ ᐅᒥᐊᖅ ᖁᔭᓐᓇᒦᒃ ᐊᐃ ᐃᒡᓗ"),
+    "u_osage": (NOTO % "Osage", _de(0x104B0, 0x104D3, 5, 12, 4)),
+    # signos
+    "u_mates": (NOTO % "Math", "𝒜𝓑𝒞 𝔄𝕭𝔐 𝕊𝕋ℝ 𝖆𝖇𝖌 𝜶𝛽𝛾 𝟘𝟙𝟚 ∀∃∅ ∇∂∆ ∈∉∌ ∑∏∐ ∫∮∰ ∴∵∷ ≈≠≡ ⊂⊅⊎ ⊕⊗⊛ ⋀⋁⋂ ⟦⟧⟪ ⟰⟲⟴ ⨀⨁⨌ ⩵⪯⫷ 𝚊𝚋𝚌 𝕬𝖅𝖟 ℵℶℷ √∛∜ ⅋ℏ℘"),
+    "u_musica": ("NotoMusic-Regular.ttf", "𝄞𝄢𝄡 𝄀𝄁𝄆 𝄇𝄐𝄑 𝄪𝄫𝄰 𝆏𝆑𝆐 𝄽𝄾𝄿 𝅝𝅗 𝄴𝄵 ♩♪♫ ♬♭♮♯ 𝇛𝇜 𝈀𝈂𝈅 𝌀𝌁𝌂"),
+    "u_signos": (NOTO % "Symbols", "🜁🜂🜃 🜄🜍🜔 ☉☿♀ ♁♂♃ ♄♅♆ ⚕⚖⚗ ⚀⚂⚅ ⚢⚣⚤ ⛎⛢⛤ Ⓐⓑ⓵ ⓿❶➊ 🄰🄱🄲 🝰🝱🝲 ⏏⏚⏧ 🅐🅑🅒 ⚝⚸⚹"),
+    "u_signos2": (NOTO % "Symbols2", "🀀🀄🀐 🀙🀡🀢 🀰🁇🁡 🂡🂭🃏 ♔♕♞ ♟♖♗ ☂☃☢ ☣☮☯ ✂✆✍ ✠✡❄ ❤❦❧ ➔➘➳ ⠿⡷⣿ ⣀⢕⡪ ⌘⌛⎈ ⏰⏳⌨ ⬟⬢⯐ 🖖🖋🗝 🙾🙿🙼 🞋🞠🟆 ⟁⧫⬘ 𝍠𝍥𝍱 🯁🯂🯃 🮐🮕🮙"),
+    "u_encierra": (NOTO % "Symbols", "A\u20dd B\u20de M\u20e0 7\u20dd 9\u20de ?\u20dd !\u20e0 a\u20dd g\u20de R\u20e0 8\u20e0 &\u20dd W\u20de k\u20e0"),
+    # marcas
+    "u_zalgo": (CARAS["sans"][0], " ".join(_zalgo(t, ARRIBA, ABAJO) for t in "zalgo Unicode acribilla lectores cadena marcas encima debajo montones ruina abismo".split())),
+    "u_zalgo_serif": (CARAS["serif_b"][0], " ".join(_zalgo(t, ARRIBA[3:], ABAJO[2:]) for t in "nadie sale vivo cuando suben tantas tildes juntas caos torre lenta".split())),
+    "u_dobles": (CARAS["sans"][0], "t\u0361s d\u0361z k\u0361p o\u035co e\u035de a\u035ea u\u035fu n\u0360g s\u0362h a\u0338b\u0338c\u0338 x\u0336y\u0336z\u0336 p\u0337q\u0337 m\u0332n\u0332 v\u0305w\u0305 "
+                 "c\u0334l\u0334 h\u0489k\u0489 r\u0488 i\u0308\u0301 j\u030c\u0323 ệ\u0300 ǘ\u0323 ṩ\u0301"),
+    "u_zalgo_hebreo": (CARAS["hebreo"][0], "בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃ וַיֹּ֥אמֶר יְהִ֣י א֑וֹר וְרוּחַ מְרַחֶ֖פֶת"),
+    "u_zalgo_arabe": (CARAS["naskh"][0], "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ مَٰلِكِ يَوْمِ ٱلدِّينِ إِيَّاكَ نَعْبُدُ"),
+    "u_enormes": (CARAS["naskh"][0], "﷽ ﷺ ﷲ ﷻ ﷴ ﷼ ﷰ ﷱ"),
+    # chino de los planos 2 y 3, y variantes del mismo carácter
+    "u_chino": (CARAS["chino_s"][0], "𰻝𰻝面 𰻞麵 𱁬龘 靐齉 𠮟責 𠀀𠀁 𡃁𡇙 𢆯𢌞 𣲘𣲗 𤩽𤫉 𥔲𥕢 𦙶𦝼 𧿹𧐢 𨺙𨱏 𩽾𩾌 𪟝𪣻 𫍯𫐄 𫔍𫖯 𫗧𫘜 𫟹𫠆 𬇕𬊈 𬌗𬍛 𬕂𬘘 𬟁𬢊"),
+    "u_japones": (CARAS["japones"][0], "𠮷野家 𠮷田 𠮟る 𩸽 𡈽 𡌛 𣑊 𣗄 𤋮 𥒎 𥧄 𦊆 𦥯 𧄍 𧘱 𨉷 𨦇 𩊱 𩗗 𩹉 𪆐 𪎌 𪧦 髙橋 㐂 﨑"),
+    "u_ivs": (CARAS["japones"][0], "葛 辻 祇 鰯 逢 飴 溢 茨 迂 欝 厩 噂 餌 襖 牙 廻 恢 晦 蟹 葛 鞄 釜 翰 翫 徽"),
+    "u_compat": (CARAS["coreano"][0], "豈更車 賈滑串 句龜龜 契金喇 奈懶癩 羅蘿螺 裸邏樂 洛烙珞 落酪駱 亂卵欄 ㈀㈎㉠ ㉮㉿㋀ ㍘㍿㎏ ㎡㏂㏘ ＡＢＣ ｱｲｳ ￦￥ ㅏㅑㅣ"),
+    "u_vertical": (CARAS["chino_t"][0], "︵︶︷ ︸︹︺ ﹁﹂﹃ ﹄︱︳ ⿰⿱⿲ ⿴⿵⿺ 〇〒〓 〠〶〆"),
+    "u_puntuacion": (CARAS["serif"][0], "⸮⸘‽ ⁂⁎⁑ ‰‱‿ ⁀⁅⁆ ⸎⸙⹀ ⸺⸻ ₿₴₹ ₺₾₡ ꝏꜩꝕ ꞫꟅꭓ ǅǈǋ Ⅻↂↇ ẞſƿ ʬʭ ᵯᶄ ꙮꙌꙘ Ѿ҂҉ ԱԲ".replace(" ԱԲ", "")),
+    "u_cuadros": (CARAS["mono"][0], "┌─┬┐ │├┼┤ └┴┘ ╔═╦╗ ║╠╬╣ ╚╩╝ ╭╮╰╯ ╱╲╳ ▀▄█▌▐ ░▒▓ ▁▂▃▄▅▆▇█ ▏▎▍▌▋▊▉ ▖▗▘▙▚▛▜▝▞▟ ┏━┳┓ ┃┣╋┫ ┗┻┛ ■□▲△ ◆◇○●"),
+    # emojis de un solo color
+    "u_emoji": ("NotoEmoji.ttf", "😀 🤯 🥸 🤖 👻 💩 🦄 🐙 🦖 🍕 🍔 🚀 🚲 ⚽ 🎸 🎲 🔥 🌈 🌍 🏰 🧬 🩻 🪐 🫠 🫥 🦑 🧨 🎃 🕷 🧿"),
+    "u_emoji_zwj": ("NotoEmoji.ttf", "👨‍👩‍👧‍👦 👩‍🚀 👨‍🍳 🧑‍🚒 👩‍❤️‍👨 🏳️‍🌈 🏴‍☠️ 🐻‍❄️ 👁️‍🗨️ 🧙‍♂️ 🧜‍♀️ 👩‍👦 🐕‍🦺 ❤️‍🔥 😮‍💨 🧑‍🎄"),
+    "u_emoji_mas": ("NotoEmoji.ttf", "👍🏽 👋🏿 🤘🏻 🇪🇸 🇯🇵 🇺🇳 1️⃣ #️⃣ 9️⃣ 🔟 ©️ ™️ ☎️ ✌🏼 💪🏾 🇧🇷 🆘 🈵 ♻️"),
+}
+UNICODE["u_emoji_b"] = ("NotoEmoji-Bold.ttf", UNICODE["u_emoji"][1])
+SIN_VER = "\u00ad\u200b\u200c\u200d\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2060\u2066\u2067\u2068\u2069\ufeff"
+COLOR = "😀 🤯 🥸 🤖 👻 🦄 🐙 🍕 🍔 🚀 ⚽ 🎲 🔥 🌈 🌍 🎃 🐼 🦊 🍉 🍩 👨‍👩‍👧‍👦 👩‍🚀 👩‍❤️‍👨 🐻‍❄️ 👍🏽 👋🏿 ❤️‍🔥 😮‍💨 🧑‍🎄 1️⃣ 🧜‍♀️ 🎁 🐸 🦜 🌻 🍓".split()
+
+
+def capas(f, orden, nombre):
+    """Las capas de un emoji de Noto Color Emoji: [(color, contornos)]. Cada degradado, con su color medio."""
+    from fontTools.pens.transformPen import TransformPen
+    from fontTools.ttLib.tables.otTables import PaintFormat as F
+    colr, paleta = f["COLR"].table, f["CPAL"].palettes[0]
+    raices = {r.BaseGlyph: r.Paint for r in colr.BaseGlyphList.BaseGlyphPaintRecord}
+    glifos, out = f.getGlyphSet(), []
+
+    def color(p):
+        if p.Format == F.PaintSolid:
+            v = paleta[p.PaletteIndex]
+            return (v.red, v.green, v.blue), p.Alpha * v.alpha / 255
+        s = sorted((q.StopOffset, q.PaletteIndex, q.Alpha) for q in p.ColorLine.ColorStop)
+        s = [(0, *s[0][1:])] + s + [(1, *s[-1][1:])]
+        r, a = np.zeros(3), 0.0
+        for (x, i, m), (y, j, n) in zip(s, s[1:]):
+            for z, k, t in ((x, i, m), (y, j, n)):
+                v, w = paleta[k], max(0, min(1, y) - max(0, x)) / 2
+                r += np.array([v.red, v.green, v.blue]) * w * t * v.alpha / 255
+                a += w * t * v.alpha / 255
+        return tuple(int(round(v / max(a, 1e-6))) for v in r), a
+
+    def mira(p, M):
+        if p.Format == F.PaintColrLayers:
+            for q in colr.LayerList.Paint[p.FirstLayerIndex:p.FirstLayerIndex + p.NumLayers]:
+                mira(q, M)
+        elif p.Format == F.PaintColrGlyph:
+            mira(raices[p.Glyph], M)
+        elif p.Format == F.PaintGlyph:
+            q = p.Paint
+            while q.Format not in (F.PaintSolid,) and not hasattr(q, "ColorLine"):
+                q = q.Paint
+            c, a = color(q)
+            if a > 0.35:
+                pen = DecomposingRecordingPen(glifos)
+                glifos[p.Glyph].draw(TransformPen(pen, M))
+                out.append((c, pen.value))
+        elif p.Format == F.PaintComposite:
+            raise ValueError(nombre)
+        else:
+            t = p.getTransform()
+            mira(p.Paint, (M[0] * t[0] + M[2] * t[1], M[1] * t[0] + M[3] * t[1], M[0] * t[2] + M[2] * t[3], M[1] * t[2] + M[3] * t[3],
+                           M[0] * t[4] + M[2] * t[5] + M[4], M[1] * t[4] + M[3] * t[5] + M[5]))
+    mira(raices[nombre], (1, 0, 0, 1, 0, 0))
+    return out
+
+
+def unicode_():
+    from fontTools.varLib.instancer import instantiateVariableFont
+    origen, salida, indice = sys.argv[1], {}, {}
+    for eje, sale in ((400, "NotoEmoji-Regular.ttf"), (700, "NotoEmoji-Bold.ttf")):
+        if not os.path.exists(os.path.join(origen, sale)):
+            instantiateVariableFont(TTFont(os.path.join(origen, "NotoEmoji.ttf")), {"wght": eje}).save(os.path.join(origen, sale))
+    for cara, (fichero, texto) in UNICODE.items():
+        ruta = os.path.join(origen, fichero.replace("NotoEmoji.ttf", "NotoEmoji-Regular.ttf"))
+        f, t = TTFont(ruta), texto.split()
+        num, cmap, letras, palabras = {n: i for i, n in enumerate(f.getGlyphOrder())}, f.getBestCmap(), {}, {}
+        for que, op in (("con", ()), ("sin", ("--features=-ccmp,-liga,-rlig,-mark,-mkmk,-calt,-abvm,-blwm",))) if cara.startswith(("u_zalgo", "u_dobles", "u_emoji_", "u_encierra")) and cara != "u_emoji_b" else (("con", ()),):
+            palabras[que] = [[p, g] for p, g in zip(t, componer(ruta, t, *op))]
+        falta = [p for p, g in palabras["con"] if any(not x[0] for x in g)]
+        if falta:
+            print("  %s: falta algo en %s" % (cara, " ".join(falta)))
+            for que in palabras:
+                palabras[que] = [[p, g] for p, g in palabras[que] if p not in falta]
+        if cara == "u_ivs":                     # cada carácter y sus otras formas, de la tabla de variantes
+            otras = {}
+            for sub in f["cmap"].tables:
+                if sub.format == 14:
+                    for vs, v in sub.uvsDict.items():
+                        for u, g in v:
+                            if g and chr(u) in t and num[g] != num[cmap[u]]:
+                                otras.setdefault(chr(u), []).append(num[g])
+            letras = {u: num[cmap[ord(u)]] for u in otras}
+            palabras["otras"] = [[u, [[g, 0, 0, f["hmtx"][f.getGlyphOrder()[g]][0]] for g in v]] for u, v in otras.items()]
+        else:
+            letras = {u: num[cmap[ord(u)]] for u in set(texto) - {" "} if ord(u) in cmap}
+        empaqueta(salida, indice, cara, fichero, f, letras, palabras, {})
+    # los de color: cada capa es un glifo, y su color va en `colores`
+    f = TTFont(os.path.join(origen, "NotoColorEmoji.ttf"))
+    orden, k = f.getGlyphOrder(), 1000 / f["head"].unitsPerEm
+    pts, cl, largo, av, colores, palabras = [], [], [0], [1000], [[0, 0, 0]], []
+
+    class Puesto:                               # lo que `contornos` pide: algo que se dibuje
+        def __init__(self, v):
+            self.v = v
+
+        def draw(self, pen):
+            pen.value = self.v
+    for u, ((g, *_),) in ((u, v) for u, v in zip(COLOR, componer(os.path.join(origen, "NotoColorEmoji.ttf"), COLOR)) if len(v) == 1):
+        try:
+            v = capas(f, orden, orden[g])
+        except (ValueError, KeyError) as e:
+            print("  sin", u, repr(e))
+            continue
+        suyas = []
+        for c, trazos in v:
+            p, cc = contornos({"x": Puesto(trazos)}, "x")
+            if not p:
+                continue
+            suyas.append([len(largo), 0, 0, 0])
+            pts += [(round(x * k), round(y * k)) for x, y in p]
+            cl += cc
+            largo.append(len(p))
+            av.append(0)
+            colores.append(list(c))
+        suyas[-1][3] = av[-1] = round(f["hmtx"][orden[g]][0] * k)
+        palabras.append([u, suyas])
+        print("  %s %d capas" % (u, len(suyas)))
+    n = "u_color"
+    salida[n + ":p"] = np.diff(np.array(pts, np.int16).reshape(-1, 2), axis=0, prepend=np.zeros((1, 2), np.int16)).astype(np.int16)
+    salida[n + ":c"], salida[n + ":n"], salida[n + ":a"] = np.array(cl, np.uint8), np.array(largo, np.uint16), np.array(av, np.uint16)
+    indice[n] = {"fuente": "NotoColorEmoji.ttf", "upem": 1000, "sube": 950, "baja": -250, "letras": {}, "palabras": {"con": palabras}, "extra": {}, "colores": colores}
+    salida["indice"] = np.frombuffer(json.dumps(indice, ensure_ascii=False, separators=(",", ":")).encode(), np.uint8)
+    np.savez_compressed(os.path.join(AQUI, "unicode.npz"), **salida)
+    print("unicode.npz: %.2f MB" % (os.path.getsize(os.path.join(AQUI, "unicode.npz")) / 1e6))
+
+
 if __name__ == "__main__":
-    ligaduras() if sys.argv[2:] == ["ligaduras"] else main()
+    {"ligaduras": ligaduras, "unicode": unicode_}[sys.argv[2]]() if sys.argv[2:] else main()
