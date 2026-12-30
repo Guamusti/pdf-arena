@@ -39,9 +39,12 @@ OUT = os.path.join(arena.RAIZ, "out", "sorpresa")
 ZIPS = 30       # por internet.POR_ZIP, 600 documentos
 
 
+FIJA = internet.SEMILLA  # la de la lista de internet.py, que `ronda` cambia
+
+
 def ronda(semilla):
     """Hace que internet.py trabaje con los PDFs de esa semilla."""
-    if semilla == internet.SEMILLA:
+    if semilla == FIJA:
         raise SystemExit("esa es la semilla de la lista fija")
     d = os.path.join(OUT, str(semilla))
     internet.LISTA, internet.DIR = os.path.join(d, "lista.json"), os.path.join(d, "pdf")
