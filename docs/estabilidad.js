@@ -1,6 +1,6 @@
 // Generado por medir/estabilidad.py web: no editar a mano.
 window.ARENA_ESTABILIDAD = {
- "generado": "2026-12-30",
+ "generado": "2026-12-31",
  "maquina": "Apple M1 Pro, 32 GB",
  "repo": "https://github.com/devruso-php-caca/pdf-arena",
  "limite": 45,
@@ -1779,7 +1779,7 @@ window.ARENA_ESTABILIDAD = {
   },
   {
    "id": "pdfcer",
-   "nombre": "pdfcer 0.206.0",
+   "nombre": "pdfcer 0.208.0",
    "nota": "motor propio en Rust (MIT), sin MuPDF ni PDFium",
    "autor": "KenM76",
    "emoji": null,
@@ -119938,92 +119938,92 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.004,
-    "stderr": ""
+    "real": 0.011,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "arbol_hondo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.046,
-    "stderr": ""
+    "real": 0.08,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "prev_bucle": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "xrefstm_bucle": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "indice_desborde": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "longitud_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "objeto_circular": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ancho_gigante": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: image notes: image needs 18446744056529683466 bytes against an allowed 4294967296 (image/limit/memory-budget)"
    },
    "bomba_flate": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.311,
+    "real": 0.317,
     "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(no complete operator within 256 MiB)"
    },
    "flate_roto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.002,
-    "stderr": ""
+    "real": 0.003,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ps4_pila": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.028,
-    "stderr": ""
+    "real": 0.014,
+    "stderr": "pdfcer: page 1: note: shading notes: type 1 shading /Function failed at one or more samples; those cells paint nothing"
    },
    "clip_hondo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.111,
-    "stderr": ""
+    "real": 0.114,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "contenidos_pegados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "nombre_largo": {
     "estado": "aguanta",
@@ -120036,105 +120036,105 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: render notes: Do(form invokes itself - cycle)"
    },
    "indice_signo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.002,
+    "real": 0.003,
     "stderr": ""
    },
    "cmap_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.037,
+    "real": 0.046,
     "stderr": "pdfcer: page 1: note: render notes: Tj(no font)"
    },
    "funcion_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
-    "stderr": ""
+    "real": 0.017,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ccitt_gigante": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.064,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 52776893808675 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: image notes: the over-budget image's filter has no reduced-size decode, so it is not drawn, image needs 52776893808675 bytes against an allowed 4294967296 (image/limit/memory-budget)"
    },
    "jpeg_sin_huffman": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.012,
-    "stderr": ""
+    "real": 0.013,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jpx_componente_vacio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
-    "stderr": "pdfcer: page 1: note: image notes: codestream geometry disagrees with the image dictionary"
+    "real": 0.016,
+    "stderr": "pdfcer: page 1: note: colour notes: DeviceN tint transform missing or unusable; lightness preserved, hue is not the document's"
    },
    "guion_q": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.022,
-    "stderr": ""
+    "real": 0.024,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "longitud_propia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.006,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "xref_negativa": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.006,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "type3_anidado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "contenidos_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.236,
+    "real": 0.266,
     "stderr": ""
    },
    "nombre_hex": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
-    "stderr": ""
+    "real": 0.018,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "motas_colores": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.651,
-    "stderr": ""
+    "real": 2.717,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "fuente_directa": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.229,
+    "real": 0.242,
     "stderr": "pdfcer: page 1: note: render notes: Tj(no font)"
    },
    "punto_guion": {
@@ -120148,77 +120148,77 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
-    "stderr": ""
+    "real": 0.021,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "union_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.002,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: render notes: ContentDamaged(drawn up to the damage, the rest left out: lex error at byte 13: integer token overflows i64)"
    },
    "ps4_vacia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
-    "stderr": ""
+    "real": 0.122,
+    "stderr": "pdfcer: page 1: note: shading notes: type 1 shading /Function failed at one or more samples; those cells paint nothing"
    },
    "ps4_negada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.054,
-    "stderr": ""
+    "real": 1.668,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "fase_guion": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.002,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: render notes: ContentDamaged(drawn up to the damage, the rest left out: lex error at byte 14: integer token overflows i64)"
    },
    "guion_lejano": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "longitud_cadena": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.076,
-    "stderr": ""
+    "real": 0.08,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "contenido_inflado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.285,
+    "real": 0.297,
     "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(decoded content past 64x its encoded size)"
    },
    "puntos_grosor": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 3.151,
-    "stderr": ""
+    "real": 3.034,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "diccionario_ancho": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.135,
+    "real": 0.154,
     "stderr": "pdfcer: page 1: note: render notes: Do(form without /Resources - inherited)"
    },
    "fuentes_alias": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.254,
+    "real": 0.381,
     "stderr": "pdfcer: page 1: note: render notes: Tj(no font)"
    },
    "jbig2_ciclo": {
@@ -120233,14 +120233,14 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "cff_sin_operandos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "mascara_negativa": {
     "estado": "aguanta",
@@ -120260,8 +120260,8 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
-    "stderr": ""
+    "real": 0.008,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "indexed_ciclo": {
     "estado": "aguanta",
@@ -120274,8 +120274,8 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.013,
-    "stderr": ""
+    "real": 0.015,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ccitt_tramos_cero": {
     "estado": "aguanta",
@@ -120289,21 +120289,21 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "malla_fila_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: page 1: note: shading notes: type 5 mesh /VerticesPerRow is absent or below 2 (Table 83)"
    },
    "ps4_cuadrados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.031,
-    "stderr": ""
+    "real": 0.599,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jpx_componentes": {
     "estado": "aguanta",
@@ -120316,14 +120316,14 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
-    "stderr": ""
+    "real": 0.014,
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function produces 32 component(s) but its colour space takes 3"
    },
    "espacio_propio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: image notes: image colour space / is not supported"
    },
    "objstm_propio": {
@@ -120338,14 +120338,14 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 1 has no usable /Function, so it has no colour at any coordinate"
    },
    "predictor_colores": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.013,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "guion_nulo": {
     "estado": "aguanta",
@@ -120358,15 +120358,15 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "xref_salto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.006,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "arbol_ciclo_ancho": {
     "estado": "aguanta",
@@ -120380,14 +120380,14 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.006,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "trailer_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
-    "stderr": ""
+    "real": 0.011,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ancho_negativo": {
     "estado": "aguanta",
@@ -120401,7 +120401,7 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": "pdfcer: page 1: note: image notes: image colour space /Indexed /hival missing or outside 0..=255 is not supported"
+    "stderr": "pdfcer: page 1: note: colour notes: colour space /C did not resolve; colour operators in it are ignored"
    },
    "form_doble": {
     "estado": "aguanta",
@@ -120415,62 +120415,62 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.006,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "patron_propio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.018,
-    "stderr": ""
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected; scn /P: tiling pattern not painted: the pattern paints itself"
    },
    "glifo_compuesto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "inflado_doble": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.232,
+    "real": 0.238,
     "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(decoded content past 64x its encoded size)"
    },
    "recursos_cadena": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.233,
+    "real": 0.236,
     "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(decoded content past 64x its encoded size)"
    },
    "bbox_referencias": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
+    "real": 0.012,
     "stderr": "pdfcer: page 1: note: render notes: Do(form without /BBox), Do(form without /Resources - inherited)"
    },
    "dominio_ancho": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 2 has no usable /Function, so it has no colour at any coordinate"
    },
    "smask_propia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
+    "real": 0.02,
     "stderr": "pdfcer: page 1: note: render notes: gs /SMask (mask group sets its own mask - cycle), gs /SMask: mask group could not be built; marks painted unmasked"
    },
    "type3_propia": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.244,
+    "real": 0.249,
     "stderr": "pdfcer: page 1: note: render notes: Type3(glyph procedure nested past MAX_XOBJECT_DEPTH), ContentTruncated(nested paints past MAX_NESTED_PAINTS)"
    },
    "cosida_propia": {
@@ -120478,35 +120478,35 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 2 has no usable /Function, so it has no colour at any coordinate"
    },
    "exponente_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.002,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: render notes: ArrayOperand(1 operator keyword(s) inside an array skipped)"
    },
    "malla_sin_bits": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: page 1: note: shading notes: mesh /BitsPerCoordinate is not one of 1, 2, 4, 8, 12, 16, 24, 32"
    },
    "lista_honda": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.003,
-    "stderr": ""
+    "real": 0.008,
+    "stderr": "pdfcer: page 1: note: render notes: ContentDamaged(drawn up to the damage, the rest left out: operand nesting too deep at byte 68)"
    },
    "xref_ancho_cero": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "objstm_n_enorme": {
     "estado": "aguanta",
@@ -120519,21 +120519,21 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 412317057388 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 0.011,
+    "stderr": "pdfcer: page 1: note: image notes: 8x8 image decoded at 4x4 to fit the memory budget (image/limit/memory-budget), sample data shorter than Width x Height (padded with 0)"
    },
    "final_blancos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ancho_menos_uno": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: image notes: malformed image dictionary: /Width or /Height is not positive"
    },
    "type1_cortada": {
@@ -120547,43 +120547,43 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.035,
+    "real": 0.036,
     "stderr": "pdfcer: page 1: note: render notes: ContentApproximated(glyph charstring past MAX_GLYPH_CHARSTRING_BYTES, drawn as .notdef)"
    },
    "knockout_anidado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.054,
-    "stderr": ""
+    "real": 1.072,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "icc_alterno": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.038,
-    "stderr": ""
+    "real": 0.039,
+    "stderr": "pdfcer: page 1: note: colour notes: ICCBased rendered through its /Alternate (8.6.5.5)"
    },
    "curva_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "sc_vacio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.302,
-    "stderr": ""
+    "real": 0.31,
+    "stderr": "pdfcer: page 1: note: colour notes: sc/scn given 0 operand(s) for a 1-component space; colour unchanged"
    },
    "tj_diminuto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.061,
-    "stderr": ""
+    "real": 2.162,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "flujo_repetido": {
     "estado": "aguanta",
@@ -120610,252 +120610,252 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 4677984733 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 0.901,
+    "stderr": "pdfcer: page 1: note: image notes: 64x64 image decoded at 41x32 to fit the memory budget (image/limit/memory-budget)"
    },
    "jpx_submuestreo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 34525751010 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JPXDecode data: image has too many channels"
    },
    "jbig2_region_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 7.384,
-    "stderr": ""
+    "real": 7.165,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jbig2_simbolos_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JBIG2Decode data: a symbol dictionary has too many symbols"
    },
    "tounicode_largo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: render notes: Tj(no font)"
    },
    "ps4_copia_doble": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 1 has no usable /Function, so it has no colour at any coordinate"
    },
    "sin_endstream": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45,
+    "real": 0.033,
     "stderr": ""
    },
    "costura_pesada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.348,
-    "stderr": ""
+    "real": 0.28,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "mosaico_capas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
-    "stderr": ""
+    "real": 0.02,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "mosaico_piezas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.051,
-    "stderr": ""
+    "real": 0.055,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "mosaico_estirado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.027,
-    "stderr": ""
+    "real": 0.029,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "funciones_abanico": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.02,
-    "stderr": ""
+    "real": 0.021,
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 2 has no usable /Function, so it has no colour at any coordinate"
    },
    "jpx_lado_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 85094842554 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JPXDecode data: image has too many channels"
    },
    "jpx_teselas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: JPXDecode data declares 65025 tiles but is 1192 bytes; encoding that takes at least 910350 bytes"
    },
    "jpeg_progresivo_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 17182097613 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: image notes: the over-budget image's filter has no reduced-size decode, so it is not drawn, image needs 17182097613 bytes against an allowed 4294967296 (image/limit/memory-budget)"
    },
    "tounicode_rango": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: render notes: Tj(no font)"
    },
    "imagen_cruzada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
-    "stderr": ""
+    "real": 0.016,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "glifos_cadena": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.207,
-    "stderr": ""
+    "real": 0.214,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "indice_menos_cinco": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "mosaico_inmenso": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected; scn /P: tiling pattern not painted: 16000000000000000000 /BBox copies per step exceed the ceiling"
    },
    "tinta_falla": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
-    "stderr": ""
+    "real": 0.011,
+    "stderr": "pdfcer: page 1: note: colour notes: DeviceN tint transform missing or unusable; lightness preserved, hue is not the document's"
    },
    "cifrado_abanico": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.003,
+    "real": 0.004,
     "stderr": ""
    },
    "sin_endobj": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.018,
+    "real": 0.019,
     "stderr": ""
    },
    "form_rejilla": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.516,
-    "stderr": ""
+    "real": 2.568,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "guiones_gruesos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.223,
+    "real": 0.17,
     "stderr": "pdfcer: page 1: note: render notes: d (dash period under half a device pixel - stroked at its ink coverage)"
    },
    "resaltado_lista": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
-    "stderr": ""
+    "real": 0.012,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "bbox_repetida": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.591,
+    "real": 2.645,
     "stderr": "pdfcer: page 1: note: render notes: Do(form without /BBox)"
    },
    "funciones_listas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "color_largo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.022,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "guiones_mosaico": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
-    "stderr": ""
+    "real": 0.008,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "marcas_abiertas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.433,
+    "real": 0.426,
     "stderr": "pdfcer: page 1: note: render notes: BMC"
    },
    "jpx_niveles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.131,
-    "stderr": ""
+    "real": 0.112,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "bbox_nombre": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.433,
+    "real": 2.479,
     "stderr": "pdfcer: page 1: note: render notes: Do(form without /BBox)"
    },
    "funciones_rangos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
-    "stderr": ""
+    "real": 0.015,
+    "stderr": "pdfcer: page 1: note: shading notes: type 1 shading /Function failed at one or more samples; those cells paint nothing"
    },
    "icc_repetido": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.066,
-    "stderr": ""
+    "real": 0.071,
+    "stderr": "pdfcer: page 1: note: colour notes: ICCBased rendered through its /Alternate (8.6.5.5)"
    },
    "runlength_cuatro": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.028,
+    "real": 0.029,
     "stderr": ""
    },
    "objstm_predictor": {
@@ -120869,35 +120869,35 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.018,
-    "stderr": ""
+    "real": 0.016,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ccitt_filas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 1178676481884195 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: image notes: the over-budget image's filter has no reduced-size decode, so it is not drawn, image needs 1178676481884195 bytes against an allowed 4294967296 (image/limit/memory-budget)"
    },
    "jbig2_exporta_nada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JBIG2Decode data: invalid symbol encountered"
    },
    "jbig2_region_lejos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
-    "stderr": ""
+    "real": 0.011,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "type1_subrs": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: render notes: ContentApproximated(glyph charstring past MAX_GLYPH_CHARSTRING_BYTES, drawn as .notdef)"
    },
    "tt_prep_bucle": {
@@ -120905,139 +120905,139 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.008,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "un_bloque": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.017,
-    "stderr": ""
+    "real": 0.015,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "tinta_dominio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.031,
-    "stderr": ""
+    "real": 0.035,
+    "stderr": "pdfcer: page 1: note: colour notes: DeviceN tint transform missing or unusable; lightness preserved, hue is not the document's"
    },
    "recortes_disjuntos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
-    "stderr": ""
+    "real": 0.008,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "tt_compuesto_bucle": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.046,
-    "stderr": ""
+    "real": 0.047,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "forms_cruzados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.047,
-    "stderr": ""
+    "real": 0.052,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jpeg_dos_marcos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
-    "stderr": ""
+    "real": 0.011,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jpeg_muestreo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt DCTDecode data: \"Horizontal sample is not a power of two(3) cannot decode\""
    },
    "a85_zetas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.057,
-    "stderr": ""
+    "real": 0.098,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "predictor_desborda": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 103079412283 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 0.011,
+    "stderr": "pdfcer: page 1: note: image notes: 8x8 image decoded at 4x4 to fit the memory budget (image/limit/memory-budget), sample data shorter than Width x Height (padded with 0)"
    },
    "objeto_da_la_vuelta": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.002,
+    "real": 0.003,
     "stderr": ""
    },
    "jbig2_mmr_quieto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.008,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JBIG2Decode data: invalid MMR-encoded data"
    },
    "ocmd_cadena": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.07,
-    "stderr": ""
+    "real": 0.086,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jbig2_citado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.01,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JBIG2Decode data: symbol ID out of range"
    },
    "jpeg_de_mas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.058,
+    "real": 0.1,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: decoded output exceeds MAX_DECODED_LEN (268435456 bytes)"
    },
    "blancos_dobles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.318,
+    "real": 0.32,
     "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(decoded content past 64x its encoded size)"
    },
    "cff_experta": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.023,
-    "stderr": ""
+    "real": 0.016,
+    "stderr": "pdfcer: page 1: note: 1 glyph(s) had no mapping and were drawn as .notdef or omitted"
    },
    "trazos_tenues": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.025,
+    "real": 0.027,
     "stderr": "pdfcer: page 1: note: render notes: d (dash period under half a device pixel - stroked at its ink coverage)"
    },
    "patrones_formularios": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
-    "stderr": "pdfcer: page 1: note: render notes: Do(form nesting past MAX_XOBJECT_DEPTH)"
+    "real": 0.017,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "t1_othersubr": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: render notes: ContentApproximated(glyph charstring past MAX_GLYPH_CHARSTRING_BYTES, drawn as .notdef)"
    },
    "tt_tabla_lejos": {
@@ -121045,34 +121045,34 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.008,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "cmap12_vuelta": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.085,
-    "stderr": ""
+    "real": 0.088,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "cmap_lejos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.085,
-    "stderr": ""
+    "real": 0.087,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jpeg_huffman_muchos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.008,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt DCTDecode data: Error decoding huffman values: Bad Huffman Table"
    },
    "jpeg_tabla_quince": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt DCTDecode data: \"No huffman table for DC component: 15\""
    },
    "jpeg_espectro": {
@@ -121080,35 +121080,35 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.011,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jpeg_progresivos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 5.234,
-    "stderr": ""
+    "real": 4.559,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "icc_lejos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: colour notes: ICCBased rendered through its /Alternate (8.6.5.5)"
    },
    "icc_alternativa": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: colour notes: empty colour space array; ICCBased with no /Alternate: device space by /N (8.6.5.5, Table 66)"
    },
    "w2_tope": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.008,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "codigos_rangos": {
     "estado": "aguanta",
@@ -121121,203 +121121,203 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.183,
-    "stderr": ""
+    "real": 0.184,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "smask_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.02,
-    "stderr": ""
+    "real": 0.021,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "smask_fuera": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
-    "stderr": ""
+    "real": 0.008,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "mosaico_lejisimos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "recursos_comunes": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
-    "stderr": ""
+    "real": 0.009,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "recursos_repetidos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.378,
-    "stderr": ""
+    "real": 0.399,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "forms_diez_nombres": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.024,
-    "stderr": ""
+    "real": 0.026,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "grupo_dos_veces": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 11.806,
-    "stderr": ""
+    "real": 11.921,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ida_y_vuelta": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 6.051,
+    "real": 1.52,
     "stderr": "pdfcer: page 1: note: render notes: Do(form without /Resources - inherited)"
    },
    "triangulos_largos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.491,
-    "stderr": ""
+    "real": 0.237,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "recorte_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.441,
-    "stderr": ""
+    "real": 0.432,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "recorte_bajo_cero": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.55,
-    "stderr": ""
+    "real": 0.532,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "capas_mosaico": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 3.125,
-    "stderr": ""
+    "real": 0.947,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "bi_repetido": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.023,
-    "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(content stream damaged past its first window)"
+    "real": 0.034,
+    "stderr": "pdfcer: page 1: note: render notes: ContentDamaged(drawn up to the damage, the rest left out: unterminated inline image starting at byte 1)"
    },
    "bi_admiraciones": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.003,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: render notes: ContentDamaged(drawn up to the damage, the rest left out: unterminated inline image starting at byte 26)"
    },
    "rayas_finas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.713,
-    "stderr": ""
+    "real": 0.076,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "runlength_gigante": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 17179869184 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 7.267,
+    "stderr": "pdfcer: page 1: note: image notes: 65536x65536 image decoded at 810x810 to fit the memory budget (image/limit/memory-budget)"
    },
    "ccitt_ampliado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 27212033840 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: image notes: the over-budget image's filter has no reduced-size decode, so it is not drawn, image needs 27212033840 bytes against an allowed 4294967296 (image/limit/memory-budget)"
    },
    "gs_lista_larga": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
-    "stderr": ""
+    "real": 0.009,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ps4_larga": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.184,
-    "stderr": ""
+    "real": 0.185,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ps4_llaves": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 2 has no usable /Function, so it has no colour at any coordinate"
    },
    "ps4_if_suelto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 2 has no usable /Function, so it has no colour at any coordinate"
    },
    "funciones_cosidas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.023,
-    "stderr": ""
+    "real": 0.024,
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 2 has no usable /Function, so it has no colour at any coordinate"
    },
    "devicen_veinte": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.008,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jpx_cajas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.008,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JPXDecode data: invalid JP2 file type"
    },
    "jbig2_refinado_vacio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JBIG2Decode data: not enough referred Huffman tables"
    },
    "jbig2_delgado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 5100404835 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: image notes: the over-budget image's filter has no reduced-size decode, so it is not drawn, image needs 5100404835 bytes against an allowed 4294967296 (image/limit/memory-budget)"
    },
    "ve_ramas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 3.387,
-    "stderr": ""
+    "real": 3.51,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "lista_opciones": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.359,
+    "real": 0.366,
     "stderr": "pdfcer: page 1: note: render notes: BMC"
    },
    "xref_cadena": {
@@ -121325,49 +121325,49 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.017,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "recortes_texto": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.031,
-    "stderr": ""
+    "real": 0.03,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "recortes_curvos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.262,
-    "stderr": ""
+    "real": 2.289,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "patrones_sin_color": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.016,
-    "stderr": ""
+    "real": 0.017,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "guiones_minimos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.117,
+    "real": 0.119,
     "stderr": "pdfcer: page 1: note: render notes: d (dash period under half a device pixel - stroked at its ink coverage)"
    },
    "objeto_sin_cerrar": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45,
+    "real": 0.166,
     "stderr": ""
    },
    "predictor_vacio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 4611686014132551694 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "real": 0.011,
+    "stderr": "pdfcer: page 1: note: image notes: 1x1 image decoded at 1x1 to fit the memory budget (image/limit/memory-budget), sample data shorter than Width x Height (padded with 0)"
    },
    "contenidos_ramas": {
     "estado": "aguanta",
@@ -121377,472 +121377,472 @@ window.ARENA_ESTABILIDAD = {
     "stderr": ""
    },
    "recursos_heredados": {
-    "estado": "memoria",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 11.993,
-    "stderr": ""
+    "real": 0.03,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "xref_al_mismo": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45,
-    "stderr": ""
+    "real": 0.132,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "mosaico_sin_paso": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "jpeg_app": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.107,
-    "stderr": ""
+    "real": 0.059,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "mascara_cambiada": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.235,
-    "stderr": ""
+    "real": 0.514,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "patrones_triangulo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.107,
-    "stderr": ""
+    "real": 0.387,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected; scn /P: tiling pattern not painted: tiling patterns nested past the ceiling"
    },
    "patrones_trazo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.105,
-    "stderr": ""
+    "real": 0.414,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected; scn /P: tiling pattern not painted: tiling patterns nested past the ceiling"
    },
    "patrones_plantilla": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.167,
-    "stderr": ""
+    "real": 0.43,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected; scn /P: tiling pattern not painted: tiling patterns nested past the ceiling"
    },
    "patrones_dobles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.206,
-    "stderr": ""
+    "real": 27.717,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected; scn /P: tiling pattern not painted: tiling patterns nested past the ceiling"
    },
    "celda_grupos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.029,
-    "stderr": ""
+    "real": 0.025,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "mascara_texturas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.328,
-    "stderr": ""
+    "real": 0.366,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "grupos_diminutos": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
     "real": 45,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "grupo_trazos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 4.53,
-    "stderr": ""
+    "real": 3.44,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "mosaico_solapado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.268,
-    "stderr": ""
+    "real": 0.27,
+    "stderr": "pdfcer: page 1: note: colour notes: Pattern colour space selected"
    },
    "grupo_trescientas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 6.65,
-    "stderr": ""
+    "real": 4.498,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "grupo_multiplicado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 12.119,
-    "stderr": ""
+    "real": 5.331,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "grupo_colocado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.531,
-    "stderr": ""
+    "real": 1.092,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "grupos_multiplicados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 6.929,
-    "stderr": ""
+    "real": 3.363,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "copias_distintas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.023,
-    "stderr": ""
+    "real": 0.017,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "copias_giradas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.221,
-    "stderr": ""
+    "real": 0.206,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "lineas_en_grupo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.739,
-    "stderr": ""
+    "real": 1.536,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "copias_colores": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 14.317,
-    "stderr": ""
+    "real": 9.702,
+    "stderr": "pdfcer: page 1: note: render notes: ContentApproximated(repeated transparency group drawn from one rendering of it)"
    },
    "recortes_mascara": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.251,
-    "stderr": ""
+    "real": 0.241,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "forms_diez_veces": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.28,
+    "real": 0.489,
     "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(nested paints past MAX_NESTED_PAINTS)"
    },
    "forms_curva": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 6.004,
+    "real": 3.051,
     "stderr": "pdfcer: page 1: note: render notes: ContentApproximated(painted area past COVERAGE_PER_CANVAS, drawn without anti-aliasing), ContentTruncated(painted area past REDUCED_COVERAGE_FACTOR x COVERAGE_PER_CANVAS), ContentTruncated(nested paints past MAX_NESTED_PAINTS)"
    },
    "forms_fusion": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.031,
+    "real": 0.923,
     "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(nested paints past MAX_NESTED_PAINTS)"
    },
    "forms_cuartos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.574,
+    "real": 0.551,
     "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(nested paints past MAX_NESTED_PAINTS)"
    },
    "do_millon": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 9.141,
-    "stderr": ""
+    "real": 8.642,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "form_blancos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 13.159,
+    "real": 12.341,
     "stderr": "pdfcer: page 1: note: render notes: Do(form without /Resources - inherited)"
    },
    "form_blancos_flate": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 23.366,
-    "stderr": ""
+    "real": 13.743,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ocmd_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.04,
+    "real": 0.02,
     "stderr": "pdfcer: page 1: note: render notes: BDC(/OC name not an indirect /Properties entry)"
    },
    "ocmd_not": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.006,
     "stderr": "pdfcer: page 1: note: render notes: BDC(/OC name not an indirect /Properties entry)"
    },
    "fuentes_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 18.512,
-    "stderr": ""
+    "real": 18.632,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "forms_todos_con_todos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.037,
-    "stderr": ""
+    "real": 0.029,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "devicen_cuarenta": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.012,
-    "stderr": ""
+    "real": 0.006,
+    "stderr": "pdfcer: page 1: note: colour notes: DeviceN with more than the Annex C limit of 32 components; colour space /C did not resolve; colour operators in it are ignored"
    },
    "devicen_muestras": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.149,
-    "stderr": ""
+    "real": 0.128,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "funciones_cien": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.022,
-    "stderr": ""
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 2 has no usable /Function, so it has no colour at any coordinate"
    },
    "rango_al_reves": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 2 has no usable /Function, so it has no colour at any coordinate"
    },
    "mallas_miles": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.635,
+    "real": 1.142,
     "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(painted area past COVERAGE_PER_CANVAS), ContentApproximated(painted area past COVERAGE_PER_CANVAS, drawn without anti-aliasing), ContentTruncated(painted area past REDUCED_COVERAGE_FACTOR x COVERAGE_PER_CANVAS)"
    },
    "trazos_doblados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.309,
-    "stderr": ""
+    "real": 0.162,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "trazos_anchos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.896,
+    "real": 2.24,
     "stderr": "pdfcer: page 1: note: render notes: ContentApproximated(painted area past COVERAGE_PER_CANVAS, drawn without anti-aliasing), ContentTruncated(painted area past REDUCED_COVERAGE_FACTOR x COVERAGE_PER_CANVAS)"
    },
    "trazo_lejano": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 4.978,
-    "stderr": ""
+    "real": 0.712,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "guiones_cruzados": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.047,
+    "real": 0.034,
     "stderr": "pdfcer: page 1: note: render notes: d (dash period under half a device pixel - stroked at its ink coverage)"
    },
    "recorte_millones": {
     "estado": "memoria",
     "senal": null,
     "sanitizer": false,
-    "real": 9.955,
-    "stderr": ""
+    "real": 12.274,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "tinta_repetida": {
     "estado": "memoria",
     "senal": null,
     "sanitizer": false,
-    "real": 8.083,
-    "stderr": ""
+    "real": 9.008,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "tinta_guiones": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.02,
-    "stderr": ""
+    "real": 0.013,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "en_linea_ei": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.038,
+    "real": 0.029,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: image declares 9000000 sample bytes but its 7-byte stream decodes to at most 7224"
    },
    "blancos_entre": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.321,
-    "stderr": ""
+    "real": 0.16,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "endstream_repetido": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
     "real": 0.009,
-    "stderr": ""
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "objetos_en_contenido": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45,
-    "stderr": ""
+    "real": 0.144,
+    "stderr": "pdfcer: page 1: note: render notes: obj, ContentDamaged(drawn up to the damage, the rest left out: lex error at byte 1071736: unterminated literal string)"
    },
    "objstm_doce": {
     "estado": "memoria",
     "senal": null,
     "sanitizer": false,
-    "real": 12.994,
+    "real": 14.848,
     "stderr": ""
    },
    "objstm_cien": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 5.4,
-    "stderr": ""
+    "real": 10.905,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "cff_fdselect": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "cid_glifos_vacios": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 7.042,
-    "stderr": ""
+    "real": 6.979,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "type1_exponente": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
-    "stderr": ""
+    "real": 0.007,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "type1_largo": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: render notes: Tj(no font)"
    },
    "tt_voltea": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.012,
-    "stderr": ""
+    "real": 0.008,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "fuentes_infladas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 3.566,
-    "stderr": ""
+    "real": 6.99,
+    "stderr": "pdfcer: page 1: note: render notes: Tf(substitute face set 114% wide to fit /Widths)"
    },
    "differences_enorme": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.116,
-    "stderr": ""
+    "real": 0.106,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jpeg_rellenos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.072,
-    "stderr": ""
+    "real": 0.044,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jpeg_cortado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.025,
-    "stderr": ""
+    "real": 0.019,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jbig2_dobles": {
-    "estado": "aguanta",
+    "estado": "memoria",
     "senal": null,
     "sanitizer": false,
-    "real": 0.24,
-    "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JBIG2Decode data: a symbol dictionary has too many symbols"
+    "real": 5.875,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "jpx_tramos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.02,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: image notes: image data could not be decoded: corrupt JPXDecode data: failed to parse COD marker"
    },
    "ocmd_ramas": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "pdfcer: page 1: note: render notes: BDC(/OC name not an indirect /Properties entry)"
    },
    "letras_enormes": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.899,
+    "real": 1.83,
     "stderr": "pdfcer: page 1: note: render notes: ContentApproximated(painted area past COVERAGE_PER_CANVAS, drawn without anti-aliasing), ContentTruncated(painted area past REDUCED_COVERAGE_FACTOR x COVERAGE_PER_CANVAS)"
    },
    "letras_en_su_sitio": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.22,
-    "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(content stream damaged past its first window)"
+    "real": 0.153,
+    "stderr": "pdfcer: page 1: note: render notes: ContentDamaged(drawn up to the damage, the rest left out: lex error at byte 16777219: string exceeds MAX_STRING_LEN (16777216 bytes))"
    },
    "flate_dos_veces": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.575,
+    "real": 0.325,
     "stderr": "pdfcer: page 1: note: render notes: Do(form without /Resources - inherited), ContentTruncated(no complete operator within 256 MiB)"
    },
    "ccitt_ancho": {
@@ -121850,20 +121850,20 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": "pdfcer: page 1: note: image notes: image needs 1129576529955 bytes against an allowed 4294967296 (image/limit/memory-budget)"
+    "stderr": "pdfcer: page 1: note: image notes: the over-budget image's filter has no reduced-size decode, so it is not drawn, image needs 1129576529955 bytes against an allowed 4294967296 (image/limit/memory-budget)"
    },
    "jpeg_barridos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.06,
-    "stderr": ""
+    "real": 0.052,
+    "stderr": "pdfcer: note: benchmark-testing build: bundled Noto Sans CJK faces are used for non-embedded CJK fonts"
    },
    "ondulado": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 16.171,
+    "real": 15.828,
     "stderr": "pdfcer: page 1: note: render notes: ContentTruncated(decoded content held past MAX_PAGE_CONTENT)"
    },
    "ps4_hondo": {
@@ -121871,7 +121871,7 @@ window.ARENA_ESTABILIDAD = {
     "senal": null,
     "sanitizer": false,
     "real": 0.007,
-    "stderr": ""
+    "stderr": "pdfcer: page 1: note: shading notes: shading /Function did not load; /ShadingType 1 has no usable /Function, so it has no colour at any coordinate"
    }
   },
   "pelicanopdf": {
@@ -134475,7 +134475,7 @@ window.ARENA_ESTABILIDAD = {
   "lince": "30f7ffb (PR n.º 151) aguanta 198 de los 199 casos y el fuzzing (150/150). Se le resiste `jpx_cajas`: un JPEG 2000 minúsculo con miles de cajas unas dentro de otras le desborda la pila. De la revisión, comprobado: con un mosaico cuyas celdas se pisan pintado 120 veces, o con la misma máscara suave usada 7.000, sigue pidiendo más de 5 GB en unos segundos. De los 211 casos del 28-12-2026 aguanta 210. De los 277 casos del 29-12-2026 aguanta 270. De los nuevos se le resisten: patrones_dobles, forms_curva, recorte_millones, tinta_repetida, objstm_doce, cid_glifos_vacios.",
   "nova": "La v0.6.0 (PR n.º 177) aguanta los 277 casos y el fuzzing entero (150/150). El único que se le resistía a la v0.1.0, un recorte de millones de aristas que se comía la memoria, ahora acaba en un error limpio. Lo que pasa de sus límites tira la página entera, pero lo dice.",
   "orwinkpdf": "La v0.1.1 (PR n.º 144) aguanta los 152 casos y el fuzzing (150/150); con ASan y UBSan, los 152 y 149 de 150 (un infinito convertido a entero, render.cpp:720). De la revisión, comprobado con PDFs hostiles aparte: fuentes con tablas o CMaps fuera del fichero, JPEG con demasiados códigos Huffman o tablas de más, perfiles ICC recortados y Type 1 con índices desmedidos le hacen salirse de su memoria. Además, de vez en cuando muere con un PDF sano: el reparto entre hilos avisa con un mutex que ya puede no existir (base.hpp). De los 199 casos del 27-12-2026 aguanta 190. De los nuevos se le resisten: tt_tabla_lejos, cmap12_vuelta, cmap_lejos, jpeg_huffman_muchos, bi_repetido. Con ASan y UBSan cae además en: t1_othersubr, jpeg_tabla_quince, icc_lejos, w2_tope. De los 211 casos del 28-12-2026 aguanta 201. De los 277 casos del 29-12-2026 aguanta 255. De los nuevos se le resisten: patrones_dobles, grupos_diminutos, forms_diez_veces, forms_curva, forms_fusion, do_millon, fuentes_miles, funciones_cien, trazos_anchos, recorte_millones, jbig2_dobles, letras_en_su_sitio.",
-  "pdfcer": "La v0.206.0 (PR n.º 174) aguanta 207 de los 211 casos y el fuzzing entero (150/150): ocho más que la 0.204.0, porque ya no se cae con smask_propia ni se cuelga con las máscaras, las subrutinas y los guiones que la dejaban frita. Se le resisten sin_endstream, objeto_sin_cerrar y xref_al_mismo, que la cuelgan, y recursos_heredados, que se come 9,5 GB en 12 s. Cuando una página pasa de sus topes, la entrega a medias; ahora al menos lo suele decir por la salida de errores. De los 277 casos del 29-12-2026 aguanta 268. De los nuevos se le resisten: grupos_diminutos, recorte_millones, tinta_repetida, objetos_en_contenido, objstm_doce.",
+  "pdfcer": "La v0.208.0 (PR n.º 191) aguanta 272 de los 277 casos y el fuzzing entero (150/150); la 0.206.0, 268. Ya no se cuelga con sin_endstream, objeto_sin_cerrar, xref_al_mismo ni objetos_en_contenido, ni se atraganta con recursos_heredados. Se le resisten grupos_diminutos, que lo cuelga, y recorte_millones, tinta_repetida, objstm_doce y jbig2_dobles, que le comen más de 10 gigas en unos segundos; el último antes lo aguantaba. Cuando una página pasa de sus topes, la entrega a medias y casi siempre lo dice por la salida de errores.",
   "pelicanopdf": "La v0.6.1 (PR n.º 157) aguanta los 199 casos y el fuzzing (150/150). De la revisión, comprobado: un grupo que coloca quince formularios distintos del tamaño de la página, dos veces cada uno, le pide casi 6 GB y sale en blanco a los 24 s; la 0.5.0 lo dibujaba en una décima. Los 211 casos del 28-12-2026 los aguanta todos. Los 277 casos del 29-12-2026 los aguanta todos.",
   "sangria": "La v0.1.1 (PR n.º 76) aguanta los 74 casos de entonces y el fuzzing (150/150). De la revisión, sin caso propio todavía: una cadena de funciones de tipo 3 con muchos trozos que son la siguiente se carga entera cada vez y crece sin tope (res.blood), y un JPEG 2000 o un JPEG progresivo que dicen medir 32.000 píxeles de lado reservan muchos gigas sin mirar cuántos datos traen. De los 199 casos del 27-12-2026 aguanta 198. De los nuevos se le resisten: funciones_cosidas. De los 211 casos del 28-12-2026 aguanta 210. De los 277 casos del 29-12-2026 aguanta 275. De los nuevos se le resisten: funciones_cien.",
   "sanguina": "La v0.1.9 (PR n.º 135) aguanta 151 de los 152 casos y el fuzzing (150/150): con un JBIG2 que cita mil veces un símbolo enorme (jbig2_citado) pide más de 24 GB. De la revisión, comprobado: un fax de 80.000 × 80.000 que MuPDF y PDFium abren sin inmutarse le hace pedir más de 9 GB en dos segundos, y una función PostScript mal cerrada la deja colgada. De los 199 casos del 27-12-2026 aguanta 196. De los nuevos se le resisten: ccitt_ampliado, ps4_if_suelto. De los 211 casos del 28-12-2026 aguanta 208. De los 277 casos del 29-12-2026 aguanta 268. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_fusion, objstm_doce, jbig2_dobles, ps4_hondo.",

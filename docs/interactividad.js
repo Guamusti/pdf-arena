@@ -1,6 +1,6 @@
 // Generado por medir/interactividad.py web: no editar a mano.
 window.ARENA_INTERACTIVIDAD = {
- "generado": "2026-12-30",
+ "generado": "2026-12-31",
  "maquina": "Apple M1 Pro, 32 GB",
  "repo": "https://github.com/devruso-php-caca/pdf-arena",
  "lista": "https://github.com/devruso-php-caca/pdf-arena/blob/main/medir/internet_lista.json",
@@ -393,7 +393,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "pdfcer",
-   "nombre": "pdfcer 0.206.0",
+   "nombre": "pdfcer 0.208.0",
    "nota": "motor propio en Rust (MIT), sin MuPDF ni PDFium",
    "autor": "KenM76",
    "emoji": null
@@ -2775,20 +2775,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "pdfcer": {
-   "inter": 0.6489,
+   "inter": 0.6803,
    "ms": {
-    "pasar": 8.66,
-    "abrir": 12.8,
-    "ampliar": 38.61,
-    "scroll": 8.04,
-    "salto": 8.38,
-    "zoom": 35.22,
-    "gigante": 19719.44
+    "pasar": 8.76,
+    "abrir": 13.24,
+    "ampliar": 39.98,
+    "scroll": 7.91,
+    "salto": 8.86,
+    "zoom": 36.59,
+    "gigante": 17315.39
    },
    "p90": {
-    "pasar": 58.58,
-    "abrir": 90.77,
-    "ampliar": 343.5
+    "pasar": 57.12,
+    "abrir": 94.71,
+    "ampliar": 326.23
    },
    "malas": {
     "pasar": [
@@ -2796,7 +2796,7 @@ window.ARENA_INTERACTIVIDAD = {
      575
     ],
     "abrir": [
-     1,
+     0,
      57
     ],
     "ampliar": [
@@ -2805,16 +2805,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.6211,
-    "abrir": 0.7764,
-    "ampliar": 0.4483,
+    "pasar": 0.6273,
+    "abrir": 0.8967,
+    "ampliar": 0.4473,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
     "gigante": 0.0
    },
-   "abrir": 11.21,
-   "zoom1000": 8.38,
+   "abrir": 15.13,
+   "zoom1000": 8.73,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
@@ -2822,7 +2822,7 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "dibujo": {
     "gigante": {
-     "motivo": "La letra diminuta del cuadro testigo de texto sale demasiado clara o no sale (densidad de tinta 0.34 de la correcta): no dibuja el texto pequeño"
+     "motivo": "La letra diminuta del cuadro testigo de texto sale demasiado clara o no sale (densidad de tinta 0.00 de la correcta): no dibuja el texto pequeño"
     }
    }
   },
