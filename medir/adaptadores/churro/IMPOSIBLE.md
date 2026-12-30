@@ -16,7 +16,8 @@
 8. **Dibuja con un color que aún no conoce.** Interpreta cada trozo antes de que nadie le diga con qué estado empieza.
 9. **Se equivoca y sale bien.** Si suponía mal, el resultado es el mismo, byte a byte, que si no hubiera supuesto nada.
 10. **Reparte el trabajo entre todos los núcleos sin crear un solo hilo.**
-11. **Se compila entero cada vez que arranca.** Son 82.688 bytes de código en unos 50 ms. No guarda nada para la próxima.
+11. **Se compila a sí mismo.** Una vez por máquina, al instalarlo: un ejecutable de 181.760 bytes que no viene con él ni sale de
+    ningún compilador que tengas instalado.
 12. **Funciona aunque le quites el motor.** Con `CHURRO_PURO=1` queda PHP a secas: mucho más lento, y la misma
     conformidad, 56 de 56.
 

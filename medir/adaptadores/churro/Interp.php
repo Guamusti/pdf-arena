@@ -221,7 +221,7 @@ final class Interp {
                 self::$directos++;
             }
             elseif ($hay) $f->contenido($ch, null, $fin, $base, $f->prof, true);
-            else { $buf = $antes . $ch; $antes = ''; $f->contenido($buf, $this->empaqueta($f), $fin, $base, $base, false); }
+            else { $buf = $antes . $ch; $antes = ''; $this->adelanta($f, $buf); $f->contenido($buf, $this->empaqueta($f), $fin, $base, $base, false); }
             $f->dueno = $yo; $hay = true;
             unset($ch);
             $repe = null;
@@ -255,7 +255,7 @@ final class Interp {
                 $this->pendClip = [null, 'nz', 'eo'][$pend];
                 if ($mot === Bloste::FALLO) { $L->traer(); $p = $a; }
                 elseif ($mot === Bloste::GLIFO && $aqui === $repe) { $L->traer(); $p = $a; }      // los que faltan no son los que PHP cree
-                elseif ($mot === Bloste::GLIFO) { $repe = $aqui; $this->faltan($f, substr($buf, $a, $b - $a)); }
+                elseif ($mot === Bloste::GLIFO) { $repe = $aqui; $this->faltan($f, substr($buf, $a, $b - $a), $dir === null ? $buf : '', $p); }
                 elseif ($mot === Bloste::OPERADOR) {
                     if ($b - $a >= 2 && substr($buf, $b - 2, 2) === 'BI') {
                         // imagen en línea: hasta que esté entera
@@ -320,13 +320,61 @@ final class Interp {
         if ($n > 0) $f->nombre($this->idRes, 3, $m[1], $n);
     }
 
-    /** Al núcleo le faltan glifos de estas cadenas. */
-    private function faltan(Bloste $f, string $t): void {
+    /**
+     * Al núcleo le faltan glifos de estas cadenas. Ya puestos, se le mandan también los que esa fuente usa en lo que queda del
+     * trozo ($buf, desde $p): cada pregunta suya cuesta más que un glifo.
+     */
+    private function faltan(Bloste $f, string $t, string $buf = '', int $p = 0): void {
         $this->captura = [];
         $this->pila = []; $this->arr = []; $this->enArr = 0;
         $this->ejecutar($t);
         $o = $this->captura; $this->captura = null;
-        array_walk_recursive($o, function ($x) use ($f) { if ($x instanceof PStr) $f->glifos($this->st->fuente, $x->s); });
+        $fu = $this->st->fuente;
+        $doble = $fu->clase() !== 1; $s = '';
+        array_walk_recursive($o, function ($x) use (&$s, $doble) { if ($x instanceof PStr) $s .= $doble && strlen($x->s) & 1 ? substr($x->s, 0, -1) : $x->s; });
+        if ($buf !== '') $s .= $this->previstas($fu, $doble, $buf, $p);
+        $f->glifos($fu, $s);
+    }
+
+    /**
+     * Antes de darle el contenido, se le presentan las fuentes y los espacios de color que nombra, con sus letras: si no, se para a
+     * pedirlos uno a uno, y además al principio todavía está arrancando.
+     */
+    private function adelanta(Bloste $f, string $buf): void {
+        if (strlen($buf) > 1 << 18 || !preg_match('/\b(?:Tf|cs|CS)\b/', $buf)) return;
+        $this->idRes ??= $f->recursos($this->res);
+        $this->prevista($buf, 0);
+        foreach ($this->prev[1] as $n => $t) if ($n !== '') try {
+            $fu = $this->fuente((string)$n);
+            if ($fu === null || $fu->clase() === 0) continue;
+            $f->nombre($this->idRes, 7, (string)$n, $f->fuente($fu) + 1);
+            if ($t !== '') $f->glifos($fu, $fu->clase() === 1 ? str_replace("\0", '', $t) : $t);
+        } catch (BlosteRoto $e) { throw $e; } catch (Throwable) {}
+        preg_match_all('/\/([^\s()<>\[\]{}\/%]++)\s++(?:cs|CS)\b/', $buf, $m);
+        foreach (array_unique($m[1]) as $n) try {
+            if (($k = Bloste::componentes($this->espacio($n))) > 0) $f->nombre($this->idRes, 3, $n, $k);
+        } catch (BlosteRoto $e) { throw $e; } catch (Throwable) {}
+    }
+
+    private array $prev = ['', [], null];       // [trozo, nombre de fuente => cadenas que se muestran con ella, la fuente que ya estaba puesta]
+    /** Las cadenas de $buf que se muestran con esta fuente, sin interpretarlo: si se cuela o se escapa alguna, no pasa nada. */
+    private function previstas(Fuente $fu, bool $doble, string $buf, int $p): string {
+        if ($this->prev[0] !== $buf) { $this->prevista($buf, $p); $this->prev[2] = $fu; }
+        $s = '';
+        foreach ($this->prev[1] as $n => $t) if ($t !== '' && ($n === '' ? $this->prev[2] : $this->fuente((string)$n)) === $fu) $s .= $t;
+        // el relleno de las parejas no es una letra
+        return $doble ? $s : str_replace("\0", '', $s);
+    }
+    private function prevista(string $buf, int $p): void {
+        $m = []; $n = ''; $r = ['' => ''];
+        preg_match_all('/\/([^\s()<>\[\]{}\/%]++)\s++[-+.\d]++\s++Tf\b|\(((?:[^()\\\\]++|\\\\.)*+)\)|(?<!<)<([0-9A-Fa-f\s]++)>/s', $buf, $m, PREG_SET_ORDER, $p);
+        foreach ($m as $x) {
+            if (isset($x[3])) $s = (string)hex2bin(strlen($h = preg_replace('/\s+/', '', $x[3])) & 1 ? $h . '0' : $h);
+            elseif (isset($x[2])) $s = str_contains($x[2], '\\') ? stripcslashes($x[2]) : $x[2];
+            else { $n = $x[1]; $r[$n] ??= ''; continue; }
+            $r[$n] .= strlen($s) & 1 ? $s . "\0" : $s;       // parejas: en las fuentes de dos bytes, que no se descabalen
+        }
+        $this->prev = [$buf, $r, null];
     }
 
     // ------------------------------------------------------------------ léxico y bucle principal
@@ -714,16 +762,16 @@ final class Interp {
         $capa = $this->formaACapa($g, $st->ctm, $st->clip);
         $this->oculto = $oc;
         if ($capa === null) return [0, 0, 0, 0, [], $fuera];
-        $n = $capa->w * $capa->h;
         // un grupo que no pinta nada, sin /BC y sin un /CS del que saber el fondo (en CMYK, el papel): la máscara no dice nada, y no se aplica
         if (!$dice && $capa->A && max($capa->A) <= 0.0) return null;
-        $o = array_fill(0, $n, 0.0);
-        if (!$lum) for ($i = 0; $i < $n; $i++) $o[$i] = $val($capa->A[$i]);
-        else for ($i = 0; $i < $n; $i++) $o[$i] = $val(0.3 * $capa->R[$i] + 0.59 * $capa->G[$i] + 0.11 * $capa->B[$i] + (1.0 - $capa->A[$i]) * $f);
+        $o = Pixeles::valores($capa, $lum, $f, $tr === null ? null : self::tabla($val));
         return [$capa->x0, $capa->y0, $capa->w, $capa->h, $o, $fuera];
     }
 
     private array $mascaras = [];            // las ya pintadas en esta página
+    /** Una función de máscara, calculada en 4097 puntos. */
+    private static function tabla(callable $val): array { $t = []; for ($i = 0; $i <= 4096; $i++) $t[] = $val($i / 4096); return $t; }
+
     /** La misma máscara, pintada por el núcleo en un lienzo aparte. $val: la función, si la hay. */
     private function mascaraNativa(Stm $g, bool $lum, float $f, float $fuera, bool $dice, ?callable $val): ?array {
         if ($this->prof > 60) return [0, 0, 0, 0, [], $fuera];
@@ -743,8 +791,7 @@ final class Interp {
         $this->enCapa($g, $c, $rc->con($x0, $y0, $x1, $y1), Capa::lienzo($this->nat, $x1, $y1));
         $this->nat->ponKo($ko);
         $this->oculto = $oc;
-        $t = null;
-        if ($val !== null) { $t = []; for ($i = 0; $i <= 4096; $i++) $t[] = $val($i / 4096); }
+        $t = $val === null ? null : self::tabla($val);
         [$m, $algo] = $this->nat->cierraMascara($lum, $x0, $y0, $x1 - $x0, $y1 - $y0, $f, $fuera, $t);
         if (!$algo && !$dice) $m = null;
         if ($k !== null) $this->mascaras[$k] = $m;
@@ -927,23 +974,7 @@ final class Interp {
         if ($this->L->nat !== null) return $this->L->nat->recorte($e, $eo, $rc, $x0, $y0, $x1, $y1);
         $rc->listo();
         $bw = $x1 - $x0; $bh = $y1 - $y0;
-        [$a, $rmin, $rmax] = Raster::acumular($e, $x0, $y0, $bw, $bh);
-        $m = array_fill(0, $bw * $bh, 0.0);
-        $stride = $bw + 2;
-        for ($y = 0; $y < $bh; $y++) {
-            $lo = $rmin[$y]; $hi = min($rmax[$y], $bw - 1);
-            if ($rmax[$y] < 0) continue;
-            $acc = 0.0;
-            for ($x = $lo; $x <= $hi; $x++) {
-                $acc += $a[$y * $stride + $x];
-                $c = abs($acc);
-                if ($eo) { $c = fmod($c, 2.0); if ($c > 1.0) $c = 2.0 - $c; } elseif ($c > 1.0) $c = 1.0;
-                $v = $c;
-                if ($rc->m !== null) $v *= $rc->m[($y0 + $y - $rc->my0) * $rc->mw + $x0 + $x - $rc->mx0];
-                $m[$y * $bw + $x] = $v;
-            }
-        }
-        return new Recorte($x0, $y0, $x1, $y1, $m, $x0, $y0, $bw);
+        return new Recorte($x0, $y0, $x1, $y1, Pixeles::recorte($e, $eo, $rc, $x0, $y0, $bw, $bh), $x0, $y0, $bw);
     }
 
     // ------------------------------------------------------------------ pintar caminos
@@ -981,17 +1012,7 @@ final class Interp {
                 $x1 = min($rc->x1, (int)ceil(min(1e9, $bx1))); $y1 = min($rc->y1, (int)ceil(min(1e9, $by1)));
                 if ($x1 > $x0 && $y1 > $y0) {
                     $rc->listo(); $r->listo();
-                    $w = $x1 - $x0; $m = [];
-                    for ($y = $y0; $y < $y1; $y++) {
-                        $hay = $y >= $r->y0 && $y < $r->y1;
-                        $p = ($y - $r->my0) * $r->mw - $r->mx0; $q = ($y - $rc->my0) * $rc->mw - $rc->mx0;
-                        for ($x = $x0; $x < $x1; $x++) {
-                            $v = $rc->m !== null ? $rc->m[$q + $x] : 1.0;
-                            if ($hay && $x >= $r->x0 && $x < $r->x1) $v = max(0.0, $v - ($r->m !== null ? $r->m[$p + $x] : $v));
-                            $m[] = $v;
-                        }
-                    }
-                    $st->clip = new Recorte($x0, $y0, $x1, $y1, $m, $x0, $y0, $w);
+                    $st->clip = new Recorte($x0, $y0, $x1, $y1, Pixeles::menos($rc, $r, $x0, $y0, $x1, $y1), $x0, $y0, $x1 - $x0);
                     $this->rellenar($eo);
                     $st->clip = $rc;
                 }
@@ -1312,12 +1333,7 @@ final class Interp {
             $capa->S = array_fill(0, $w * $h, 0.0);
             $de = $L0->ko ? $L0->f0 : $L0;    // dentro de un knockout, el fondo es el inicial del grupo de fuera
             $de?->traer();
-            if ($de !== null) {
-                for ($y = 0, $i = 0; $y < $h; $y++) {
-                    $j = ($y0 + $y - $de->y0) * $de->w + $x0 - $de->x0;
-                    for ($x = 0; $x < $w; $x++, $i++, $j++) { $capa->R[$i] = $de->R[$j]; $capa->G[$i] = $de->G[$j]; $capa->B[$i] = $de->B[$j]; $capa->A[$i] = $de->A[$j]; }
-                }
-            }
+            if ($de !== null) Pixeles::trozo($capa, $de);
             $capa->f0 = clone $capa;
             $capa->f0->S = $capa->f0->H = null;
         }
@@ -1371,7 +1387,7 @@ final class Interp {
         $n = 0;
         while (min(($tw >> $n) / $a, ($th >> $n) / $b) >= 2.0 && min($tw, $th) >> $n > 1) $n++;
         $pir = &self::$texturas[$k][0];
-        while (count($pir) <= $n) $pir[] = self::mitad($pir[count($pir) - 1]);
+        while (count($pir) <= $n) $pir[] = Pixeles::mitad($pir[count($pir) - 1]);
         $t = $pir[$n];
         if ($t->fusion) $L->fusion = true;
         $x0 = max($rc->x0, $L->x0); $y0 = max($rc->y0, $L->y0);
@@ -1380,41 +1396,7 @@ final class Interp {
         $o->fusion = $t->fusion;
         $inv = self::inv($c);
         if ($inv === null) return null;
-        $W = $t->w; $H = $t->h; $W1 = $W - 1; $H1 = $H - 1;
-        $kx = $W / $bw; $ky = $H / $bh;
-        $ux = $inv[0] * $kx; $vx = $inv[1] * $ky; $uy = $inv[2] * $kx; $vy = $inv[3] * $ky;
-        $R = $t->R; $G = $t->G; $B = $t->B; $A = $t->A;
-        $oR = &$o->R; $oG = &$o->G; $oB = &$o->B; $oA = &$o->A;
-        for ($y = 0, $i = 0; $y < $h; $y++) {
-            $px = $x0 + 0.5; $py = $y0 + $y + 0.5;
-            $u = $px * $ux + $py * $uy + ($inv[4] - $bb[0]) * $kx - 0.5; $v = $px * $vx + $py * $vy + ($inv[5] - $bb[1]) * $ky - 0.5;
-            for ($x = 0; $x < $w; $x++, $i++, $u += $ux, $v += $vx) {
-                if ($u < -2.0 || $v < -2.0 || $u > $W + 1.0 || $v > $H + 1.0) continue;
-                $s = $u < 0.0 ? 0.0 : ($u > $W1 ? (float)$W1 : $u); $q = $v < 0.0 ? 0.0 : ($v > $H1 ? (float)$H1 : $v);
-                $p = (int)$s; $j = (int)$q; $s -= $p; $q -= $j;
-                $j00 = $j * $W + $p; $j10 = $p < $W1 ? $j00 + 1 : $j00; $d = $j < $H1 ? $W : 0;
-                $j01 = $j00 + $d; $j11 = $j10 + $d;
-                $w11 = $s * $q; $w10 = $s - $w11; $w01 = $q - $w11; $w00 = 1.0 - $s - $w01;
-                $oA[$i] = $A[$j00] * $w00 + $A[$j10] * $w10 + $A[$j01] * $w01 + $A[$j11] * $w11;
-                $oR[$i] = $R[$j00] * $w00 + $R[$j10] * $w10 + $R[$j01] * $w01 + $R[$j11] * $w11;
-                $oG[$i] = $G[$j00] * $w00 + $G[$j10] * $w10 + $G[$j01] * $w01 + $G[$j11] * $w11;
-                $oB[$i] = $B[$j00] * $w00 + $B[$j10] * $w10 + $B[$j01] * $w01 + $B[$j11] * $w11;
-            }
-        }
-        return $o;
-    }
-
-    /** La capa a la mitad de resolución (los lados son potencias de dos). */
-    private static function mitad(Capa $t): Capa {
-        $w = max(1, $t->w >> 1); $h = max(1, $t->h >> 1); $W = $t->w;
-        $dx = $t->w > 1 ? 1 : 0; $dy = $t->h > 1 ? $W : 0;
-        $o = new Capa(0, 0, $w, $h);
-        $o->fusion = $t->fusion;
-        foreach (['R', 'G', 'B', 'A'] as $c) {
-            $a = $t->$c; $b = [];
-            for ($y = 0; $y < $h; $y++) for ($x = 0, $j = $y * 2 * $dy; $x < $w; $x++, $j += 1 + $dx) $b[] = ($a[$j] + $a[$j + $dx] + $a[$j + $dy] + $a[$j + $dx + $dy]) * 0.25;
-            $o->$c = $b;
-        }
+        Pixeles::textura($o, $t, $inv, $bb, $bw, $bh);
         return $o;
     }
 
@@ -1441,39 +1423,7 @@ final class Interp {
             }
             $dst->traer();
         }
-        $rc->listo();
-        $R = &$dst->R; $G = &$dst->G; $B = &$dst->B; $A = &$dst->A;
-        $especial = $dst->ko || $dst->S !== null || $dst->H !== null;
-        $f0 = $g->S !== null ? $g->f0 : null;
-        for ($y = $y0; $y < $y1; $y++) {
-            $fg = ($y - $g->y0) * $g->w - $g->x0;
-            $fd = ($y - $dst->y0) * $dst->w - $dst->x0;
-            for ($x = $x0; $x < $x1; $x++) {
-                $j = $fg + $x;
-                $ag = $f0 !== null ? $g->S[$j] : $g->A[$j];
-                if ($ag <= 0.0) continue;
-                $m = $rc->m !== null ? $rc->m[($y - $rc->my0) * $rc->mw + $x - $rc->mx0] : 1.0;
-                $o = $alpha;
-                if ($sm !== null) {
-                    $sx = $x - $sm[0]; $sy = $y - $sm[1];
-                    $o *= ($sx >= 0 && $sy >= 0 && $sx < $sm[2] && $sy < $sm[3]) ? $sm[4][$sy * $sm[2] + $sx] : $sm[5];
-                }
-                if ($m * $o <= 0.0 && !$especial) continue;
-                $ia = 1.0 / max($g->A[$j], 1e-9);
-                $r = $g->R[$j] * $ia; $v = $g->G[$j] * $ia; $b = $g->B[$j] * $ia;
-                if ($f0 !== null && ($a0 = $f0->A[$j]) > 0.0) {
-                    // quita del color la parte del fondo, que ya está en la capa de fuera (ISO 32000, 11.4.8)
-                    $k = $a0 / $ag - $a0;
-                    $r = min(1.0, max(0.0, $r + ($r - $f0->R[$j] / $a0) * $k));
-                    $v = min(1.0, max(0.0, $v + ($v - $f0->G[$j] / $a0) * $k));
-                    $b = min(1.0, max(0.0, $b + ($b - $f0->B[$j] / $a0) * $k));
-                }
-                if ($especial) {
-                    $h = $g->H !== null ? max($g->H[$j], $ag) : 1.0;
-                    Raster::pixel($dst, $fd + $x, $r, $v, $b, $h * $m, $o * $ag / $h, $bm);
-                } else Raster::mezclar($R, $G, $B, $A, $fd + $x, $r, $v, $b, $ag * $m * $o, $bm);
-            }
-        }
+        Pixeles::capa($dst, $g, $alpha, $bm, $rc, $sm, $x0, $y0, $x1, $y1);
     }
 
     // ------------------------------------------------------------------ imágenes
@@ -1558,8 +1508,14 @@ final class Interp {
         if ($sx >= 2 && $sy >= 2 && $this->L->nat !== null) {
             // el núcleo nativo suma todos los píxeles, en el orden de la imagen; aquí se le da la vuelta si hace falta
             $png = $this->pdf->filtroPng($im, $W, $nc);      // el filtro de cada fila también lo quita el núcleo
-            $s = $this->L->nat->reducida($this->pdf->trozos($im, 1 << 18, $png), $W, $H, $nc, $ow, $oh, [
-                $flipX ? $W - ($ix1 - $dx0) * $sx : ($ix0 - $dx0) * $sx, $sx, $flipY ? $H - ($iy1 - $dy0) * $sy : ($iy0 - $dy0) * $sy, $sy], $png);
+            $nat = $this->L->nat; $normal = $st->bm === 'Normal' && $st->sm === null; $queda = $normal || Bloste::sirve($st->sm);
+            $s = $nat->reducida($this->pdf->trozos($im, 1 << 18, $png), $W, $H, $nc, $ow, $oh, [
+                $flipX ? $W - ($ix1 - $dx0) * $sx : ($ix0 - $dx0) * $sx, $sx, $flipY ? $H - ($iy1 - $dy0) * $sy : ($iy0 - $dy0) * $sy, $sy], $png, $queda);
+            if ($s !== null && $queda) {
+                $caja = [$ix0, $iy0, $ix1, $iy1]; $pon = fn($a) => $nat->ponReducida($caja, ($flipX ? 1 : 0) | ($flipY ? 2 : 0) | ($inv ? 4 : 0), $a, $rc);
+                if ($normal) $pon($st->ca); else $nat->conCapa($caja, $st->bm, $st->sm, $st->ca, $pon);
+                return;
+            }
             if ($s !== null) { $this->ponerReducida($s, $ix0, $iy0, $ow, $oh, $flipX, $flipY, $inv); return; }
         }
         $mc = max(1, min(6, (int)floor($sx)));   // muestras por lado en cada caja
@@ -1596,24 +1552,7 @@ final class Interp {
             while ($disp - $ini >= $rb) {
                 if (isset($pedir[$fila])) {
                     $r = substr($buf, $ini, $rb);
-                    foreach ($pedir[$fila] as $y) {
-                        $cuenta[$y]++;
-                        $base = $y * $ow * 3;
-                        if ($nc === 3) {
-                            for ($x = 0; $x < $ow; $x++) {
-                                $o = $base + $x * 3;
-                                foreach ($cols[$x] as $cc) {
-                                    $q = $cc * 3;
-                                    $suma[$o] += ord($r[$q]); $suma[$o + 1] += ord($r[$q + 1]); $suma[$o + 2] += ord($r[$q + 2]);
-                                }
-                            }
-                        } else {
-                            for ($x = 0; $x < $ow; $x++) {
-                                $o = $base + $x * 3;
-                                foreach ($cols[$x] as $cc) { $v = ord($r[$cc]); $suma[$o] += $v; $suma[$o + 1] += $v; $suma[$o + 2] += $v; }
-                            }
-                        }
-                    }
+                    Pixeles::suma($suma, $cuenta, $pedir[$fila], $cols, $r, $ow, $nc);
                 }
                 $ini += $rb;
                 $fila++;
@@ -1626,39 +1565,13 @@ final class Interp {
         elseif ($L->nat !== null) { if ($bm !== 'Normal') $L->traer(); else $L = new Capa($ix0, $iy0, $ow, $oh); }
         if ($sm !== null && $sm[4] === null) $sm = self::$nucleo->valores($sm);
         if ($L === $this->L) $rc->listo(); else $rc = new Recorte($ix0, $iy0, $ix1, $iy1);
-        $R = &$L->R; $G = &$L->G; $B = &$L->B; $A = &$L->A;
-        for ($y = 0; $y < $oh; $y++) {
-            $nm = $cuenta[$y] * $mc;
-            if ($nm === 0) continue;
-            $k = 1.0 / ($nm * 255.0);
-            $fl = ($iy0 + $y - $L->y0) * $L->w - $L->x0 + $ix0;
-            for ($x = 0; $x < $ow; $x++) {
-                $o = ($y * $ow + $x) * 3;
-                $r = $suma[$o] * $k; $g = $suma[$o + 1] * $k; $b = $suma[$o + 2] * $k;
-                if ($inv) { $r = 1 - $r; $g = 1 - $g; $b = 1 - $b; }
-                $sa = $st->ca;
-                if ($rc->m !== null) $sa *= $rc->m[($iy0 + $y - $rc->my0) * $rc->mw + $ix0 + $x - $rc->mx0];
-                if ($sm !== null) {
-                    $qx = $ix0 + $x - $sm[0]; $qy = $iy0 + $y - $sm[1];
-                    $sa *= ($qx >= 0 && $qy >= 0 && $qx < $sm[2] && $qy < $sm[3]) ? $sm[4][$qy * $sm[2] + $qx] : $sm[5];
-                }
-                Raster::mezclar($R, $G, $B, $A, $fl + $x, $r, $g, $b, $sa, $bm);
-            }
-        }
+        Pixeles::ponSuma($L, $suma, $cuenta, $mc, [$ix0, $iy0, $ow, $oh], $inv, $st->ca, $rc, $sm, $bm);
         if ($L !== $this->L) $this->componer($this->L, $L, 1.0, $bm === $st->bm ? 'Normal' : $st->bm, $st->clip, $sm === null ? $st->sm : null);
     }
 
     private function ponerReducida(array $s, int $x0, int $y0, int $w, int $h, bool $flipX, bool $flipY, bool $inv): void {
         $o = new Capa($x0, $y0, $w, $h);
-        for ($y = 0, $i = 0; $y < $h; $y++) {
-            $f = ($flipY ? $h - 1 - $y : $y) * $w;
-            for ($x = 0; $x < $w; $x++, $i++) {
-                $j = 3 * ($f + ($flipX ? $w - 1 - $x : $x));
-                $r = $s[$j]; $g = $s[$j + 1]; $b = $s[$j + 2];
-                if ($inv) { $r = 1.0 - $r; $g = 1.0 - $g; $b = 1.0 - $b; }
-                $o->R[$i] = $r; $o->G[$i] = $g; $o->B[$i] = $b; $o->A[$i] = 1.0;
-            }
-        }
+        Pixeles::reducida($o, $s, $flipX, $flipY, $inv);
         $this->componer($this->L, $o, $this->st->ca, $this->st->bm, $this->st->clip, $this->st->sm);
     }
 
@@ -1703,11 +1616,7 @@ final class Interp {
                 $p = new PintorFuncion($f[0], $im, $dom, $cs, $f[3]);
                 if ($p->coste > 3000 && $w * $h > 4000 && Paralelo::disponible()) {
                     // La función es cara (oraculo): cada núcleo calcula unas filas.
-                    $rows = Paralelo::mapear($h, function (int $i) use ($p, $x0, $y0, $w) {
-                        $o = [];
-                        for ($x = 0; $x < $w; $x++) { $q = $p->at($x0 + $x, $y0 + $i); array_push($o, $q[0], $q[1], $q[2], $q[3]); }
-                        return pack('f*', ...$o);
-                    });
+                    $rows = Paralelo::mapear($h, fn(int $i) => $p->fila($x0, $y0 + $i, $w));
                     $p = new PintorCache($rows, $x0, $y0, $w, $h);
                 }
             } else {
@@ -1742,114 +1651,5 @@ final class Interp {
     public function correrForma(Stm $f, bool $sinColor = false): void { $this->sinColor = $sinColor;
         if ($f->off > 0) $this->abiertos[$f->off] = true;
         try { $this->flujos([$f]); } finally { unset($this->abiertos[$f->off]); }
-    }
-}
-
-/** Los valores de una función ya calculados en cada píxel de una ventana. */
-final class PintorMuestras {
-    private array $filas = [];
-    public function __construct(private string $s, private int $n, private array $v, private EspacioColor $cs) {}
-    /** Ver PintorCache. */
-    public function crudo(array $c): ?array {
-        [$x0, $y0, $w, $h] = $this->v;
-        return ($this->n === 3 && $this->cs->t === 'RGB' || $this->n === 1 && $this->cs->t === 'Gray') && $c[0] >= $x0 && $c[1] >= $y0 && $c[2] <= $x0 + $w && $c[3] <= $y0 + $h ? [$x0, $y0, $w, $h, $this->n, [$this->s]] : null;
-    }
-    public function at(int $x, int $y): array {
-        [$x0, $y0, $w, $h] = $this->v;
-        $x -= $x0; $y -= $y0; $n = $this->n;
-        if ($x < 0 || $y < 0 || $x >= $w || $y >= $h) return [0.0, 0.0, 0.0, 0.0];
-        $f = $this->filas[$y] ??= unpack('g' . $w * $n, $this->s, $y * $w * $n * 4);
-        $o = $x * $n + 1;
-        if ($f[$o] < -1e29) return [0.0, 0.0, 0.0, 0.0];
-        $c = [];
-        for ($i = 0; $i < $n; $i++) $c[] = $f[$o + $i];
-        $c = $this->cs->rgb($c);
-        $c[] = 1.0;
-        return $c;
-    }
-}
-
-final class PintorFuncion {
-    public function __construct(private $f, private array $inv, private array $dom, private EspacioColor $cs, public int $coste = 0) {}
-    public function at(int $x, int $y): array {
-        $px = $x + 0.5; $py = $y + 0.5;
-        $i = $this->inv;
-        $u = $i[0] * $px + $i[2] * $py + $i[4];
-        $v = $i[1] * $px + $i[3] * $py + $i[5];
-        $d = $this->dom;
-        if ($u < $d[0] || $u > $d[1] || $v < $d[2] || $v > $d[3]) return [0.0, 0.0, 0.0, 0.0];
-        $o = $this->cs->rgb(($this->f)([$u, $v]));
-        $o[] = 1.0;
-        return $o;
-    }
-}
-
-/** Un sombreado limitado por su /BBox y, si se usa como patrón, con su /Background donde no pinta. */
-final class PintorLimitado {
-    public function __construct(private object $p, private array $inv, private ?array $bb, private ?array $fondo) {}
-    public function textura(): ?string { $t = Bloste::textura($this->p, PHP_INT_MAX); return $t === null ? null : Bloste::limita($t, $this->bb, $this->fondo); }
-    public function at(int $x, int $y): array {
-        $q = null;
-        if ($this->bb !== null) {
-            $i = $this->inv; $b = $this->bb;
-            $u = $i[0] * ($x + 0.5) + $i[2] * ($y + 0.5) + $i[4]; $v = $i[1] * ($x + 0.5) + $i[3] * ($y + 0.5) + $i[5];
-            if ($u < $b[0] || $u > $b[2] || $v < $b[1] || $v > $b[3]) $q = [0.0, 0.0, 0.0, 0.0];
-        }
-        $q ??= $this->p->at($x, $y);
-        if ($this->fondo === null || $q[3] >= 1.0) return $q;
-        $a = $q[3]; $f = $this->fondo;
-        return [$q[0] * $a + $f[0] * (1 - $a), $q[1] * $a + $f[1] * (1 - $a), $q[2] * $a + $f[2] * (1 - $a), 1.0];
-    }
-}
-
-final class PintorGradiente {
-    private array $memo = [];
-    public function __construct(private $f, private array $inv, private int $tipo, private array $co, private array $ext, private array $dom, private EspacioColor $cs) {}
-    private function color(int $k): array { return $this->memo[$k] ??= [...$this->cs->rgb(($this->f)([$this->dom[0] + $k / 2048.0 * ($this->dom[1] - $this->dom[0])])), 1.0]; }
-    /** Lo mismo que at(), para que lo haga el núcleo. */
-    public function textura(): string {
-        $c = [];
-        for ($k = 0; $k <= 2048; $k++) { $q = $this->color($k); $c[] = $q[0]; $c[] = $q[1]; $c[] = $q[2]; }
-        return Bloste::texDegradado($this->inv, $this->tipo, $this->co, $this->ext, pack('f*', ...$c));
-    }
-    public function at(int $x, int $y): array {
-        $i = $this->inv;
-        $px = $x + 0.5; $py = $y + 0.5;
-        $u = $i[0] * $px + $i[2] * $py + $i[4];
-        $v = $i[1] * $px + $i[3] * $py + $i[5];
-        $c = $this->co;
-        if ($this->tipo === 2) {
-            $dx = $c[2] - $c[0]; $dy = $c[3] - $c[1];
-            $den = $dx * $dx + $dy * $dy;
-            $s = $den == 0 ? 0.0 : (($u - $c[0]) * $dx + ($v - $c[1]) * $dy) / $den;
-        } else {
-            // círculos (x0,y0,r0) -> (x1,y1,r1): mayor s tal que el punto está en el círculo de radio r(s) >= 0
-            [$x0, $y0, $r0, $x1, $y1, $r1] = $c;
-            $cdx = $x1 - $x0; $cdy = $y1 - $y0; $dr = $r1 - $r0;
-            $pdx = $u - $x0; $pdy = $v - $y0;
-            $a = $cdx * $cdx + $cdy * $cdy - $dr * $dr;
-            $b = $pdx * $cdx + $pdy * $cdy + $r0 * $dr;
-            $cc = $pdx * $pdx + $pdy * $pdy - $r0 * $r0;
-            $s = null;
-            if (abs($a) < 1e-12) {
-                if ($b != 0.0) { $t = $cc / (2 * $b); if ($r0 + $t * $dr >= 0) $s = $t; }
-            } else {
-                $disc = $b * $b - $a * $cc;
-                if ($disc >= 0) {
-                    $q = sqrt($disc);
-                    foreach ([($b + $q) / $a, ($b - $q) / $a] as $t) {
-                        if ($r0 + $t * $dr < 0) continue;
-                        if (($t < 0 && !$this->ext[0]) || ($t > 1 && !$this->ext[1])) continue;
-                        if ($s === null || $t > $s) $s = $t;
-                    }
-                }
-            }
-            if ($s === null) return [0.0, 0.0, 0.0, 0.0];
-        }
-        if (($s < 0 && !$this->ext[0]) || ($s > 1 && !$this->ext[1])) return [0.0, 0.0, 0.0, 0.0];
-        $s = min(1.0, max(0.0, $s));
-        // el color cambia despacio: se guarda por milésimas de recorrido
-        $k = (int)($s * 2048.0 + 0.5);
-        return $this->color($k);
     }
 }

@@ -21,13 +21,16 @@ nativo para esa máquina una sola vez. Sin ese paso funciona igual, pero lo comp
 
 Desde la versión 2, «con chocolate», lo pesado no lo hace PHP directamente, sino **Bloste**, su motor nativo. En un Mac con Apple Silicon, Churro:
 
-1. compila `Inflado.masa`, `Bloste.masa` y, si hay JPEG 2000, `Jpx.masa` (un C pequeño) y las funciones PostScript del PDF a **código ARM64**, con un compilador
+1. compila `Inflado.masa`, `Escaner.masa`, `Jpx.masa` y `Bloste.masa` (un C pequeño), que forman un solo programa, y las funciones PostScript del PDF a **código ARM64**, con un compilador
    escrito en PHP (`Masa.php`);
-2. escribe con él un **ejecutable Mach-O**, con su firma ad hoc hecha también en PHP (`Maquina.php`). Los de los tres `.masa` los
+2. escribe con él un **ejecutable Mach-O**, con su firma ad hoc hecha también en PHP (`Maquina.php`). El de los `.masa` lo
    deja `--instalar` en `compilado/`, o en la carpeta que diga `-d churro.compilado=`; su nombre lleva la huella de los fuentes
    y del compilador, así que uno de otra versión no se usa. Los de las funciones, y todos si no se ha instalado, van al
    directorio temporal del sistema;
 3. lo lanza con `proc_open`, habla con él por tuberías y, si es temporal, lo borra en cuanto contesta o termina.
+
+Al instalar, `cache.php` guarda también el código PHP ya compilado por opcache (`opcache.file_cache`), que después solo se lee.
+Bloste tiene un proceso ayudante desde el principio y pide más cuando el trabajo lo merece.
 
 No se distribuye ningún binario: cada máquina compila el suyo. No se descarga nada ni se usa ningún compilador, ensamblador ni `codesign`. El fuente de todo lo que se ejecuta está
 en esta carpeta, salvo el de las funciones PostScript, que sale del PDF (`CHURRO_FUENTE=fichero` lo guarda para verlo).
@@ -42,12 +45,13 @@ la misma conformidad (68/68). Si el proceso nativo cae a mitad de una página, l
 |---|---|
 | `churro.php` | El adaptador, con el protocolo de `comun.h` |
 | `Pdf.php` | Xref clásica y por streams (y, si no sirve, se rehace recorriendo el fichero), object streams, Flate en streaming, árbol de páginas sin recursión y con control de ciclos |
+| `Escaner.masa` | En Bloste: LZW, CCITT, JBIG2 (aritmético y MMR), el predictor TIFF y el descifrado AES-CBC. Lo que no hace, como el JBIG2 con Huffman, lo hacen los ficheros en PHP de abajo, que saben hacerlo todo |
 | `Filtros.php`, `Jpeg.php`, `Cifrado.php` | LZW, ASCII85, ASCIIHex, RunLength, CCITT G3 y G4; JPEG secuencial y progresivo (las cabeceras en PHP; los barridos, la transformada y el color en Bloste, o las mismas cuentas en PHP); RC4, AES-128 y AES-256 con la contraseña vacía |
 | `Jpx.php`, `Jpx.masa`, `JpxPuro.php` | JPEG 2000 (T.800): cajas, paquetes y todas las progresiones en PHP; planos de bits, wavelet y color en Bloste, repartidos entre núcleos, o las mismas cuentas en PHP. Solo decodifica las resoluciones que se van a ver |
 | `Jbig2.php` | JBIG2 (T.88) entero: regiones genéricas, de refinamiento, de texto y de semitonos; aritmético, Huffman y MMR |
 | `Interp.php` | Estado gráfico, grupos (aislados o no, knockout), fusiones, máscaras, recortes, formularios, anotaciones, sombreados |
 | `Patrones.php`, `Malla.php` | Patrones de mosaico, sombreados y mallas (tipos 4 a 7). Los grupos, las fusiones, las máscaras suaves, los mosaicos, los degradados y las mallas los pinta Bloste en capas y lienzos suyos; si dentro hay algo que no sabe componer (un modo de fusión en un grupo sin aislar que a su vez se funde, o un grupo dentro de un knockout), la página se repite con las capas en PHP |
-| `Raster.php` | Rasterizador en PHP: cobertura por área con signo, trazos, uniones, remates y guiones |
+| `Raster.php`, `Pixeles.php`, `Pintores.php`, `Muestreada.php` | Rasterizador en PHP: cobertura por área con signo, trazos, uniones, remates y guiones |
 | `Color.php`, `Imagen.php`, `Capas.php` | Espacios de color, imágenes y contenido opcional. Las muestras se quedan en Bloste, y cada franja saca de ellas sus píxeles; una imagen que se repite se lee una vez |
 | `Glifos.php`, `Fuente.php` | TrueType, CFF, Type 1, Type 3 y Type 0, con sus codificaciones y CMaps |
 | `Funcion.php`, `Bucle.php` | Funciones 0, 2, 3 y 4 en PHP |

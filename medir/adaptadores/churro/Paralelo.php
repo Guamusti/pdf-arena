@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 final class Paralelo {
-    private static ?int $n = null;
+    public static ?int $n = null;
 
     public static function nucleos(): int {
         if (self::$n !== null) return self::$n;
@@ -70,23 +70,5 @@ final class Paralelo {
         // trabajos que no volvieron (proceso caído o fork fallido): se hacen aquí
         for ($i = 0; $i < $n; $i++) if (!isset($out[$i])) $out[$i] = $f($i);
         return $out;
-    }
-}
-
-/** Colores ya calculados de una caja de píxeles, con la misma interfaz que un pintor. */
-final class PintorCache {
-    private array $filas = [];
-    public function __construct(private array $datos, private int $x0, private int $y0, private int $w, private int $h) {}
-    /** Todo de una vez, si cubre la caja: [x, y, ancho, alto, números por píxel, trozos]. */
-    public function crudo(array $c): ?array {
-        return $c[0] >= $this->x0 && $c[1] >= $this->y0 && $c[2] <= $this->x0 + $this->w && $c[3] <= $this->y0 + $this->h ? [$this->x0, $this->y0, $this->w, $this->h, 4, $this->datos] : null;
-    }
-    public function at(int $x, int $y): array {
-        $y -= $this->y0;
-        $x -= $this->x0;
-        if ($y < 0 || $y >= $this->h || $x < 0 || $x >= $this->w) return [0.0, 0.0, 0.0, 0.0];
-        $f = $this->filas[$y] ??= unpack('f*', $this->datos[$y]);
-        $o = $x * 4 + 1;
-        return [$f[$o], $f[$o + 1], $f[$o + 2], $f[$o + 3]];
     }
 }

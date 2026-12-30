@@ -43,12 +43,25 @@ final class Maquina {
         return is_executable($f) ? [$f, true] : [self::compilar($s, 'entrada'), false];
     }
 
+    /**
+     * Deja el código de Churro compilado para PHP (opcache), que si no se compila entero cada vez que se abre un PDF. En otro
+     * proceso: opcache no escribe en la caché con el JIT encendido. Sin caché todo funciona igual, más despacio.
+     */
+    private static function instalarCache(string $d): void {
+        if (!function_exists('opcache_compile_file') || !is_dir($d) && !@mkdir($d, 0755, true)) return;
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($d, FilesystemIterator::SKIP_DOTS)) as $f) if (str_ends_with((string)$f, '.php.bin')) unlink((string)$f);
+        $p = proc_open([PHP_BINARY, '-d', 'opcache.enable_cli=1', '-d', 'opcache.jit=off', '-d', "opcache.file_cache=$d", '-d', 'opcache.file_cache_only=1', '-d', 'opcache.file_update_protection=0',
+            __DIR__ . '/cache.php'], [2 => ['file', '/dev/null', 'w']], $t);
+        echo is_resource($p) && proc_close($p) === 0 ? "caché de opcache\n" : "sin caché de opcache\n";
+    }
+
     /** Compila para esta máquina los programas fijos y los deja en casa(), sin los de versiones anteriores. */
     public static function instalar(): int {
-        if (!self::disponible()) { echo "En este sistema no hay motor nativo: Churro lo hace todo en PHP y no hay nada que compilar.\n"; return 0; }
+        self::instalarCache(self::casa() . '/opcache');
+        if (!self::disponible()) { echo "En este sistema no hay motor nativo: Churro lo hace todo en PHP y no hay nada más que compilar.\n"; return 0; }
         $d = self::casa();
         if (!is_dir($d) && !@mkdir($d, 0755, true)) { fwrite(STDERR, "no se puede crear $d\n"); return 1; }
-        foreach (['bloste' => ['Inflado', 'Bloste'], 'jpx' => ['Jpx']] as $nombre => $masas) {
+        foreach (['bloste' => ['Inflado', 'Escaner', 'Jpx', 'Bloste']] as $nombre => $masas) {
             [$s, $n] = self::fuente($nombre, $masas);
             $t = "$d/$n." . getmypid();
             if (@file_put_contents($t, self::compilar($s, 'entrada')) === false || !chmod($t, 0755) || !rename($t, "$d/$n")) { @unlink($t); fwrite(STDERR, "no se puede escribir en $d\n"); return 1; }

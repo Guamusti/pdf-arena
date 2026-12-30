@@ -12,13 +12,13 @@ const CLASES = [
     'EspacioColor' => 'Color',
     'CMap' => 'Fuente',
     'Nombres' => 'Glifos', 'TrueType' => 'Glifos', 'Charstring' => 'Glifos', 'Cff' => 'Glifos', 'Type1' => 'Glifos',
-    'PintorImagen' => 'Imagen',
-    'Estado' => 'Interp', 'MasFino' => 'Interp', 'SinCapas' => 'Interp', 'PintorMuestras' => 'Interp', 'PintorFuncion' => 'Interp', 'PintorLimitado' => 'Interp', 'PintorGradiente' => 'Interp',
+    'Estado' => 'Interp', 'MasFino' => 'Interp', 'SinCapas' => 'Interp',
+    'PintorImagen' => 'Pintores', 'PintorTextura' => 'Pintores', 'PintorCache' => 'Pintores', 'PintorMuestras' => 'Pintores', 'PintorFuncion' => 'Pintores', 'PintorLimitado' => 'Pintores', 'PintorGradiente' => 'Pintores',
     'Arbolito' => 'Jpx',
     'Mapa' => 'Jbig2', 'Aritmetico' => 'Jbig2', 'BitsHuffman' => 'Jbig2',
     'Nd' => 'Nucleo',
-    'PintorCache' => 'Paralelo', 'PintorMalla' => 'Malla',
-    'PintorPatron' => 'Patrones', 'PintorTextura' => 'Patrones', 'PintorSombra' => 'Patrones',
+    'PintorMalla' => 'Malla',
+    'PintorPatron' => 'Patrones', 'PintorSombra' => 'Patrones',
     'Ref' => 'Pdf', 'PStr' => 'Pdf', 'Stm' => 'Pdf', 'Corto' => 'Pdf',
     'Capa' => 'Raster', 'Recorte' => 'Raster',
 ];
@@ -27,7 +27,7 @@ spl_autoload_register(function (string $c): void {
     if (is_file($f)) require $f;
 });
 
-const CHURRO_VERSION = '2.2';
+const CHURRO_VERSION = '2.3';
 const FINO_MAX = 2000000;           // píxeles; en un lienzo mayor las costuras ya se ven finas
 
 function evento(array $o): void {
@@ -82,12 +82,11 @@ function main(array $argv): int {
 
     $t0 = hrtime(true);
     try {
-        $nat = Bloste::nueva();           // se prepara por su cuenta mientras aquí se abre el PDF y se carga el resto
+        $nat = Bloste::nueva($lado);           // se prepara por su cuenta mientras aquí se abre el PDF y se carga el resto
         $pdf = new Pdf($fichero);
         $n = $pdf->numPaginas();
         // el resto del motor que usan todas las páginas; lo demás (fuentes, imágenes, patrones...), cuando salga
         foreach (['Capa', 'Interp', 'EspacioColor', 'Capas', 'PintorSombra', 'Fuente', 'TrueType'] as $c) class_exists($c);
-        if ($nat !== null && !$nat->lista()) $nat = null;
     } catch (Throwable $e) {
         evento(['paso' => 'abrir', 'error' => $e->getMessage()]);
         return 1;

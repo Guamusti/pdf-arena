@@ -1026,7 +1026,7 @@ final class Masa {
     private const INTR = [
         'raiz' => 'f64', 'raizf' => 'f32', 'absd' => 'f64', 'absf' => 'f32', 'piso' => 'f64', 'techo' => 'f64', 'pisof' => 'f32', 'techof' => 'f32',
         'mind' => 'f64', 'maxd' => 'f64', 'minf' => 'f32', 'maxf' => 'f32', 'mini' => 'i64', 'maxi' => 'i64',
-        'llama' => 'i64', 'bifurca' => 'i64', 'tubos' => 'i64', 'sumaat' => 'i64', 'barrera' => 'void', 'ceros' => 'i64', 'alreves' => 'i64', 'bitsd' => 'i64', 'debits' => 'f64',
+        'llama' => 'i64', 'bifurca' => 'i64', 'tubos' => 'i64', 'sumaat' => 'i64', 'barrera' => 'void', 'ceros' => 'i64', 'alreves' => 'i64', 'voltea' => 'i64', 'bitsd' => 'i64', 'debits' => 'f64',
         'vdup' => 'v4f', 'vdupi' => 'v4i', 'vld' => 'v4f', 'vst' => 'void', 'vmin' => 'v4f', 'vmax' => 'v4f', 'vabs' => 'v4f', 'vraiz' => 'v4f', 'vpiso' => 'v4f',
         'vcgt' => 'v4i', 'vcge' => 'v4i', 'vceq' => 'v4i', 'vbsl' => 'v4f', 'vf' => 'v4f', 'vi' => 'v4i', 'vsum' => 'f32', 'vmaxv' => 'f32', 'vget0' => 'f32', 'vget3' => 'f32',
         'vlane3' => 'v4f', 'vlane0' => 'v4f', 'vlane1' => 'v4f', 'vlane2' => 'v4f', 'vcon3' => 'v4f', 'vcuatro' => 'v4f', 'vst8' => 'void', 'vld8' => 'v4f', 'vrepi' => 'v4i', 'vrepf' => 'v4f',
@@ -1038,7 +1038,7 @@ final class Masa {
             'pisof' => 0x1E254000, 'techof' => 0x1E24C000, 'vabs' => 0x4EA0F800, 'vraiz' => 0x6EA1F800, 'vpiso' => 0x4E219800,
             'vf' => 0x4E21D800, 'vi' => 0x4EA1B800, 'vmaxv' => 0x6E30F800, 'vget0' => 0x5E040400, 'vget3' => 0x5E1C0400,
             'vlane0' => 0x4E040400, 'vlane1' => 0x4E0C0400, 'vlane2' => 0x4E140400, 'vlane3' => 0x4E1C0400,
-            'ceros' => 0xDAC01000, 'alreves' => 0xDAC00000, 'bitsd' => 0x9E660000, 'debits' => 0x9E670000, 'vrepi' => 0x4EA01C00, 'vrepf' => 0x4EA01C00];
+            'ceros' => 0xDAC01000, 'alreves' => 0xDAC00000, 'voltea' => 0xDAC00C00, 'bitsd' => 0x9E660000, 'debits' => 0x9E670000, 'vrepi' => 0x4EA01C00, 'vrepf' => 0x4EA01C00];
         $bi = ['mind' => 0x1E607800, 'maxd' => 0x1E606800, 'minf' => 0x1E207800, 'maxf' => 0x1E206800, 'vmin' => 0x4EA0F400, 'vmax' => 0x4E20F400,
             'vcgt' => 0x6EA0E400, 'vcge' => 0x6E20E400, 'vceq' => 0x4E20E400, 'vmulh' => 0x4EA0B400];
         $ent = ['mind' => 'f64', 'maxd' => 'f64', 'minf' => 'f32', 'maxf' => 'f32', 'raiz' => 'f64', 'absd' => 'f64', 'piso' => 'f64', 'techo' => 'f64',
