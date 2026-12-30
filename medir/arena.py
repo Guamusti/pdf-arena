@@ -125,9 +125,9 @@ FIUUBOOM_TAG = 'v0.5.0'
 H1ST0RY_TAG = 'v0.1.13'
 # Lince: cargo install descarga el adaptador y el motor de la misma revisión.
 LINCE_COMMIT = '30f7ffbc56583da7f1a60d432a5279ce702375f3'
-# pdfcer: cargo install descarga el adaptador y el motor de la misma revisión (la etiqueta v0.207.0).
+# pdfcer: cargo install descarga el adaptador y el motor de la misma revisión (la etiqueta v0.208.0).
 # Se compila con --features benchmark-testing: el adaptador lleva dentro Noto Sans CJK Regular (OFL-1.1).
-PDFCER_COMMIT = 'f7ed5a1e6edb259918b6055d37b53906cacc1117'
+PDFCER_COMMIT = 'b585e28a5afa72584f9e8a6de86e1c34635f6781'
 # Etiqueta de GraimitoPDF que se compila (ver compilar), commit f9da181; su binario `graimito` ya es el adaptador.
 GRAIMITO_TAG = 'v0.1.6'
 # Etiqueta de Tizona que se compila (ver compilar), commit 80fd121; su binario `tizona` ya es el adaptador.
