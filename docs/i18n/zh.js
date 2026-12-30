@@ -1144,7 +1144,7 @@
     },
 
     notasEst: {
-      nova: "v0.1.0（PR #173）扛住了全部 211 个用例和全部模糊测试（150/150），最慢的一个用了 4.1 秒。代码里一行 `unsafe` 都没有，超出上限时会干干净净地报错。审查中发现：它有时放弃得太早。一页里有 20,000 个成组的表单，它就不画了（别的阅读器画得出来）；比一个像素还小、又带混合模式的平铺图案，也一样。2026-12-29 的 277 个案例中扛住 276 个。新案例中没扛住的:recorte_millones。",
+      nova: "v0.6.0（PR #177）扛住了全部 277 个案例和全部模糊测试（150/150）。唯一难倒过 v0.1.0 的那个案例，一个有几百万条边、把内存吃光的裁剪，现在以干净的报错收场。超出它上限的东西会让整页作废，但它会说出来。",
       tartesopdf: "211 个用例扛住 210 个，模糊测试全过（150/150）。遇到 mosaico_estirado 会卡死，一直要等到它自己 84 秒的截断才松手。审查中又发现两处卡死，而这些 PDF 用 MuPDF、PDFium 和 Poppler 瞬间就能打开：一行里把 endstream 重复几千次的内容流，以及没有 xref 表、塞满“1 0 obj (”的文件。还有几个只在标准错误里提一句的上限：一页的组超过 128 MB，剩下的就不画了（那张没过的日常页面就是这么来的）；嵌套图案超过 16 层画成空白，超过 250,000 段的裁剪也一样。2026-12-29 的 277 个案例中扛住 266 个。新案例中没扛住的:patrones_dobles、forms_diez_veces、forms_curva、forms_cuartos、form_blancos、form_blancos_flate、devicen_muestras、trazos_anchos、endstream_repetido、objetos_en_contenido。",
       azahar: "v0.3.0（PR #176）扛住了全部 277 个案例和全部模糊测试（150/150）；v0.2.0 倒在其中六个上。功劳有一部分要归于几道闷声不响的上限：画过五百条很粗的线、两百个大表单或五百个软蒙版之后，它就不再画了，或者不带蒙版地画，而且一声不吭。",
       pdfcer: "v0.206.0（PR #174）扛住了 211 个用例中的 207 个和全部模糊测试（150/150），比 0.204.0 多八个：smask_propia 不再让它崩溃，原来把它卡死的遮罩、子程序和虚线现在也都能应付。还过不去的：sin_endstream、objeto_sin_cerrar 和 xref_al_mismo 会让它卡死，recursos_heredados 在 12 秒里吃掉 9.5 GB。页面超出上限时，它还是交上画了一半的结果；现在至少通常会在错误输出里说一声。2026-12-29 的 277 个案例中扛住 268 个。新案例中没扛住的:grupos_diminutos、recorte_millones、tinta_repetida、objetos_en_contenido、objstm_doce。",
