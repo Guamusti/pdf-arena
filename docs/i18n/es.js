@@ -191,6 +191,15 @@
     leyResumenInter: '<strong>Interactividad</strong>: nota de fluidez al pasar páginas, abrir y ampliar documentos normales y gigantes (más es mejor)',
     leyResumenReal: '<strong>Reales</strong>: porcentaje de páginas de PDFs ajenos que dibuja como los lectores maduros',
     leyResumenMedia: "<strong>Nota</strong>: la media de Monstruos, Interactividad, Estabilidad y Conformidad, multiplicada por lo básico (la media de Corrientes y Reales). Correr mucho no compensa dibujar mal una página normal",
+    desglose: 'Desglose por componentes',
+    desgloseExplica: 'Qué tal dibuja cada cosa: la media de lo que acierta en Conformidad, Corrientes y Reales con las pruebas y páginas que la llevan. Una página que sale mal cuenta en todo lo que lleva dentro, y Documento no se mira en Reales. <strong>Es información: no cambia la nota</strong>, que ya cuenta esas pruebas.',
+    comp_texto: 'Texto',
+    comp_trazos: 'Trazos',
+    comp_imagenes: 'Imágenes',
+    comp_color: 'Color y degradados',
+    comp_transparencia: 'Transparencia',
+    comp_patrones: 'Patrones',
+    comp_documento: 'Documento',
 
     // Rendimiento
     rendIntro1: (lado, lim, gb) => `Cada prueba arranca el lector en un proceso nuevo, abre uno de los PDFs y dibuja una página con el lado mayor a ${lado} px.

@@ -407,6 +407,9 @@ a.mon:hover { border-color: var(--mag); }
 .dlg .big { font-family: Archivo, sans-serif; font-stretch: 118%; font-weight: 900; font-size: 56px; line-height: 1; color: var(--mag); }
 .dlg .comparte { justify-content: flex-start; margin-top: 4px; }
 .axl { display: grid; gap: 8px; }
+.barras-f { display: grid; gap: 14px; }
+.selector.desglose { margin: 14px 0 10px; }
+.barras-f .selector.desglose { margin: 0; }
 .axr { display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 12px; align-items: center; font-size: 14px; }
 .axr a { text-underline-offset: 3px; }
 .axr .t { height: 8px; background: var(--field); border-radius: 4px; overflow: hidden; }

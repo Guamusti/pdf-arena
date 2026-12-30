@@ -125,6 +125,15 @@
     leyResumenInter: '<strong>Interaktivität</strong>: Flüssigkeitsnote für Umblättern, Öffnen und Vergrößern gewöhnlicher und riesiger Dokumente (mehr ist besser)',
     leyResumenReal: '<strong>Echt</strong>: Anteil der Seiten fremder PDFs, die er so zeichnet wie die reifen Reader',
     leyResumenMedia: "<strong>Note</strong>: der Durchschnitt aus Monster, Interaktivität, Stabilität und Konformität, multipliziert mit den Grundlagen (dem Durchschnitt aus Alltag und Echt). Tempo macht eine falsch gezeichnete normale Seite nicht wett",
+    desglose: 'Aufschlüsselung nach Bestandteilen',
+    desgloseExplica: 'Wie gut jedes Ding gezeichnet wird: der Durchschnitt der Treffer in Konformität, Alltag und Echt, über die Tests und Seiten, in denen es vorkommt. Eine verpatzte Seite zählt gegen alles, was darauf ist, und Dokument wird bei Echt nicht betrachtet. <strong>Nur zur Information: Die Note ändert sich nicht</strong>, sie zählt diese Tests schon.',
+    comp_texto: 'Text',
+    comp_trazos: 'Pfade',
+    comp_imagenes: 'Bilder',
+    comp_color: 'Farbe und Verläufe',
+    comp_transparencia: 'Transparenz',
+    comp_patrones: 'Muster',
+    comp_documento: 'Dokument',
 
     // Performance
     rendIntro1: (lado, lim, gb) => `Jeder Test startet den Reader in einem frischen Prozess, öffnet eines der PDFs und zeichnet eine Seite mit ihrer längsten Seite bei ${lado} px.

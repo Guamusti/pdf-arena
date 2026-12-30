@@ -159,6 +159,37 @@ addEventListener('load', async () => {
       raroEn('corrientes, ' + o.value, document.querySelector('#corr-muestra').innerHTML);
     }
   } catch (e) { fallos.push('corrientes, muestras: ' + e.message); }
+  // El desglose por componentes: apagado de entrada, el botón cambia los ejes por los componentes y vuelve, y sus datos son
+  // de las mismas mediciones que los demás (se queda viejo si no se repite componentes.py web).
+  try {
+    history.replaceState(null, '', DISCO ? '#panorama' : enlace('panorama'));
+    pintar(true);
+    const columnas = () => [...document.querySelectorAll('#contenido table.panorama thead [data-col]')].map(b => b.dataset.col).join();
+    const boton = donde => document.querySelector(`[data-desglose="${donde}"]`), ejes = columnas();
+    if (boton('tabla').getAttribute('aria-pressed') !== 'false' || ejes.includes(CO.componentes[0])) fallos.push('desglose: sale sin pedirlo');
+    boton('tabla').click();
+    if (columnas() !== ['lector', 'media', ...CO.componentes].join()) fallos.push('desglose: columnas ' + columnas());
+    raroEn('desglose', document.querySelector('#contenido').innerHTML);
+    if (!document.querySelector('#contenido table.panorama thead [aria-sort="ascending"]')) fallos.push('desglose: la cabecera no dice por qué se ordena');
+    document.querySelector('#contenido [data-col="patrones"]').click();
+    raroEn('desglose ordenado', document.querySelector('#contenido').innerHTML);
+    boton('tabla').click();
+    if (columnas() !== ejes) fallos.push('desglose: el botón no vuelve a los ejes');
+    for (const l of ARENA.lectores.filter(l => !l.emoji)) {
+      const r = CO.resultados[l.id];
+      if (!r) fallos.push('desglose: falta ' + l.id);
+      else if (r.bien.join() !== [confBien(l), corrBien(l), V.resultados[l.id].cuenta.bien || 0].join()) fallos.push('desglose: lo de ' + l.id + ' es de otra medición (python3 medir/componentes.py web)');
+    }
+    ficha(ARENA.lectores.find(l => !l.emoji).id);
+    const barras = () => document.querySelectorAll('#ficha .axr').length, antes = barras();
+    boton('ficha').click();
+    if (barras() !== CO.componentes.length || barras() === antes) fallos.push('desglose: la ficha enseña ' + barras() + ' barras');
+    raroEn('desglose de la ficha', document.querySelector('#ficha').innerHTML);
+    boton('ficha').click();
+    if (barras() !== antes) fallos.push('desglose: la ficha no vuelve a los ejes');
+    cerrarFicha();
+    hechas.push('desglose');
+  } catch (e) { fallos.push('desglose: ' + e.message); }
   // Los fallos de Estabilidad: con cada lector, algo que contar.
   try {
     history.replaceState(null, '', DISCO ? '#estabilidad' : enlace('estabilidad'));

@@ -125,6 +125,15 @@
     leyResumenInter: '<strong>Interactivity</strong>: smoothness score for flipping pages, opening and zooming ordinary and giant documents (more is better)',
     leyResumenReal: '<strong>Real</strong>: percentage of pages from other people\'s PDFs drawn the way the mature readers do',
     leyResumenMedia: "<strong>Score</strong>: the average of Monsters, Interactivity, Stability and Conformance, multiplied by the basics (the average of Everyday and Real). Being fast doesn't make up for botching an ordinary page",
+    desglose: 'Breakdown by component',
+    desgloseExplica: 'How well each thing gets drawn: the average of what comes out right in Conformance, Everyday and Real, over the tests and pages that contain it. A botched page counts against everything on it, and Document isn’t looked at in Real. <strong>For information only: it doesn’t change the score</strong>, which already counts those tests.',
+    comp_texto: 'Text',
+    comp_trazos: 'Paths',
+    comp_imagenes: 'Images',
+    comp_color: 'Color and gradients',
+    comp_transparencia: 'Transparency',
+    comp_patrones: 'Patterns',
+    comp_documento: 'Document',
 
     // Performance
     rendIntro1: (lado, lim, gb) => `Every test starts the reader in a fresh process, opens one of the PDFs and draws a page with its longest side at ${lado} px.

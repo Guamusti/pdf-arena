@@ -782,3 +782,13 @@ De ahí sale `medir/fino.py`: en cada cuadro de 8×8 se mira si lo pintado se pa
 Quedan 740 de las 795 páginas de pdf.js y 1.390 de las 1.448 de la semilla 402783011. Las caídas que se miraron a ojo eran, casi todas, defectos que se ven: cuadraditos en vez de espacios (pdfcer), «2009» con otras letras y una cenefa que falta (KriptaPDF), trozos de figura perdidos (PDFKit, Solstice), rayas parásitas (ZigZagPdf, goPDF), costuras entre las celdas de un patrón (Ghostscript, pdf.js, MuPDF), guiones donde no tocan (Anacleto, OnlyOffice).
 
 **Lo que dijo**: los doce primeros aguantan y siguen en el mismo orden; ninguno pierde más de dos décimas, así que sus notas no salían de mirar poco. Quienes más pierden son GoodhartPDF (6,1 puntos), Anacleto (2,7), PDFinitivo (2,5), OnlyOffice (2,4) y BloodPDF (1,8). Los resultados de PDFs reales no se volvieron a medir: las páginas que contaban como buenas se dibujaron otra vez con los mismos programas y se compararon de cerca. Páginas corrientes sí, los 54 lectores con una semilla nueva, la 552947515.
+
+## El desglose por componentes (30-12-2026)
+
+La tercera manera de comprobar las notas de arriba: mirar si esconden un agujero. Se repartieron las pruebas que ya puntúan en siete componentes (texto, trazos, imágenes, color y degradados, transparencia, patrones y documento). Conformidad y Páginas corrientes, por lo que prueba cada una; las 2.243 páginas de PDFs reales, por lo que pinta cada una según `mutool trace`. De cada componente se da la media de las tres fuentes.
+
+**Lo que dijo**: no hay agujero. Entre los diez primeros, lo más bajo es un 92 (Lince, en Documento), y en los PDFs que no hemos escrito ninguno baja del 98,9 % en nada. Los diez maduros sacan de media un 92,6 dibujando, frente a un 98,1 de los diez primeros: están mucho más cerca de lo que dice la nota, y lo que los separa es la velocidad. También se ve que Conformidad sola es generosa con quien no sabe abrir PDFs (Galgo, un 51 % ahí y un 6 % en los reales), pero lo básico multiplica y no les sube la nota.
+
+**Los límites**: en PDFs reales solo hay 27 páginas con patrones y 8 con JBIG2, y una página que sale mal cuenta en todo lo que lleva dentro, porque no se sabe qué ha fallado.
+
+El usuario decidió ponerlo en la web como opción: un botón, apagado al entrar, que en la tabla de notas y en la ficha cambia los ejes por los componentes. No entra en la nota, porque serían las mismas pruebas contadas dos veces.

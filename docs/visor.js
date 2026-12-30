@@ -208,6 +208,18 @@ const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify([...ocu
 const visibles = () => A.lectores.filter(l => !ocultos.has(l.id));
 
 let metrica = 'pagina';
+// El desglose por componentes (medir/componentes.py), en la tabla de notas y en la ficha: solo si se pide con su botón.
+let desgloseTabla = false, desgloseFicha = false;
+const CO = window.ARENA_COMPONENTES;
+// Lo que saca un lector en cada componente: la media de sus tres fuentes (las que lo miran), y las cuentas de cada una.
+const compDe = id => {
+  const r = CO && CO.resultados[id];
+  return r ? CO.componentes.map((k, i) => {
+    const xs = [['c', 'ejeConf'], ['p', 'ejeCorr'], ['r', 'ejeReal']].filter(([f]) => r[f][i][1]).map(([f, n]) => [t(n), ...r[f][i]]);
+    return { k, v: xs.reduce((a, x) => a + x[1] / x[2], 0) / xs.length, de: xs.map(x => `${x[0]} ${x[1]}/${x[2]}`).join(' · ') };
+  }) : null;
+};
+const botonDesglose = (donde, si) => `<div class="selector desglose"><button type="button" data-desglose="${donde}" aria-pressed="${si}">${t('desglose')}</button></div>`;
 let radarModo = 'media'; // el radar del Resumen arranca en Top 5 por Media ('media'|'rend'|'estab'|'conf'|'todos')
 const radarOcultos = new Set(); // lectores tachados en la leyenda del radar
 const orden = {}; // por tabla: { col, asc }
@@ -437,9 +449,29 @@ function seccionResumen() {
   });
   const ordenadas = ordenar(id, filas, { col: 'media', asc: true });
   const sm = t('sinMedir');
+  const celdaNota = f => (f.m == null ? celdaEmoji(f.l, sm) : `<td class="centro media"${f.basico == null ? '' : ` title="${esc(t('notaTitulo', pct(f.luce, 1), pct(f.basico, 1)))}"`}>${pct(f.m, 1)}</td>`);
+  // Con el botón del desglose, los componentes en vez de los ejes. Se ordena aparte, porque sus columnas son otras.
+  const tablaDesglose = () => {
+    const conComp = ordenar('desglose', filas.map(f => {
+      const comp = f.l.emoji ? null : compDe(f.l.id);
+      return { ...f, comp, claves: { lector: f.claves.lector, media: f.claves.media, ...Object.fromEntries((comp || []).map(x => [x.k, -x.v])) } };
+    }), { col: 'media', asc: true });
+    return `<div class="desliza"><table class="resumen panorama">
+      <thead><tr>
+        ${cabeceraOrdenable('desglose', 'lector', t('lector'), 'izq fija')}
+        ${cabeceraOrdenable('desglose', 'media', t('media'), 'centro')}
+        ${CO.componentes.map(k => cabeceraOrdenable('desglose', k, t(`comp_${k}`), 'centro')).join('')}
+      </tr></thead>
+      <tbody>${conComp.map(f => `<tr>
+        <th scope="row" class="izq lector fija">${conAutor(f.l)}</th>
+        ${celdaNota(f)}
+        ${CO.componentes.map((k, i) => (f.l.emoji ? celdaEmoji(f.l, sm) : f.comp ? `<td class="centro" title="${esc(f.comp[i].de)}">${pct(f.comp[i].v, 1)}</td>` : '<td class="centro lim">—</td>')).join('')}
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  };
   const cuerpo = ordenadas.map(f => `<tr>
       <th scope="row" class="izq lector fija">${conAutor(f.l)}</th>
-      ${f.m == null ? celdaEmoji(f.l, sm) : `<td class="centro media"${f.basico == null ? '' : ` title="${esc(t('notaTitulo', pct(f.luce, 1), pct(f.basico, 1)))}"`}>${pct(f.m, 1)}</td>`}
+      ${celdaNota(f)}
       ${P ? (f.l.emoji ? celdaEmoji(f.l, sm) : celdaEje(f.co, PTOT, '#corrientes')) : ''}
       ${V ? (f.l.emoji ? celdaEmoji(f.l, sm) : celdaReal(f.v)) : ''}
       ${f.l.emoji ? celdaEmoji(f.l, sm) : celdaMon(f.mo, f.r)}
@@ -477,7 +509,8 @@ function seccionResumen() {
       </ul>
       <p class="meta">${t('resumenCifras', cifras)}</p>
     </div>
-    ${ls.length ? `<div class="desliza"><table class="resumen panorama">
+    ${CO && ls.length ? botonDesglose('tabla', desgloseTabla) + (desgloseTabla ? `<p class="meta">${t('desgloseExplica')}</p>` : '') : ''}
+    ${ls.length ? CO && desgloseTabla ? tablaDesglose() : `<div class="desliza"><table class="resumen panorama">
       <thead>
         <tr>
           ${cabeceraOrdenable(id, 'lector', t('lector'), 'izq fija')}
@@ -2087,6 +2120,17 @@ function loQueFalla(l) {
   return out;
 }
 
+// Las barras de la ficha: los ejes o, con el botón, los componentes.
+function barrasFicha(l) {
+  const comp = l.m == null ? null : compDe(l.id);
+  const barra = (nom, v, txt) => `<div class="axr">${nom}<span class="t"><i style="width:${((v || 0) * 100).toFixed(1)}%"></i></span><span>${txt}</span></div>`;
+  return `${comp ? botonDesglose('ficha', desgloseFicha) : ''}
+    <div class="axl">${comp && desgloseFicha
+    ? comp.map(x => barra(`<span title="${esc(x.de)}">${t(`comp_${x.k}`)}</span>`, x.v, pct(x.v, 1))).join('')
+    : datosPortada().AX.map(a => barra(`<a href="${a.href}">${esc(a.n)}</a>`, l.ax[a.k], l.ax[a.k] == null ? '—' : esc(a.c(l)))).join('')}</div>
+    ${comp && desgloseFicha ? `<p class="small mute">${t('desgloseExplica')}</p>` : ''}`;
+}
+
 function ficha(id) {
   const D = datosPortada();
   const l = D.lectores.find(x => x.id === id);
@@ -2125,7 +2169,7 @@ python3 medir/arena.py medir --lectores ${l.id}`;
         <span class="ok" role="status"></span></div></div>
       <div>${l.m == null ? '' : radar(l, 220, { labels: 1, pad: 40 })}</div></div>
     ${parentescoFicha(l.id)}
-    ${l.m == null ? '' : `<div class="axl">${D.AX.map(a => `<div class="axr"><a href="${a.href}">${esc(a.n)}</a><span class="t"><i style="width:${((l.ax[a.k] || 0) * 100).toFixed(1)}%"></i></span><span>${l.ax[a.k] == null ? '—' : esc(a.c(l))}</span></div>`).join('')}</div>`}
+    ${l.m == null ? '' : `<div class="barras-f" data-de="${esc(l.id)}">${barrasFicha(l)}</div>`}
     ${it ? `<p class="small mute">${it}</p>` : ''}
     ${historial(l)}
     <h3>${t('fichaMonstruos')}</h3><div class="ses">${ses}</div>
@@ -2497,6 +2541,14 @@ document.addEventListener('click', ev => {
   if (b.matches('a[data-idioma]')) { recordarIdioma(b.dataset.idioma); return; }
   if (b.matches('[data-descartar]')) { recordarIdioma(idioma); b.closest('.sugerencia').remove(); $('#logo').focus(); return; }
   if (b.matches('[data-metrica]')) { metrica = b.dataset.metrica; pintar(); return; }
+  if (b.matches('[data-desglose="tabla"]')) { desgloseTabla = !desgloseTabla; pintar(); return; }
+  if (b.matches('[data-desglose="ficha"]')) {
+    desgloseFicha = !desgloseFicha;
+    const caja = b.closest('.barras-f');
+    caja.innerHTML = enlazar(barrasFicha(datosPortada().lectores.find(l => l.id === caja.dataset.de)));
+    caja.querySelector('[data-desglose]').focus();
+    return;
+  }
   if (b.matches('[data-radar]')) { radarModo = b.dataset.radar; pintar(); return; }
   if (b.matches('[data-est-todos]')) { estTodos = b.dataset.estTodos === '1'; pintar(); return; }
   if (b.matches('[data-conf-todos]')) { confTodos = b.dataset.confTodos === '1'; pintar(); return; }

@@ -123,6 +123,15 @@
     leyResumenInter: '<strong>交互性</strong>：在普通文档和巨型文档里翻页、打开和放大的流畅度评分（越高越好）',
     leyResumenReal: '<strong>真实</strong>：别人的 PDF 中，与成熟阅读器画得一样的页面所占百分比',
     leyResumenMedia: "<strong>总分</strong>：怪兽、交互性、稳定性和符合度四项的平均值，乘以基本功（普通和真实的平均值）。跑得再快，也弥补不了把一张普通页面画错",
+    desglose: '按组成部分细分',
+    desgloseExplica: '每样东西画得怎么样：在符合度、普通和真实三项中，凡是包含它的测试和页面，取正确率的平均值。一页画错，页面上的所有内容都跟着算错；“文档”不看真实这一项。<strong>仅供参考，不影响总分</strong>，因为总分已经算过这些测试了。',
+    comp_texto: '文字',
+    comp_trazos: '路径',
+    comp_imagenes: '图像',
+    comp_color: '颜色与渐变',
+    comp_transparencia: '透明',
+    comp_patrones: '图案',
+    comp_documento: '文档',
 
     // Rendimiento
     rendIntro1: (lado, lim, gb) => `每项测试都在一个全新进程里启动阅读器，打开一个 PDF，按长边 ${lado} px 渲染一页。

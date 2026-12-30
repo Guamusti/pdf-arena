@@ -125,6 +125,15 @@
     leyResumenInter: '<strong>Interattività</strong>: voto di fluidità nel passare pagine, aprire e ingrandire documenti normali e giganti (più è meglio)',
     leyResumenReal: '<strong>Reali</strong>: percentuale di pagine di PDF altrui che disegna come i lettori maturi',
     leyResumenMedia: "<strong>Voto</strong>: la media di Mostri, Interattività, Stabilità e Conformità, moltiplicata per le basi (la media di Comuni e Reali). Correre forte non compensa una pagina normale disegnata male",
+    desglose: 'Dettaglio per componenti',
+    desgloseExplica: 'Come disegna ogni cosa: la media di ciò che azzecca in Conformità, Comuni e Reali, nelle prove e nelle pagine che la contengono. Una pagina sbagliata conta contro tutto quello che ha dentro, e Documento non si guarda in Reali. <strong>È un’informazione: non cambia il voto</strong>, che conta già quelle prove.',
+    comp_texto: 'Testo',
+    comp_trazos: 'Tracciati',
+    comp_imagenes: 'Immagini',
+    comp_color: 'Colore e sfumature',
+    comp_transparencia: 'Trasparenza',
+    comp_patrones: 'Motivi',
+    comp_documento: 'Documento',
 
     // Prestazioni
     rendIntro1: (lado, lim, gb) => `Ogni prova avvia il lettore in un processo nuovo, apre uno dei PDF e disegna una pagina con il lato più lungo a ${lado} px.

@@ -125,6 +125,15 @@
     leyResumenInter: `<strong>Interactivité</strong> : note de fluidité pour tourner les pages, ouvrir et zoomer des documents ordinaires et géants (plus il y en a, mieux c'est)`,
     leyResumenReal: '<strong>Réels</strong> : pourcentage de pages de PDF écrits par d\'autres qu\'il dessine comme les lecteurs matures',
     leyResumenMedia: "<strong>Note</strong> : la moyenne de Monstres, Interactivité, Stabilité et Conformité, multipliée par les bases (la moyenne d'Ordinaires et de Réels). Courir vite ne rachète pas une page normale mal dessinée",
+    desglose: 'Détail par composant',
+    desgloseExplica: 'Ce que vaut le dessin de chaque chose : la moyenne des réussites en Conformité, Ordinaires et Réels, sur les épreuves et les pages qui en contiennent. Une page ratée compte contre tout ce qu’elle contient, et Document n’est pas regardé dans Réels. <strong>C’est pour information : la note ne change pas</strong>, elle compte déjà ces épreuves.',
+    comp_texto: 'Texte',
+    comp_trazos: 'Tracés',
+    comp_imagenes: 'Images',
+    comp_color: 'Couleur et dégradés',
+    comp_transparencia: 'Transparence',
+    comp_patrones: 'Motifs',
+    comp_documento: 'Document',
 
     // Performance
     rendIntro1: (lado, lim, gb) => `Chaque test démarre le lecteur dans un processus neuf, ouvre l'un des PDF et dessine une page avec son plus grand côté à ${lado} px.
