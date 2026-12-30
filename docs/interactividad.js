@@ -309,7 +309,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "bloodpdf",
-   "nombre": "BloodPDF 0.1.0",
+   "nombre": "BloodPDF 0.3.0",
    "nota": "motor propio en Blood",
    "autor": "ikurotime",
    "emoji": null
@@ -2192,56 +2192,52 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "bloodpdf": {
-   "inter": 0.2406,
+   "inter": 0.9604,
    "ms": {
-    "pasar": 26.99,
-    "abrir": 48.42,
-    "ampliar": 282.68,
-    "scroll": 17.72,
-    "salto": 19.51,
-    "zoom": 232.6,
-    "gigante": 3346.7
+    "pasar": 2.95,
+    "abrir": 4.49,
+    "ampliar": 10.29,
+    "scroll": 2.15,
+    "salto": 2.73,
+    "zoom": 11.56,
+    "gigante": 509.8
    },
    "p90": {
-    "pasar": 552.05,
-    "abrir": 689.21,
-    "ampliar": 5196.02
+    "pasar": 10.28,
+    "abrir": 13.54,
+    "ampliar": 29.57
    },
    "malas": {
     "pasar": [
-     354,
+     0,
      575
     ],
     "abrir": [
-     37,
+     0,
      57
     ],
     "ampliar": [
-     39,
+     1,
      60
     ]
    },
    "notas": {
-    "pasar": 0.1218,
-    "abrir": 0.1634,
-    "ampliar": 0.0642,
-    "scroll": 0.9659,
+    "pasar": 0.9436,
+    "abrir": 1.0,
+    "ampliar": 0.8979,
+    "scroll": 1.0,
     "salto": 1.0,
-    "zoom": 0.4868,
-    "gigante": 0.0
+    "zoom": 1.0,
+    "gigante": 1.0
    },
-   "abrir": 1.45,
-   "zoom1000": 19.51,
+   "abrir": 1.1,
+   "zoom1000": 2.73,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
     "gigante": "ok"
    },
-   "dibujo": {
-    "gigante": {
-     "motivo": "La letra diminuta del cuadro testigo de texto sale demasiado clara o no sale (densidad de tinta 0.00 de la correcta): no dibuja el texto pequeño"
-    }
-   }
+   "dibujo": {}
   },
   "cobolpdf": {
    "inter": 0.5908,
