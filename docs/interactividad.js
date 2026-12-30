@@ -421,8 +421,8 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "tartesopdf",
-   "nombre": "TartesoPDF 0.1.0",
-   "nota": "motor propio en TypeScript, sin dependencias; de raloonsoc y angelmsz",
+   "nombre": "TartesoPDF 0.2.0",
+   "nota": "motor propio en TypeScript, con los bucles críticos en Rust, sin dependencias; de raloonsoc y angelmsz",
    "autor": "raloonsoc",
    "emoji": null
   },
@@ -2968,20 +2968,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "tartesopdf": {
-   "inter": 0.539,
+   "inter": 0.8207,
    "ms": {
-    "pasar": 39.08,
-    "abrir": 73.65,
-    "ampliar": 145.33,
-    "scroll": 20.78,
-    "salto": 37.64,
-    "zoom": 93.57,
-    "gigante": 15026.52
+    "pasar": 6.98,
+    "abrir": 10.78,
+    "ampliar": 27.05,
+    "scroll": 6.2,
+    "salto": 8.87,
+    "zoom": 41.98,
+    "gigante": 13252.22
    },
    "p90": {
-    "pasar": 159.12,
-    "abrir": 194.33,
-    "ampliar": 585.27
+    "pasar": 26.56,
+    "abrir": 46.0,
+    "ampliar": 100.11
    },
    "malas": {
     "pasar": [
@@ -2998,16 +2998,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.3741,
-    "abrir": 0.7704,
-    "ampliar": 0.3119,
-    "scroll": 0.9127,
+    "pasar": 0.7994,
+    "abrir": 0.962,
+    "ampliar": 0.7371,
+    "scroll": 1.0,
     "salto": 1.0,
-    "zoom": 0.7908,
-    "gigante": 0.0954
+    "zoom": 1.0,
+    "gigante": 0.1374
    },
-   "abrir": 15.89,
-   "zoom1000": 37.64,
+   "abrir": 59.11,
+   "zoom1000": 8.87,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
