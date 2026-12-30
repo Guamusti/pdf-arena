@@ -302,7 +302,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "azahar",
-   "nombre": "Azahar PDF Reader 0.2.0",
+   "nombre": "Azahar PDF Reader 0.3.0",
    "nota": "motor propio en Rust puro (MIT), en paralelo con Rayon",
    "autor": "fgabriel78",
    "emoji": null
@@ -2144,46 +2144,46 @@ window.ARENA_INTERACTIVIDAD = {
    }
   },
   "azahar": {
-   "inter": 0.6653,
+   "inter": 0.8625,
    "ms": {
-    "pasar": 11.97,
-    "abrir": 13.85,
-    "ampliar": 49.62,
-    "scroll": 4.92,
-    "salto": 5.92,
-    "zoom": 21.14,
-    "gigante": 3556.02
+    "pasar": 3.0,
+    "abrir": 6.65,
+    "ampliar": 16.88,
+    "scroll": 2.54,
+    "salto": 7.37,
+    "zoom": 14.84,
+    "gigante": 1574.22
    },
    "p90": {
-    "pasar": 45.41,
-    "abrir": 73.16,
-    "ampliar": 194.23
+    "pasar": 34.7,
+    "abrir": 44.46,
+    "ampliar": 100.51
    },
    "malas": {
     "pasar": [
-     15,
+     0,
      575
     ],
     "abrir": [
-     3,
+     0,
      57
     ],
     "ampliar": [
-     2,
+     0,
      60
     ]
    },
    "notas": {
-    "pasar": 0.6219,
-    "abrir": 0.6429,
-    "ampliar": 0.5024,
+    "pasar": 0.7575,
+    "abrir": 0.9369,
+    "ampliar": 0.7934,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.5765
+    "gigante": 0.8485
    },
-   "abrir": 7.48,
-   "zoom1000": 5.92,
+   "abrir": 1.17,
+   "zoom1000": 7.37,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",

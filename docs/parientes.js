@@ -158,7 +158,7 @@ window.ARENA_PARIENTES = {
     "de": "hayro",
     "tipo": "piezas",
     "que": "los decodificadores de JBIG2 y JPEG 2000",
-    "prueba": "https://github.com/fgabriel78/Azahar-PDF-Reader/blob/v0.2.0/crates/velopdf-engine/Cargo.toml"
+    "prueba": "https://github.com/fgabriel78/Azahar-PDF-Reader/blob/76a098649c01a19367d576289952ec4931621015/crates/azahar-engine/Cargo.toml"
    }
   ],
   "bloodpdf": [
