@@ -432,6 +432,13 @@ window.ARENA_INTERACTIVIDAD = {
    "nota": "motor en Rust, derivado de GraimitoPDF",
    "autor": "ect2000",
    "emoji": null
+  },
+  {
+   "id": "vitela",
+   "nombre": "Vitela 0.4.0",
+   "nota": "motor propio en Go puro, sin dependencias",
+   "autor": "edeb-dev",
+   "emoji": null
   }
  ],
  "resultados": {
@@ -3052,6 +3059,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 0.79,
    "zoom1000": 2.99,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "vitela": {
+   "inter": 0.9013,
+   "ms": {
+    "pasar": 2.74,
+    "abrir": 6.7,
+    "ampliar": 14.45,
+    "scroll": 3.61,
+    "salto": 4.96,
+    "zoom": 14.37,
+    "gigante": 11323.16
+   },
+   "p90": {
+    "pasar": 10.05,
+    "abrir": 27.3,
+    "ampliar": 46.44
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     1,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9518,
+    "abrir": 1.0,
+    "ampliar": 0.856,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 0.1899
+   },
+   "abrir": 9.42,
+   "zoom1000": 4.96,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
