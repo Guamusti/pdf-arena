@@ -90,11 +90,13 @@ class PaginaFoto(Pagina):
         self.tiras = []
 
     # -- qué se escribe
-    def compone(self, nombre, px, que="palabras", alfabeto=None, parte=1.0, tc=0.0, tw=0.0, largo=None, cuantas=None):
+    def compone(self, nombre, px, que="palabras", alfabeto=None, parte=1.0, tc=0.0, tw=0.0, largo=None, cuantas=None, espacio=None):
         r, c = self.r, cara(nombre)
         px = round(px * r.uniform(0.95, 1.05), 2)
         alfabeto = alfabeto or next(iter(c.palabras))
         s, hueco = px / c.upem, -round(c.upem * r.uniform(0.24, 0.3))
+        if espacio:                             # los trozos que comparten fuente, el mismo: en una sencilla el espacio solo tiene un ancho
+            hueco = -round(c.upem * espacio)
         largo = largo or (self.ancho - 2 * MARGEN - 4) * parte
         una, ls = self.unidades(c, que, alfabeto), []
         suma = lambda v: sum(l.av * s + tc + (tw if l.g < 0 else 0) for l in v)
@@ -582,22 +584,25 @@ def recorte_acumulado(p, k):
     e = p.e
     for j, (nombre, px, alf, clase) in enumerate((("sans_negra", 44, "latin", "cid2"), ("japones_b", 38, None, "cid0"), ("serif_b", 40, "cirilico", "tipo1c"), ("arabe_b", 40, None, "cid2"),
                                                   ("sans_b", 32, "griego", "tipo1"), ("coreano_b", 30, None, "cid0"), ("sans_b", 26, "latin", "tt_simbolica"), ("serif_b", 26, "latin", "cid2"))):
-        Rs = [p.compone(nombre, px, alfabeto=alf, parte=0.47) for _ in range(2)]
+        Rs = [p.compone(nombre, px, alfabeto=alf, parte=0.47, espacio=0.27) for _ in range(2)]
         alto = max(R.sube + R.baja for R in Rs) + 9
         y, xs = max(R.baja for R in Rs) + 4, (MARGEN + p.r.random(), p.ancho / 2 + 4)
         junta = Rs[0].ls + Rs[1].ls
         f = Fuente(e, nombre, junta, clase)
         modo, H, w = (7, 4, 7, 5)[j % 4], math.ceil(alto), p.ancho
-        tinta, a, b, g = p.tinta(), p.tinta(), p.tinta(), red(0.05 * px)
-        paso = 9
-        tiras_ = [caja_(0, v, w, v + paso / 2) for v in range(0, H, paso)]
+        tinta, a, b, g = p.oscura(0.2), p.oscura(0.2), p.oscura(0.5), red(0.05 * px)
+        paso = 10
+        # a un cuarto, a medio píxel...: quien las lleva a la rejilla no pierde por eso (`tolera`). SumatraPDF 3.6 oscurece además esos bordes; eso
+        # lo mira `rayas_en_texto`, en Conformidad, y aquí las tintas son oscuras para que no dependa de la semilla
+        ys = [v + n % 4 / 4 for n, v in enumerate(range(0, H, paso))]
+        tiras_ = [caja_(0, v, w, v + paso / 2) for v in ys]
         o = [f"{e.pon_color(tinta)} {e.pon_color(tinta, True)} 1 j {N(g)} w BT {modo} Tr"]
         for R, x in zip(Rs, xs):
             o.append(f"{f.res} {N(R.px)} Tf {N(1, 0, 0, 1, x, y)} Tm {p.muestra(f, R)}")
         o.append("ET")
-        if modo == 7:
+        if modo != 4:
             o.append(f"{e.pon_color(a)} 0 0 {w} {H} re f")
-        o.append(f"{e.pon_color(b)} " + " ".join(f"{N(0, v, w, paso / 2)} re" for v in range(0, H, paso)) + " f")
+        o.append(f"{e.pon_color(b)} " + " ".join(f"{N(0, v, w, paso / 2)} re" for v in ys) + " f")
         cel = [(R, i, (1, 0, 0, 1, x, y)) for R, x in zip(Rs, xs) for i in R.visibles()]
 
         def pinta(q, mal, cel=cel, modo=modo, tinta=tinta, a=a, b=b, g=g, tiras_=tiras_, Rs=Rs):
@@ -609,11 +614,11 @@ def recorte_acumulado(p, k):
                     q.letra(R.contornos(i, M), tinta)
                 if modo == 5:
                     q.letra(_borde(R.contornos(i, M), g), tinta)
-            if modo == 7:
+            if modo != 4:
                 q.pinta([caja_(0, 0, q.w, q.h)], a, recorte=t)
             for z in tiras_:
                 q.pinta([z], b, recorte=t)
-        p.tira(alto, [R.contornos(i, M) for R, i, M in cel], pinta, lambda B, o=" ".join(o): o, ["sin recorte", "solo la última"])
+        p.tira(alto, [R.contornos(i, M) for R, i, M in cel], pinta, lambda B, o=" ".join(o): o, ["sin recorte", "solo la última"], tolera=1.6)
 
 
 @pagina_
@@ -624,7 +629,7 @@ def cortadas(p, k):
         xs = [MARGEN]
         while xs[-1] < p.ancho - MARGEN - 60:
             xs.append(min(p.ancho - MARGEN, xs[-1] + r.uniform(90, 170)))
-        Rs = [p.compone(nombre, px, alfabeto=alf, largo=(b - a) * 1.6) for a, b in zip(xs, xs[1:])]
+        Rs = [p.compone(nombre, px, alfabeto=alf, largo=(b - a) * 1.6, espacio=0.27) for a, b in zip(xs, xs[1:])]
         f = Fuente(e, nombre, [l for R in Rs for l in R.ls], clase)
         alto = max(R.sube + R.baja for R in Rs) + 6
         y0 = max(R.baja for R in Rs) + 3

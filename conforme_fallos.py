@@ -1233,3 +1233,26 @@ def guiones_largos(r, a, b):
     """(Xpdf 4.06, visto con las letras subrayadas una sí y una no: se queda con los veinte primeros y vuelve a empezar.)"""
     patron = "1 1 " * 19 + "162 1"             # rayas finas hasta el punto 38 y, desde ahí, todo seguido
     return b, [a, med(a, b)], lambda: pag(f"{R(a)}{rgb(b)} RG 200 w [{patron}] 0 d 0 100 m 200 100 l S")
+
+
+@prueba("fuente", "Rayas finas e inclinadas dentro de un recorte hecho con texto.", zonas=[(10, 50, 90, 150)])
+def rayas_en_texto(r, a, b):
+    """(SumatraPDF 3.6.1, visto con las letras que recortan rayas: en el borde de lo que se pinta dentro del recorte, donde el
+    píxel se cubre a medias, pierde lo que había debajo y sale oscuro.) Los dos colores se acercan para que dé igual cómo suavice
+    cada uno las rayas."""
+    b = mez(a, b, 0.4)
+    rayas = " ".join("0 %.4g m 200 %.4g l 200 %.4g l 0 %.4g l h" % (y, y + 0.9, y + 1.3, y + 0.4) for y in (v * 0.8 - 1 for v in range(253)))
+    return med(a, b), [a, b, tuple(m - v / 5 for m, v in zip(med(a, b), a))], lambda: pag(
+        f"{R(a)}q BT /F1 200 Tf 7 Tr -140 0 Td (A) Tj ET {rgb(b)} rg {rayas} f Q", "/Font << /F1 5 0 R >>", _caja())
+
+
+@prueba("fuente", "Recorte con una letra más grande que la página.")
+def recorte_letra_enorme(r, a, b):
+    """(PDFinitivo 0.1.5: si ningún borde de la letra cae en la página, se queda sin recorte que pintar y no pinta nada.)"""
+    return b, [a, med(a, b)], lambda: pag(f"{R(a)}q BT /F1 200 Tf 7 Tr 0 0 Td (A) Tj ET {R(b)}Q", "/Font << /F1 5 0 R >>", _caja())
+
+
+def _caja():
+    """Los tres objetos de la fuente cuya A tapa la página, desde el 5."""
+    o = C._fuente_truetype_objs(5)
+    return [o[5], o[6], o[7]]

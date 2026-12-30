@@ -288,6 +288,13 @@ class Pagina:
             if abs(lum(c) - lum(self.fondo)) > 0.62:
                 return c
 
+    def oscura(self, tope):
+        """Una tinta sin ningún canal por encima de `tope`."""
+        while True:
+            c = self.tinta()
+            if max(c) < tope:
+                return c
+
     # -- qué se escribe
     def unidades(self, c, que, alfabeto):
         """Una función que da, cada vez, un grupo de letras al azar."""

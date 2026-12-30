@@ -1,5 +1,6 @@
-NotoSans-Regular.ttf, and the outlines and composed words in letras.npz (see preparar.py):
+NotoSans-Regular.ttf, and the outlines and composed words in letras.npz and ligaduras.npz (see preparar.py):
 
+Copyright 2014-2021 The Fira Code Project Authors (https://github.com/tonsky/FiraCode)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/armenian)

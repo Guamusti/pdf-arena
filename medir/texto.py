@@ -221,7 +221,7 @@ class Foto:
                     clase = "color"
             if clase:
                 pass
-            elif dif > BORDE * borde + SUELTO:
+            elif dif > BORDE * min(holgura, 1.5) * borde + SUELTO:
                 clase = "borde"
             elif max(float(np.abs(suave3((b - a)[..., i])).max()) for i in range(3)) > HUECO * holgura * c:
                 clase = "trozo"
@@ -454,11 +454,13 @@ def medir(args):
             print("%-16s no disponible" % l, file=sys.stderr)
             continue
         ctx, res, antes, cuales = arena.contexto(cmd), [], None, todas
+        if args.paginas:                        # otra vez esas, con el programa y la semilla que ya tenía
+            args.nuevas, cuales = True, args.paginas
         if args.nuevas:
             antes = datos.get(l)
             if not antes or antes["semilla"] != indice["semilla"] or antes.get("binario") != ctx.get("binario"):
                 raise SystemExit("%s no se midió con este programa y esta semilla: hay que medirlo entero" % l)
-            cuales = todas[antes["paginas"]:]
+            cuales = args.paginas or todas[antes["paginas"]:]
             if not cuales:
                 continue
         carpeta = antes["carpeta"] if antes else arena.carpeta_nueva(l, indice["semilla"], ctx.get("binario"))
@@ -473,7 +475,9 @@ def medir(args):
             res = [(e or r.result()[0], *r.result()[1:]) for e, r in res]
         nuevas, suyas = res, {str(i): arena.huella(os.path.join(suya, "texto_p%02d.webp" % i)) for i in cuales if os.path.exists(os.path.join(suya, "texto_p%02d.webp" % i))}
         if antes:
-            res = [(c, *b, f) for c, b, f in zip(antes["clases"], antes["por_pagina"], antes["fallos"])] + res
+            viejas = {i: (c, *b, f) for i, (c, b, f) in enumerate(zip(antes["clases"], antes["por_pagina"], antes["fallos"]))}
+            viejas.update(zip(cuales, res))
+            res = [viejas[i] for i in range(len(viejas))]
             suyas = {**antes["dibujos"], **suyas}
         reg = {"fecha": datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(), "lector": l, "semilla": indice["semilla"], "lado": arena.LADO,
                **cuentas(res), "carpeta": carpeta, "dibujos": suyas, **ctx}
@@ -636,6 +640,7 @@ def main():
     m.add_argument("--salida", default=RESULTADOS)
     m.add_argument("--detalle", action="store_true", help="enseña cada página con algo mal")
     m.add_argument("--nuevas", action="store_true", help="solo las páginas añadidas desde la última medición de cada lector")
+    m.add_argument("--paginas", nargs="+", type=int, help="repite solo esas, que han cambiado")
     m.set_defaults(fn=medir)
     m = sub.add_parser("rejuzgar")
     m.add_argument("--corpus", default=CORPUS)
