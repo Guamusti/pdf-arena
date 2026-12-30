@@ -36,6 +36,7 @@ docs/sitemap.xml       merge=ours
 docs/index.html        merge=ours
 docs/*/index.html      merge=ours
 docs/*/*/index.html    merge=ours
+docs/*/*/*/index.html  merge=ours
 
 # Imágenes y miniaturas generadas (binarias): sin diff textual, se conservan las nuestras y se regeneran.
 docs/img/*.webp  -diff merge=ours

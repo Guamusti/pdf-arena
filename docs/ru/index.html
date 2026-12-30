@@ -78,13 +78,13 @@
       <p class="lede"><strong>Мы пришли сюда померяться читалками.</strong> Мы пишем PDF, безупречно валидные по ISO 32000 и созданные, чтобы истязать просмотрщики: миллион страниц, изображение больше 2³¹ пикселей, Мандельброт на PostScript, страница со стороной 381 км. Кто не может их отрисовать, тот недостоин соревнования.</p>
       <div class="golpe">
         <p class="golpe-h"><span>Читалки браузеров на арене</span><span class="marca"><i aria-hidden="true"></i>emiPDF, первая на арене</span></p>
-        <div class="golpe-n"><button type="button" class="nv top" data-id="pdfium">
+        <div class="golpe-n"><a class="nv top" href="../ru/lector/pdfium/">
           <span class="nb">Chrome · Edge</span><b class="nn">64,2&nbsp;%</b>
-          <span class="nm"><span>PDFium</span><span>Место 39 из 54</span></span><i></i></button><button type="button" class="nv" data-id="pdfkit">
+          <span class="nm"><span>PDFium</span><span>Место 39 из 54</span></span><i></i></a><a class="nv" href="../ru/lector/pdfkit/">
           <span class="nb">Safari</span><b class="nn">63,6&nbsp;%</b>
-          <span class="nm"><span>PDFKit macOS</span><span>Место 41 из 54</span></span><i></i></button><button type="button" class="nv" data-id="pdfjs">
+          <span class="nm"><span>PDFKit macOS</span><span>Место 41 из 54</span></span><i></i></a><a class="nv" href="../ru/lector/pdfjs/">
           <span class="nb">Firefox</span><b class="nn">56,1&nbsp;%</b>
-          <span class="nm"><span>pdf.js</span><span>Место 48 из 54</span></span><i></i></button></div>
+          <span class="nm"><span>pdf.js</span><span>Место 48 из 54</span></span><i></i></a></div>
         <p class="golpe-t">Лучшая браузерная читалка набирает <b>64&nbsp;%</b>; её обходят 38 читалок арены.</p>
       </div>
       <div class="cta"><a class="btn pri" href="../ru/#clasificacion">Смотреть рейтинг</a><a class="btn" href="../ru/#participa">Заявить свою читалку</a></div>
@@ -103,66 +103,66 @@
 <section class="band" id="clasificacion">
   <div class="wrap">
     <div class="head"><h2>Рейтинг</h2><p class="lede">Читалок, измеренных в раунде от 27 декабря 2026 г.: 54. Нажмите на любую, чтобы открыть её полную карточку.</p></div>
-    <div class="podium"><button class="pod" type="button" data-id="emipdf">
-      <span class="rank">1</span><span class="nm">emiPDF 1.2.0<br><span class="mute small">@emidevv</span></span><span class="sc">99,1&nbsp;%</span></button><button class="pod" type="button" data-id="graimitopdf">
-      <span class="rank">2</span><span class="nm">GraimitoPDF 0.1.6<br><span class="mute small">@frank-graimito</span></span><span class="sc">99,0&nbsp;%</span></button><button class="pod" type="button" data-id="tizona">
-      <span class="rank">3</span><span class="nm">Tizona 0.1.3<br><span class="mute small">@ect2000</span></span><span class="sc">99,0&nbsp;%</span></button></div>
+    <div class="podium"><a class="pod" href="../ru/lector/emipdf/">
+      <span class="rank">1</span><span class="nm">emiPDF 1.2.0<br><span class="mute small">@emidevv</span></span><span class="sc">99,1&nbsp;%</span></a><a class="pod" href="../ru/lector/graimitopdf/">
+      <span class="rank">2</span><span class="nm">GraimitoPDF 0.1.6<br><span class="mute small">@frank-graimito</span></span><span class="sc">99,0&nbsp;%</span></a><a class="pod" href="../ru/lector/tizona/">
+      <span class="rank">3</span><span class="nm">Tizona 0.1.3<br><span class="mute small">@ect2000</span></span><span class="sc">99,0&nbsp;%</span></a></div>
     <div class="tools">
       <div class="seg" id="orden" role="group" aria-label="Сортировать по"><button type="button" data-k="m" aria-pressed="true">Оценка</button><button type="button" data-k="corr" aria-pressed="false">Обычные страницы</button><button type="button" data-k="real" aria-pressed="false">Настоящие PDF</button><button type="button" data-k="rend" aria-pressed="false">Монстры</button><button type="button" data-k="inter" aria-pressed="false">Интерактивность</button><button type="button" data-k="estab" aria-pressed="false">Стабильность</button><button type="button" data-k="conf" aria-pressed="false">Соответствие</button></div>
       <label class="search"><input id="buscar" type="search" value="" placeholder="Найти читалку" aria-label="Найти читалку"></label>
     </div>
     <div class="seg" id="grupo" role="group" aria-label="Какие читалки" style="margin-bottom:16px"><button type="button" data-g="todos" aria-pressed="true">Все</button><button type="button" data-g="nuevos" aria-pressed="false">Читалки арены</button><button type="button" data-g="vet" aria-pressed="false">Ветераны</button></div>
-    <div class="rows" id="rows"><button class="row top3" type="button" data-id="emipdf">
+    <div class="rows" id="rows"><a class="row top3" href="../ru/lector/emipdf/" data-id="emipdf">
         <span class="r">1</span>
         <span class="who"><b>emiPDF 1.2.0</b><small>собственный движок на C, MuPDF в запасе</small></span>
         <span class="meter"><span class="t"><i style="width:99.1%"></i></span><b>99,1&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Обычные страницы: 100&nbsp;% · 400/400, Настоящие PDF: 99,8&nbsp;%, Монстры: 98&nbsp;%, Интерактивность: 99,9&nbsp;%, Стабильность: 100&nbsp;% · 277/277, Соответствие: 98&nbsp;% · 232/236"><span class="fb" data-eje="Обычные страницы" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="Настоящие PDF" data-val="99,8&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Монстры" data-val="98&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Интерактивность" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Стабильность" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Соответствие" data-val="98&nbsp;% · 232/236"><i style="height:29px"></i></span></span>
-      </button><button class="row top3" type="button" data-id="graimitopdf">
+      </a><a class="row top3" href="../ru/lector/graimitopdf/" data-id="graimitopdf">
         <span class="r">2</span>
         <span class="who"><b>GraimitoPDF 0.1.6</b><small>собственный движок на Rust, без зависимостей</small></span>
         <span class="meter"><span class="t"><i style="width:99.0%"></i></span><b>99,0&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Обычные страницы: 100&nbsp;% · 400/400, Настоящие PDF: 99,9&nbsp;%, Монстры: 98&nbsp;%, Интерактивность: 99,9&nbsp;%, Стабильность: 100&nbsp;% · 277/277, Соответствие: 98&nbsp;% · 232/236"><span class="fb" data-eje="Обычные страницы" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="Настоящие PDF" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Монстры" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Интерактивность" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Стабильность" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Соответствие" data-val="98&nbsp;% · 232/236"><i style="height:29px"></i></span></span>
-      </button><button class="row top3" type="button" data-id="tizona">
+      </a><a class="row top3" href="../ru/lector/tizona/" data-id="tizona">
         <span class="r">3</span>
         <span class="who"><b>Tizona 0.1.3</b><small>движок на Rust, производный от GraimitoPDF</small></span>
         <span class="meter"><span class="t"><i style="width:99.0%"></i></span><b>99,0&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Обычные страницы: 100&nbsp;% · 400/400, Настоящие PDF: 99,9&nbsp;%, Монстры: 98&nbsp;%, Интерактивность: 99,8&nbsp;%, Стабильность: 100&nbsp;% · 277/277, Соответствие: 98&nbsp;% · 232/236"><span class="fb" data-eje="Обычные страницы" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="Настоящие PDF" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Монстры" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Интерактивность" data-val="99,8&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Стабильность" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Соответствие" data-val="98&nbsp;% · 232/236"><i style="height:29px"></i></span></span>
-      </button><button class="row" type="button" data-id="nova">
+      </a><a class="row" href="../ru/lector/nova/" data-id="nova">
         <span class="r">4</span>
         <span class="who"><b>Nova 0.1.0</b><small>самодельный движок на чистом Rust (std, без зависимостей и без unsafe)</small></span>
         <span class="meter"><span class="t"><i style="width:98.3%"></i></span><b>98,3&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Обычные страницы: 100&nbsp;% · 400/400, Настоящие PDF: 99,7&nbsp;%, Монстры: 98&nbsp;%, Интерактивность: 99,9&nbsp;%, Стабильность: 99,6&nbsp;% · 276/277, Соответствие: 96&nbsp;% · 227/236"><span class="fb" data-eje="Обычные страницы" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="Настоящие PDF" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Монстры" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Интерактивность" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Стабильность" data-val="99,6&nbsp;% · 276/277"><i style="height:30px"></i></span><span class="fb" data-eje="Соответствие" data-val="96&nbsp;% · 227/236"><i style="height:29px"></i></span></span>
-      </button><button class="row" type="button" data-id="fiuuboom">
+      </a><a class="row" href="../ru/lector/fiuuboom/" data-id="fiuuboom">
         <span class="r">5</span>
         <span class="who"><b>Fiuu-Boom 0.5.0</b><small>BobMaxxing, и спасибо Claude за то, что RPG заработал на Mac</small></span>
         <span class="meter"><span class="t"><i style="width:98.1%"></i></span><b>98,1&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Обычные страницы: 100&nbsp;% · 400/400, Настоящие PDF: 99,7&nbsp;%, Монстры: 98&nbsp;%, Интерактивность: 99,9&nbsp;%, Стабильность: 100&nbsp;% · 277/277, Соответствие: 95&nbsp;% · 225/236"><span class="fb" data-eje="Обычные страницы" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="Настоящие PDF" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Монстры" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Интерактивность" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Стабильность" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Соответствие" data-val="95&nbsp;% · 225/236"><i style="height:29px"></i></span></span>
-      </button><button class="row" type="button" data-id="h1st0ry">
+      </a><a class="row" href="../ru/lector/h1st0ry/" data-id="h1st0ry">
         <span class="r">6</span>
         <span class="who"><b>H1st0ry 0.1.13</b><small>самодельный движок на Rust, ноль зависимостей</small></span>
         <span class="meter"><span class="t"><i style="width:97.9%"></i></span><b>97,9&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Обычные страницы: 100&nbsp;% · 400/400, Настоящие PDF: 99,7&nbsp;%, Монстры: 98&nbsp;%, Интерактивность: 99,7&nbsp;%, Стабильность: 100&nbsp;% · 277/277, Соответствие: 94&nbsp;% · 223/236"><span class="fb" data-eje="Обычные страницы" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="Настоящие PDF" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Монстры" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Интерактивность" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Стабильность" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Соответствие" data-val="94&nbsp;% · 223/236"><i style="height:28px"></i></span></span>
-      </button><button class="row" type="button" data-id="pelicanopdf">
+      </a><a class="row" href="../ru/lector/pelicanopdf/" data-id="pelicanopdf">
         <span class="r">7</span>
         <span class="who"><b>PelicanoPDF 0.6.1</b><small>потомок H1st0ry, на Rust; каждая буква один раз, всё распределено по ядрам</small></span>
         <span class="meter"><span class="t"><i style="width:97.6%"></i></span><b>97,6&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Обычные страницы: 100&nbsp;% · 398/400, Настоящие PDF: 99,7&nbsp;%, Монстры: 98&nbsp;%, Интерактивность: 99,8&nbsp;%, Стабильность: 100&nbsp;% · 277/277, Соответствие: 94&nbsp;% · 222/236"><span class="fb" data-eje="Обычные страницы" data-val="100&nbsp;% · 398/400"><i style="height:30px"></i></span><span class="fb" data-eje="Настоящие PDF" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Монстры" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Интерактивность" data-val="99,8&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Стабильность" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Соответствие" data-val="94&nbsp;% · 222/236"><i style="height:28px"></i></span></span>
-      </button><button class="row" type="button" data-id="centollo">
+      </a><a class="row" href="../ru/lector/centollo/" data-id="centollo">
         <span class="r">8</span>
         <span class="who"><b>centollo-pdf 2.0.0</b><small>самодельный движок на Rust с растеризацией на CPU</small></span>
         <span class="meter"><span class="t"><i style="width:96.2%"></i></span><b>96,2&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Обычные страницы: 100&nbsp;% · 400/400, Настоящие PDF: 99&nbsp;%, Монстры: 97&nbsp;%, Интерактивность: 99&nbsp;%, Стабильность: 97&nbsp;% · 269/277, Соответствие: 92&nbsp;% · 218/236"><span class="fb" data-eje="Обычные страницы" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="Настоящие PDF" data-val="99&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Монстры" data-val="97&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Интерактивность" data-val="99&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Стабильность" data-val="97&nbsp;% · 269/277"><i style="height:29px"></i></span><span class="fb" data-eje="Соответствие" data-val="92&nbsp;% · 218/236"><i style="height:28px"></i></span></span>
-      </button><button class="row" type="button" data-id="sanguina">
+      </a><a class="row" href="../ru/lector/sanguina/" data-id="sanguina">
         <span class="r">9</span>
         <span class="who"><b>sanguina 0.1.9</b><small>собственный движок на Blood, без зависимостей</small></span>
         <span class="meter"><span class="t"><i style="width:96.0%"></i></span><b>96,0&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Обычные страницы: 98&nbsp;% · 393/400, Настоящие PDF: 99,7&nbsp;%, Монстры: 97&nbsp;%, Интерактивность: 99,9&nbsp;%, Стабильность: 97&nbsp;% · 268/277, Соответствие: 94&nbsp;% · 223/236"><span class="fb" data-eje="Обычные страницы" data-val="98&nbsp;% · 393/400"><i style="height:29px"></i></span><span class="fb" data-eje="Настоящие PDF" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Монстры" data-val="97&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Интерактивность" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Стабильность" data-val="97&nbsp;% · 268/277"><i style="height:29px"></i></span><span class="fb" data-eje="Соответствие" data-val="94&nbsp;% · 223/236"><i style="height:28px"></i></span></span>
-      </button><button class="row" type="button" data-id="lince">
+      </a><a class="row" href="../ru/lector/lince/" data-id="lince">
         <span class="r">10</span>
         <span class="who"><b>Lince 0.1.0</b><small>собственный движок на Rust, только стандартная библиотека</small></span>
         <span class="meter"><span class="t"><i style="width:95.4%"></i></span><b>95,4&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Обычные страницы: 100&nbsp;% · 398/400, Настоящие PDF: 99&nbsp;%, Монстры: 98&nbsp;%, Интерактивность: 99&nbsp;%, Стабильность: 97&nbsp;% · 270/277, Соответствие: 89&nbsp;% · 211/236"><span class="fb" data-eje="Обычные страницы" data-val="100&nbsp;% · 398/400"><i style="height:30px"></i></span><span class="fb" data-eje="Настоящие PDF" data-val="99&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Монстры" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Интерактивность" data-val="99&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Стабильность" data-val="97&nbsp;% · 270/277"><i style="height:29px"></i></span><span class="fb" data-eje="Соответствие" data-val="89&nbsp;% · 211/236"><i style="height:27px"></i></span></span>
-      </button></div>
+      </a></div>
     <p class="sr" role="status" id="rows-n">55 читалок</p>
     <div class="mas-filas" id="mas-filas"><button type="button" id="ver-filas" aria-expanded="false" aria-controls="rows">Показать все 55</button></div>
     <div class="legend"><span>Полоски справа — след каждой читалки по осям, в том же порядке, что и в «Осях»: наведите, чтобы увидеть каждую.</span><span><span class="vet" style="margin:0">ветеран</span> давний движок, измеряется для сравнения</span><a href="../ru/panorama/">Все оценки в одной таблице</a></div>
@@ -280,17 +280,17 @@
   <div class="wrap">
     <div class="head"><h2>Яблоко от яблони…</h2><p class="lede">Многие читалки работают на чужом движке или выросли из чужого кода. Одни пошли в родителя, другие выставляют его на посмешище.</p></div>
     <div class="fams"><div class="fam">
-      <button type="button" class="fam-p" data-id="mupdf"><span>MuPDF</span><b>73,9&nbsp;%</b><i></i></button>
-      <div class="fam-h"><button type="button" class="fam-i motor" data-id="emipdf"><span>emiPDF</span><b>99,1&nbsp;%</b><i></i></button><button type="button" class="fam-i motor" data-id="cove"><span>Cove</span><b>90,1&nbsp;%</b><i></i></button><button type="button" class="fam-i motor" data-id="quijote"><span>Quijote</span><b>80,5&nbsp;%</b><i></i></button><button type="button" class="fam-i motor" data-id="legio"><span>Legio</span><b>74,7&nbsp;%</b><i></i></button>
+      <a class="fam-p" href="../ru/lector/mupdf/" data-id="mupdf"><span>MuPDF</span><b>73,9&nbsp;%</b><i></i></a>
+      <div class="fam-h"><a class="fam-i motor" href="../ru/lector/emipdf/" data-id="emipdf"><span>emiPDF</span><b>99,1&nbsp;%</b><i></i></a><a class="fam-i motor" href="../ru/lector/cove/" data-id="cove"><span>Cove</span><b>90,1&nbsp;%</b><i></i></a><a class="fam-i motor" href="../ru/lector/quijote/" data-id="quijote"><span>Quijote</span><b>80,5&nbsp;%</b><i></i></a><a class="fam-i motor" href="../ru/lector/legio/" data-id="legio"><span>Legio</span><b>74,7&nbsp;%</b><i></i></a>
       <a href="../ru/arbol/">и ещё 5</a></div></div><div class="fam">
       <div class="fam-p"><span>Hayro</span><b><small>вне конкурса</small></b></div>
-      <div class="fam-h"><button type="button" class="fam-i piezas" data-id="centollo"><span>centollo-pdf</span><b>96,2&nbsp;%</b><i></i></button><button type="button" class="fam-i motor" data-id="darkline"><span>Darkline</span><b>92,2&nbsp;%</b><i></i></button><button type="button" class="fam-i motor" data-id="reader-core"><span>reader-core</span><b>80,5&nbsp;%</b><i></i></button><button type="button" class="fam-i piezas" data-id="azahar"><span>Azahar</span><b>76,3&nbsp;%</b><i></i></button>
+      <div class="fam-h"><a class="fam-i piezas" href="../ru/lector/centollo/" data-id="centollo"><span>centollo-pdf</span><b>96,2&nbsp;%</b><i></i></a><a class="fam-i motor" href="../ru/lector/darkline/" data-id="darkline"><span>Darkline</span><b>92,2&nbsp;%</b><i></i></a><a class="fam-i motor" href="../ru/lector/reader-core/" data-id="reader-core"><span>reader-core</span><b>80,5&nbsp;%</b><i></i></a><a class="fam-i piezas" href="../ru/lector/azahar/" data-id="azahar"><span>Azahar</span><b>76,3&nbsp;%</b><i></i></a>
       <a href="../ru/arbol/">и ещё 1</a></div></div><div class="fam">
-      <button type="button" class="fam-p" data-id="kret-pdf-engine"><span>kret-pdf-engine</span><b>71,1&nbsp;%</b><i></i></button>
-      <div class="fam-h"><button type="button" class="fam-i deriva" data-id="kriptapdf"><span>KriptaPDF</span><b>91,4&nbsp;%</b><i></i></button>
+      <a class="fam-p" href="../ru/lector/kret-pdf-engine/" data-id="kret-pdf-engine"><span>kret-pdf-engine</span><b>71,1&nbsp;%</b><i></i></a>
+      <div class="fam-h"><a class="fam-i deriva" href="../ru/lector/kriptapdf/" data-id="kriptapdf"><span>KriptaPDF</span><b>91,4&nbsp;%</b><i></i></a>
       </div></div><div class="fam">
-      <button type="button" class="fam-p" data-id="xpdf"><span>Xpdf</span><b>64,2&nbsp;%</b><i></i></button>
-      <div class="fam-h"><button type="button" class="fam-i deriva" data-id="poppler"><span>Poppler</span><b>61,5&nbsp;%</b><i></i></button><button type="button" class="fam-i deriva" data-id="onlyoffice"><span>ONLYOFFICE</span><b>52,0&nbsp;%</b><i></i></button>
+      <a class="fam-p" href="../ru/lector/xpdf/" data-id="xpdf"><span>Xpdf</span><b>64,2&nbsp;%</b><i></i></a>
+      <div class="fam-h"><a class="fam-i deriva" href="../ru/lector/poppler/" data-id="poppler"><span>Poppler</span><b>61,5&nbsp;%</b><i></i></a><a class="fam-i deriva" href="../ru/lector/onlyoffice/" data-id="onlyoffice"><span>ONLYOFFICE</span><b>52,0&nbsp;%</b><i></i></a>
       </div></div></div>
     <p class="fam-ver"><a href="../ru/arbol/">Посмотреть всю родословную</a></p>
   </div>
@@ -349,15 +349,6 @@
         <li><div><b>Зубрить экзамен нельзя</b><span class="mute">Быстрые пути обязаны проверять свои условия и возвращаться на обычный путь, если те не выполнены.</span></div></li>
         <li><div><b>Мы никогда не снижаем сложность</b><span class="mute">Никаких вариантов «чтобы хоть что-нибудь нарисовала».</span></div></li>
       </ul>
-      <div class="code">
-        <div class="top"><span>Повторить этот раунд</span><button type="button" data-copiar-cmds="">Копировать</button></div>
-        <pre><span>$</span> git clone https://github.com/devruso-php-caca/pdf-arena
-<span>$</span> cd pdf-arena
-<span>$</span> python3 generar.py todos --semilla 344430630
-<span>$</span> python3 medir/arena.py compilar
-<span>$</span> python3 medir/arena.py medir --lectores emipdf
-<span>$</span> python3 medir/arena.py web</pre>
-      </div>
     </div>
     <p class="mute small" style="margin-top:28px">Протокол адаптеров, подробные правила и весь код — на <a href="https://github.com/devruso-php-caca/pdf-arena">GitHub</a>.</p>
   </div>
@@ -376,7 +367,6 @@
     <div class="cmyk" aria-hidden="true" style="max-width:260px;border-radius:2px;overflow:hidden"><i style="background:#00a0e3"></i><i style="background:#e5007d"></i><i style="background:#ffed00"></i><i style="background:#888"></i></div>
   </div>
 </footer>
-<dialog id="ficha" aria-labelledby="ficha-tit"></dialog>
 <dialog id="visor" aria-labelledby="visor-titulo"></dialog>
 <div class="fptip" id="fptip" aria-hidden="true"></div>
 <noscript><p class="sin-js">Чтобы показать результаты, этой странице нужен JavaScript.</p></noscript>

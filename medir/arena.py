@@ -2261,21 +2261,22 @@ PAGINA_404 = """<!DOCTYPE html>
 """
 
 
-# Para los buscadores, cada página de idioma lleva ya pintada su sección, y cada tabla tiene además su propia página
-# (docs/<idioma>/<sección>/). Las pinta Chrome con el visor de verdad; de las tablas quedan las primeras filas y de los
+# Para los buscadores, cada página de idioma lleva ya pintada su sección, y cada tabla, cada monstruo y cada lector tienen
+# además su propia página (docs/<idioma>/<sección>/; la de un lector, docs/<idioma>/lector/<id>/). Las pinta Chrome con el visor de verdad; de las tablas quedan las primeras filas y de los
 # dibujos, nada (cada PR las regenera todas: tienen que pesar poco).
 PRERENDER = """<script>
 addEventListener('load', () => setTimeout(() => {
   const out = {};
-  for (const sec of ['resumen', ...tablas().map(x => x[0]), ...A.pruebas.map(p => p.id)]) {
+  for (const sec of ['resumen', ...tablas().map(x => x[0]), ...A.pruebas.map(p => p.id), ...A.lectores.map(l => 'lector/' + l.id)]) {
     history.replaceState(null, '', '#' + sec);
     pintar(true);
     const m = document.querySelector('#contenido').cloneNode(true);
-    m.querySelectorAll('img, svg, canvas, script, dialog, .heat-box, .swarm, .sugerencia, .pop, .hojas, .sheet, .vis, .radar, .real-fallos')
+    m.querySelectorAll('img, svg, canvas, script, dialog, .heat-box, .swarm, .sugerencia, .pop, .hojas, .sheet, .vis, .radar, .real-fallos, .hist-g, .hist-l, .code')
       .forEach(x => x.remove());
     m.querySelectorAll('tbody').forEach(tb => [...tb.rows].slice(12).forEach(r => r.remove()));
     m.querySelectorAll('[style*="--"]').forEach(x => x.removeAttribute('style'));
-    const entrada = [...document.querySelectorAll('#contenido .entrada p, #contenido .lede')].map(x => x.textContent.trim())
+    const quien = datosPortada().lectores.find(l => 'lector/' + l.id === sec);
+    const entrada = quien ? textoFicha(quien) : [...document.querySelectorAll('#contenido .entrada p, #contenido .lede')].map(x => x.textContent.trim())
       .find(x => x.length > 60) || '';
     // Los enlaces, relativos a la raíz de la web: {{RAIZ}} lo cambia paginas() por el camino desde cada página.
     const limpia = h => h.replaceAll(RAIZ, '{{RAIZ}}').replace(/({{RAIZ}}[^"#?]*)index\\.html/g, '$1').replace(/\\s+\\n/g, '\\n');
@@ -2325,7 +2326,7 @@ def resumir(texto, n=158):
 
 def paginas(_args=None):
     """Una index.html por idioma (la raíz en español, el resto en su carpeta) desde la plantilla, con la portada ya
-    pintada, y una por sección (docs/<idioma>/<sección>/); una 404.html por idioma, el sitemap, robots.txt,
+    pintada, y una por sección y por lector (docs/<idioma>/<sección>/ y docs/<idioma>/lector/<id>/); una 404.html por idioma, el sitemap, robots.txt,
     i18n/idiomas.js, y las cabeceras y las rutas con función de Cloudflare (_headers y _routes.json)."""
     from string import Template
     plantilla = Template(open(os.path.join(MEDIR, 'plantilla_web.html'), encoding='utf-8').read())
@@ -2335,7 +2336,7 @@ def paginas(_args=None):
 
     def escribir(k, sec='', pre=None):
         v = PAGINAS[k]
-        base = '../' * (v['carpeta'].count('/') + (1 if sec else 0))
+        base = '../' * (v['carpeta'].count('/') + (sec.count('/') + 1 if sec else 0))
         # Los enlaces de lo ya pintado salen de la raíz de la web; la propia raíz, desde ella misma, es ./
         url_rel = lambda j: PAGINAS[j]['carpeta']
         desde = lambda r: base + r or './'
@@ -2375,10 +2376,11 @@ def paginas(_args=None):
         escribir(k)
     pre = prerender()
     secciones = [s for s in next(iter(pre.values()), {}) if s != 'resumen']
-    # Las páginas de sección de antes que ya no existan (una sección quitada), fuera.
+    # Las páginas de antes que ya no existan (una sección o un lector quitados), fuera.
     for k, v in PAGINAS.items():
-        for d in glob.glob(os.path.join(DOCS, v['carpeta'], '*', 'index.html')):
-            nombre = os.path.basename(os.path.dirname(d))
+        raiz = os.path.join(DOCS, v['carpeta'])
+        for d in glob.glob(os.path.join(raiz, '*', 'index.html')) + glob.glob(os.path.join(raiz, 'lector', '*', 'index.html')):
+            nombre = os.path.relpath(os.path.dirname(d), raiz).replace(os.sep, '/')
             if nombre not in PAGINAS and nombre not in secciones and nombre not in ('i18n', 'img', 'fuentes'):
                 os.remove(d)
                 os.rmdir(os.path.dirname(d))
@@ -2409,12 +2411,13 @@ def paginas(_args=None):
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {WEB}sitemap.xml\n')
     with open(os.path.join(DOCS, '_headers'), 'w', encoding='utf-8') as f:
         f.write(CABECERAS)
-    # Las únicas páginas que pasan por functions/_middleware.js: las portadas, que son las que llevan ?lector= y ?a=&b=.
+    # Las únicas páginas que pasan por functions/_middleware.js: las de los lectores y las portadas, que llevan ?a=&b= (y
+    # ?lector=, en los enlaces de antes).
     with open(os.path.join(DOCS, '_routes.json'), 'w', encoding='utf-8') as f:
-        json.dump({'version': 1, 'include': ['/' + v['carpeta'] for v in PAGINAS.values()], 'exclude': []}, f)
+        json.dump({'version': 1, 'include': ['/' + v['carpeta'] + r for v in PAGINAS.values() for r in ('', 'lector/*')], 'exclude': []}, f)
         f.write('\n')
     print(f'docs/: {len(PAGINAS)} idiomas ({", ".join(PAGINAS)}), {len(pre)} con la portada pintada y {len(secciones)} '
-          'secciones cada uno; sus 404, sitemap.xml, robots.txt, idiomas.js, _headers y _routes.json')
+          'páginas más cada uno (secciones y lectores); sus 404, sitemap.xml, robots.txt, idiomas.js, _headers y _routes.json')
 
 
 _REFS = {}

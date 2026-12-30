@@ -27,23 +27,26 @@ const CLAVE_IDIOMA = 'pdf-arena.idioma';
 const RAIZ = new URL(document.documentElement.dataset.base || './', location.href).href;
 const idioma = I18N[document.documentElement.dataset.idioma] ? document.documentElement.dataset.idioma : 'es';
 const LEMA = document.documentElement.dataset.lema || document.title;
-// Con lo que haya en la dirección (un duelo, una ficha), menos el ?lang= de los enlaces de antes.
+// Con lo que haya en la dirección (un duelo), menos el ?lang= de los enlaces de antes.
 const consulta = () => { const q = new URLSearchParams(location.search); q.delete('lang'); return q.toString() ? `?${q}` : ''; };
-// Cada tabla y cada monstruo tienen su página (docs/<idioma>/<sección>/, de `arena.py paginas`), con la sección ya pintada
+// Cada tabla, cada monstruo y cada lector (lector/nova) tienen su página (docs/<idioma>/<sección>/, de `arena.py paginas`), ya pintada
 // para los buscadores, y a ella van los enlaces. Con la web abierta desde el disco, hay que decir el index.html.
 const DISCO = location.protocol === 'file:' ? 'index.html' : '';
 const carpetaIdioma = k => RAIZ + (k === 'es' ? '' : `${k}/`);
+const esLector = s => s.startsWith('lector/') && A.lectores.some(l => `lector/${l.id}` === s);
 const esSeccion = s => ['panorama', 'rendimiento', 'dibujos', 'metodo'].includes(s) || (s === 'estabilidad' && !!E) || (s === 'conformidad' && !!C)
-  || (s === 'interactividad' && !!I) || (s === 'reales' && !!V) || (s === 'corrientes' && !!P) || (s === 'arbol' && !!F) || A.pruebas.some(p => p.id === s);
+  || (s === 'interactividad' && !!I) || (s === 'reales' && !!V) || (s === 'corrientes' && !!P) || (s === 'arbol' && !!F) || A.pruebas.some(p => p.id === s) || esLector(s);
+// La sección de un ancla: la de babel-zoom es babel. Los lectores llevan guiones en el nombre (lector/reader-core).
+const seccionDeAncla = h => (h.startsWith('lector/') ? h : h.split('-')[0]);
 // La dirección de una sección (rendimiento, babel), de una parte de ella (babel-zoom) o de la portada (vs, ejes; resumen es
 // la portada entera).
 function enlace(s, k = idioma) {
-  const sec = s.split('-')[0];
+  const sec = seccionDeAncla(s);
   if (esSeccion(sec)) return `${carpetaIdioma(k)}${sec}/${DISCO}${s === sec ? '' : `#${s}`}`;
   return carpetaIdioma(k) + DISCO + (s === 'resumen' || s === 'inicio' ? '' : `#${s}`);
 }
 // En el código y en los textos los enlaces internos se escriben href="#rendimiento"; al pintarlos llevan su dirección.
-const enlazar = h => h.replace(/href="#([\w-]+)"/g, (_, s) => `href="${esc(enlace(s))}"`);
+const enlazar = h => h.replace(/href="#([\w/-]+)"/g, (_, s) => `href="${esc(enlace(s))}"`);
 const hrefIdioma = k => {
   const h = ancla(), sec = seccionActual();
   return `${carpetaIdioma(k)}${sec === 'resumen' ? '' : `${sec}/`}${DISCO}${consulta()}${h && h !== sec && h !== 'resumen' ? `#${h}` : ''}`;
@@ -1194,7 +1197,7 @@ function datosArbol() {
   return ARBOL;
 }
 const notaArbol = n => (n.m != null ? pc(n.m, 1) : n.l && n.l.e ? `<span role="img" aria-label="${esc(t('sinMedir'))}">${esc(n.l.e)}</span>` : `<small>${t('arbolFuera')}</small>`);
-const nombreArbol = n => (n.l ? `<button type="button" class="ar-nom" data-id="${esc(n.id)}">${esc(n.n)}</button>`
+const nombreArbol = n => (n.l ? `<a class="ar-nom" href="#lector/${esc(n.id)}" data-id="${esc(n.id)}">${esc(n.n)}</a>`
   : `<a class="ar-nom" href="${esc(n.repo)}" target="_blank" rel="noopener">${esc(n.n)}</a>`);
 function tarjetaArbol(n) {
   const { nodos } = datosArbol();
@@ -1231,12 +1234,12 @@ function seccionArbol() {
     ${familias.length ? `<ul class="ar-ley">${['motor', 'deriva', 'piezas'].map(k => `<li><i class="${k}"></i>${t(`arbolLey_${k}`)}</li>`).join('')}<li><i class="padre"></i>${t('arbolLeyPadre')}</li></ul>` : ''}
     ${familias.map(n => `<div class="ar-f">${tarjetaArbol(n)}${rama(n)}</div>`).join('')}
     ${sueltos.length ? `<h2>${t('arbolSueltos')}</h2><p class="entrada">${t('arbolSueltosTexto')}</p>
-    <div class="ar-s">${sueltos.map(n => `<button type="button" data-id="${esc(n.id)}"><span>${esc(n.n)}</span><b>${notaArbol(n)}</b></button>`).join('')}</div>` : ''}`;
+    <div class="ar-s">${sueltos.map(n => `<a href="#lector/${esc(n.id)}" data-id="${esc(n.id)}"><span>${esc(n.n)}</span><b>${notaArbol(n)}</b></a>`).join('')}</div>` : ''}`;
 }
 // Las familias más grandes, en la portada: el padre y sus hijos, de mejor a peor.
 function familiasPortada() {
   const { familias } = datosArbol();
-  const fila = (n, css) => `<button type="button" class="${css}" data-id="${esc(n.id)}"><span>${esc(n.n)}</span><b>${notaArbol(n)}</b>${n.m != null ? `<i style="--v:${n.m.toFixed(4)}"></i>` : ''}</button>`;
+  const fila = (n, css) => `<a class="${css}" href="#lector/${esc(n.id)}" data-id="${esc(n.id)}"><span>${esc(n.n)}</span><b>${notaArbol(n)}</b>${n.m != null ? `<i style="--v:${n.m.toFixed(4)}"></i>` : ''}</a>`;
   return `<section class="band" id="familias" style="background:var(--field)">
   <div class="wrap">
     <div class="head"><h2>${t('famTit')}</h2><p class="lede">${t('famLede')}</p></div>
@@ -1253,7 +1256,7 @@ function parentescoFicha(id) {
   if (!F) return '';
   const { nodos } = datosArbol();
   const yo = nodos.get(id);
-  const nom = n => (n.l ? `<button type="button" class="enlace" data-ficha="${esc(n.id)}">${esc(n.n)}</button>` : `<a href="${esc(n.repo)}" target="_blank" rel="noopener">${esc(n.n)}</a>`);
+  const nom = n => (n.l ? `<a class="enlace" href="#lector/${esc(n.id)}">${esc(n.n)}</a>` : `<a href="${esc(n.repo)}" target="_blank" rel="noopener">${esc(n.n)}</a>`);
   const de = yo.padres.map(x => `${t(FRASE_PARIENTE[x.tipo], nom(nodos.get(x.de)))} ${esc(queHereda(id, x))} · ${pruebaDe(id, x, yo.n)}`);
   const hijos = [...nodos.values()].filter(n => n.padres.some(x => x.de === id)).sort((a, b) => (b.m ?? -1) - (a.m ?? -1));
   if (hijos.length) de.push(t('fichaHeredan', hijos.map(nom).join(', ')));
@@ -1383,11 +1386,11 @@ const ICONO_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const ICONO_NO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const MARCA_REG = '<svg class="reg" style="%" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="7" fill="none" stroke="#111" stroke-width="1"/><path d="M13 0v26M0 13h26" stroke="#111" stroke-width="1"/></svg>';
 
-// Compartir: lo que se ve va en la dirección (?a=…&b=…#vs, ?lector=…#clasificacion). Fuera de pdf-arena.com (una copia
+// Compartir: cada lector tiene su página (/lector/nova/) y un duelo va en la dirección (?a=…&b=…#vs). Fuera de pdf-arena.com (una copia
 // en el disco, una vista previa), los enlaces apuntan a la web publicada.
 const WEB = 'https://pdf-arena.com/';
 const enLaWeb = /(^|\.)pdf-arena\.com$/.test(location.hostname);
-const urlWeb = (q, hash) => `${enLaWeb ? carpetaIdioma(idioma) : WEB + (idioma === 'es' ? '' : `${idioma}/`)}?${q}#${hash}`;
+const urlWeb = resto => (enLaWeb ? carpetaIdioma(idioma) : WEB + (idioma === 'es' ? '' : `${idioma}/`)) + resto;
 const intentX = (texto, url) => `https://x.com/intent/post?text=${encodeURIComponent(texto)}&url=${encodeURIComponent(url)}`;
 // En la web, X en otra pestaña. Algunos bloqueadores esconden los enlaces a x.com/intent: si no se ve, sale un botón.
 function prepararX(a) {
@@ -1446,9 +1449,9 @@ function seccionPortada() {
   const mejorNav = navs.length ? Math.max(...navs.map(l => l.m)) : 0;
   const golpe = navs.length === 3 ? `<div class="golpe">
         <p class="golpe-h"><span>${t('navsTit')}</span><span class="marca"><i aria-hidden="true"></i>${t('navsMarca', esc(corto(top.n)))}</span></p>
-        <div class="golpe-n">${navs.slice().sort((a, b) => b.m - a.m).map(l => `<button type="button" class="nv${l.m === mejorNav ? ' top' : ''}" data-id="${esc(l.id)}">
+        <div class="golpe-n">${navs.slice().sort((a, b) => b.m - a.m).map(l => `<a class="nv${l.m === mejorNav ? ' top' : ''}" href="#lector/${esc(l.id)}">
           <span class="nb">${ICONO_NAVEGADOR}${NAVEGADORES[l.id]}</span><b class="nn">${pc(l.m, 1)}</b>
-          <span class="nm"><span>${esc(corto(l.n))}</span><span>${t('fichaPuesto', D.pos.get(l.id), D.L.length)}</span></span><i style="--v:${l.m.toFixed(4)};--top:${top.m.toFixed(4)}"></i></button>`).join('')}</div>
+          <span class="nm"><span>${esc(corto(l.n))}</span><span>${t('fichaPuesto', D.pos.get(l.id), D.L.length)}</span></span><i style="--v:${l.m.toFixed(4)};--top:${top.m.toFixed(4)}"></i></a>`).join('')}</div>
         <p class="golpe-t">${t('heroGolpe', `<b>${pc(mejorNav)}</b>`, D.L.filter(l => l.m > mejorNav).length)}</p>
       </div>` : '';
   const basico = AX.filter(a => a.b).map(a => `<span>${esc(a.n)}</span>`).join('');
@@ -1493,8 +1496,8 @@ function seccionPortada() {
 <section class="band" id="clasificacion" style="background:var(--field)">
   <div class="wrap">
     <div class="head"><h2>${t('clasTitulo')}</h2><p class="lede">${t('clasLede', LS.length, esc(fechaLarga(A.actualizado)))}</p></div>
-    <div class="podium">${rank.slice(0, 3).map((l, i) => `<button class="pod" type="button" data-id="${esc(l.id)}">
-      <span class="rank">${i + 1}</span><span class="nm">${esc(l.n)}<br><span class="mute small">${l.a ? `@${esc(arroba(l.a))}` : VETERANOS.has(l.id) ? esc(t('veterano')) : ''}</span></span><span class="sc">${pc(l.m, 1)}</span>${radar(l, 112)}</button>`).join('')}</div>
+    <div class="podium">${rank.slice(0, 3).map((l, i) => `<a class="pod" href="#lector/${esc(l.id)}">
+      <span class="rank">${i + 1}</span><span class="nm">${esc(l.n)}<br><span class="mute small">${l.a ? `@${esc(arroba(l.a))}` : VETERANOS.has(l.id) ? esc(t('veterano')) : ''}</span></span><span class="sc">${pc(l.m, 1)}</span>${radar(l, 112)}</a>`).join('')}</div>
     <div class="tools">
       <div class="seg" id="orden" role="group" aria-label="${esc(t('ordenarPor'))}">${[{ k: 'm', n: t('media') }, ...AX].map(a => `<button type="button" data-k="${a.k}" aria-pressed="${a.k === estadoPortada.orden}">${esc(a.n)}</button>`).join('')}</div>
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="buscar" type="search" value="${esc(estadoPortada.filtro)}" placeholder="${esc(t('buscar'))}" aria-label="${esc(t('buscar'))}"></label>
@@ -1732,20 +1735,20 @@ function montarPortada() {
     $('#rows-n').textContent = t('nLectores', total);
     $('#mas-filas').innerHTML = f || todas.length <= TOP_FILAS + 2 ? ''
       : `<button type="button" id="ver-filas" aria-expanded="${!corta}" aria-controls="rows">${corta ? t('verLosN', total) : t('verSoloTop', TOP_FILAS)}</button>`;
-    $('#rows').innerHTML = ls.map(l => {
+    $('#rows').innerHTML = enlazar(ls.map(l => {
       const v = val(l, st.orden);
-      return `<button class="row${TOP3.has(l.id) ? ' top3' : ''}" type="button" data-id="${esc(l.id)}">
+      return `<a class="row${TOP3.has(l.id) ? ' top3' : ''}" href="#lector/${esc(l.id)}" data-id="${esc(l.id)}">
         <span class="r">${pos.get(l.id)}</span>
         <span class="who"><b>${esc(l.n)}${VETERANOS.has(l.id) ? `<span class="vet">${t('veterano')}</span>` : ''}</b><small>${esc(l.d || '')}</small></span>
         <span class="meter"><span class="t"><i style="width:${v == null ? 0 : (v * 100).toFixed(1)}%"></i></span><b>${pc(v, st.orden === 'm' ? 1 : 0)}</b></span>
         <span class="fp" role="img" aria-label="${esc(AX.map(a => `${a.n}: ${huella(l, a)}`).join(', '))}">${AX.map(a => `<span class="fb" data-eje="${esc(a.n)}" data-val="${esc(huella(l, a))}">${l.ax[a.k] == null ? '<i class="no"></i>' : `<i style="height:${Math.max(2, l.ax[a.k] * 30).toFixed(0)}px"></i>`}</span>`).join('')}</span>
-      </button>`;
-    }).join('') + sin.map(l => `<button class="row" type="button" data-id="${esc(l.id)}">
+      </a>`;
+    }).join('') + sin.map(l => `<a class="row" href="#lector/${esc(l.id)}" data-id="${esc(l.id)}">
         <span class="r">·</span>
         <span class="who"><b>${esc(l.n)}</b><small>${esc(l.d || '')}</small></span>
         <span class="meter"><b>${esc(t('sinMedir'))}</b></span>
         <span class="emo" role="img" aria-label="${esc(t('emojiAria'))}">${esc(l.e)}</span>
-      </button>`).join('') || `<p class="mute" style="padding:20px 4px">${t('ningunoAsi')}</p>`;
+      </a>`).join('') || `<p class="mute" style="padding:20px 4px">${t('ningunoAsi')}</p>`);
   }
   filas();
   $('#orden').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.orden = b.dataset.k; $('#orden').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); filas(); });
@@ -1833,7 +1836,7 @@ function montarPortada() {
   // Tiempos: una fila por lector, una casilla por prueba.
   $('#heat').innerHTML = enlazar('<div class="fila" role="row"><span role="columnheader"><span class="sr">' + esc(t('lector')) + '</span></span>'
     + SESIONES.map(s => `<a class="h" role="columnheader" href="${anclaSes(s)}">${esc(etiquetaSes(s))}</a>`).join('') + '</div>'
-    + rank.map(l => `<div class="fila" role="row"><button type="button" class="n" role="rowheader" data-id="${esc(l.id)}" title="${esc(l.n)}">${esc(l.n)}</button>` + SESIONES.map((s, i) => {
+    + rank.map(l => `<div class="fila" role="row"><a class="n" role="rowheader" href="#lector/${esc(l.id)}" title="${esc(l.n)}">${esc(l.n)}</a>` + SESIONES.map((s, i) => {
       const r = l.s[i], q = `${l.n} · ${etiquetaSes(s)}`;
       const celda = (cls, txt, extra = '') => `<span class="c ${cls}" role="cell" title="${esc(`${q}: ${txt}`)}"${extra}><span class="sr">${esc(txt)}</span></span>`;
       if (!r) return celda('no', t('sinMedir'));
@@ -1853,8 +1856,8 @@ function montarPortada() {
   if (conDuelo) st.duelo = [pedido.get('a'), pedido.get('b')];
   if (!st.duelo || !st.duelo.every(id => byId(id) && byId(id).m != null)) st.duelo = [rank[0].id, (rank[1] || rank[0]).id];
   [selA.value, selB.value] = st.duelo;
-  const enlaceDuelo = (a, b) => urlWeb(`a=${encodeURIComponent(a.id)}&b=${encodeURIComponent(b.id)}`, 'vs');
-  const guardarDuelo = () => { st.duelo = [selA.value, selB.value]; guardarURL({ a: selA.value, b: selB.value, lector: null }, 'vs'); };
+  const enlaceDuelo = (a, b) => urlWeb(consultaDuelo(a.id, b.id));
+  const guardarDuelo = () => { st.duelo = [selA.value, selB.value]; guardarURL({ a: selA.value, b: selB.value }, 'vs'); };
   const fight = $('#fight');
   function pelea() {
     const a = byId(selA.value), b = byId(selB.value);
@@ -1894,12 +1897,6 @@ function montarPortada() {
   fight.addEventListener('focusout', () => marca(null));
   selA.addEventListener('change', () => { pelea(); guardarDuelo(); });
   selB.addEventListener('change', () => { pelea(); guardarDuelo(); });
-  retar = id => {
-    selA.value = id; selB.value = id === rank[0].id ? (rank[1] || rank[0]).id : rank[0].id;
-    pelea(); guardarDuelo();
-    $('#vs').scrollIntoView({ behavior: quieto.matches ? 'auto' : 'smooth' });
-    selA.focus({ preventScroll: true });
-  };
 
   // La nota es un área
   const svg = $('#mapa-svg'), tip = $('#tip');
@@ -1975,7 +1972,7 @@ function montarPortada() {
     } else tip.style.opacity = 0;
   });
   svg.addEventListener('pointerleave', () => { foco = null; tip.style.opacity = 0; mapa(); });
-  // Con teclado, el punto enfocado enseña su rectángulo; Intro abre la ficha.
+  // Con teclado, el punto enfocado enseña su rectángulo; Intro abre su página.
   svg.addEventListener('focusin', e => {
     const g = e.target.closest('.dot'); const l = g && byId(g.dataset.id);
     if (!l || l === foco) return;
@@ -1987,7 +1984,7 @@ function montarPortada() {
     tip.style.top = `${c.top - r.top - 54}px`;
     tip.style.opacity = 1;
   });
-  svg.addEventListener('keydown', e => { const g = e.target.closest('.dot'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ficha(g.dataset.id); } });
+  svg.addEventListener('keydown', e => { const g = e.target.closest('.dot'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirLector(g.dataset.id); } });
   document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => {
     st.zoom = +b.dataset.z;
     document.querySelectorAll('.toggle button').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -2005,12 +2002,10 @@ function montarPortada() {
 
   montarVisorPdf();
 
-  // Quien llega con un duelo o una ficha en el enlace, los encuentra. El duelo se repite al cargar fuentes e
+  // Quien llega con un duelo en el enlace, lo encuentra. Se repite al cargar fuentes e
   // imágenes, que empujan el contenido, salvo que la persona ya se haya movido por su cuenta.
   if (primeraPortada) {
-    const id = pedido.get('lector');
-    if (id && byId(id)) ficha(id);
-    else if (enlazado) {
+    if (enlazado) {
       let movido = false;
       const quieta = () => { movido = true; };
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(tp => addEventListener(tp, quieta, { once: true, passive: true }));
@@ -2022,7 +2017,6 @@ function montarPortada() {
   }
   primeraPortada = false;
 }
-let retar = () => {};
 
 // El visor de la portada: la página 1 es el ovillo dibujándose (1.400 agujas en vez de 333.334); las demás, los monstruos.
 function montarVisorPdf() {
@@ -2084,9 +2078,16 @@ function montarVisorPdf() {
   lienzo(); empezar();
 }
 
-// ------------------------------------------------------------------ ficha de un lector
+// ------------------------------------------------------------------ la ficha de un lector: su página, /lector/nova/
 
-const urlFicha = l => urlWeb(`lector=${encodeURIComponent(l.id)}`, 'clasificacion');
+const urlFicha = l => urlWeb(`lector/${l.id}/`);
+const consultaDuelo = (a, b) => `?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}#vs`;
+function abrirLector(id) {
+  const u = new URL(enlace(`lector/${id}`));
+  if (!irA(u, `lector/${id}`)) location.href = u.href;
+}
+// «Nova 0.2.1 · Puesto 1 de 54», como en la imagen que sale al compartirla (medir/compartir/imagenes.js).
+const tituloFicha = l => { const D = datosPortada(); return `${l.n} · ${l.m == null ? t('sinMedir') : t('fichaPuesto', D.pos.get(l.id), D.L.length)}`; };
 const textoFicha = l => {
   const D = datosPortada();
   return l.m == null ? t('fichaTextoSin', l.n) : t('fichaTexto', l.n, D.pos.get(l.id), D.L.length, pc(l.m, 1), pc(l.luce, 1), pc(l.bas, 1));
@@ -2131,11 +2132,9 @@ function barrasFicha(l) {
     ${comp && desgloseFicha ? `<p class="small mute">${t('desgloseExplica')}</p>` : ''}`;
 }
 
-function ficha(id) {
+function seccionLector(id) {
   const D = datosPortada();
   const l = D.lectores.find(x => x.id === id);
-  if (!l) return;
-  const dlg = $('#ficha');
   const ses = SESIONES.map((s, i) => {
     const r = l.s[i];
     const st = !r ? ['no', t('sinMedir')] : r.clase === 'ok' ? ['ok', t('bienEn', fmtS(r.pagina))] : r.clase === 'limite' ? ['lim', t('seLeAcaba')] : ['na', 'N/A'];
@@ -2151,6 +2150,8 @@ function ficha(id) {
   }).join(' · ') : '';
   const autor = l.a ? ` · ${t('fichaDe', `<a href="${enlaceAutor(l.a)}" target="_blank" rel="noopener">@${esc(arroba(l.a))}</a>`)}` : '';
   const falla = l.m == null ? [] : loQueFalla(l);
+  // El duelo se propone contra el primero; el primero, contra el segundo.
+  const rival = D.rank.find(x => x !== l) || l;
   const lector = A.lectores.find(x => x.id === l.id) || {};
   const semilla = lector.semilla ?? A.semilla;
   const tok = T && T.por_lector[l.id];
@@ -2158,12 +2159,12 @@ function ficha(id) {
 python3 generar.py todos --semilla ${semilla}
 python3 medir/arena.py compilar
 python3 medir/arena.py medir --lectores ${l.id}`;
-  dlg.innerHTML = enlazar(`<div class="dlg"><button class="x" type="button" aria-label="${esc(t('cerrar'))}">×</button>
+  return `<div class="ficha">
     <div class="top"><div style="display:grid;gap:10px"><span class="mute small">${l.m == null ? esc(t('sinMedir')) : t('fichaPuesto', D.pos.get(l.id), D.L.length)}${autor}</span>
-      <h2 id="ficha-tit" tabindex="-1">${esc(l.n)}</h2><p class="mute">${esc(l.d || '')}</p><div class="big">${l.m == null ? `<span role="img" aria-label="${esc(t('sinMedir'))}">${esc(l.e || '—')}</span>` : pc(l.m, 1)}</div>
+      <h1>${esc(l.n)}</h1><p class="mute">${esc(l.d || '')}</p><div class="big">${l.m == null ? `<span role="img" aria-label="${esc(t('sinMedir'))}">${esc(l.e || '—')}</span>` : pc(l.m, 1)}</div>
       ${l.m == null ? '' : `<p class="small mute">${t('fichaDetalle', pc(l.luce, 1), pc(l.bas, 1))}${l.r ? ` · <a href="${esc(l.r)}" target="_blank" rel="noopener">${t('codigo')}</a>` : ''}</p>`}
       ${tok ? `<p class="small mute">${t('fichaTokens', `<b>${coma(tok.nuevos / 1e6, 1)}</b>`, miles(Math.round((tok.nuevos + tok.cache) / 1e6)))}</p>` : ''}
-      <div class="comparte">${l.m != null ? `<button class="btn" type="button" data-reto="${esc(l.id)}">${t('llevarVs')}</button>` : ''}
+      <div class="comparte">${l.m != null ? `<a class="btn" href="${esc(carpetaIdioma(idioma) + DISCO + consultaDuelo(l.id, rival.id))}" data-reto="${esc(`${l.id} ${rival.id}`)}">${t('llevarVs')}</a>` : ''}
         <a class="btn pri" id="ficha-x" href="${esc(intentX(textoFicha(l), urlFicha(l)))}">${ICONO_X}${t('compartirX')}</a>
         <button class="btn" type="button" data-copiar="${esc(urlFicha(l))}">${ICONO_ENLACE}${t('copiarEnlace')}</button>
         <span class="ok" role="status"></span></div></div>
@@ -2172,15 +2173,15 @@ python3 medir/arena.py medir --lectores ${l.id}`;
     ${l.m == null ? '' : `<div class="barras-f" data-de="${esc(l.id)}">${barrasFicha(l)}</div>`}
     ${it ? `<p class="small mute">${it}</p>` : ''}
     ${historial(l)}
-    <h3>${t('fichaMonstruos')}</h3><div class="ses">${ses}</div>
-    ${falla.length ? `<h3>${t('fichaFalla')}</h3><ul class="falla">${falla.map(([h, tit, det]) => `<li><a href="${h}">${tit}</a><span>${det}</span></li>`).join('')}</ul>` : ''}
-    ${l.m == null ? '' : `<h3>${t('fichaReproducir')}</h3><p class="small mute">${t('fichaReproducirTexto', semilla)}</p>
+    <h2>${t('fichaMonstruos')}</h2><div class="ses">${ses}</div>
+    ${falla.length ? `<h2>${t('fichaFalla')}</h2><ul class="falla">${falla.map(([h, tit, det]) => `<li><a href="${h}">${tit}</a><span>${det}</span></li>`).join('')}</ul>` : ''}
+    ${l.m == null ? '' : `<h2>${t('fichaReproducir')}</h2><p class="small mute">${t('fichaReproducirTexto', semilla)}</p>
     <div class="code"><div class="top"><span>${t('repetir')}</span><button type="button" data-copiar-cmds>${t('copiar')}</button></div><pre>${esc(cmds)}</pre></div>`}
-    </div>`);
-  if (!dlg.open) dlg.showModal();
+    </div>`;
+}
+function montarLector() {
   dibujarHistorial();
   prepararX($('#ficha-x'));
-  guardarURL({ lector: l.id });
 }
 // La nota de un lector en el tiempo (docs/historial.js, de medir/historial.py), más la de ahora si ha cambiado.
 const puntosHistorial = l => {
@@ -2194,15 +2195,15 @@ function historial(l) {
   if (pts.length < 2) return '';
   const nueva = (p, i) => i === 0 || pts[i - 1][1] !== p[1];
   const filas = pts.map((p, i) => `<li${nueva(p, i) ? ' class="v"' : ''}><span title="${esc(fechaLarga(p[0]))}">${esc(fechaCorta(p[0]))}</span><span>${esc(p[1])}</span><b>${pc(p[2], 1)}</b></li>`).reverse().join('');
-  return `<h3>${t('fichaHistorial')}</h3>
+  return `<h2>${t('fichaHistorial')}</h2>
     <div class="hist-g" data-hist="${esc(l.id)}" role="img" aria-label="${esc(t('fichaHistorialAria', pc(pts[0][2], 1), pc(pts[pts.length - 1][2], 1), pts.length))}"></div>
     <p class="small mute">${t('fichaHistorialNota')}</p>
     <details class="hist-l"><summary>${t('fichaHistorialLista', pts.length)}</summary><ol class="hist">${filas}</ol></details>`;
 }
-// El gráfico se dibuja al ancho que tiene en la ficha (al abrirla y al cambiar el tamaño de la ventana): con un viewBox
+// El gráfico se dibuja al ancho que tiene en la ficha (al pintarla y al cambiar el tamaño de la ventana): con un viewBox
 // fijo, los textos encogerían en el móvil.
 function dibujarHistorial() {
-  const caja = $('#ficha .hist-g');
+  const caja = $('#contenido .hist-g');
   if (!caja) return;
   const l = datosPortada().lectores.find(x => x.id === caja.dataset.hist);
   const pts = l ? puntosHistorial(l) : [];
@@ -2264,8 +2265,6 @@ function dibujarHistorial() {
   }
   caja.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
 }
-// Al cerrar la ficha, el lector sale de la dirección.
-function cerrarFicha() { const d = $('#ficha'); if (d.open) d.close(); guardarURL({ lector: null }); }
 
 // ------------------------------------------------------------------ cabecera, pie y navegación
 
@@ -2314,7 +2313,8 @@ const CLAVE_PATRO = 'pdf-arena.patrocinio';
 
 // Las páginas de detalle llevan arriba la vuelta a la portada, el filtro de lectores y, en un monstruo, los demás.
 let filtroAbierto = false;
-function cabeceraDetalle(p) {
+function cabeceraDetalle(p, lector) {
+  if (lector) return `<div class="det-cab"><a class="volver" href="#clasificacion">← ${t('navClasificacion')}</a></div>`;
   const vis = visibles().length;
   const filtro = `<details class="filtro" id="filtro"${filtroAbierto ? ' open' : ''}><summary>${t('lectores')} <b>${vis}/${A.lectores.length}</b></summary>
     <div class="pop"><div class="acciones"><button type="button" id="todos">${t('todos')}</button><button type="button" id="ninguno">${t('ninguno')}</button></div>
@@ -2333,7 +2333,7 @@ function ancla() { return decodificar(location.hash.slice(1)); }
 // La sección es la carpeta de la dirección (/rendimiento/, /en/babel/). Si el ancla nombra una, manda el ancla: así eran los
 // enlaces de antes (/#rendimiento, /#babel-zoom). Lo que no sea ninguna sección es la portada.
 function seccionDe(url) {
-  const base = decodificar(url.hash.slice(1)).split('-')[0];
+  const base = seccionDeAncla(decodificar(url.hash.slice(1)));
   if (esSeccion(base)) return base;
   const raiz = new URL(carpetaIdioma(idioma)).pathname;
   if (!url.pathname.startsWith(raiz)) return null;
@@ -2343,8 +2343,14 @@ function seccionDe(url) {
 function seccionActual() { return seccionDe(location) || 'resumen'; }
 
 // Un enlace de los de antes se cambia por el de ahora, sin recargar: /#rendimiento → /rendimiento/, y /rendimiento/#vs → /#vs.
+// Y la ficha de un lector, que se compartía como /?lector=nova#clasificacion → /lector/nova/.
 function direccionNueva() {
-  const h = ancla(), sec = h.split('-')[0];
+  const pedido = `lector/${new URLSearchParams(location.search).get('lector')}`;
+  if (esLector(pedido) && seccionActual() === 'resumen') {
+    try { history.replaceState(history.state, '', enlace(pedido)); } catch (_) { /* desde el disco no se puede */ }
+    return;
+  }
+  const h = ancla(), sec = seccionDeAncla(h);
   const dePortada = !esSeccion(sec) && seccionActual() !== 'resumen' && (h === 'resumen' || h === 'inicio' || h === 'resultados' || NAV_PORTADA.some(([x]) => x === h));
   if (!h || !(esSeccion(sec) || dePortada)) return;
   const u = new URL(enlace(h));
@@ -2365,6 +2371,7 @@ let pintada = null;
 function pintar(volverArriba = false) {
   const sec = seccionActual();
   const p = A.pruebas.find(x => x.id === sec);
+  const lector = esLector(sec) ? datosPortada().lectores.find(l => `lector/${l.id}` === sec) : null;
   const main = $('#contenido');
   // Al repintar la misma sección (ordenar, cambiar de métrica, filtrar), las tablas siguen por donde iban y el foco,
   // en su control.
@@ -2372,7 +2379,6 @@ function pintar(volverArriba = false) {
   const corridas = misma ? [...main.querySelectorAll('.desliza')].map(d => d.scrollLeft) : [];
   const lista = misma && $('#filtro .pop') ? $('#filtro .pop').scrollTop : 0;
   const foco = !misma || !main.contains(document.activeElement) ? null : claveFoco(document.activeElement);
-  if ($('#ficha').open) $('#ficha').close();
   if ($('#visor').open) $('#visor').close();
   desmontar();
   if (sec === 'resumen') {
@@ -2388,11 +2394,13 @@ function pintar(volverArriba = false) {
       : sec === 'arbol' ? seccionArbol()
       : sec === 'rendimiento' ? seccionRendimiento()
       : sec === 'panorama' ? seccionResumen()
+      : lector ? seccionLector(lector.id)
       : seccionPrueba(p);
-    main.innerHTML = enlazar(`${sugerencia()}<div class="det">${cabeceraDetalle(p)}${cuerpo}</div>`);
+    main.innerHTML = enlazar(`${sugerencia()}<div class="det">${cabeceraDetalle(p, lector)}${cuerpo}</div>`);
   }
   pintada = sec;
   if (sec === 'resumen') montarPortada();
+  else if (lector) montarLector();
   else if (sec !== 'metodo' && sec !== 'arbol') plegarExplicacion(sec);
   main.querySelectorAll('.desliza').forEach((d, i) => { if (corridas[i]) d.scrollLeft = corridas[i]; });
   pegarCabeceras();
@@ -2412,7 +2420,7 @@ function pintar(volverArriba = false) {
   const canonica = $('link[rel="canonical"]');
   if (canonica) canonica.href = `${WEB}${idioma === 'es' ? '' : `${idioma}/`}${sec === 'resumen' ? '' : `${sec}/`}`;
   // La portada lleva el lema de la arena (lo que enseña Google); las demás secciones, su nombre.
-  document.title = sec === 'resumen' ? `${LEMA} · PDF Arena` : `${p ? t('monstruoTit', nomM(p.id)) : t(TITULOS[sec])} · PDF Arena`;
+  document.title = sec === 'resumen' ? `${LEMA} · PDF Arena` : `${lector ? tituloFicha(lector) : p ? t('monstruoTit', nomM(p.id)) : t(TITULOS[sec])} · PDF Arena`;
   if (volverArriba) irAlAncla();
 }
 
@@ -2491,17 +2499,11 @@ document.addEventListener('click', ev => {
   document.querySelectorAll('details.menu[open], details.filtro[open]').forEach(d => {
     if (!d.contains(ev.target) || (d.classList.contains('menu') && ev.target.closest('a'))) d.open = false;
   });
-  // Ficha de un lector (portada)
-  const fichaDlg = $('#ficha');
-  const reto = ev.target.closest('[data-reto]');
-  if (reto) { cerrarFicha(); retar(reto.dataset.reto); return; }
   const cp = ev.target.closest('[data-copiar]');
   if (cp) { copiar(cp.dataset.copiar, cp.parentElement.querySelector('.ok')); return; }
-  if (fichaDlg.contains(ev.target) && (ev.target.closest('.x') || ev.target === fichaDlg)) { cerrarFicha(); return; }
-  const pariente = ev.target.closest('[data-ficha]');
-  if (pariente) { ficha(pariente.dataset.ficha); $('#ficha').scrollTop = 0; $('#ficha-tit').focus({ preventScroll: true }); return; }
-  const quien = ev.target.closest('#contenido [data-id]');
-  if (quien && (pintada === 'resumen' || pintada === 'arbol') && !quien.matches('.radar-poly')) { ficha(quien.dataset.id); return; }
+  // Un punto del mapa de la portada: la página de ese lector (lo demás son enlaces).
+  const punto = ev.target.closest('#mapa .dot');
+  if (punto) { abrirLector(punto.dataset.id); return; }
   if (ev.target.closest('#patro-x')) {
     $('#patro').hidden = true;
     try { localStorage.setItem(CLAVE_PATRO, 'no'); } catch (_) { /* sin almacenamiento */ }
@@ -2525,7 +2527,9 @@ document.addEventListener('click', ev => {
   const interno = ev.target.closest('a[href]:not([target]):not([data-idioma])');
   if (interno && !ev.defaultPrevented && !ev.button && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey) {
     const u = new URL(interno.href);
-    const sec = u.origin === location.origin && !u.search ? seccionDe(u) : null;
+    const reto = interno.dataset.reto;
+    const sec = u.origin === location.origin && (!u.search || reto) ? seccionDe(u) : null;
+    if (sec && reto) estadoPortada.duelo = reto.split(' ');
     if (sec && irA(u, sec)) { ev.preventDefault(); return; }
   }
 
@@ -2639,18 +2643,15 @@ document.addEventListener('focusin', ev => {
 
 // Cerrar los diálogos al pulsar fuera de ellos.
 $('#visor').addEventListener('click', ev => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
-$('#ficha').addEventListener('cancel', () => guardarURL({ lector: null }));
-$('#ficha').addEventListener('close', () => { if (!$('#ficha').open) guardarURL({ lector: null }); });
 
-// Dentro de la portada, las anclas (#vs, #ejes…) solo desplazan: no se repinta nada. Al salir de ella, el duelo y la
-// ficha salen de la dirección (se recuerdan para volver).
+// Dentro de la portada, las anclas (#vs, #ejes…) solo desplazan: no se repinta nada. Al salir de ella, el duelo sale
+// de la dirección (se recuerda para volver).
 // Atrás y Adelante vuelven a donde estabas: la posición de cada dirección se apunta al dejarla (el navegador no puede
 // recordarla porque cada sección se pinta de nuevo).
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const posiciones = new Map();
 // Va a una dirección de la web. Devuelve si se ha hecho cargo; si no, sigue el enlace el navegador.
 function irA(u, sec) {
-  if ($('#ficha').open && sec === pintada) cerrarFicha();
   // Dentro de la portada (el duelo que haya en la dirección se queda) o de una página, solo hay que desplazarse.
   if (sec === pintada) {
     const h = decodificar(u.hash.slice(1));
@@ -2682,7 +2683,7 @@ function alMoverse(clic = false) {
     enlacesIdioma();
     return;
   }
-  if (pintada === 'resumen') guardarURL({ a: null, b: null, lector: null });
+  if (pintada === 'resumen') guardarURL({ a: null, b: null });
   const volver = clic ? null : posiciones.get(direccion);
   pintar(volver == null);
   if (volver != null) window.scrollTo({ top: volver, behavior: 'instant' });
@@ -2692,7 +2693,7 @@ function alMoverse(clic = false) {
 window.addEventListener('popstate', () => alMoverse());
 window.addEventListener('hashchange', () => alMoverse());
 
-window.addEventListener('resize', () => { if ($('#ficha').open) dibujarHistorial(); });
+window.addEventListener('resize', dibujarHistorial);
 
 // La cabecera de las tablas largas se queda a la vista al bajar. No puede ser `sticky` sin más: la tabla se desplaza a lo
 // ancho dentro de .desliza, y dentro de ella se queda. Se pone una copia encima, que va a la par. Por eso .desliza no puede ser

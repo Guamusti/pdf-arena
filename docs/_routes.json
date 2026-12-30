@@ -1,1 +1,1 @@
-{"version": 1, "include": ["/", "/en/", "/zh/", "/pt/", "/fr/", "/de/", "/it/", "/ru/"], "exclude": []}
+{"version": 1, "include": ["/", "/lector/*", "/en/", "/en/lector/*", "/zh/", "/zh/lector/*", "/pt/", "/pt/lector/*", "/fr/", "/fr/lector/*", "/de/", "/de/lector/*", "/it/", "/it/lector/*", "/ru/", "/ru/lector/*"], "exclude": []}

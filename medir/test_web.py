@@ -5,9 +5,9 @@
     390 px; --a-la-vez, cuántos Chrome a la vez, 4 si no se dice)
 
 Con un Chrome sin ventana, sobre una copia temporal que sirve un servidor local (y una vez, desde el disco). Nace de un número vacío que dejó «Interactividad» sin abrirse
-durante un día. Prueba también la portada (la ficha de cada lector, el cara a cara, el orden y el filtro), la
+durante un día. Prueba también la página de cada lector, la portada (el cara a cara, el orden y el filtro), la
 navegación de verdad (los enlaces a cada página, los de antes con #, atrás y adelante, y adónde va el foco), que
-ningún enlace interno lleve a donde no hay nada, los enlaces que se comparten (?lector=, ?a=&b=#vs), «Ninguno» en todas las tablas, los errores de cualquier script (también de uno que no carga) y que nada
+ningún enlace interno lleve a donde no hay nada, los enlaces que se comparten (/lector/…/, el ?lector= de antes, ?a=&b=#vs), «Ninguno» en todas las tablas, los errores de cualquier script (también de uno que no carga) y que nada
 se salga de la pantalla de un móvil de 390 px. Pasarlo antes de publicar cualquier cambio de la web o de los resultados."""
 import json
 import os
@@ -30,6 +30,7 @@ MOVIL = ["", "de", "ru"]  # los de palabras más largas
 # Las imágenes no se copian (pesan), así que sus fallos de carga no cuentan.
 ERRORES = """<script>
 window.__fallos = [];
+window.__consulta = location.search;  // el ?lector= de los enlaces de antes desaparece al cambiar la dirección
 addEventListener('error', e => {
   const x = e.target;
   if (x && (x.tagName === 'SCRIPT' || x.tagName === 'LINK')) __fallos.push('no carga ' + (x.src || x.href).split('/').slice(-2).join('/'));
@@ -55,17 +56,21 @@ addEventListener('load', async () => {
     p.textContent = JSON.stringify({ hechas, fallos });
     document.body.append(p);
   };
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(window.__consulta);
   await espera();
   // En la página de una sección (docs/<idioma>/<sección>/), se abre esa sección.
   const fija = document.documentElement.dataset.seccion;
   if (fija && seccionActual() !== fija) fallos.push(fija + '/: abre ' + seccionActual());
   if (fija && !document.querySelector('#contenido h1')) fallos.push(fija + '/: sale sin título');
-  // Los enlaces que se comparten: la ficha de un lector y un duelo.
-  if (q.has('lector')) {
-    const f = document.querySelector('#ficha');
-    if (!f.open || !f.textContent.includes(ARENA.lectores.find(l => l.id === q.get('lector')).nombre)) fallos.push('?lector=: no abre su ficha');
-    hechas.push('?lector=');
+  // Los enlaces que se comparten: la página de un lector (la de antes, /?lector=…, pasa a ser la de ahora) y un duelo.
+  const suya = q.get('lector') ? 'lector/' + q.get('lector') : (fija || '').startsWith('lector/') ? fija : null;
+  if (suya) {
+    const l = ARENA.lectores.find(l => 'lector/' + l.id === suya), h = document.querySelector('#contenido h1');
+    if (pintada !== suya || !h || h.textContent !== l.nombre) fallos.push(suya + ': no abre su ficha');
+    if (location.href !== enlace(suya)) fallos.push(suya + ': se queda en ' + location.href);
+    if (!document.title.includes(l.nombre)) fallos.push(suya + ': el título es ' + document.title);
+    if (document.querySelector('link[rel="canonical"]').href !== WEB + enlace(suya).slice(RAIZ.length)) fallos.push(suya + ': la dirección canónica no es la suya');
+    hechas.push(suya);
     return informe();
   }
   if (q.has('a')) {
@@ -81,6 +86,7 @@ addEventListener('load', async () => {
     const u = new URL(a.href);
     if (u.href.startsWith(RAIZ) && !seccionDe(u)) fallos.push(donde + ': enlace a ninguna parte: ' + u.pathname);
   });
+  const abre = s => { history.replaceState(null, '', DISCO ? '#' + s : enlace(s)); pintar(true); direccion = location.href; };
   for (const a of secciones) {
     try {
       history.replaceState(null, '', DISCO ? '#' + a : enlace(a));
@@ -180,14 +186,13 @@ addEventListener('load', async () => {
       if (!r) fallos.push('desglose: falta ' + l.id);
       else if (r.bien.join() !== [confBien(l), corrBien(l), V.resultados[l.id].cuenta.bien || 0].join()) fallos.push('desglose: lo de ' + l.id + ' es de otra medición (python3 medir/componentes.py web)');
     }
-    ficha(ARENA.lectores.find(l => !l.emoji).id);
-    const barras = () => document.querySelectorAll('#ficha .axr').length, antes = barras();
+    abre('lector/' + ARENA.lectores.find(l => !l.emoji).id);
+    const barras = () => document.querySelectorAll('.ficha .axr').length, antes = barras();
     boton('ficha').click();
     if (barras() !== CO.componentes.length || barras() === antes) fallos.push('desglose: la ficha enseña ' + barras() + ' barras');
-    raroEn('desglose de la ficha', document.querySelector('#ficha').innerHTML);
+    raroEn('desglose de la ficha', document.querySelector('.ficha').innerHTML);
     boton('ficha').click();
     if (barras() !== antes) fallos.push('desglose: la ficha no vuelve a los ejes');
-    cerrarFicha();
     hechas.push('desglose');
   } catch (e) { fallos.push('desglose: ' + e.message); }
   // Los fallos de Estabilidad: con cada lector, algo que contar.
@@ -263,45 +268,63 @@ addEventListener('load', async () => {
       if (pintada !== 'resumen' || location.href !== enlace('vs')) fallos.push('navegar: un ancla de la portada desde una tabla se queda en ' + location.href);
     }
   } catch (e) { fallos.push('navegar: ' + e.message); }
-  // El árbol genealógico: cada lector, una vez; su ficha se abre desde él y lleva a la del padre.
+  // El árbol genealógico: cada lector, una vez; su página se abre desde él y lleva a la del padre.
   if (window.ARENA_PARIENTES) try {
-    history.replaceState(null, '', DISCO ? '#arbol' : enlace('arbol'));
-    pintar(true);
+    abre('arbol');
     const ids = [...document.querySelectorAll('#contenido [data-id]')].map(b => b.dataset.id);
     if (ids.length !== ARENA.lectores.length || new Set(ids).size !== ids.length) fallos.push(`arbol: ${ids.length} tarjetas para ${ARENA.lectores.length} lectores`);
     const [hijo, [x]] = Object.entries(ARENA_PARIENTES.de).find(([h, xs]) => ids.includes(h) && ids.includes(xs[0].de));
-    document.querySelector(`#contenido [data-id="${hijo}"]`).click();
-    const f = document.querySelector('#ficha');
-    const padre = f.querySelector(`[data-ficha="${x.de}"]`);
-    if (!f.open || !padre) fallos.push('arbol: la ficha de ' + hijo + ' no enlaza a su padre');
-    else {
-      padre.click();
-      if (!f.querySelector(`[data-ficha="${hijo}"]`)) fallos.push('arbol: la ficha de ' + x.de + ' no enlaza a su hijo');
-      if (DISCO) cerrarFicha(); else f.querySelector('.ficha-fam a[href*="arbol/"]').click();
-      if (f.open) fallos.push('arbol: el enlace al árbol no cierra la ficha');
-    }
+    // Desde el disco un enlace carga otra página, y se perdería el informe: se mira adónde lleva y se abre a mano.
+    const sigue = (a, s) => {
+      if (!a || a.href !== enlace(s)) return fallos.push(`arbol: falta el enlace a ${s} en ${pintada}`);
+      if (DISCO) abre(s); else a.click();
+      if (pintada !== s) fallos.push(`arbol: el enlace a ${s} abre ${pintada}`);
+    };
+    const fam = id => document.querySelector(`.ficha-fam a[href="${enlace('lector/' + id)}"]`);
+    sigue(document.querySelector(`#contenido [data-id="${hijo}"]`), 'lector/' + hijo);
+    sigue(fam(x.de), 'lector/' + x.de);
+    sigue(fam(hijo), 'lector/' + hijo);
+    sigue(document.querySelector('.ficha-fam a'), 'arbol');
     hechas.push('árbol');
   } catch (e) { fallos.push('arbol: ' + e.message); }
-  // La portada: las anclas, la ficha de cada lector, el cara a cara, el orden y el filtro de lectores.
+  // La portada: las anclas, el enlace a cada lector y su página, el cara a cara, el orden y el filtro de lectores.
   try {
     for (const h of ['clasificacion', 'resultados', 'vs', 'ejes', 'monstruos', 'participa']) {
       history.replaceState(null, '', DISCO ? '#' + h : enlace(h));
       if (seccionActual() !== 'resumen') fallos.push('#' + h + ': no abre la portada');
     }
     pintar(true);
-    const ficha = document.querySelector('#ficha');
     const ver = document.querySelector('#ver-filas');
     if (ver) ver.click();
     const filas = [...document.querySelectorAll('#rows .row[data-id]')];
     if (filas.length !== ARENA.lectores.length) fallos.push(`portada: la clasificación enseña ${filas.length} de ${ARENA.lectores.length}`);
-    for (const id of filas.map(f => f.dataset.id)) {
-      document.querySelector(`#rows .row[data-id="${id}"]`).click();
-      if (!ficha.open || ficha.textContent.length < 200) fallos.push('ficha de ' + id + ': no se abre');
-      raroEn('ficha de ' + id, ficha.innerHTML);
-      ficha.querySelector('.x').click();
-      if (ficha.open) fallos.push('ficha de ' + id + ': no se cierra');
+    for (const f of filas) if (f.href !== enlace('lector/' + f.dataset.id)) fallos.push(`portada: ${f.dataset.id} lleva a ${f.href}`);
+    if (!DISCO) {
+      // Pulsar una fila abre su página; «atrás» vuelve a la tabla, desplegada y por donde iba; y «llévalo al cara a cara» monta el duelo.
+      abre('resumen');
+      const f = document.querySelector('#rows .row:nth-child(20)'), s = 'lector/' + f.dataset.id;
+      baja(f.getBoundingClientRect().top + scrollY - 200);
+      const y = scrollY;
+      f.click();
+      if (pintada !== s || location.href !== enlace(s) || scrollY) fallos.push(`portada: la fila de ${s} abre ${location.href} (${pintada}, a ${scrollY} px)`);
+      history.back();
+      await espera(120);
+      if (pintada !== 'resumen' || Math.abs(scrollY - y) > 2 || !document.querySelector('#rows .row:nth-child(20)')) fallos.push(`portada: «atrás» desde un lector vuelve a ${pintada}, a ${scrollY} px y no a ${y}`);
+      abre(s);
+      document.querySelector('[data-reto]').click();
+      if (pintada !== 'resumen' || document.querySelector('#vs-a').value !== s.slice(7) || new URLSearchParams(location.search).get('a') !== s.slice(7)) fallos.push('ficha: no lleva al lector al cara a cara: ' + location.href);
     }
-    hechas.push('fichas');
+    // Todos los lectores, una vez por idioma: en las páginas de sección, que son 23, se repetiría lo mismo.
+    for (const id of fija ? [] : filas.map(f => f.dataset.id)) {
+      const s = 'lector/' + id;
+      abre(s);
+      const m = document.querySelector('#contenido');
+      if (pintada !== s || m.textContent.length < 200) fallos.push(s + ': no se abre');
+      raroEn(s, m.innerHTML);
+      enlacesDe(s);
+    }
+    hechas.push('lectores');
+    abre('resumen');
     const a = document.querySelector('#vs-a');
     a.value = a.options[Math.min(5, a.options.length - 1)].value;
     a.dispatchEvent(new Event('change'));
@@ -337,7 +360,8 @@ document.querySelector('#m').addEventListener('load', async () => {
     }
     return false;
   };
-  const secs = ['resumen', ...[...d.querySelectorAll('#secciones a')].map(a => a.dataset.sec).filter(a => a !== 'resumen')];
+  const secs = ['resumen', ...[...d.querySelectorAll('#secciones a')].map(a => a.dataset.sec).filter(a => a !== 'resumen'),
+    ...w.eval('A.lectores').map(l => 'lector/' + l.id)];
   for (const s of secs) {
     w.location.hash = '#' + s;
     for (let k = 0; k < 50 && (await espera(), w.eval('pintada') !== s); k++);
@@ -441,7 +465,13 @@ def main():
                     pruebas.append(("%s/%s/" % (nombre, sec), sirve(sub)))
             if idioma in ("", "en") and len(ids) > 2:
                 # El último de la lista suele ser el recién llegado; el duelo, entre dos cualesquiera.
-                pruebas.append((nombre + " ?lector=", "%s?lector=%s" % (sirve(pagina), ids[-1]), 5000))
+                pruebas.append((nombre + " ?lector=", "%s?lector=%s#clasificacion" % (sirve(pagina), ids[-1]), 5000))
+                sub = os.path.join(web, idioma, "lector", ids[-1], "index.html")
+                with open(sub, encoding="utf-8") as f:
+                    h = f.read()
+                with open(sub, "w", encoding="utf-8") as f:
+                    f.write(h.replace("<head>", "<head>\n" + ERRORES, 1).replace("</body>", RECORRE + "</body>"))
+                pruebas.append(("%s/lector/%s/" % (nombre, ids[-1]), sirve(sub), 5000))
                 pruebas.append((nombre + " ?a=&b=", "%s?a=%s&b=%s#vs" % (sirve(pagina), ids[1], ids[3]), 5000))
         for idioma in MOVIL:
             marco = os.path.join(tmp, "movil-%s.html" % (idioma or "es"))

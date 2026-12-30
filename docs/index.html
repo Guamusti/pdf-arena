@@ -77,13 +77,13 @@
       <p class="lede"><strong>Aquí hemos venido a medirnos los lectores.</strong> Escribimos PDFs perfectamente válidos según ISO 32000 y diseñados para torturar visores: un millón de páginas, una imagen de más de 2³¹ píxeles, Mandelbrot en PostScript, una página de 381 km de lado. Quien no pueda renderizarlos no es digno de la competición.</p>
       <div class="golpe">
         <p class="golpe-h"><span>Los lectores de los navegadores, en la arena</span><span class="marca"><i aria-hidden="true"></i>emiPDF, el primero de la arena</span></p>
-        <div class="golpe-n"><button type="button" class="nv top" data-id="pdfium">
+        <div class="golpe-n"><a class="nv top" href="lector/pdfium/">
           <span class="nb">Chrome · Edge</span><b class="nn">64,2&nbsp;%</b>
-          <span class="nm"><span>PDFium</span><span>Puesto 39 de 54</span></span><i></i></button><button type="button" class="nv" data-id="pdfkit">
+          <span class="nm"><span>PDFium</span><span>Puesto 39 de 54</span></span><i></i></a><a class="nv" href="lector/pdfkit/">
           <span class="nb">Safari</span><b class="nn">63,6&nbsp;%</b>
-          <span class="nm"><span>PDFKit macOS</span><span>Puesto 41 de 54</span></span><i></i></button><button type="button" class="nv" data-id="pdfjs">
+          <span class="nm"><span>PDFKit macOS</span><span>Puesto 41 de 54</span></span><i></i></a><a class="nv" href="lector/pdfjs/">
           <span class="nb">Firefox</span><b class="nn">56,1&nbsp;%</b>
-          <span class="nm"><span>pdf.js</span><span>Puesto 48 de 54</span></span><i></i></button></div>
+          <span class="nm"><span>pdf.js</span><span>Puesto 48 de 54</span></span><i></i></a></div>
         <p class="golpe-t">El mejor lector de un navegador saca un <b>64&nbsp;%</b>; 38 lectores de la arena le ganan.</p>
       </div>
       <div class="cta"><a class="btn pri" href="#clasificacion">Ver la clasificación</a><a class="btn" href="#participa">Presentar mi lector</a></div>
@@ -102,66 +102,66 @@
 <section class="band" id="clasificacion">
   <div class="wrap">
     <div class="head"><h2>Clasificación</h2><p class="lede">54 lectores medidos en la ronda del 27 de diciembre de 2026. Pulsa en cualquiera para ver su ficha completa.</p></div>
-    <div class="podium"><button class="pod" type="button" data-id="emipdf">
-      <span class="rank">1</span><span class="nm">emiPDF 1.2.0<br><span class="mute small">@emidevv</span></span><span class="sc">99,1&nbsp;%</span></button><button class="pod" type="button" data-id="graimitopdf">
-      <span class="rank">2</span><span class="nm">GraimitoPDF 0.1.6<br><span class="mute small">@frank-graimito</span></span><span class="sc">99,0&nbsp;%</span></button><button class="pod" type="button" data-id="tizona">
-      <span class="rank">3</span><span class="nm">Tizona 0.1.3<br><span class="mute small">@ect2000</span></span><span class="sc">99,0&nbsp;%</span></button></div>
+    <div class="podium"><a class="pod" href="lector/emipdf/">
+      <span class="rank">1</span><span class="nm">emiPDF 1.2.0<br><span class="mute small">@emidevv</span></span><span class="sc">99,1&nbsp;%</span></a><a class="pod" href="lector/graimitopdf/">
+      <span class="rank">2</span><span class="nm">GraimitoPDF 0.1.6<br><span class="mute small">@frank-graimito</span></span><span class="sc">99,0&nbsp;%</span></a><a class="pod" href="lector/tizona/">
+      <span class="rank">3</span><span class="nm">Tizona 0.1.3<br><span class="mute small">@ect2000</span></span><span class="sc">99,0&nbsp;%</span></a></div>
     <div class="tools">
       <div class="seg" id="orden" role="group" aria-label="Ordenar por"><button type="button" data-k="m" aria-pressed="true">Nota</button><button type="button" data-k="corr" aria-pressed="false">Páginas corrientes</button><button type="button" data-k="real" aria-pressed="false">PDFs reales</button><button type="button" data-k="rend" aria-pressed="false">Monstruos</button><button type="button" data-k="inter" aria-pressed="false">Interactividad</button><button type="button" data-k="estab" aria-pressed="false">Estabilidad</button><button type="button" data-k="conf" aria-pressed="false">Conformidad</button></div>
       <label class="search"><input id="buscar" type="search" value="" placeholder="Buscar un lector" aria-label="Buscar un lector"></label>
     </div>
     <div class="seg" id="grupo" role="group" aria-label="Qué lectores" style="margin-bottom:16px"><button type="button" data-g="todos" aria-pressed="true">Todos</button><button type="button" data-g="nuevos" aria-pressed="false">Lectores de la arena</button><button type="button" data-g="vet" aria-pressed="false">Veteranos</button></div>
-    <div class="rows" id="rows"><button class="row top3" type="button" data-id="emipdf">
+    <div class="rows" id="rows"><a class="row top3" href="lector/emipdf/" data-id="emipdf">
         <span class="r">1</span>
         <span class="who"><b>emiPDF 1.2.0</b><small>motor propio en C, con MuPDF de reserva</small></span>
         <span class="meter"><span class="t"><i style="width:99.1%"></i></span><b>99,1&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Páginas corrientes: 100&nbsp;% · 400/400, PDFs reales: 99,8&nbsp;%, Monstruos: 98&nbsp;%, Interactividad: 99,9&nbsp;%, Estabilidad: 100&nbsp;% · 277/277, Conformidad: 98&nbsp;% · 232/236"><span class="fb" data-eje="Páginas corrientes" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="PDFs reales" data-val="99,8&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Monstruos" data-val="98&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Interactividad" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Estabilidad" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Conformidad" data-val="98&nbsp;% · 232/236"><i style="height:29px"></i></span></span>
-      </button><button class="row top3" type="button" data-id="graimitopdf">
+      </a><a class="row top3" href="lector/graimitopdf/" data-id="graimitopdf">
         <span class="r">2</span>
         <span class="who"><b>GraimitoPDF 0.1.6</b><small>motor propio en Rust, sin dependencias</small></span>
         <span class="meter"><span class="t"><i style="width:99.0%"></i></span><b>99,0&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Páginas corrientes: 100&nbsp;% · 400/400, PDFs reales: 99,9&nbsp;%, Monstruos: 98&nbsp;%, Interactividad: 99,9&nbsp;%, Estabilidad: 100&nbsp;% · 277/277, Conformidad: 98&nbsp;% · 232/236"><span class="fb" data-eje="Páginas corrientes" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="PDFs reales" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Monstruos" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Interactividad" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Estabilidad" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Conformidad" data-val="98&nbsp;% · 232/236"><i style="height:29px"></i></span></span>
-      </button><button class="row top3" type="button" data-id="tizona">
+      </a><a class="row top3" href="lector/tizona/" data-id="tizona">
         <span class="r">3</span>
         <span class="who"><b>Tizona 0.1.3</b><small>motor en Rust, derivado de GraimitoPDF</small></span>
         <span class="meter"><span class="t"><i style="width:99.0%"></i></span><b>99,0&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Páginas corrientes: 100&nbsp;% · 400/400, PDFs reales: 99,9&nbsp;%, Monstruos: 98&nbsp;%, Interactividad: 99,8&nbsp;%, Estabilidad: 100&nbsp;% · 277/277, Conformidad: 98&nbsp;% · 232/236"><span class="fb" data-eje="Páginas corrientes" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="PDFs reales" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Monstruos" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Interactividad" data-val="99,8&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Estabilidad" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Conformidad" data-val="98&nbsp;% · 232/236"><i style="height:29px"></i></span></span>
-      </button><button class="row" type="button" data-id="nova">
+      </a><a class="row" href="lector/nova/" data-id="nova">
         <span class="r">4</span>
         <span class="who"><b>Nova 0.1.0</b><small>motor propio en Rust puro (std, sin dependencias ni unsafe)</small></span>
         <span class="meter"><span class="t"><i style="width:98.3%"></i></span><b>98,3&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Páginas corrientes: 100&nbsp;% · 400/400, PDFs reales: 99,7&nbsp;%, Monstruos: 98&nbsp;%, Interactividad: 99,9&nbsp;%, Estabilidad: 99,6&nbsp;% · 276/277, Conformidad: 96&nbsp;% · 227/236"><span class="fb" data-eje="Páginas corrientes" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="PDFs reales" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Monstruos" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Interactividad" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Estabilidad" data-val="99,6&nbsp;% · 276/277"><i style="height:30px"></i></span><span class="fb" data-eje="Conformidad" data-val="96&nbsp;% · 227/236"><i style="height:29px"></i></span></span>
-      </button><button class="row" type="button" data-id="fiuuboom">
+      </a><a class="row" href="lector/fiuuboom/" data-id="fiuuboom">
         <span class="r">5</span>
         <span class="who"><b>Fiuu-Boom 0.5.0</b><small>BobMaxxing y gracias Claude por hacer que RPG funcione en Mac</small></span>
         <span class="meter"><span class="t"><i style="width:98.1%"></i></span><b>98,1&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Páginas corrientes: 100&nbsp;% · 400/400, PDFs reales: 99,7&nbsp;%, Monstruos: 98&nbsp;%, Interactividad: 99,9&nbsp;%, Estabilidad: 100&nbsp;% · 277/277, Conformidad: 95&nbsp;% · 225/236"><span class="fb" data-eje="Páginas corrientes" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="PDFs reales" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Monstruos" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Interactividad" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Estabilidad" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Conformidad" data-val="95&nbsp;% · 225/236"><i style="height:29px"></i></span></span>
-      </button><button class="row" type="button" data-id="h1st0ry">
+      </a><a class="row" href="lector/h1st0ry/" data-id="h1st0ry">
         <span class="r">6</span>
         <span class="who"><b>H1st0ry 0.1.13</b><small>motor propio en Rust, sin dependencias</small></span>
         <span class="meter"><span class="t"><i style="width:97.9%"></i></span><b>97,9&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Páginas corrientes: 100&nbsp;% · 400/400, PDFs reales: 99,7&nbsp;%, Monstruos: 98&nbsp;%, Interactividad: 99,7&nbsp;%, Estabilidad: 100&nbsp;% · 277/277, Conformidad: 94&nbsp;% · 223/236"><span class="fb" data-eje="Páginas corrientes" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="PDFs reales" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Monstruos" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Interactividad" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Estabilidad" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Conformidad" data-val="94&nbsp;% · 223/236"><i style="height:28px"></i></span></span>
-      </button><button class="row" type="button" data-id="pelicanopdf">
+      </a><a class="row" href="lector/pelicanopdf/" data-id="pelicanopdf">
         <span class="r">7</span>
         <span class="who"><b>PelicanoPDF 0.6.1</b><small>deriva de H1st0ry, en Rust; cada letra una vez, y todo repartido entre núcleos</small></span>
         <span class="meter"><span class="t"><i style="width:97.6%"></i></span><b>97,6&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Páginas corrientes: 100&nbsp;% · 398/400, PDFs reales: 99,7&nbsp;%, Monstruos: 98&nbsp;%, Interactividad: 99,8&nbsp;%, Estabilidad: 100&nbsp;% · 277/277, Conformidad: 94&nbsp;% · 222/236"><span class="fb" data-eje="Páginas corrientes" data-val="100&nbsp;% · 398/400"><i style="height:30px"></i></span><span class="fb" data-eje="PDFs reales" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Monstruos" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Interactividad" data-val="99,8&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Estabilidad" data-val="100&nbsp;% · 277/277"><i style="height:30px"></i></span><span class="fb" data-eje="Conformidad" data-val="94&nbsp;% · 222/236"><i style="height:28px"></i></span></span>
-      </button><button class="row" type="button" data-id="centollo">
+      </a><a class="row" href="lector/centollo/" data-id="centollo">
         <span class="r">8</span>
         <span class="who"><b>centollo-pdf 2.0.0</b><small>motor propio en Rust, rasterizado en CPU</small></span>
         <span class="meter"><span class="t"><i style="width:96.2%"></i></span><b>96,2&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Páginas corrientes: 100&nbsp;% · 400/400, PDFs reales: 99&nbsp;%, Monstruos: 97&nbsp;%, Interactividad: 99&nbsp;%, Estabilidad: 97&nbsp;% · 269/277, Conformidad: 92&nbsp;% · 218/236"><span class="fb" data-eje="Páginas corrientes" data-val="100&nbsp;% · 400/400"><i style="height:30px"></i></span><span class="fb" data-eje="PDFs reales" data-val="99&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Monstruos" data-val="97&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Interactividad" data-val="99&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Estabilidad" data-val="97&nbsp;% · 269/277"><i style="height:29px"></i></span><span class="fb" data-eje="Conformidad" data-val="92&nbsp;% · 218/236"><i style="height:28px"></i></span></span>
-      </button><button class="row" type="button" data-id="sanguina">
+      </a><a class="row" href="lector/sanguina/" data-id="sanguina">
         <span class="r">9</span>
         <span class="who"><b>sanguina 0.1.9</b><small>motor propio en Blood, sin dependencias</small></span>
         <span class="meter"><span class="t"><i style="width:96.0%"></i></span><b>96,0&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Páginas corrientes: 98&nbsp;% · 393/400, PDFs reales: 99,7&nbsp;%, Monstruos: 97&nbsp;%, Interactividad: 99,9&nbsp;%, Estabilidad: 97&nbsp;% · 268/277, Conformidad: 94&nbsp;% · 223/236"><span class="fb" data-eje="Páginas corrientes" data-val="98&nbsp;% · 393/400"><i style="height:29px"></i></span><span class="fb" data-eje="PDFs reales" data-val="99,7&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Monstruos" data-val="97&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Interactividad" data-val="99,9&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Estabilidad" data-val="97&nbsp;% · 268/277"><i style="height:29px"></i></span><span class="fb" data-eje="Conformidad" data-val="94&nbsp;% · 223/236"><i style="height:28px"></i></span></span>
-      </button><button class="row" type="button" data-id="lince">
+      </a><a class="row" href="lector/lince/" data-id="lince">
         <span class="r">10</span>
         <span class="who"><b>Lince 0.1.0</b><small>motor propio en Rust, solo biblioteca estándar</small></span>
         <span class="meter"><span class="t"><i style="width:95.4%"></i></span><b>95,4&nbsp;%</b></span>
         <span class="fp" role="img" aria-label="Páginas corrientes: 100&nbsp;% · 398/400, PDFs reales: 99&nbsp;%, Monstruos: 98&nbsp;%, Interactividad: 99&nbsp;%, Estabilidad: 97&nbsp;% · 270/277, Conformidad: 89&nbsp;% · 211/236"><span class="fb" data-eje="Páginas corrientes" data-val="100&nbsp;% · 398/400"><i style="height:30px"></i></span><span class="fb" data-eje="PDFs reales" data-val="99&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Monstruos" data-val="98&nbsp;%"><i style="height:29px"></i></span><span class="fb" data-eje="Interactividad" data-val="99&nbsp;%"><i style="height:30px"></i></span><span class="fb" data-eje="Estabilidad" data-val="97&nbsp;% · 270/277"><i style="height:29px"></i></span><span class="fb" data-eje="Conformidad" data-val="89&nbsp;% · 211/236"><i style="height:27px"></i></span></span>
-      </button></div>
+      </a></div>
     <p class="sr" role="status" id="rows-n">55 lectores</p>
     <div class="mas-filas" id="mas-filas"><button type="button" id="ver-filas" aria-expanded="false" aria-controls="rows">Ver los 55</button></div>
     <div class="legend"><span>Las barritas de la derecha son la huella de cada lector en los ejes, en el orden de «Los ejes»: pasa por encima para ver cada uno.</span><span><span class="vet" style="margin:0">veterano</span> motor de siempre, medido como referencia</span><a href="panorama/">Todas las notas, en una tabla</a></div>
@@ -279,17 +279,17 @@
   <div class="wrap">
     <div class="head"><h2>De tal palo…</h2><p class="lede">Muchos lectores usan el motor de otro o nacieron de su código. Unos salen al padre y otros lo dejan en ridículo.</p></div>
     <div class="fams"><div class="fam">
-      <button type="button" class="fam-p" data-id="mupdf"><span>MuPDF</span><b>73,9&nbsp;%</b><i></i></button>
-      <div class="fam-h"><button type="button" class="fam-i motor" data-id="emipdf"><span>emiPDF</span><b>99,1&nbsp;%</b><i></i></button><button type="button" class="fam-i motor" data-id="cove"><span>Cove</span><b>90,1&nbsp;%</b><i></i></button><button type="button" class="fam-i motor" data-id="quijote"><span>Quijote</span><b>80,5&nbsp;%</b><i></i></button><button type="button" class="fam-i motor" data-id="legio"><span>Legio</span><b>74,7&nbsp;%</b><i></i></button>
+      <a class="fam-p" href="lector/mupdf/" data-id="mupdf"><span>MuPDF</span><b>73,9&nbsp;%</b><i></i></a>
+      <div class="fam-h"><a class="fam-i motor" href="lector/emipdf/" data-id="emipdf"><span>emiPDF</span><b>99,1&nbsp;%</b><i></i></a><a class="fam-i motor" href="lector/cove/" data-id="cove"><span>Cove</span><b>90,1&nbsp;%</b><i></i></a><a class="fam-i motor" href="lector/quijote/" data-id="quijote"><span>Quijote</span><b>80,5&nbsp;%</b><i></i></a><a class="fam-i motor" href="lector/legio/" data-id="legio"><span>Legio</span><b>74,7&nbsp;%</b><i></i></a>
       <a href="arbol/">y 5 más</a></div></div><div class="fam">
       <div class="fam-p"><span>Hayro</span><b><small>no compite</small></b></div>
-      <div class="fam-h"><button type="button" class="fam-i piezas" data-id="centollo"><span>centollo-pdf</span><b>96,2&nbsp;%</b><i></i></button><button type="button" class="fam-i motor" data-id="darkline"><span>Darkline</span><b>92,2&nbsp;%</b><i></i></button><button type="button" class="fam-i motor" data-id="reader-core"><span>reader-core</span><b>80,5&nbsp;%</b><i></i></button><button type="button" class="fam-i piezas" data-id="azahar"><span>Azahar</span><b>76,3&nbsp;%</b><i></i></button>
+      <div class="fam-h"><a class="fam-i piezas" href="lector/centollo/" data-id="centollo"><span>centollo-pdf</span><b>96,2&nbsp;%</b><i></i></a><a class="fam-i motor" href="lector/darkline/" data-id="darkline"><span>Darkline</span><b>92,2&nbsp;%</b><i></i></a><a class="fam-i motor" href="lector/reader-core/" data-id="reader-core"><span>reader-core</span><b>80,5&nbsp;%</b><i></i></a><a class="fam-i piezas" href="lector/azahar/" data-id="azahar"><span>Azahar</span><b>76,3&nbsp;%</b><i></i></a>
       <a href="arbol/">y 1 más</a></div></div><div class="fam">
-      <button type="button" class="fam-p" data-id="kret-pdf-engine"><span>kret-pdf-engine</span><b>71,1&nbsp;%</b><i></i></button>
-      <div class="fam-h"><button type="button" class="fam-i deriva" data-id="kriptapdf"><span>KriptaPDF</span><b>91,4&nbsp;%</b><i></i></button>
+      <a class="fam-p" href="lector/kret-pdf-engine/" data-id="kret-pdf-engine"><span>kret-pdf-engine</span><b>71,1&nbsp;%</b><i></i></a>
+      <div class="fam-h"><a class="fam-i deriva" href="lector/kriptapdf/" data-id="kriptapdf"><span>KriptaPDF</span><b>91,4&nbsp;%</b><i></i></a>
       </div></div><div class="fam">
-      <button type="button" class="fam-p" data-id="xpdf"><span>Xpdf</span><b>64,2&nbsp;%</b><i></i></button>
-      <div class="fam-h"><button type="button" class="fam-i deriva" data-id="poppler"><span>Poppler</span><b>61,5&nbsp;%</b><i></i></button><button type="button" class="fam-i deriva" data-id="onlyoffice"><span>ONLYOFFICE</span><b>52,0&nbsp;%</b><i></i></button>
+      <a class="fam-p" href="lector/xpdf/" data-id="xpdf"><span>Xpdf</span><b>64,2&nbsp;%</b><i></i></a>
+      <div class="fam-h"><a class="fam-i deriva" href="lector/poppler/" data-id="poppler"><span>Poppler</span><b>61,5&nbsp;%</b><i></i></a><a class="fam-i deriva" href="lector/onlyoffice/" data-id="onlyoffice"><span>ONLYOFFICE</span><b>52,0&nbsp;%</b><i></i></a>
       </div></div></div>
     <p class="fam-ver"><a href="arbol/">Ver el árbol genealógico entero</a></p>
   </div>
@@ -348,15 +348,6 @@
         <li><div><b>No se vale estudiarse el examen</b><span class="mute">Las rutas rápidas tienen que comprobar sus condiciones y volver al camino normal si no se cumplen.</span></div></li>
         <li><div><b>Nunca rebajamos la dificultad</b><span class="mute">No hay variantes «para que al menos dibuje algo».</span></div></li>
       </ul>
-      <div class="code">
-        <div class="top"><span>Repetir esta ronda</span><button type="button" data-copiar-cmds="">Copiar</button></div>
-        <pre><span>$</span> git clone https://github.com/devruso-php-caca/pdf-arena
-<span>$</span> cd pdf-arena
-<span>$</span> python3 generar.py todos --semilla 344430630
-<span>$</span> python3 medir/arena.py compilar
-<span>$</span> python3 medir/arena.py medir --lectores emipdf
-<span>$</span> python3 medir/arena.py web</pre>
-      </div>
     </div>
     <p class="mute small" style="margin-top:28px">El protocolo de los adaptadores, las reglas al detalle y todo el código están en <a href="https://github.com/devruso-php-caca/pdf-arena">GitHub</a>.</p>
   </div>
@@ -375,7 +366,6 @@
     <div class="cmyk" aria-hidden="true" style="max-width:260px;border-radius:2px;overflow:hidden"><i style="background:#00a0e3"></i><i style="background:#e5007d"></i><i style="background:#ffed00"></i><i style="background:#888"></i></div>
   </div>
 </footer>
-<dialog id="ficha" aria-labelledby="ficha-tit"></dialog>
 <dialog id="visor" aria-labelledby="visor-titulo"></dialog>
 <div class="fptip" id="fptip" aria-hidden="true"></div>
 <noscript><p class="sin-js">Esta página necesita JavaScript para mostrar los resultados.</p></noscript>

@@ -792,3 +792,11 @@ La tercera manera de comprobar las notas de arriba: mirar si esconden un agujero
 **Los límites**: en PDFs reales solo hay 27 páginas con patrones y 8 con JBIG2, y una página que sale mal cuenta en todo lo que lleva dentro, porque no se sabe qué ha fallado.
 
 El usuario decidió ponerlo en la web como opción: un botón, apagado al entrar, que en la tabla de notas y en la ficha cambia los ejes por los componentes. No entra en la nota, porque serían las mismas pruebas contadas dos veces.
+
+## Una página por lector (30-12-2026)
+
+El usuario pidió que al pulsar un lector en la clasificación se fuera a su propia dirección (`/lector/nova/`) en vez de abrirse una ventana, sin perder la imagen que sale al compartirlo. Ya estaba apuntado para más adelante el 28-12-2026.
+
+- **La ventana desaparece del todo**, no solo en la clasificación: el podio, los navegadores, el mapa, los tiempos y el árbol llevan a la misma página. Son enlaces de verdad, así que se pueden abrir en otra pestaña, y «atrás» vuelve a la tabla por donde iba.
+- **Son ficheros, como los de los monstruos**: 55 lectores en ocho idiomas, ya pintados para los buscadores, con su título y su descripción (la misma frase que se comparte). No llevan el gráfico del historial, su lista ni los comandos, que pone el visor, para que pesen poco.
+- **La imagen al compartir** la sigue poniendo `functions/_middleware.js`, que ahora atiende también `/lector/*`. Los enlaces ya compartidos (`/?lector=nova#clasificacion`) conservan la suya y pasan a la dirección nueva al abrirse.
