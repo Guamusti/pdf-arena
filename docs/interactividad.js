@@ -379,7 +379,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "nova",
-   "nombre": "Nova 0.1.0",
+   "nombre": "Nova 0.6.0",
    "nota": "motor propio en Rust puro (std, sin dependencias ni unsafe)",
    "autor": "alvarosh15",
    "emoji": null
@@ -2676,20 +2676,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "nova": {
-   "inter": 0.9988,
+   "inter": 0.9997,
    "ms": {
-    "pasar": 1.61,
-    "abrir": 3.28,
-    "ampliar": 6.01,
-    "scroll": 1.36,
-    "salto": 2.58,
-    "zoom": 4.68,
-    "gigante": 277.2
+    "pasar": 1.55,
+    "abrir": 3.15,
+    "ampliar": 5.98,
+    "scroll": 1.23,
+    "salto": 2.5,
+    "zoom": 4.61,
+    "gigante": 282.75
    },
    "p90": {
-    "pasar": 4.3,
-    "abrir": 11.08,
-    "ampliar": 13.42
+    "pasar": 4.2,
+    "abrir": 7.27,
+    "ampliar": 13.94
    },
    "malas": {
     "pasar": [
@@ -2706,7 +2706,7 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.9951,
+    "pasar": 0.9988,
     "abrir": 1.0,
     "ampliar": 1.0,
     "scroll": 1.0,
@@ -2714,8 +2714,8 @@ window.ARENA_INTERACTIVIDAD = {
     "zoom": 1.0,
     "gigante": 1.0
    },
-   "abrir": 1.0,
-   "zoom1000": 2.49,
+   "abrir": 0.73,
+   "zoom1000": 2.37,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
