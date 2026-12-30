@@ -214,7 +214,7 @@ Premia aguantar PDFs hostiles: 277 casos y 150 mutaciones, con 45 s y 24 GB de t
 
 ## Conformidad (tercer eje, decidido el 20-12-2026)
 
-Mide la amplitud: cuántas de las 236 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
+Mide la amplitud: cuántas de las 239 features del ISO 32000 dibuja cada motor. **La respuesta se sabe por construcción**, nunca por un motor de referencia: la página sale de un color liso, y aprueba quien queda a 16 o menos de media por canal en el 50 % central. Las siete de JBIG2 comparan casilla a casilla (`casillas_jbig2`).
 
 - **Manda la norma, no la mayoría.** Solo entran casos que ISO 32000-1 decide sin ambigüedad.
 - **Descartados, con su porqué en `HISTORIAL.md`**: ICCBased, CalRGB y CalGray, `/Rotate`, sobreimpresión, AES-256, anotaciones sin `/AP`, `/Interpolate false`, fuentes CJK sin incrustar, extracción de texto. Pendientes: `JPXDecode` y AcroForm.
@@ -284,7 +284,8 @@ Pedido por el usuario: muchas fuentes, muchos alfabetos y todos los estilos, mir
 - **`letras.py`** escribe las páginas de `PLAN` (`out/letras`), con las fuentes que hace `tipos_letra.py` y los contornos y palabras ya compuestas de `fuentes/letras.npz` (lo hizo `fuentes/preparar.py`, una vez; para añadir palabras o fuentes hacen falta las Noto originales). La semilla cambia palabras, cuerpos, colores, sitio y el orden de los glifos.
 - **`medir/texto.py`** juzga letra a letra contra la respuesta calculada; los cortes están arriba del fichero. `rejuzgar` tras tocarlos, sin volver a medir (los dibujos se guardan enteros). Las fuentes sin incrustar no tienen dibujo exacto: solo que se reconozca cada letra en su sitio y se note el estilo.
 - **La letra parecida es la trampa** (`PARECIDAS`), y cada página lleva la respuesta de su fallo típico. Al añadir una página, darle el suyo y comprobarla con los siete maduros y varias semillas.
-- **Las páginas nuevas, siempre al final de `PLAN`**, y `medir --nuevas`, que las mide con la semilla y el programa que ya tenía cada lector. El nombre de cada una se traduce en `datos.textoPaginas`.
+- **Las páginas «foto»** (vestidas, con truco y ligaduras: `letras_mas.py`, `letras_ligadas.py`) se comparan con el dibujo entero de cada letra, y cada tira puede decir cuánto se perdona de más (`tolera`). Lo común está en `letras_base.py`.
+- **Las páginas nuevas, siempre al final de `PLAN`**, y `medir --nuevas`, que las mide con la semilla y el programa que ya tenía cada lector; si se corrige alguna, `medir --paginas N…` repite solo esas. El nombre de cada una se traduce en `datos.textoPaginas`.
 - Un PR se mide con el corpus de su semilla en `out/letras`; `texto.py web` conserva la imagen de los que son de otra.
 - Para repetir: `python3 letras.py --semilla N`, `python3 medir/texto.py medir` y `web`.
 

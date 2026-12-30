@@ -850,3 +850,20 @@ De la negrita falsa salió la pregunta de cuánto se miraban las letras en la ar
 **Lo que dijo** (los 54, semilla 980886247): veinte aciertan las 98 y otros veinticuatro fallan entre una y tres. Lo más fallado: el ruso por el nombre de cada letra (`afii10017`…, 16 lectores), el griego por el nombre (14), Symbol (14), OpenType con otros CIDs (13), la negrita de Word (13), solo el borde (8) y el chino y el japonés en vertical (7). A PDFinitivo le faltan los bordes, que rellena; a COBOL PDF, el último lado de cada contorno, que no cierra; tinta se deja los puntos suspensivos, y Parrocha, la ü. OrwinkPDF hace 71, BloodPDF 23, GoodhartPDF 8, y ASSCII, Galgo y Thorpedf, ninguna.
 
 El usuario decidió que cuente como tercer eje de lo básico. Los siete primeros no cambian de puesto; suben sobre todo los maduros y PDFinitivo (63,8 a 67,7), y bajan BloodPDF, OrwinkPDF y GoodhartPDF.
+
+### La segunda tanda: 46 páginas más (30-12-2026)
+
+Publicado el eje, el usuario pidió buscar más casos raros con los que separar a los buenos lectores de los malos, y propuso él mismo el tachado y el subrayado en letras alternas, la separación que cambia de una letra a otra y las ligaduras. Las páginas 98 a 143 (17.000 letras más; el corpus pasa a 144 páginas y unas 62.000) son de tres secciones nuevas (vestidas, con truco y ligaduras) y de las de escritura y sin incrustar. Las 98 primeras salen idénticas byte a byte con la misma semilla. Los contornos de las ligaduras son de las Noto y de Fira Code (`fuentes/ligaduras.npz`).
+
+Aquí el color cambia dentro de la misma letra, así que la respuesta es el dibujo entero de cada casilla y se compara con él (`Foto`). Las tiras en las que hay quien lleva las rayas a la rejilla de píxeles llevan más margen (`tolera`).
+
+**Lo que hubo que ajustar**:
+
+- Las translúcidas que se pisan (105 y 106) dependían de la semilla: se solapan más y tienen más margen. La norma (9.3.8, el parámetro `TK`) manda fundir las letras de un mismo objeto de texto como una sola figura. De los maduros, solo lo hace Ghostscript. Se queda, por ser legal.
+- El espacio entre palabras de la 109 y la 110 tenía dos anchos para una misma fuente: error nuestro. Se corrigió y se repitieron esas dos páginas.
+- Las rayas de la 109 hacían suspender a SumatraPDF según la semilla: oscurece el borde de lo que se pinta dentro de un recorte hecho con texto. Con tintas oscuras no se nota, y el fallo tiene su prueba en Conformidad.
+- El acento se mira por la tinta que hay donde va, no por la altura de la letra, que suspendía hasta a la respuesta.
+
+**Tres pruebas más de Conformidad** (239): `guiones_largos` (un patrón de cuarenta números; Xpdf se queda con los veinte primeros), `rayas_en_texto` (SumatraPDF) y `recorte_letra_enorme` (PDFinitivo se queda sin recorte si ningún borde de la letra cae en la página).
+
+**Lo que dijo** (los 54, semilla 980886247; sin contar a los seis últimos, que fallan casi todo): la 106 la fallan 35; los CMaps de Adobe, 19; las CFF con las cuentas sin hacer, 12; el texto escondido, 9; las translúcidas una a una, el estado heredado y los acentos montados de Type 1, 8 cada una; las CFF de tres partes, 7. De las ligaduras, LaminaPDF, Teseo, goPDF y pdfcer no encuentran por su nombre las de tres letras y la «ff», y kret saca cuadraditos en una cursiva. Las letras alternas y la separación variable las hacen bien los 48. Solo TartesoPDF acierta las 46 nuevas. Las notas bajan casi todas entre una y ocho décimas; los cuatro primeros no cambian de puesto y Fiuu-Boom pasa del quinto al séptimo.
