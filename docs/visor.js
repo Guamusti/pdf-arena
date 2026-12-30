@@ -951,7 +951,7 @@ function seccionConformidad() {
 
 // Lo que falla un lector, por clases. Las listas larguísimas (hay quien falla miles) salen plegadas.
 let realElegido = null;
-const REAL_CLASES = { mal: 'realMal', blanco: 'realBlanco', error: 'realError' };  // lo demás: se cae, se cuelga o se corta
+const REAL_CLASES = { detalle: 'realDetalle', mal: 'realMal', blanco: 'realBlanco', error: 'realError' };  // lo demás: se cae, se cuelga o se corta
 function fallosReales(l) {
   const r = V.resultados[l.id], f = { ...r.fallos, ...r.fallos_internet }, grupos = {};
   Object.keys(f).forEach(n => { const g = REAL_CLASES[f[n]] || 'realCae'; (grupos[g] = grupos[g] || []).push(n); });
@@ -973,7 +973,7 @@ function seccionReales() {
       <td class="centro">${r.pdfjs.join('/')}</td>
       <td class="centro">${(r.sorpresa || r.internet).join('/')}</td>
       <td class="centro lim">${r.fija ? r.fija.join('/') : '—'}</td>
-      ${num(c.mal)}${num(c.blanco)}${num(c.error)}${num((c.cierre || 0) + (c.cuelgue || 0))}
+      ${num(c.detalle)}${num(c.mal)}${num(c.blanco)}${num(c.error)}${num((c.cierre || 0) + (c.cuelgue || 0))}
     </tr>`;
   }).join('');
   // De entrada, el primero de la tabla al que se le atragante algo.
@@ -993,6 +993,7 @@ function seccionReales() {
         <th scope="col">pdf.js</th>
         <th scope="col">${t('realSorpresa')}</th>
         <th scope="col" title="${esc(t('realFijaTit'))}">${t('realFija')}</th>
+        <th scope="col">${t('realDetalle')}</th>
         <th scope="col">${t('realMal')}</th>
         <th scope="col">${t('realBlanco')}</th>
         <th scope="col">${t('realError')}</th>
@@ -2073,7 +2074,7 @@ function loQueFalla(l) {
   if (P && P.resultados[l.id]) {
     const tp = P.resultados[l.id].tipos || {};
     const mal = P.tipos.filter(x => tp[x.id] && tp[x.id][0] < tp[x.id][1]);
-    if (mal.length) out.push([`#corrientes`, t('fallaCorr', P.resultados[l.id].cuenta.mal || 0, P.paginas), lista(mal.map(x => `${x.id} ${tp[x.id][0]}/${tp[x.id][1]}`))]);
+    if (mal.length) out.push([`#corrientes`, t('fallaCorr', P.paginas - corrBien(l), P.paginas), lista(mal.map(x => `${x.id} ${tp[x.id][0]}/${tp[x.id][1]}`))]);
   }
   if (V && V.resultados[l.id] && V.resultados[l.id].juzgadas) {
     const r = V.resultados[l.id], mal = r.juzgadas - (r.cuenta.bien || 0);

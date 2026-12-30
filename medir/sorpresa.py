@@ -5,11 +5,12 @@ de la misma colección pública con la semilla de la ronda, que no se publica ha
 
   python3 medir/sorpresa.py nueva  --semilla N                  # sortea, baja (unos 600 MB) y los pasa por los cuatro jueces
   python3 medir/sorpresa.py medir  --semilla N [--lectores ...] # minuto y medio por lector, de uno en uno
+  python3 medir/sorpresa.py detalle --semilla N                 # el último paso de `nueva`, suelto
   python3 medir/sorpresa.py tabla
 
 No se elige ni se quita ningún PDF a mano. Solo cuentan las páginas en las que los cuatro jueces de reales.py están de acuerdo
-(los otros tres, para un juez y para los motores hechos con su código), porque no hay tiempo de mirar a ojo las dudosas. La
-velocidad no cuenta: para eso está internet.py.
+(los otros tres, para un juez y para los motores hechos con su código), porque no hay tiempo de mirar a ojo las dudosas. Se comparan también con
+detalle (fino.py), como los de reales.py y con sus mismas reglas. La velocidad no cuenta: para eso está internet.py.
 
 Todo va a out/sorpresa/<semilla>, también la lista. Al publicar (`reales.py web`), la de cada semilla con resultados se copia a
 medir/sorpresas/<semilla>.json, y cualquiera puede repetirla con `nueva`. Los PDFs son de sus autores: ni se suben ni se
@@ -28,6 +29,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arena  # noqa: E402
+import fino  # noqa: E402
 import internet  # noqa: E402
 import reales  # noqa: E402
 
@@ -84,6 +86,36 @@ def nueva(args):
         json.dump(plan, f)
     n = len(unanimes(internet._jueces("acierto"), _paginas(plan)))
     print("semilla %d: %d documentos, %d páginas, %d con los cuatro jueces de acuerdo" % (args.semilla, len(plan), len(_paginas(plan)), n))
+    detalle(args)
+
+
+def _juzgables(jueces, plan):
+    """Las que cuentan para alguien: unánimes entre los cuatro jueces, o entre los otros tres de cada uno."""
+    return sorted({q for l in (None, *reales.JUECES) for q in unanimes(jueces, _paginas(plan), l)})
+
+
+def detalle(args):
+    """Los dibujos enteros de los jueces (los que falten) y qué páginas se miran con detalle, en detalle.json (ver reales.con_detalle)."""
+    plan, d = _plan(args.semilla), ronda(args.semilla)
+    jueces, carpeta = internet._jueces("acierto"), os.path.join(d, "gris")
+    qs, por = _juzgables(jueces, plan), {}
+    for q in qs:
+        i, k = q.rsplit("|", 1)
+        por.setdefault(i, []).append(int(k))
+    os.makedirs(carpeta, exist_ok=True)
+    for j in reales.JUECES:
+        ruta = os.path.join(carpeta, j + ".npz")
+        if not os.path.exists(ruta):
+            g = {}
+            internet.acierto(j, por, lambda q, a: g.__setitem__(q, fino.gris(a)))
+            np.savez_compressed(ruta, **g)
+            print("%-8s detalle" % j, flush=True)
+    g = {}
+    res = internet.acierto(reales.TESTIGO, por, lambda q, a: g.__setitem__(q, fino.gris(a)))
+    si = reales.con_detalle(qs, jueces, reales.cargar_grises(carpeta), {q: (res[q][1], x) for q, x in g.items()})
+    with open(os.path.join(d, "detalle.json"), "w") as f:
+        json.dump(si, f)
+    print("semilla %d: %d de %d páginas, con detalle" % (args.semilla, len(si), len(qs)))
 
 
 def _paginas(plan):
@@ -91,9 +123,12 @@ def _paginas(plan):
 
 
 def medir(args):
-    plan = _plan(args.semilla)
-    ronda(args.semilla)
-    jueces = internet._jueces("acierto")
+    plan, d = _plan(args.semilla), ronda(args.semilla)
+    if not os.path.exists(os.path.join(d, "detalle.json")):
+        raise SystemExit("falta saber qué páginas se miran con detalle: python3 medir/sorpresa.py detalle --semilla %d" % args.semilla)
+    with open(os.path.join(d, "detalle.json")) as f:
+        de_cerca = set(json.load(f))
+    jueces, grises = internet._jueces("acierto"), reales.cargar_grises(os.path.join(d, "gris"))
     for l in args.lectores:
         cmd = arena.comando(l, "", "x", [1])
         if cmd is None:
@@ -102,9 +137,10 @@ def medir(args):
         t0, cuenta, fallos, malos = time.time(), collections.Counter(), {}, {}
         reg = {"fecha": datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(), "lector": l,
                "semilla": args.semilla, **arena.contexto(cmd)}
-        res = internet.acierto(l, plan)
+        g = {}
+        res = internet.acierto(l, plan, lambda q, a: g.__setitem__(q, fino.gris(a)) if q in de_cerca else None)
         for q in unanimes(jueces, res, l):
-            r = reales.juzgar(l, q, *res[q], jueces)
+            r = reales.juzgar(l, q, *res[q], jueces, g.get(q), q in de_cerca and grises)
             cuenta[r] += 1
             if r != "bien":
                 fallos[q] = r
@@ -156,7 +192,7 @@ def tabla(_args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="orden", required=True)
-    for nombre, fn in (("nueva", nueva), ("medir", medir), ("tabla", tabla)):
+    for nombre, fn in (("nueva", nueva), ("detalle", detalle), ("medir", medir), ("tabla", tabla)):
         p = sub.add_parser(nombre)
         p.set_defaults(fn=fn)
         if fn is not tabla:

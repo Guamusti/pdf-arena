@@ -761,3 +761,24 @@ El usuario sospechaba que muchos lectores de arriba no lo eran de verdad, sino c
 **Lo que dijo la sorpresa** (semilla 402783011, 599 documentos, los 54 lectores, de uno en uno): la sospecha no se confirma con los de arriba. Con PDFs que no conocían, los diez primeros aciertan entre el 99,5 y el 99,8 %, como MuPDF (99,5) y PDFium (99,8). Los que no saben abrir PDFs normales ya estaban abajo: Thorpedf 4 %, Galgo 3, ASSCII 1, BloodPDF 44 y GoodhartPDF 65. Casi todos los fallos de los primeros caían en las mismas diez páginas, y en varias también fallaba MuPDF: por eso solo cuentan las páginas en las que coinciden todos los jueces (1.234 de 1.542).
 
 El historial de las fichas se rehízo entero con la fórmula nueva (`historial.py --todo`); las notas de antes del 29-12-2026 llevan el acierto de la lista fija, porque no había otro.
+
+## La comparación con detalle (30-12-2026)
+
+Tras el cambio de la fórmula, el usuario seguía sin fiarse de que las notas de arriba (99,1) fueran de verdad, y pidió más maneras de comprobarlo. Las dos primeras:
+
+**Lectores tontos.** Una hoja en blanco, una gris y uno que siempre da error sacan un 0 en todo menos en Estabilidad, donde los tres tienen el 100 %, porque rendirse limpiamente es aguantar. La nota se queda en 0,3 como mucho. El usuario decidió dejar Estabilidad como está.
+
+**Dibujos estropeados a propósito.** Aquí sí había un agujero: PDFs reales y Páginas corrientes daban por buenas todas las páginas emborronadas a 8 px, que son ilegibles; en PDFs reales pasaban también el 99 % de las que perdían un renglón, el 78 % de las tablas sin rayas y el 71 % de las que tenían las letras barajadas. Las medias de cuadros de 8×8 píxeles no ven una letra. Los monstruos sí lo notan.
+
+De ahí sale `medir/fino.py`: en cada cuadro de 8×8 se mira si lo pintado se parece (la correlación de los píxeles, suavizados con sus vecinos), dejando que un dibujo se corra hasta 2 px. Una página cae si no se parece más del 2 % de sus cuadros pintados, o si hay un grupo seguido de más de doce. Con 250 páginas, nota el 97 % de los renglones que faltan, el 89 % de las tablas sin rayas, todas las ilegibles y unas dos terceras partes de las letras barajadas; una palabra suelta, solo el 8 %.
+
+**Lo que hubo que ajustar para no castigar lo legítimo:**
+
+- La primera versión suspendía a Xpdf, PDFKit y Poppler por líneas un píxel más gruesas o más allá: de ahí que se corra uno u otro dibujo y que no cuente el borde de la hoja.
+- En PDFs reales solo se mira donde los cuatro jueces coinciden también de cerca. Si no, se castigaría a quien engorda las líneas finas como Poppler y no a quien las deja como MuPDF.
+- Ghostscript reduce los escaneos y las fotos quedándose con un píxel de cada tantos. Feo, pero legítimo, y un lector nuevo puede hacer lo mismo. Por eso hace de testigo sin ser juez: donde él coincide de lejos y no de cerca, no se mira. La regla vale para cualquier semilla sin elegir páginas a mano. De paso quita `bug1796741`, un formulario cuya apariencia dice «Hello PDF.js World» y cuyo valor va escrito al revés: los jueces enseñan el valor y diecinueve lectores, la apariencia.
+- En Páginas corrientes no se miran las ocho páginas de `bits`, por lo mismo, ni las ocho de `trama`: sus celdas son de 4 u 8 píxeles y llevan `/TilingType 1`, con el que la norma deja ajustar la celda hasta un píxel. Poppler las hace de 9 en vez de 8, y al cabo de unas cuantas ya no caen en su sitio.
+
+Quedan 740 de las 795 páginas de pdf.js y 1.390 de las 1.448 de la semilla 402783011. Las caídas que se miraron a ojo eran, casi todas, defectos que se ven: cuadraditos en vez de espacios (pdfcer), «2009» con otras letras y una cenefa que falta (KriptaPDF), trozos de figura perdidos (PDFKit, Solstice), rayas parásitas (ZigZagPdf, goPDF), costuras entre las celdas de un patrón (Ghostscript, pdf.js, MuPDF), guiones donde no tocan (Anacleto, OnlyOffice).
+
+**Lo que dijo**: los doce primeros aguantan y siguen en el mismo orden; ninguno pierde más de dos décimas, así que sus notas no salían de mirar poco. Quienes más pierden son GoodhartPDF (6,1 puntos), Anacleto (2,7), PDFinitivo (2,5), OnlyOffice (2,4) y BloodPDF (1,8). Los resultados de PDFs reales no se volvieron a medir: las páginas que contaban como buenas se dibujaron otra vez con los mismos programas y se compararon de cerca. Páginas corrientes sí, los 54 lectores con una semilla nueva, la 552947515.

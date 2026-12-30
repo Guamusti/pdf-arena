@@ -11,14 +11,17 @@ más de 32 niveles en menos del 1 % de los bloques (el suavizado y las letras co
 la mayor parte de lo que hay pintado sobre el fondo es lo mismo: en una hoja casi vacía, no dibujar nada también cabe en
 ese 1 %.
 
+Además se comparan con detalle (fino.py): las medias de los bloques no ven si falta un renglón ni si las letras son otras.
+Solo en las páginas en las que los propios jueces coinciden también en el detalle, y Ghostscript con ellos (TESTIGO).
+
   - `bien`: como los maduros.             - `error`: no dibuja nada (error al abrir o al dibujar).
   - `mal`: dibuja otra cosa.              - `cierre`/`cuelgue`: muere por una señal o no acaba a tiempo.
-  - `blanco`: deja la página en blanco.
+  - `blanco`: deja la página en blanco.   - `detalle`: de lejos es la misma, pero no de cerca.
 
-  python3 medir/reales.py {bajar|consenso|medir|rejuzgar|tabla|web|sospechas} [--lectores ...]
+  python3 medir/reales.py {bajar|consenso|detalle|medir|rejuzgar|tabla|web|sospechas} [--lectores ...]
 
 `consenso` dibuja el corpus con los cuatro jueces (unos minutos) y escribe medir/reales_corpus.json, que dice qué páginas
-se juzgan. `sospechas` enseña las páginas en las que muchos motores independientes coinciden entre sí y no con los jueces:
+se juzgan y cuáles, con detalle (solo esto último, `detalle`). `sospechas` enseña las páginas en las que muchos motores independientes coinciden entre sí y no con los jueces:
 hay que mirarlas a ojo y, si los que fallan son los jueces, apuntarlas en EXCLUIDOS. `rejuzgar` vuelve a juzgar lo ya
 dibujado, sin ejecutar ningún lector: para cuando cambia el criterio.
 """
@@ -41,6 +44,7 @@ MEDIR = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(MEDIR)
 sys.path.insert(0, MEDIR)
 import arena  # noqa: E402
+import fino  # noqa: E402
 import numpy as np  # noqa: E402
 
 PDFJS = "https://github.com/mozilla/pdf.js.git"
@@ -48,6 +52,7 @@ PDFJS_COMMIT = "fee7cd0a70f98f3b3daed070ea6a3e16596b842d"
 DIR = os.path.join(RAIZ, "out", "reales")
 CORPUS = os.path.join(DIR, "pdfjs")
 BLOQUES = os.path.join(DIR, "bloques")          # lo que dibujó cada lector, reducido
+GRISES = os.path.join(DIR, "gris")              # lo que dibujaron los jueces, entero y en gris
 JUZGADAS = os.path.join(MEDIR, "reales_corpus.json")
 RESULTADOS = os.path.join(MEDIR, "reales.jsonl")
 DOCS = os.path.join(RAIZ, "docs")
@@ -60,6 +65,9 @@ NIVELES = 32           # un bloque es distinto si algún canal se va más de est
 UMBRAL = 0.01          # y dos páginas, si lo son más de este tanto de sus bloques
 TINTA = 0.6            # o si lo que cambia pasa de este tanto de lo pintado sobre el fondo (los jueces entre sí, 0,07)
 JUECES = ("mupdf", "pdfium", "poppler", "pdfkit")
+# No juzga: reduce los escaneos y las fotos sin suavizar, que es legítimo, y donde por eso no coincide en el detalle no se mira.
+TESTIGO = "ghostscript"
+SIN_DETALLE = {"perf_images_repeated"}      # miles de iconos de pocos píxeles: solo cambia cómo se suavizan
 # Motores hechos con el código de un juez: no se les juzga con él.
 FAMILIA = {"sumatrapdf": "mupdf", "sioyek": "mupdf", "quijote": "mupdf", "asscii": "mupdf",
            "cove": "mupdf", "tinta": "mupdf", "legio": "mupdf", "emipdf": "mupdf", "xpdf": "poppler", "onlyoffice": "poppler", **{j: j for j in JUECES}}
@@ -122,7 +130,7 @@ def vigilar(proc, terminado):
 
 def dibujar(lector, ruta, limite=LIMITE):
     """Dibuja la primera página y devuelve (clase provisional, segundos, error, bloques, medidas en píxeles). Los bloques son la imagen
-    reducida a la media de cada cuadro de 8x8 píxeles, o None si no dibujó nada."""
+    reducida a la media de cada cuadro de 8x8 píxeles, o None si no dibujó nada. Al final va el dibujo entero, en gris."""
     with tempfile.TemporaryDirectory(prefix="reales_") as tmp:
         cmd = arena.comando(lector, ruta, os.path.join(tmp, "r"), [1])
         if cmd is None:
@@ -151,7 +159,7 @@ def dibujar(lector, ruta, limite=LIMITE):
                 error = error or json.loads(linea).get("error") or ""
             except (ValueError, AttributeError):
                 pass
-        bloques = None
+        bloques = gris = None
         ppm = os.path.join(tmp, "r_p1.ppm")
         if clase is None and os.path.exists(ppm):
             try:
@@ -160,9 +168,10 @@ def dibujar(lector, ruta, limite=LIMITE):
                 h, w = a.shape[0] // BLOQUE, a.shape[1] // BLOQUE
                 if h and w:
                     bloques = a[:h * BLOQUE, :w * BLOQUE].reshape(h, BLOQUE, w, BLOQUE, 3).mean((1, 3)).round().astype(np.uint8)
+                    gris = fino.gris(a)
             except Exception:  # un PPM a medias
                 pass
-        return clase, round(time.time() - t0, 3), arena.limpiar(error)[:160], bloques, px
+        return clase, round(time.time() - t0, 3), arena.limpiar(error)[:160], bloques, px, gris
 
 
 def distintos(a, b):
@@ -199,7 +208,7 @@ def coinciden(a, b):
 
 
 def pasar(lector, nombres):
-    """Dibuja esos PDFs con el lector: {nombre: (clase, s, error, bloques)}, y guarda los bloques."""
+    """Dibuja esos PDFs con el lector: {nombre: (clase, s, error, bloques, medidas, gris)}, y guarda los bloques."""
     arena.LADO = LADO
     rutas = pdfs()
     if arena.comando(lector, "x.pdf", "x", [1]) is None:
@@ -227,7 +236,7 @@ def trio(jueces, nombre, sin=None):
     return hechos[nombre, sin]
 
 
-def consenso(_args):
+def consenso(args):
     bajar()
     todos = [n for n in pdfs() if not excluido(n)]
     medidas = {}
@@ -243,10 +252,56 @@ def consenso(_args):
                    "total": len(todos), "paginas": paginas}, f, indent=0, sort_keys=True)
         f.write("\n")
     print("%d páginas juzgables de %d" % (len(paginas), len(todos)))
+    detalle(args)
 
 
-def juzgar(lector, nombre, clase, bloques, jueces):
-    """La clase final, o None si para este lector no hay tres jueces de otra familia que coincidan."""
+def en_detalle(bloques, gris, nombre, jueces, grises):
+    """Si ese dibujo se parece también en el detalle a alguno de los jueces con los que coincide; None si no coincide con ninguno."""
+    con = [j for j in jueces if nombre in jueces[j] and nombre in grises[j] and coinciden(bloques, jueces[j][nombre])]
+    return any(fino.se_parecen(gris, grises[j][nombre]) for j in con) if con else None
+
+
+def con_detalle(nombres, jueces, grises, testigo):
+    """Las páginas que se miran con detalle: las que cada juez dibuja, también de cerca, como otro de los que coinciden con él. Si
+    los maduros no se ponen de acuerdo es que ahí caben varias maneras legítimas. Y lo mismo TESTIGO: `testigo`, {nombre: (bloques, gris)}."""
+    def vale(n):
+        for j in jueces:
+            otros = {k: v for k, v in jueces.items() if k != j}
+            if n in jueces[j] and en_detalle(jueces[j][n], grises[j][n], n, otros, grises) is False:
+                return False
+        return n not in SIN_DETALLE and not (n in testigo and en_detalle(*testigo[n], n, jueces, grises) is False)
+    with ThreadPoolExecutor(6) as ex:       # son cuentas: aquí no se mide a nadie
+        return [n for n, v in zip(nombres, ex.map(vale, nombres)) if v]
+
+
+def detalle(_args):
+    """Dibuja las páginas juzgadas con los jueces (los que falten en GRISES) y con TESTIGO, y apunta cuáles se miran con detalle."""
+    with open(JUZGADAS) as f:
+        corpus = json.load(f)
+    nombres, rutas, arena.LADO = sorted(corpus["paginas"]), pdfs(), LADO
+    os.makedirs(GRISES, exist_ok=True)
+    for j in JUECES:
+        ruta = os.path.join(GRISES, j + ".npz")
+        if not os.path.exists(ruta):
+            g = {n: dibujar(j, rutas[n])[5] for n in nombres}
+            np.savez_compressed(ruta, **{n: x for n, x in g.items() if x is not None})
+    suyo = {n: (r[3], r[5]) for n in nombres if (r := dibujar(TESTIGO, rutas[n]))[5] is not None}
+    si = set(con_detalle(nombres, {j: cargar_bloques(j) for j in JUECES}, cargar_grises(GRISES), suyo))
+    for n, p in corpus["paginas"].items():
+        p["detalle"] = n in si
+    with open(JUZGADAS, "w") as f:
+        json.dump(corpus, f, indent=0, sort_keys=True)
+        f.write("\n")
+    print("%d de %d páginas, con detalle" % (len(si), len(nombres)))
+
+
+def cargar_grises(carpeta):
+    return {j: dict(np.load(os.path.join(carpeta, j + ".npz"))) for j in JUECES}
+
+
+def juzgar(lector, nombre, clase, bloques, jueces, gris=None, detalle=None):
+    """La clase final, o None si para este lector no hay tres jueces de otra familia que coincidan. `detalle`, los grises de los
+    jueces si esa página se mira de cerca."""
     c = trio(jueces, nombre, FAMILIA.get(lector))
     if c is None:
         return None
@@ -255,7 +310,7 @@ def juzgar(lector, nombre, clase, bloques, jueces):
     if bloques is None:
         return "error"
     if any(coinciden(bloques, jueces[j][nombre]) for j in c):
-        return "bien"
+        return "detalle" if detalle and en_detalle(bloques, gris, nombre, {j: jueces[j] for j in c}, detalle) is False else "bien"
     return "blanco" if liso(bloques) and not liso(jueces[c[0]][nombre]) else "mal"
 
 
@@ -268,12 +323,12 @@ def cargar():
 
 
 def medir(args):
-    if not os.path.exists(JUZGADAS) or not all(os.path.exists(os.path.join(BLOQUES, j + ".npz")) for j in JUECES):
+    if not os.path.exists(JUZGADAS) or not all(os.path.exists(os.path.join(d, j + ".npz")) for d in (BLOQUES, GRISES) for j in JUECES):
         consenso(args)
     with open(JUZGADAS) as f:
         corpus = json.load(f)["paginas"]
     paginas = sorted(corpus)
-    jueces = {j: cargar_bloques(j) for j in JUECES}
+    jueces, grises = {j: cargar_bloques(j) for j in JUECES}, cargar_grises(GRISES)
     for l in args.lectores:
         t0 = time.time()
         ctx = arena.contexto(arena.comando(l, "", "x", [1]))
@@ -287,8 +342,8 @@ def medir(args):
             continue
         cuenta, fallos, ts = collections.Counter(), {}, []
         for n in paginas:
-            clase, s, error, bloques, _ = res[n]
-            c = juzgar(l, n, clase, bloques, jueces)
+            clase, s, error, bloques, _, gris = res[n]
+            c = juzgar(l, n, clase, bloques, jueces, gris, corpus[n]["detalle"] and grises)
             if c is None:
                 continue
             cuenta[c] += 1
@@ -309,7 +364,8 @@ def medir(args):
 
 
 def rejuzgar(_args):
-    """Vuelve a decidir qué se juzga y las clases de todos los lectores con los dibujos ya guardados."""
+    """Vuelve a decidir qué se juzga y las clases de todos los lectores con los dibujos ya guardados. El detalle
+    no se vuelve a mirar, porque los dibujos se guardan reducidos: el que caía por eso sigue cayendo, si la página se mira."""
     with open(JUZGADAS) as f:
         corpus = json.load(f)
     jueces = {j: cargar_bloques(j) for j in JUECES}
@@ -324,6 +380,8 @@ def rejuzgar(_args):
             c = juzgar(l, n, antes[0] if antes[0] in ("cierre", "cuelgue") else None, bloques.get(n), jueces)
             if c is None:
                 continue
+            if c == "bien" and antes[0] == "detalle" and corpus["paginas"][n]["detalle"]:
+                c = "detalle"
             cuenta[c] += 1
             if c != "bien":
                 fallos[n] = [c, *antes[1:]]
@@ -356,9 +414,9 @@ def tabla(_args):
     datos = cargar()
     for l, r in sorted(datos.items(), key=lambda x: -x[1]["cuenta"].get("bien", 0) / max(1, x[1]["juzgadas"])):
         c = r["cuenta"]
-        print("%-16s %5.1f %%  %4d de %4d   mal %3d  blanco %3d  error %3d  cierre %2d  cuelgue %2d" % (
+        print("%-16s %5.1f %%  %4d de %4d   detalle %3d  mal %3d  blanco %3d  error %3d  cierre %2d  cuelgue %2d" % (
             l, 100 * c.get("bien", 0) / max(1, r["juzgadas"]), c.get("bien", 0), r["juzgadas"],
-            *(c.get(k, 0) for k in ("mal", "blanco", "error", "cierre", "cuelgue"))))
+            *(c.get(k, 0) for k in ("detalle", "mal", "blanco", "error", "cierre", "cuelgue"))))
 
 
 def web(_args):
@@ -411,7 +469,7 @@ def web(_args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="orden", required=True)
-    for nombre, fn in (("bajar", bajar), ("consenso", consenso), ("tabla", tabla), ("web", web), ("sospechas", sospechas),
+    for nombre, fn in (("bajar", bajar), ("consenso", consenso), ("detalle", detalle), ("tabla", tabla), ("web", web), ("sospechas", sospechas),
                        ("rejuzgar", rejuzgar)):
         sub.add_parser(nombre).set_defaults(fn=fn)
     m = sub.add_parser("medir")

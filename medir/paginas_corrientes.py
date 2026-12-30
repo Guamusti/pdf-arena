@@ -11,6 +11,9 @@ Cada página se reduce a la media de sus bloques de 8x8 píxeles y se cuentan lo
 algún canal). Está `bien` si no pasan de su `umbral` (2,5 %; 4,5 % con mosaicos, tramas o celdas): sobra para los bordes, y no llega para
 perder un elemento, porque corrientes.py sortea cada página hasta que cualquiera que falte cambia bastante más.
 
+Las que pasan se miran además con detalle (fino.py): si una figura tiene un agujero, una costura o un trozo de menos que las
+medias no ven, la clase es `detalle`, y no cuenta.
+
   python3 corrientes.py [--semilla N]              # el corpus, en out/corrientes
   python3 medir/paginas_corrientes.py {medir|tabla|web} [--lectores ...]
 """
@@ -34,6 +37,7 @@ sys.path.insert(0, RAIZ)
 import arena  # noqa: E402
 import corrientes  # noqa: E402
 import estabilidad  # noqa: E402
+import fino  # noqa: E402
 
 CORPUS = os.path.join(RAIZ, "out", "corrientes")
 RESPUESTAS = os.path.join(RAIZ, "out", "medidas", "corrientes")  # <semilla>/referencia.webp: la respuesta de la muestra
@@ -43,6 +47,10 @@ RESULTADOS = os.path.join(MEDIR, "paginas_corrientes.jsonl")
 LIMITE = 30             # segundos por página: son diminutas, sobra (las cargadas traen el suyo en el índice)
 A_LA_VEZ = 1            # de una en una, como todo (29-12-2026): con varias a la vez no se sabe de quién es un cuelgue
 MEMORIA_GB = 6          # por página: van cuatro a la vez, y ninguna necesita ni uno
+# Los que de cerca salen distintos por maneras legítimas de dibujar: `bits` son tramas de un bit reducidas unas veinte veces, y vale
+# quedarse con un punto de cada tantos; y en `trama` hay celdas de pocos píxeles con /TilingType 1, que la norma deja ajustar hasta
+# uno (ISO 32000-1, tabla 75): Poppler las hace de 9 px en vez de 8.
+SIN_DETALLE = {"bits", "trama"}
 MUESTRA = 40            # páginas que se enseñan en la web: las justas para que salgan todos los elementos
 POR_FILA = 8
 MINI = 200              # y su lado, en píxeles
@@ -75,6 +83,8 @@ def dibujar(lector, i, pagina, corpus):
         return "mal", 100.0, suyo, seg
     d = corrientes.distintos(a, b)
     clase = "bien" if d <= pagina["umbral"] else "blanco" if corrientes.bloques(a).std((0, 1)).max() < 1 else "mal"
+    if clase == "bien" and not SIN_DETALLE & set(pagina["tipos"]) and not fino.se_parecen(fino.gris(a), fino.gris(b)):
+        clase = "detalle"
     return clase, round(100 * d, 2), suyo, seg
 
 

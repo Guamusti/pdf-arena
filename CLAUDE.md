@@ -248,7 +248,18 @@ Seiscientos PDFs de la misma colección, sorteados con la semilla de cada ronda 
 
 - **La semilla, la misma nueva y privada de la ronda o del PR, y no se publica hasta después de medir.** Todo queda en `out/sorpresa/<semilla>`; `reales.py web` copia la lista a `medir/sorpresas/` cuando ya hay resultados. No hacerlo a mano ni antes.
 - **Solo cuentan las páginas en las que coinciden todos los jueces** (los otros tres, para un juez y su familia): así las dudosas se caen solas, sin `EXCLUIDAS`.
+- **Se comparan también con detalle**, como los de pdf.js (ver «La comparación con detalle»): `nueva` acaba con `detalle`, que apunta en qué páginas.
 - Para medir: `python3 medir/sorpresa.py nueva --semilla N` (8 minutos) y `medir --semilla N --lectores X` (minuto y medio por lector). Antes de `reales.py web`, que se para si falta o si es de otro programa.
+
+## La comparación con detalle (30-12-2026)
+
+Las medias de 8×8 píxeles daban por buena una página emborronada o sin un renglón. Lo que las pasa se mira además por dentro (`medir/fino.py`), en PDFs reales (los de pdf.js y los sorpresa) y en Páginas corrientes; lo que cae ahí sale con la clase `detalle` y no cuenta. El porqué y las cifras, en `HISTORIAL.md`.
+
+- **En PDFs reales, solo donde los maduros coinciden de cerca**: los cuatro jueces entre sí, y Ghostscript (`TESTIGO`) con ellos, que reduce los escaneos sin suavizar. Lo decide `reales.con_detalle`, nunca a mano, salvo `SIN_DETALLE`. A los jueces casi no les puede quitar nada: tenerlo en cuenta al compararlos.
+- **En Páginas corrientes, en todas menos las de `bits` y `trama`** (`SIN_DETALLE`): una trama de un bit se puede reducir sin promediar, y una celda con `/TilingType 1`, ajustarse un píxel.
+- **Al tocar las constantes de `fino.py`**, mirar a ojo lo que les cae a los maduros: tiene que ser un defecto que se vea.
+- Los dibujos enteros de los lectores no se guardan: `reales.py rejuzgar` conserva los `detalle` ya apuntados, y para volver a mirarlos hay que medir.
+- La lista fija de `internet.py`, que no puntúa, sigue solo con las medias.
 
 ## Páginas corrientes (séptimo eje, 23-12-2026)
 

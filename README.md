@@ -230,7 +230,7 @@ python3 medir/interactividad.py tabla         # resumen en texto
 
 Un motor puede bordar los monstruos y no saber pintar un triángulo: basta con hacerle un dibujante a medida a cada uno. Así que hay un examen con todo lo contrario, páginas pequeñas y sin malicia. `corrientes.py` escribe 400, cada una con tres de los cincuenta y tres elementos que lleva cualquier documento (formas, trazos, guiones, texto, degradados, imágenes, transparencia, máscaras, recortes, forms, mosaicos, tablas, tramas finas, líneas de puntos, escaneos grandes, mallas, curvas de miles de puntos, planos de doscientos mil segmentos, trazos que se pisan a sí mismos, escalas distintas en cada eje, forms que heredan de quien los llama...), colocados al azar y distintos en cada ronda. Y como las escribe a partir de una escena, sabe también cómo tienen que salir: calcula la respuesta con numpy, sin ningún motor.
 
-Se compara la página entera, en bloques de 8×8 píxeles, y está bien si no se ven distintos más del 2,5 % (4,5 % con mosaicos, tramas o celdas). El suavizado de los bordes cabe de sobra; que falte un elemento, no, porque cada página se sortea hasta que se nota. La velocidad no cuenta, salvo en las 48 últimas, las cargadas: miles de sellos, máscaras o mallas, como en un plano o un mapa, y diez segundos para dar cada una. Los lectores maduros las hacen en un segundo o poco más.
+Se compara la página entera, en bloques de 8×8 píxeles, y está bien si no se ven distintos más del 2,5 % (4,5 % con mosaicos, tramas o celdas). El suavizado de los bordes cabe de sobra; que falte un elemento, no, porque cada página se sortea hasta que se nota. La que pasa se mira además de cerca (`medir/fino.py`): un agujero, una costura o un trozo de menos la suspenden. La velocidad no cuenta, salvo en las 48 últimas, las cargadas: miles de sellos, máscaras o mallas, como en un plano o un mapa, y diez segundos para dar cada una. Los lectores maduros las hacen en un segundo o poco más.
 
 ```sh
 python3 corrientes.py                         # el corpus y sus respuestas, en ./out/corrientes (--semilla N)
@@ -242,7 +242,7 @@ python3 medir/paginas_corrientes.py tabla     # resumen en texto, por elementos
 
 Los monstruos, la conformidad y los PDFs hostiles los escribimos nosotros, y un motor puede acabar sabiéndose nuestro examen de memoria. Así que hay otro examen que no hemos escrito: los PDFs de las pruebas de [pdf.js](https://github.com/mozilla/pdf.js), en su mayoría de informes de fallos de gente que solo quería abrir un documento. `medir/reales.py` se los baja (a `out/reales/`, fuera de git, de un commit fijo), dibuja la primera página de cada uno y mira si sale lo que tiene que salir.
 
-Aquí la respuesta no se puede calcular, así que hacen de jueces cuatro lectores maduros: MuPDF, PDFium, Poppler y PDFKit. Una página solo se juzga si al menos tres coinciden, y a cada juez, y a los motores hechos con su código, los juzgan los otros tres. El suavizado y las letras corridas un píxel no cuentan, y la velocidad tampoco. Dejar en blanco una hoja casi vacía sí cuenta: además de parecerse en el 99 % de los bloques, hay que pintar la mayor parte de lo que pintan ellos.
+Aquí la respuesta no se puede calcular, así que hacen de jueces cuatro lectores maduros: MuPDF, PDFium, Poppler y PDFKit. Una página solo se juzga si al menos tres coinciden, y a cada juez, y a los motores hechos con su código, los juzgan los otros tres. El suavizado y las letras corridas un píxel no cuentan, y la velocidad tampoco. Dejar en blanco una hoja casi vacía sí cuenta: además de parecerse en el 99 % de los bloques, hay que pintar la mayor parte de lo que pintan ellos. Y donde los maduros coinciden también en el detalle, se mira el detalle (`medir/fino.py`): si falta un renglón o las letras son otras, no vale.
 
 ```sh
 python3 medir/reales.py consenso              # baja el corpus y lo dibuja con los cuatro jueces
@@ -266,7 +266,7 @@ python3 medir/internet.py tabla               # resumen en texto
 
 ### PDFs sorpresa
 
-Los que sí puntúan. Son seiscientos documentos de la misma colección, sorteados de nuevo en cada medición, y su lista no se publica hasta después de medir ([medir/sorpresas](medir/sorpresas)): no hay nada que estudiarse, solo queda saber dibujar PDFs. Solo cuentan las páginas en las que están de acuerdo todos los jueces.
+Los que sí puntúan. Son seiscientos documentos de la misma colección, sorteados de nuevo en cada medición, y su lista no se publica hasta después de medir ([medir/sorpresas](medir/sorpresas)): no hay nada que estudiarse, solo queda saber dibujar PDFs. Solo cuentan las páginas en las que están de acuerdo todos los jueces, y se miran también de cerca, como las de pdf.js.
 
 ```sh
 python3 medir/sorpresa.py nueva --semilla N               # los sortea, los baja (600 MB) y los pasa por los jueces

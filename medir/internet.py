@@ -244,8 +244,9 @@ def reducir(ppm, lado):
     return None
 
 
-def pasar(lector, ide, paginas, lado, mirar=True):
-    """Un proceso que dibuja esas páginas: (estado, {'abrir' o página: s}, {página: dibujo reducido})."""
+def pasar(lector, ide, paginas, lado, mirar=True, entero=None):
+    """Un proceso que dibuja esas páginas: (estado, {'abrir' o página: s}, {página: dibujo reducido}). `entero`, si se da, recibe
+    además cada dibujo tal cual: entero("id|página", dibujo)."""
     antes, arena.LADO = arena.LADO, lado
     with arena.carpeta_temporal(lector) as tmp:
         pre = os.path.join(tmp, "p")
@@ -258,14 +259,16 @@ def pasar(lector, ide, paginas, lado, mirar=True):
                 b = reducir("%s_p%d.ppm" % (pre, k), lado)
                 if b is not None:
                     dib[k] = b
+                    if entero:
+                        entero("%s|%d" % (ide, k), arena.leer_ppm("%s_p%d.ppm" % (pre, k)))
     return estado, pasos, dib
 
 
-def acierto(lector, plan):
+def acierto(lector, plan, entero=None):
     """Todas las páginas del plan ({id: [páginas]}) a 800 px: {"id|página": (clase o None, dibujo reducido o None)}."""
     arena.LADO = reales.LADO    # el mismo para todos los hilos
     with ThreadPoolExecutor(A_LA_VEZ) as ex:
-        res = dict(zip(plan, ex.map(lambda i: pasar(lector, i, plan[i], reales.LADO), plan)))
+        res = dict(zip(plan, ex.map(lambda i: pasar(lector, i, plan[i], reales.LADO, entero=entero), plan)))
     sal = {}
     for i, (estado, _, dib) in res.items():
         for k in plan[i]:
