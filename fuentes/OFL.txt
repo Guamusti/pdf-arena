@@ -1,4 +1,21 @@
+NotoSans-Regular.ttf, and the outlines and composed words in letras.npz (see preparar.py):
+
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/armenian)
+Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ethiopic)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/georgian)
+Copyright 2022, 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/khmer)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nastaliq)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/sinhala)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+Noto Sans CJK: © 2014-2021 Adobe (http://www.adobe.com/).
+Noto Serif CJK: © 2017-2024 Adobe (http://www.adobe.com/).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

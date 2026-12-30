@@ -33,7 +33,7 @@ function visor(idioma) {
   v.window = v;
   vm.createContext(v);
   const lee = f => fs.readFileSync(path.join(DOCS, f), 'utf8');
-  for (const f of ['datos.js', 'estabilidad.js', 'conformidad.js', 'interactividad.js', 'reales.js', 'corrientes.js', 'i18n/es.js', ...(idioma === 'es' ? [] : [`i18n/${idioma}.js`])])
+  for (const f of ['datos.js', 'estabilidad.js', 'conformidad.js', 'interactividad.js', 'reales.js', 'corrientes.js', 'texto.js', 'i18n/es.js', ...(idioma === 'es' ? [] : [`i18n/${idioma}.js`])])
     vm.runInContext(lee(f), v, { filename: f });
   const fin = '\npintarCabecera();\npintar(true);';
   const js = lee('visor.js');

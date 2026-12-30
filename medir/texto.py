@@ -15,7 +15,8 @@ La página está `bien` si no fallan más de dos letras de cada cien y no falta 
 encajar la letra en el píxel) y cazan los fallos provocados: ver HISTORIAL.md.
 
   python3 letras.py [--semilla N]              # el corpus, en out/letras
-  python3 medir/texto.py {medir|rejuzgar} [--lectores ...]
+  python3 medir/texto.py {medir|rejuzgar|tabla|web} [--lectores ...]
+  python3 medir/texto.py medir --nuevas        # tras añadir páginas: solo esas, con el mismo programa y la misma semilla
 """
 import argparse
 import collections
@@ -39,6 +40,9 @@ import letras  # noqa: E402
 
 CORPUS = os.path.join(RAIZ, "out", "letras")
 RESULTADOS = os.path.join(MEDIR, "texto.jsonl")
+DOCS = os.path.join(RAIZ, "docs")
+FALLOS = 12             # páginas con fallos que se enseñan en la web de cada lector
+RECORTE = 480, 132      # y el trozo que se enseña de cada una, en píxeles
 LIMITE = 30             # segundos por página: son pequeñas, sobra
 MEMORIA_GB = 6
 BORDE = 0.75            # píxeles que puede irse el borde de una letra, de media...
@@ -311,20 +315,27 @@ def cargar():
 
 
 def medir(args):
+    from PIL import Image
     with open(os.path.join(args.corpus, "indice.json")) as f:
         indice = json.load(f)
     arena.LADO = indice["lado"]
-    cuales = [p["n"] for p in indice["paginas"]]
+    todas, datos = [p["n"] for p in indice["paginas"]], cargar()
     for l in args.lectores:
         t0, cmd = time.time(), arena.comando(l, "x.pdf", "x", [1])
         if cmd is None:
             print("%-16s no disponible" % l, file=sys.stderr)
             continue
-        ctx, res = arena.contexto(cmd), []
-        carpeta = arena.carpeta_nueva(l, indice["semilla"], ctx.get("binario"))
+        ctx, res, antes, cuales = arena.contexto(cmd), [], None, todas
+        if args.nuevas:
+            antes = datos.get(l)
+            if not antes or antes["semilla"] != indice["semilla"] or antes.get("binario") != ctx.get("binario"):
+                raise SystemExit("%s no se midió con este programa y esta semilla: hay que medirlo entero" % l)
+            cuales = todas[antes["paginas"]:]
+            if not cuales:
+                continue
+        carpeta = antes["carpeta"] if antes else arena.carpeta_nueva(l, indice["semilla"], ctx.get("binario"))
         suya = arena.ruta_medicion(l, carpeta)
         os.makedirs(suya, exist_ok=True)
-        from PIL import Image
         with ProcessPoolExecutor(2) as ex:      # se dibuja de una en una; solo se juzga mientras sale la siguiente
             for i in cuales:
                 estado, img, _ = dibujar(l, i, args.corpus)
@@ -332,14 +343,20 @@ def medir(args):
                     Image.fromarray(img).save(os.path.join(suya, "texto_p%02d.webp" % i), lossless=True, method=0)
                 res.append((estado, ex.submit(juzgar, img, args.corpus, i)))
             res = [(e or r.result()[0], *r.result()[1:]) for e, r in res]
+        nuevas, suyas = res, {str(i): arena.huella(os.path.join(suya, "texto_p%02d.webp" % i)) for i in cuales if os.path.exists(os.path.join(suya, "texto_p%02d.webp" % i))}
+        if antes:
+            res = [(c, *b, f) for c, b, f in zip(antes["clases"], antes["por_pagina"], antes["fallos"])] + res
+            suyas = {**antes["dibujos"], **suyas}
         reg = {"fecha": datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(), "lector": l, "semilla": indice["semilla"], "lado": arena.LADO,
-               **cuentas(res), "carpeta": carpeta, **ctx}
+               **cuentas(res), "carpeta": carpeta, "dibujos": suyas, **ctx}
         if args.salida:
             with open(args.salida, "a") as f:
                 f.write(json.dumps(reg, ensure_ascii=False) + "\n")
-        print("%-16s %2d de %d páginas, %.1f %% de las letras  (%.0f s)" % (l, reg["bien"], len(res), 100 * reg["letras_bien"] / reg["letras"], time.time() - t0), flush=True)
+        print("%-16s %2d de %d páginas%s, %.1f %% de las letras  (%.0f s)" % (
+            l, reg["bien"], len(res), " (%d de las %d nuevas)" % (sum(r[0] == "bien" for r in nuevas), len(nuevas)) if antes else "",
+            100 * reg["letras_bien"] / reg["letras"], time.time() - t0), flush=True)
         if args.detalle:
-            for i, (c, b, n, d) in zip(cuales, res):
+            for i, (c, b, n, d) in zip(cuales, nuevas):
                 if c != "bien" or b < n:
                     print("    %2d %-34s %-8s %d/%d %s" % (i, letras.PLAN[i][1], c, b, n, d))
 
@@ -368,11 +385,118 @@ def rejuzgar(args):
             if r["semilla"] != semilla:
                 raise SystemExit("%s se midió con la semilla %s, y el corpus es de la %s" % (l, r["semilla"], semilla))
             antes = r["bien"]
+            r["dibujos"] = {str(i): arena.huella(f) for i in range(r["paginas"]) if os.path.exists(f := os.path.join(arena.ruta_medicion(l, r["carpeta"]), "texto_p%02d.webp" % i))}
             r.update(cuentas(list(ex.map(_rejuzga, [(l, r["carpeta"], i, c, args.corpus) for i, c in enumerate(r["clases"])]))))
             print("%-16s %d -> %d" % (l, antes, r["bien"]), flush=True)
     with open(RESULTADOS, "w") as f:
         for l in sorted(datos):
             f.write(json.dumps(datos[l], ensure_ascii=False) + "\n")
+
+
+def secciones():
+    """{sección: sus páginas}, en el orden del plan."""
+    out = {}
+    for i, (s, *_) in enumerate(letras.PLAN):
+        out.setdefault(s, []).append(i)
+    return out
+
+
+def tabla(_args):
+    secs = secciones()
+    print("%-16s %7s %7s  %s" % ("lector", "páginas", "letras", " ".join(s[:9].rjust(9) for s in secs)))
+    for l, r in sorted(cargar().items(), key=lambda x: (-x[1]["bien"], x[0])):
+        print("%-16s %3d/%3d %6.1f%%  %s" % (l, r["bien"], r["paginas"], 100 * r["letras_bien"] / r["letras"],
+              " ".join(("%d/%d" % (sum(r["clases"][i] == "bien" for i in p), len(p))).rjust(9) for p in secs.values())))
+
+
+def _peor(img, corpus, i):
+    """La esquina del trozo de la página en el que más letras fallan."""
+    d, (w, h) = np.load(ruta(corpus, i, "npz")), RECORTE
+    alto, ancho = arena.leer_ppm(ruta(corpus, i, "ppm")).shape[:2]
+    if "estandar" in d:
+        clases = juzga_estandar(img, d) if img is not None else None
+        sitios = [(l["y"] - 0.3 * l["px"], (a + b) / 2) for l in json.loads(str(d["estandar"])) for a, b in l["celdas"]]
+    else:
+        clases = Hoja(ruta(corpus, i, "npz")).juzga(img) if img is not None else None
+        sitios = [((a + c) / 2, (b + e) / 2) for a, b, c, e in d["cajas"].tolist()]
+    malas = np.array([s for s, c in zip(sitios, clases or ["x"] * len(sitios)) if c] or sitios)
+    # la que más junta; a igualdad, la de más arriba, que es la de letra más grande
+    cuantas = [int(((abs(malas[:, 0] - y) < h * 0.4) & (abs(malas[:, 1] - x) < w * 0.45)).sum()) for y, x in malas]
+    y, x = malas[max(range(len(malas)), key=lambda j: (min(cuantas[j], 12), -malas[j, 0]))]
+    return max(0, min(round(y - h / 2), alto - h)), max(0, min(round(x - w / 2), ancho - w))
+
+
+def _tira(a):
+    """Los fallos de un lector, en una imagen: por fila, un trozo de su página y el mismo de la respuesta."""
+    from PIL import Image
+    l, r, malas, corpus, destino = a
+    w, h = RECORTE
+    im = Image.new("RGB", (2 * w + 8, len(malas) * (h + 8) - 8), "white")
+    for k, i in enumerate(malas):
+        ref = arena.leer_ppm(ruta(corpus, i, "ppm"))
+        suyo = None
+        if str(i) in r["dibujos"]:
+            suyo = np.asarray(Image.open(arena.guardado(r, "texto_p%02d.webp" % i, r["dibujos"][str(i)])).convert("RGB"))
+            suyo = arena.encajar_como(suyo, ref)[0]
+            suyo = suyo if suyo.shape == ref.shape else None
+        y, x = _peor(suyo, corpus, i)
+        for j, q in enumerate((suyo, ref)):
+            if q is None:       # no llegó a dibujar nada
+                q = np.full(ref.shape, 235, np.uint8)
+            z = Image.fromarray(q[y:y + h, x:x + w])
+            im.paste(z, (j * (w + 8), k * (h + 8)))
+    f = os.path.join(destino, l + ".webp")
+    im.save(f, quality=82, method=6)
+    nombre = "%s.%s.webp" % (l, arena.huella(f)[:8])        # con la huella, como todas (ver medir/miniaturas.py)
+    os.replace(f, os.path.join(destino, nombre))
+    return "img/texto/" + nombre
+
+
+def web(args):
+    datos = cargar()
+    with open(os.path.join(args.corpus, "indice.json")) as f:
+        semilla = json.load(f)["semilla"]
+    ids, reg = [l for l in arena.LECTORES if l in datos], arena.ultimos()
+    for l in ids:       # antes de tocar docs/
+        if datos[l]["paginas"] != len(letras.PLAN):
+            raise SystemExit("%s tiene %d páginas medidas de %d: python3 medir/texto.py medir --nuevas --lectores %s" % (l, datos[l]["paginas"], len(letras.PLAN), l))
+    mal, secs = {l: [i for i, c in enumerate(datos[l]["clases"]) if c != "bien"] for l in ids}, secciones()
+    if len(mal) and any(len(m) > FALLOS for m in mal.values()):       # de las que tienen muchas, unas cuantas de cada sección
+        for l, m in mal.items():
+            if len(m) > FALLOS:
+                turnos = sorted((k, s, i) for s, p in enumerate(secs.values()) for k, i in enumerate(x for x in p if x in m))
+                mal[l] = sorted(i for *_, i in turnos[:FALLOS])
+    destino = os.path.join(DOCS, "img", "texto")
+    viejas = {}
+    ruta_antes = os.path.join(DOCS, "texto.js")
+    if os.path.exists(ruta_antes):
+        with open(ruta_antes) as f:
+            viejas = json.loads(f.read().split("window.ARENA_TEXTO = ", 1)[1].rstrip(";\n"))["resultados"]
+    otras = [l for l in ids if datos[l]["semilla"] != semilla]          # sus respuestas son de otro corpus: se quedan con su imagen
+    for l in otras:
+        if l not in viejas or viejas[l]["semilla"] != datos[l]["semilla"]:
+            raise SystemExit("%s se midió con la semilla %s: hace falta su corpus (letras.py --semilla N --out DIR, y web --corpus DIR)" % (l, datos[l]["semilla"]))
+    os.makedirs(destino, exist_ok=True)
+    con = [l for l in ids if mal[l] and l not in otras]
+    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 3)) as ex:
+        tiras = dict(zip(con, ex.map(_tira, [(l, datos[l], mal[l], args.corpus, destino) for l in con])))
+    tiras.update({l: viejas[l]["imagen"] for l in otras})
+    for f in os.listdir(destino):
+        if "img/texto/" + f not in tiras.values():
+            os.remove(os.path.join(destino, f))
+    salida = {"generado": max(r["fecha"] for r in datos.values())[:10], "maquina": arena.maquina(), "paginas": len(letras.PLAN),
+              "letras": max(r["letras"] for r in datos.values()), "recorte": RECORTE,
+              "secciones": [{"id": s, "paginas": p} for s, p in secs.items()], "que": [q for _, q, _ in letras.PLAN],
+              "lectores": [{"id": l, "nombre": arena.nombre_motor(reg, l) or l, "nota": arena.LECTORES.get(l), "autor": arena.AUTORES.get(l), "emoji": arena.EMOJI.get(l)} for l in ids],
+              "resultados": {l: {"semilla": r["semilla"], "bien": r["bien"], "letras": [r["letras_bien"], r["letras"]],
+                                 "mal": [i for i, c in enumerate(r["clases"]) if c != "bien"], "muestra": viejas[l]["muestra"] if l in otras else [
+                                     [i, *r["por_pagina"][i], max(r["fallos"][i], key=r["fallos"][i].get) if r["fallos"][i] else r["clases"][i]] for i in mal[l]],
+                                 "imagen": tiras.get(l)} for l in ids for r in [datos[l]]}}
+    with open(ruta_antes, "w") as f:
+        f.write("// Generado por medir/texto.py web: no editar a mano.\nwindow.ARENA_TEXTO = ")
+        json.dump(salida, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(";\n")
+    print("docs/texto.js: %d lectores, %d páginas, %.1f MB de imágenes" % (len(ids), len(letras.PLAN), sum(os.path.getsize(os.path.join(destino, f)) for f in os.listdir(destino)) / 1e6))
 
 
 def main():
@@ -383,10 +507,15 @@ def main():
     m.add_argument("--corpus", default=CORPUS)
     m.add_argument("--salida", default=RESULTADOS)
     m.add_argument("--detalle", action="store_true", help="enseña cada página con algo mal")
+    m.add_argument("--nuevas", action="store_true", help="solo las páginas añadidas desde la última medición de cada lector")
     m.set_defaults(fn=medir)
     m = sub.add_parser("rejuzgar")
     m.add_argument("--corpus", default=CORPUS)
     m.set_defaults(fn=rejuzgar)
+    sub.add_parser("tabla").set_defaults(fn=tabla)
+    m = sub.add_parser("web")
+    m.add_argument("--corpus", default=CORPUS)
+    m.set_defaults(fn=web)
     args = ap.parse_args()
     args.fn(args)
 

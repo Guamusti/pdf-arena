@@ -112,7 +112,7 @@ addEventListener('load', async () => {
   // Las tablas largas: sin desplazamiento propio en vertical, y con la cabecera a la vista y en su sitio al bajar,
   // también después de reordenar desde ella. Los avisos de scroll se mandan a mano: sin ventana no siempre llegan.
   const baja = y => { window.scrollTo({ top: y, behavior: 'instant' }); window.dispatchEvent(new Event('scroll')); };
-  for (const a of ['rendimiento', 'conformidad', 'corrientes', 'dibujos']) {
+  for (const a of ['rendimiento', 'conformidad', 'corrientes', 'texto', 'dibujos']) {
     try {
       history.replaceState(null, '', DISCO ? '#' + a : enlace(a));
       pintar(true);
@@ -165,6 +165,22 @@ addEventListener('load', async () => {
       raroEn('corrientes, ' + o.value, document.querySelector('#corr-muestra').innerHTML);
     }
   } catch (e) { fallos.push('corrientes, muestras: ' + e.message); }
+  // Los fallos de Texto: con cada lector, los que dice la tabla (o unos cuantos, si son muchos) y todos con nombre y motivo.
+  try {
+    history.replaceState(null, '', DISCO ? '#texto' : enlace('texto'));
+    pintar(true);
+    const s = document.querySelector('#texto-lector');
+    for (const o of [...s.options]) {
+      s.value = o.value;
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+      const r = X.resultados[o.value], n = document.querySelectorAll('.pags-texto > li').length;
+      if (n !== r.muestra.length || (r.mal.length > 0) !== (n > 0)) fallos.push(`texto: ${o.value} enseña ${n} fallos de ${r.mal.length}`);
+      if (n && !r.imagen) fallos.push(`texto: ${o.value} no tiene imagen`);
+      for (const [i, , , por] of r.muestra) if (!t('textoPor')[por]) fallos.push(`texto: falta el motivo «${por}»`);
+      raroEn('texto, ' + o.value, document.querySelector('#texto-fallos').innerHTML);
+    }
+    if (idioma !== 'es') for (const q of new Set(X.que)) if (!(L().datos.textoPaginas || {})[q]) fallos.push(`texto: falta la traducción de «${q}»`);
+  } catch (e) { fallos.push('texto, fallos: ' + e.message); }
   // El desglose por componentes: apagado de entrada, el botón cambia los ejes por los componentes y vuelve, y sus datos son
   // de las mismas mediciones que los demás (se queda viejo si no se repite componentes.py web).
   try {
@@ -172,7 +188,7 @@ addEventListener('load', async () => {
     pintar(true);
     const columnas = () => [...document.querySelectorAll('#contenido table.panorama thead [data-col]')].map(b => b.dataset.col).join();
     const boton = donde => document.querySelector(`[data-desglose="${donde}"]`), ejes = columnas();
-    if (boton('tabla').getAttribute('aria-pressed') !== 'false' || ejes.includes(CO.componentes[0])) fallos.push('desglose: sale sin pedirlo');
+    if (boton('tabla').getAttribute('aria-pressed') !== 'false' || ejes.includes(CO.componentes[1])) fallos.push('desglose: sale sin pedirlo');
     boton('tabla').click();
     if (columnas() !== ['lector', 'media', ...CO.componentes].join()) fallos.push('desglose: columnas ' + columnas());
     raroEn('desglose', document.querySelector('#contenido').innerHTML);
@@ -184,12 +200,12 @@ addEventListener('load', async () => {
     for (const l of ARENA.lectores.filter(l => !l.emoji)) {
       const r = CO.resultados[l.id];
       if (!r) fallos.push('desglose: falta ' + l.id);
-      else if (r.bien.join() !== [confBien(l), corrBien(l), V.resultados[l.id].cuenta.bien || 0].join()) fallos.push('desglose: lo de ' + l.id + ' es de otra medición (python3 medir/componentes.py web)');
+      else if (r.bien.join() !== [confBien(l), corrBien(l), textoBien(l), V.resultados[l.id].cuenta.bien || 0].join()) fallos.push('desglose: lo de ' + l.id + ' es de otra medición (python3 medir/componentes.py web)');
     }
     abre('lector/' + ARENA.lectores.find(l => !l.emoji).id);
-    const barras = () => document.querySelectorAll('.ficha .axr').length, antes = barras();
+    const barras = () => [...document.querySelectorAll('.ficha .axr')].map(b => b.textContent).join('|'), antes = barras();
     boton('ficha').click();
-    if (barras() !== CO.componentes.length || barras() === antes) fallos.push('desglose: la ficha enseña ' + barras() + ' barras');
+    if (barras().split('|').length !== CO.componentes.length || barras() === antes) fallos.push('desglose: la ficha enseña ' + barras());
     raroEn('desglose de la ficha', document.querySelector('.ficha').innerHTML);
     boton('ficha').click();
     if (barras() !== antes) fallos.push('desglose: la ficha no vuelve a los ejes');

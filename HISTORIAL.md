@@ -830,3 +830,23 @@ Hasta entonces, engordar las líneas finas a un píxel era una política legíti
 - Contrastada con cuatro semillas: MuPDF, Poppler, Xpdf y pdf.js aciertan todas; PDFium y PDFKit, ninguna; Ghostscript, una de cada ocho como mucho. Las mismas páginas sin el borde las aprueban enteras PDFium y Ghostscript.
 
 **Lo que dijo** (los 54, con la semilla que ya tenían, 552947515): 38 aciertan las ocho, incluidos los once primeros. No aciertan ninguna PDFium, PDFKit, Colibrí, KriptaPDF, El Puntillista, Corchete, pdfcer, ONLYOFFICE, GoodhartPDF, ASSCII, Galgo y Thorpedf; Ghostscript, una; BloodPDF, cinco. Anacleto falla las dos del tamaño en la matriz del texto, un fallo suyo que no se conocía, y PDFinitivo, una. `paginas_corrientes.py medir --nuevas` mide solo las páginas añadidas.
+
+## Texto, el eje nuevo (30-12-2026)
+
+De la negrita falsa salió la pregunta de cuánto se miraban las letras en la arena, y la respuesta era que poco: un elemento de los de Páginas corrientes y una categoría de Conformidad que solo mira un color. El usuario pidió pruebas con muchas fuentes, muchos alfabetos y todos los estilos, y precisión en cada carácter.
+
+**Las páginas**: 98, con unas 45.000 letras. 32 de alfabetos, 9 de estilos, 6 de clases de letra (mayúsculas, cifras, signos…), 12 de letras parecidas, 29 de maneras de escribir una fuente y de colocarla, 4 de fuentes sin incrustar y 6 de letra menuda. Las fuentes las escribe `tipos_letra.py` (TrueType, CFF con nombres y con CIDs, OpenType, Type 1 y Type 3), con las letras barajadas por la semilla, y se contrastaron con fontTools.
+
+**El juicio, letra a letra**, porque la media de una página no nota un acento. De cada una se mide cuánto se aparta su borde, si le falta un trozo, si el color es el suyo y si se parece más a la letra con la que se confunde; y de cada cuerpo, si sale borroso o si ha perdido el estilo. Los cortes se sacaron de los siete maduros con cuatro semillas y de fallos provocados: cambiando letras por sus parecidas, se cazan el 99,9 % en las de 18 px o más, el 99,3 % por debajo y el 97,3 % por debajo de 12.
+
+**Lo que hubo que ajustar para no suspender a nadie sin razón**:
+
+- PDFKit y PDFium engordan la letra clara sobre fondo oscuro: las páginas de ese color son siempre las mismas, sin caracteres densos.
+- kret no abre una TrueType sin tabla `cmap`, que en un CIDFontType2 la norma no exige: salía mal en 76 páginas. Ahora la llevan todas menos una, «TrueType con lo justo».
+- OpenType con el CID distinto del número de glifo: Poppler, Xpdf y PDFium usan el número. La norma (9.7.4.2) manda mirar el charset de la CFF, así que se queda, en una página propia.
+- Symbol se compara con plantillas con y sin remates. PDFinitivo y kret pintan bien cada letra, pero avanzan con los anchos de su fuente y no con los de Symbol: se van corriendo, hasta 48 px uno y 10 el otro, y es fallo suyo.
+- En vertical, cada columna tiene pocas letras: lo borroso se mira en todas las de la misma fuente y cuerpo a la vez. Con las columnas sueltas, una de ONLYOFFICE rozaba el corte.
+
+**Lo que dijo** (los 54, semilla 980886247): veinte aciertan las 98 y otros veinticuatro fallan entre una y tres. Lo más fallado: el ruso por el nombre de cada letra (`afii10017`…, 16 lectores), el griego por el nombre (14), Symbol (14), OpenType con otros CIDs (13), la negrita de Word (13), solo el borde (8) y el chino y el japonés en vertical (7). A PDFinitivo le faltan los bordes, que rellena; a COBOL PDF, el último lado de cada contorno, que no cierra; tinta se deja los puntos suspensivos, y Parrocha, la ü. OrwinkPDF hace 71, BloodPDF 23, GoodhartPDF 8, y ASSCII, Galgo y Thorpedf, ninguna.
+
+El usuario decidió que cuente como tercer eje de lo básico. Los siete primeros no cambian de puesto; suben sobre todo los maduros y PDFinitivo (63,8 a 67,7), y bajan BloodPDF, OrwinkPDF y GoodhartPDF.

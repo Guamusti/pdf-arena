@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """El desglose por componentes: lo que acierta cada lector dibujando texto, trazos, imágenes, color, transparencias, patrones y
 la estructura del documento. Es información para la web (docs/componentes.js), no un eje: sale de pruebas que ya puntúan en
-Conformidad, Páginas corrientes y PDFs reales, así que contarlo en la nota sería contarlas dos veces.
+Conformidad, Páginas corrientes, Texto y PDFs reales, así que contarlo en la nota sería contarlas dos veces.
 
-  python3 medir/componentes.py web      # tras los `web` de conformidad.py, paginas_corrientes.py y reales.py
+  python3 medir/componentes.py web      # tras los `web` de conformidad.py, paginas_corrientes.py, texto.py y reales.py
 
 En Conformidad, cada prueba es de un componente (componente()); en Páginas corrientes, cada página cuenta en los de sus tres
-elementos (TIPOS); en PDFs reales, en los de todo lo que lleva dentro, que se mira con `mutool trace` (mira()). Así, una página
+elementos (TIPOS); las de Texto, en el suyo; en PDFs reales, en los de todo lo que lleva dentro, que se mira con `mutool trace` (mira()). Así, una página
 que sale mal cuenta en todos sus componentes: no se sabe cuál ha fallado. Lo que lleva cada página se guarda con sus PDFs
 (out/reales y out/sorpresa/<semilla>), y solo se miran las nuevas."""
 import argparse
@@ -26,6 +26,7 @@ import internet  # noqa: E402
 import paginas_corrientes  # noqa: E402
 import reales  # noqa: E402
 import sorpresa  # noqa: E402
+import texto  # noqa: E402
 import corrientes  # noqa: E402
 
 COMPONENTES = ("texto", "trazos", "imagenes", "color", "transparencia", "patrones", "documento")
@@ -127,15 +128,16 @@ def _una_vez(juzgadas):
 
 
 def cuentas():
-    """{lector: {fuente: [[bien, total] por componente]}}: `c`, Conformidad; `p`, Páginas corrientes; `r`, PDFs reales."""
+    """{lector: {fuente: [[bien, total] por componente]}}: `c`, Conformidad; `p`, Páginas corrientes; `x`, Texto; `r`, PDFs reales."""
     if mal := set(TIPOS) ^ set(corrientes.TIPOS):
         raise SystemExit("elementos de Páginas corrientes sin componente, o de más: " + " ".join(sorted(mal)))
     pruebas = {n: componente(n, c) for n, (c, *_) in conformidad.importar_pruebas()[0].items()}
     conf, corr, pdfjs, sorp = conformidad.ultimos(), paginas_corrientes.cargar(), reales.cargar(), sorpresa.ultimos()
+    escribe = texto.cargar()
     plan, i = corrientes.plan(), {c: k for k, c in enumerate(COMPONENTES)}
     lleva_a, suyas_a = _de_pdfjs()
     suyas_a, por_semilla, salida = _una_vez(suyas_a), {}, {}
-    ids = [l for l in arena.LECTORES if l not in arena.SIN_MEDIR and l in corr and l in pdfjs and l in sorp and any((l, n) in conf for n in pruebas)]
+    ids = [l for l in arena.LECTORES if l not in arena.SIN_MEDIR and l in corr and l in escribe and l in pdfjs and l in sorp and any((l, n) in conf for n in pruebas)]
     # de semilla en semilla, porque sorpresa.ronda cambia las carpetas de internet.py
     for l in sorted(ids, key=lambda l: sorp[l]["semilla"]):
         s = sorp[l]["semilla"]
@@ -143,7 +145,7 @@ def cuentas():
             lleva, suyas = _de_sorpresa(s)
             por_semilla[s] = lleva, _una_vez(suyas)
         lleva_b, suyas_b = por_semilla[s]
-        c = {f: [[0, 0] for _ in COMPONENTES] for f in "cpr"}
+        c = {f: [[0, 0] for _ in COMPONENTES] for f in "cpxr"}
 
         def apunta(fuente, comps, bien):
             for x in set(comps):
@@ -153,13 +155,15 @@ def cuentas():
             apunta("c", [x], (conf.get((l, n)) or {}).get("clase") == "bien")
         for (tipos, _), clase in zip(plan, corr[l]["clases"]):
             apunta("p", [TIPOS[t] for t in tipos], clase == "bien")
+        for clase in escribe[l]["clases"]:
+            apunta("x", ["texto"], clase == "bien")
         for lleva, suyas, r in ((lleva_a, suyas_a(l), pdfjs[l]), (lleva_b, suyas_b(l), sorp[l])):
             if len(suyas) != r["juzgadas"]:
                 raise SystemExit("%s: se le juzgaron %d páginas y ahora salen %d: python3 medir/reales.py rejuzgar" % (l, r["juzgadas"], len(suyas)))
             for q in suyas:
                 apunta("r", lleva[q], q not in r["fallos"])
         # lo que dicen los otros ficheros de la web, para que test_web.py vea si este se ha quedado viejo
-        salida[l] = {**c, "bien": [sum((conf.get((l, n)) or {}).get("clase") == "bien" for n in pruebas), corr[l]["cuenta"].get("bien", 0),
+        salida[l] = {**c, "bien": [sum((conf.get((l, n)) or {}).get("clase") == "bien" for n in pruebas), corr[l]["cuenta"].get("bien", 0), escribe[l]["bien"],
                                    pdfjs[l]["cuenta"].get("bien", 0) + sorp[l]["cuenta"].get("bien", 0)]}
     return {l: salida[l] for l in ids}
 
@@ -177,7 +181,7 @@ def tabla(_args=None):
     r = cuentas()
 
     def nota(l, k):
-        v = [b / n for f in "cpr" for b, n in [r[l][f][k]] if n]
+        v = [b / n for f in "cpxr" for b, n in [r[l][f][k]] if n]
         return 100 * sum(v) / len(v)
     print("%-18s" % "" + " ".join("%8s" % c[:8] for c in COMPONENTES))
     for l in sorted(r, key=lambda l: -sum(nota(l, k) for k in range(len(COMPONENTES)))):

@@ -603,6 +603,8 @@ table.estabilidad th.est-cat { text-transform: uppercase; font-size: 10.5px; let
 .pags-mal, .pags-bien { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
 .pags-mal { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
 .pags-mal p { margin: 6px 0 0; font-size: 13px; line-height: 1.4; }
+.pags-texto { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 32px 24px; }
+.pags-texto .par-pag { grid-template-columns: minmax(0, 1fr); }
 .pags-bien { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
 .par-pag { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .par-pag figure { margin: 0; min-width: 0; }

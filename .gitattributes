@@ -8,6 +8,7 @@ medir/conformidad.jsonl     merge=union
 medir/interactividad.jsonl  merge=union
 medir/reales.jsonl          merge=union
 medir/paginas_corrientes.jsonl merge=union
+medir/texto.jsonl            merge=union
 medir/internet.jsonl        merge=union
 medir/sorpresa.jsonl        merge=union
 medir/versiones.jsonl       merge=union
@@ -21,6 +22,7 @@ docs/conformidad.js    merge=ours
 docs/interactividad.js merge=ours
 docs/reales.js         merge=ours
 docs/corrientes.js     merge=ours
+docs/texto.js          merge=ours
 docs/tokens.js         merge=ours
 docs/historial.js      merge=ours
 docs/parientes.js      merge=ours
@@ -41,6 +43,7 @@ docs/*/*/*/index.html  merge=ours
 # Imágenes y miniaturas generadas (binarias): sin diff textual, se conservan las nuestras y se regeneran.
 docs/img/*.webp  -diff merge=ours
 docs/img/corrientes/*.webp  -diff merge=ours
+docs/img/texto/*.webp  -diff merge=ours
 # Las miniaturas de 128 px (img/min/) y los mapas de diferencias (img/dif/, img/min/dif/). Con la huella en el nombre
 # casi no chocan: el mismo nombre es el mismo contenido.
 docs/img/**/*.webp  -diff merge=ours

@@ -34,8 +34,9 @@ ventilarse los monstruos no es un lector, es un truco de magia, y no queremos ma
 
 Así que vamos por partes:
 
-1. **Lo básico: ¿esto es un lector?** [Páginas corrientes](#páginas-corrientes), con lo que lleva cualquier documento, y
-   [PDFs reales](#pdfs-reales), que no hemos escrito nosotros. No hay nada difícil: solo hay que saber dibujar.
+1. **Lo básico: ¿esto es un lector?** [Páginas corrientes](#páginas-corrientes), con lo que lleva cualquier documento;
+   [Texto](#texto), con letras de más de veinte alfabetos, y [PDFs reales](#pdfs-reales), que no hemos escrito nosotros. No
+   hay nada difícil: solo hay que saber dibujar.
 2. **Lo demás: ¿cómo de bueno es?** Los [monstruos](#los-monstruos) (dibujarlos a tiempo y cerca de la respuesta exacta),
    [Interactividad](#interactividad), [Estabilidad](#estabilidad) y [Conformidad](#conformidad).
 
@@ -43,7 +44,7 @@ Y lo básico no suma, **multiplica**:
 
 ```
 nota = media(Monstruos, Interactividad, Estabilidad, Conformidad)
-       × media(Páginas corrientes, PDFs reales)
+       × media(Páginas corrientes, Texto, PDFs reales)
 ```
 
 Con un 90 % en lo demás, la nota queda así:
@@ -237,6 +238,18 @@ Se compara la página entera, en bloques de 8×8 píxeles, y está bien si no se
 python3 corrientes.py                         # el corpus y sus respuestas, en ./out/corrientes (--semilla N)
 python3 medir/paginas_corrientes.py medir     # se lo pasa a todos los lectores
 python3 medir/paginas_corrientes.py tabla     # resumen en texto, por elementos
+```
+
+## Texto
+
+Un PDF es, sobre todo, letras, y un lector que no sabe escribir no es un lector. `letras.py` escribe páginas con letras de más de veinte alfabetos (latín, cirílico, griego, hebreo, árabe, hindi, tailandés, chino, japonés, coreano...), en redonda, negrita y cursiva, grandes y diminutas, y guardadas de todas las maneras en que un PDF puede guardar una fuente: TrueType, OpenType, Type 1, Type 3, con CIDs, con nombres, con su tabla o sin incrustar. Las fuentes las escribe él mismo (`tipos_letra.py`), con las letras en otro orden en cada ronda, a partir de los contornos de las Noto (`fuentes/letras.npz`).
+
+La respuesta sale de esos mismos contornos, con numpy y sin ningún motor, y se juzga letra a letra: que esté, que sea la suya y no una parecida (la O y el 0, 己 y 已), que no le falte un acento, que no salga borrosa ni engordada, y que la negrita y la cursiva se noten. El suavizado y un píxel de más o de menos no cuentan. Una página vale si no falta ninguna letra y no están mal más de dos de cada cien. Los lectores maduros las aciertan casi todas. Lo más fallado: el ruso y el griego guardados por el nombre de cada letra, la fuente Symbol y la negrita que inventa Word.
+
+```sh
+python3 letras.py                             # el corpus y sus respuestas, en ./out/letras (--semilla N)
+python3 medir/texto.py medir                  # se lo pasa a todos los lectores
+python3 medir/texto.py tabla                  # resumen en texto, por grupos
 ```
 
 ## PDFs reales

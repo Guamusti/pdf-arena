@@ -31,7 +31,7 @@ CACHE = os.path.join(RAIZ, "medir", "historial.json")
 SALIDA = os.path.join(DOCS, "historial.js")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 DESDE = "28a590b"  # «Lo básico multiplica la nota» (24-12-2026)
-DATOS = ["datos.js", "estabilidad.js", "conformidad.js", "interactividad.js", "reales.js", "corrientes.js"]
+DATOS = ["datos.js", "estabilidad.js", "conformidad.js", "interactividad.js", "reales.js", "corrientes.js", "texto.js"]
 
 SACA = """<script>
 addEventListener('load', () => setTimeout(() => {

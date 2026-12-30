@@ -2124,49 +2124,49 @@ def md_bloques(texto):
 PAGINAS = {
     'es': {'nombre': 'Español', 'carpeta': '', 'html': 'es', 'og_locale': 'es_ES',
            'titulo': 'Aquí hemos venido a medirnos los lectores',
-           'descripcion': 'Buscamos el mejor lector de PDFs del mundo. MuPDF, PDFium, pdf.js, Poppler y los lectores que nos mandáis, medidos con PDFs monstruosos, páginas corrientes y PDFs reales, en seis ejes.',
+           'descripcion': 'Buscamos el mejor lector de PDFs del mundo. MuPDF, PDFium, pdf.js, Poppler y los lectores que nos mandáis, medidos con PDFs monstruosos, páginas corrientes, textos en más de veinte alfabetos y PDFs reales, en siete ejes.',
            'noscript': 'Esta página necesita JavaScript para mostrar los resultados.',
            'saltar': 'Saltar al contenido', 'og_alt': 'PDF Arena: la clasificación de los lectores de PDF',
            'no_encontrada': ('Página no encontrada', 'Aquí no hay nada. Ni siquiera un PDF roto.', 'Volver a la arena')},
     'en': {'nombre': 'English', 'carpeta': 'en/', 'html': 'en', 'og_locale': 'en_US',
            'titulo': 'We came here to see whose reader is bigger',
-           'descripcion': "We're looking for the best PDF reader in the world. MuPDF, PDFium, pdf.js, Poppler and the readers you send us, measured with monstrous PDFs, everyday pages and real PDFs across six axes.",
+           'descripcion': "We're looking for the best PDF reader in the world. MuPDF, PDFium, pdf.js, Poppler and the readers you send us, measured with monstrous PDFs, everyday pages, text in more than twenty scripts and real PDFs across seven axes.",
            'noscript': 'This page needs JavaScript to show the results.',
            'saltar': 'Skip to content', 'og_alt': 'PDF Arena: the PDF reader leaderboard',
            'no_encontrada': ('Page not found', 'Nothing here. Not even a broken PDF.', 'Back to the arena')},
     'zh': {'nombre': '中文', 'carpeta': 'zh/', 'html': 'zh-Hans', 'og_locale': 'zh_CN',
            'titulo': '我们是来比谁的阅读器更大的',
-           'descripcion': '我们在寻找世界上最好的 PDF 阅读器。MuPDF、PDFium、pdf.js、Poppler 以及你们提交的阅读器，用怪物级 PDF、普通页面和真实 PDF 在六个维度上接受测量。',
+           'descripcion': '我们在寻找世界上最好的 PDF 阅读器。MuPDF、PDFium、pdf.js、Poppler 以及你们提交的阅读器，用怪物级 PDF、普通页面、二十多种文字和真实 PDF 在七个维度上接受测量。',
            'noscript': '本页面需要 JavaScript 才能显示结果。',
            'saltar': '跳到正文', 'og_alt': 'PDF Arena：PDF 阅读器排行榜',
            'no_encontrada': ('页面不存在', '这里什么都没有，连一个坏掉的 PDF 都没有。', '返回竞技场')},
     'pt': {'nombre': 'Português', 'carpeta': 'pt/', 'html': 'pt', 'og_locale': 'pt_PT',
            'titulo': 'Viemos aqui para ver quem tem o leitor maior',
-           'descripcion': 'Andamos à procura do melhor leitor de PDF do mundo. MuPDF, PDFium, pdf.js, Poppler e os leitores que nos enviam, medidos com PDFs monstruosos, páginas correntes e PDFs reais, em seis eixos.',
+           'descripcion': 'Andamos à procura do melhor leitor de PDF do mundo. MuPDF, PDFium, pdf.js, Poppler e os leitores que nos enviam, medidos com PDFs monstruosos, páginas correntes, textos em mais de vinte alfabetos e PDFs reais, em sete eixos.',
            'noscript': 'Esta página precisa de JavaScript para mostrar os resultados.',
            'saltar': 'Saltar para o conteúdo', 'og_alt': 'PDF Arena: a classificação dos leitores de PDF',
            'no_encontrada': ('Página não encontrada', 'Aqui não há nada. Nem sequer um PDF partido.', 'Voltar à arena')},
     'fr': {'nombre': 'Français', 'carpeta': 'fr/', 'html': 'fr', 'og_locale': 'fr_FR',
            'titulo': 'On est venus comparer la taille de nos lecteurs',
-           'descripcion': 'On cherche le meilleur lecteur de PDF du monde. MuPDF, PDFium, pdf.js, Poppler et les lecteurs que vous nous envoyez, mesurés avec des PDF monstrueux, des pages ordinaires et de vrais PDF, sur six axes.',
+           'descripcion': 'On cherche le meilleur lecteur de PDF du monde. MuPDF, PDFium, pdf.js, Poppler et les lecteurs que vous nous envoyez, mesurés avec des PDF monstrueux, des pages ordinaires, du texte en plus de vingt écritures et de vrais PDF, sur sept axes.',
            'noscript': 'Cette page a besoin de JavaScript pour afficher les résultats.',
            'saltar': 'Aller au contenu', 'og_alt': 'PDF Arena : le classement des lecteurs de PDF',
            'no_encontrada': ('Page introuvable', "Il n'y a rien ici. Pas même un PDF cassé.", "Retour à l'arène")},
     'de': {'nombre': 'Deutsch', 'carpeta': 'de/', 'html': 'de', 'og_locale': 'de_DE',
            'titulo': 'Wir sind hier, um zu sehen, wessen Reader größer ist',
-           'descripcion': 'Wir suchen den besten PDF-Reader der Welt. MuPDF, PDFium, pdf.js, Poppler und die Reader, die ihr uns schickt, gemessen mit monströsen PDFs, gewöhnlichen Seiten und echten PDFs auf sechs Achsen.',
+           'descripcion': 'Wir suchen den besten PDF-Reader der Welt. MuPDF, PDFium, pdf.js, Poppler und die Reader, die ihr uns schickt, gemessen mit monströsen PDFs, gewöhnlichen Seiten, Text in über zwanzig Schriften und echten PDFs auf sieben Achsen.',
            'noscript': 'Diese Seite braucht JavaScript, um die Ergebnisse anzuzeigen.',
            'saltar': 'Zum Inhalt springen', 'og_alt': 'PDF Arena: die Rangliste der PDF-Reader',
            'no_encontrada': ('Seite nicht gefunden', 'Hier ist nichts. Nicht einmal ein kaputtes PDF.', 'Zurück in die Arena')},
     'it': {'nombre': 'Italiano', 'carpeta': 'it/', 'html': 'it', 'og_locale': 'it_IT',
            'titulo': "Siamo qui per vedere chi ce l'ha… il lettore più grande",
-           'descripcion': 'Stiamo cercando il miglior lettore di PDF del mondo. MuPDF, PDFium, pdf.js, Poppler e i lettori che ci mandate, misurati con PDF mostruosi, pagine normali e PDF reali, su sei assi.',
+           'descripcion': 'Stiamo cercando il miglior lettore di PDF del mondo. MuPDF, PDFium, pdf.js, Poppler e i lettori che ci mandate, misurati con PDF mostruosi, pagine normali, testi in oltre venti alfabeti e PDF reali, su sette assi.',
            'noscript': 'Questa pagina ha bisogno di JavaScript per mostrare i risultati.',
            'saltar': 'Vai al contenuto', 'og_alt': 'PDF Arena: la classifica dei lettori di PDF',
            'no_encontrada': ('Pagina non trovata', "Qui non c'è niente. Nemmeno un PDF rotto.", "Torna all'arena")},
     'ru': {'nombre': 'Русский', 'carpeta': 'ru/', 'html': 'ru', 'og_locale': 'ru_RU',
            'titulo': 'Мы пришли сюда померяться читалками',
-           'descripcion': 'Мы ищем лучшую в мире программу для чтения PDF. MuPDF, PDFium, pdf.js, Poppler и присланные вами читалки проходят испытание чудовищными PDF, обычными страницами и настоящими PDF по шести осям.',
+           'descripcion': 'Мы ищем лучшую в мире программу для чтения PDF. MuPDF, PDFium, pdf.js, Poppler и присланные вами читалки проходят испытание чудовищными PDF, обычными страницами, текстами на двадцати с лишним письменностях и настоящими PDF по семи осям.',
            'noscript': 'Чтобы показать результаты, этой странице нужен JavaScript.',
            'saltar': 'Перейти к содержимому', 'og_alt': 'PDF Arena: рейтинг программ для чтения PDF',
            'no_encontrada': ('Страница не найдена', 'Здесь ничего нет. Даже битого PDF.', 'Вернуться на арену')},
@@ -2680,7 +2680,7 @@ def limpiar_medidas(args):
     """Las carpetas de MEDICIONES que no usa ningún resultado de los que se publican. Solo las lista, si no se pide
     --borrar: pueden ser de un PR que se está midiendo en su rama."""
     usadas = {(r['lector'], r.get('carpeta')) for r in ultimos().values()}
-    for nombre in ('paginas_corrientes.jsonl', 'internet.jsonl', 'sorpresa.jsonl', 'versiones.jsonl'):
+    for nombre in ('paginas_corrientes.jsonl', 'texto.jsonl', 'internet.jsonl', 'sorpresa.jsonl', 'versiones.jsonl'):
         ruta = os.path.join(MEDIR, nombre)
         if os.path.exists(ruta):
             with open(ruta) as f:
@@ -2698,7 +2698,7 @@ def ronda(args):
     """Una ronda completa y a ciegas: PDFs con semilla nueva, todos los lectores, respuestas correctas, web y README.
     Con la misma semilla, los corpus de conformidad y de estabilidad (otros colores, otros tamaños: nadie puede
     reconocerlos por su huella) y sus arneses, la interactividad (el pergamino y el abismo de la ronda), las páginas
-    corrientes y los PDFs reales."""
+    corrientes, el texto y los PDFs reales."""
     subprocess.run([sys.executable, os.path.join(RAIZ, 'generar.py'), 'todos'], check=True)
     semilla = semilla_de('babel')
     lectores = [l for l in LECTORES if l not in SIN_MEDIR]
@@ -2718,6 +2718,9 @@ def ronda(args):
     subprocess.run([sys.executable, os.path.join(RAIZ, 'corrientes.py'), '--semilla', str(semilla)], check=True)
     subprocess.run([sys.executable, os.path.join(MEDIR, 'paginas_corrientes.py'), 'medir', '--lectores', *lectores], check=True)
     subprocess.run([sys.executable, os.path.join(MEDIR, 'paginas_corrientes.py'), 'web'], check=True)
+    subprocess.run([sys.executable, os.path.join(RAIZ, 'letras.py'), '--semilla', str(semilla)], check=True)
+    subprocess.run([sys.executable, os.path.join(MEDIR, 'texto.py'), 'medir', '--lectores', *lectores], check=True)
+    subprocess.run([sys.executable, os.path.join(MEDIR, 'texto.py'), 'web'], check=True)
     # los PDFs reales no dependen de la semilla, pero sí de la versión de cada lector
     subprocess.run([sys.executable, os.path.join(MEDIR, 'reales.py'), 'medir', '--lectores', *lectores], check=True)
     subprocess.run([sys.executable, os.path.join(MEDIR, 'sorpresa.py'), 'nueva', '--semilla', str(semilla)], check=True)

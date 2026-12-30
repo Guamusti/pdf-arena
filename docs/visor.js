@@ -8,6 +8,7 @@ const C = window.ARENA_CONFORMIDAD || null;
 const I = window.ARENA_INTERACTIVIDAD || null;
 const V = window.ARENA_REALES || null;
 const P = window.ARENA_CORRIENTES || null;
+const X = window.ARENA_TEXTO || null;
 const T = window.ARENA_TOKENS || null;
 const F = window.ARENA_PARIENTES || null;
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -35,7 +36,7 @@ const DISCO = location.protocol === 'file:' ? 'index.html' : '';
 const carpetaIdioma = k => RAIZ + (k === 'es' ? '' : `${k}/`);
 const esLector = s => s.startsWith('lector/') && A.lectores.some(l => `lector/${l.id}` === s);
 const esSeccion = s => ['panorama', 'rendimiento', 'dibujos', 'metodo'].includes(s) || (s === 'estabilidad' && !!E) || (s === 'conformidad' && !!C)
-  || (s === 'interactividad' && !!I) || (s === 'reales' && !!V) || (s === 'corrientes' && !!P) || (s === 'arbol' && !!F) || A.pruebas.some(p => p.id === s) || esLector(s);
+  || (s === 'interactividad' && !!I) || (s === 'reales' && !!V) || (s === 'corrientes' && !!P) || (s === 'texto' && !!X) || (s === 'arbol' && !!F) || A.pruebas.some(p => p.id === s) || esLector(s);
 // La sección de un ancla: la de babel-zoom es babel. Los lectores llevan guiones en el nombre (lector/reader-core).
 const seccionDeAncla = h => (h.startsWith('lector/') ? h : h.split('-')[0]);
 // La dirección de una sección (rendimiento, babel), de una parte de ella (babel-zoom) o de la portada (vs, ejes; resumen es
@@ -214,11 +215,11 @@ let metrica = 'pagina';
 // El desglose por componentes (medir/componentes.py), en la tabla de notas y en la ficha: solo si se pide con su botón.
 let desgloseTabla = false, desgloseFicha = false;
 const CO = window.ARENA_COMPONENTES;
-// Lo que saca un lector en cada componente: la media de sus tres fuentes (las que lo miran), y las cuentas de cada una.
+// Lo que saca un lector en cada componente: la media de sus fuentes (las que lo miran), y las cuentas de cada una.
 const compDe = id => {
   const r = CO && CO.resultados[id];
   return r ? CO.componentes.map((k, i) => {
-    const xs = [['c', 'ejeConf'], ['p', 'ejeCorr'], ['r', 'ejeReal']].filter(([f]) => r[f][i][1]).map(([f, n]) => [t(n), ...r[f][i]]);
+    const xs = [['c', 'ejeConf'], ['p', 'ejeCorr'], ['x', 'ejeTexto'], ['r', 'ejeReal']].filter(([f]) => r[f] && r[f][i][1]).map(([f, n]) => [t(n), ...r[f][i]]);
     return { k, v: xs.reduce((a, x) => a + x[1] / x[2], 0) / xs.length, de: xs.map(x => `${x[0]} ${x[1]}/${x[2]}`).join(' · ') };
   }) : null;
 };
@@ -356,6 +357,12 @@ const corrBien = l => {
   return r ? r.cuenta.bien || 0 : null;
 };
 
+// Texto: cuántas páginas de letras dibuja bien, mirándolas de una en una (texto.py).
+const textoBien = l => {
+  const r = X && X.resultados[l.id];
+  return r ? r.bien : null;
+};
+
 // Un color por lector, repartido por el círculo cromático.
 // Hasta cinco, los de la cuatricromía (magenta, cian, amarillo oscuro, tinta y gris); con más, repartidos por el círculo.
 const PALETA5 = ['var(--mag)', 'var(--cyan)', '#c9a400', 'var(--ink)', '#8a8a8a'];
@@ -365,6 +372,7 @@ const colorLector = (i, n) => (n <= 5 ? PALETA5[i] : `hsl(${Math.round(i * 330 /
 // `frac` de cada fila trae una fracción 0..1 por cada `key`.
 const ejesRadar = () => [
   ...(P ? [{ key: 'corr', label: t('ejeCorr') }] : []),
+  ...(X ? [{ key: 'texto', label: t('ejeTexto') }] : []),
   ...(V ? [{ key: 'real', label: t('ejeReal') }] : []),
   { key: 'rend', label: t('ejeRend') },
   ...(I ? [{ key: 'inter', label: t('ejeInter') }] : []),
@@ -405,7 +413,7 @@ function radarPanorama(filas) {
 function seccionResumen() {
   const ls = visibles();
   const id = 'resumen';
-  const RTOT = SESIONES.length, ETOT = E ? E.casos.length : 0, CTOT = C ? C.pruebas.length : 0, PTOT = P ? P.paginas : 0;
+  const RTOT = SESIONES.length, ETOT = E ? E.casos.length : 0, CTOT = C ? C.pruebas.length : 0, PTOT = P ? P.paginas : 0, XTOT = X ? X.paginas : 0;
   const nEjes = ejesRadar().length;
   // Celda de un eje: la fracción N/total, o — si no lo mide, o el emoji si el lector no se mide.
   const celdaEje = (n, tot, href) => n == null
@@ -423,19 +431,19 @@ function seccionResumen() {
   const celdaReal = v => v == null
     ? '<td class="centro lim">—</td>'
     : `<td class="centro media"><a href="#reales" title="${esc(t('realTitulo', v.bien, v.tot))}">${pctFino(v.media)}</a></td>`;
-  // Nota: la media de los ejes de lucimiento, multiplicada por lo básico (la media de páginas corrientes y PDFs reales).
+  // Nota: la media de los ejes de lucimiento, multiplicada por lo básico (la media de páginas corrientes, texto y PDFs reales).
   // Dibujar una página normal es la condición para que lo demás cuente, no un mérito más que se compense corriendo.
   const promedio = xs => { const p = xs.filter(x => x != null); return p.length ? p.reduce((a, b) => a + b, 0) / p.length : null; };
-  const nota = (mo, e, c, iv, v, co) => {
+  const nota = (mo, e, c, iv, v, co, tx) => {
     const luce = promedio([mo, e == null ? null : e / ETOT, c == null ? null : c / CTOT, iv]);
-    const basico = promedio([v == null ? null : v.media, co == null ? null : co / PTOT]);
+    const basico = promedio([v == null ? null : v.media, co == null ? null : co / PTOT, tx == null ? null : tx / XTOT]);
     return luce == null ? { m: null } : { m: luce * (basico == null ? 1 : basico), luce, basico };
   };
   const filas = ls.map((l, indice) => {
     const r = l.emoji ? null : rendBien(l);
-    const e = estBien(l), c = confBien(l), mo = monBien(l), iv = interBien(l), v = realBien(l), co = corrBien(l);
+    const e = estBien(l), c = confBien(l), mo = monBien(l), iv = interBien(l), v = realBien(l), co = corrBien(l), tx = textoBien(l);
     // Un lector sin medir (con emoji) no tiene nota aunque tenga algún eje, igual que en la portada.
-    const { m, luce, basico } = l.emoji ? { m: null } : nota(mo, e, c, iv, v, co);
+    const { m, luce, basico } = l.emoji ? { m: null } : nota(mo, e, c, iv, v, co, tx);
     const claves = {
       lector: l.nombre,
       media: m == null ? null : -m,
@@ -445,10 +453,11 @@ function seccionResumen() {
       inter: iv == null ? null : -iv,
       real: v == null ? null : -v.media,
       corr: co == null ? null : -co,
+      texto: tx == null ? null : -tx,
     };
     const frac = { rend: mo || 0, estab: E ? (e || 0) / ETOT : 0, conf: C ? (c || 0) / CTOT : 0,
-                   inter: iv != null ? iv : 0, real: v ? v.media : 0, corr: P ? (co || 0) / PTOT : 0 };
-    return { l, r, e, c, mo, iv, v, co, m, luce, basico, frac, claves, indice };
+                   inter: iv != null ? iv : 0, real: v ? v.media : 0, corr: P ? (co || 0) / PTOT : 0, texto: X ? (tx || 0) / XTOT : 0 };
+    return { l, r, e, c, mo, iv, v, co, tx, m, luce, basico, frac, claves, indice };
   });
   const ordenadas = ordenar(id, filas, { col: 'media', asc: true });
   const sm = t('sinMedir');
@@ -476,6 +485,7 @@ function seccionResumen() {
       <th scope="row" class="izq lector fija">${conAutor(f.l)}</th>
       ${celdaNota(f)}
       ${P ? (f.l.emoji ? celdaEmoji(f.l, sm) : celdaEje(f.co, PTOT, '#corrientes')) : ''}
+      ${X ? (f.l.emoji ? celdaEmoji(f.l, sm) : celdaEje(f.tx, XTOT, '#texto')) : ''}
       ${V ? (f.l.emoji ? celdaEmoji(f.l, sm) : celdaReal(f.v)) : ''}
       ${f.l.emoji ? celdaEmoji(f.l, sm) : celdaMon(f.mo, f.r)}
       ${I ? (f.l.emoji ? celdaEmoji(f.l, sm) : celdaInter(f.iv)) : ''}
@@ -498,9 +508,10 @@ function seccionResumen() {
       <p>${t('resumenIntro', nEjes)}</p>
       <p>${t('notaExplica')}</p>
       <p class="formula">${t('notaFormula')}</p>
-      ${P || V ? `<p>${t('resumenBasico')}</p>
+      ${P || X || V ? `<p>${t('resumenBasico')}</p>
       <ul>
         ${P ? `<li>${t('resumenCorr', PTOT)}</li>` : ''}
+        ${X ? `<li>${t('resumenTexto', XTOT, miles(X.letras))}</li>` : ''}
         ${V ? `<li>${t('resumenReal', V.juzgadas)}</li>` : ''}
       </ul>` : ''}
       <p>${t('resumenResto')}</p>
@@ -519,6 +530,7 @@ function seccionResumen() {
           ${cabeceraOrdenable(id, 'lector', t('lector'), 'izq fija')}
           ${cabeceraOrdenable(id, 'media', t('media'), 'centro')}
           ${P ? cabeceraOrdenable(id, 'corr', t('ejeCorr'), 'centro') : ''}
+          ${X ? cabeceraOrdenable(id, 'texto', t('ejeTexto'), 'centro') : ''}
           ${V ? cabeceraOrdenable(id, 'real', t('ejeReal'), 'centro') : ''}
           ${cabeceraOrdenable(id, 'rend', t('ejeRend'), 'centro')}
           ${I ? cabeceraOrdenable(id, 'inter', t('ejeInter'), 'centro') : ''}
@@ -538,6 +550,7 @@ function seccionResumen() {
         inter: f => f.iv == null ? -1 : f.iv,
         real: f => f.v ? f.v.media : -1,
         corr: f => f.co == null ? -1 : f.co,
+        texto: f => f.tx == null ? -1 : f.tx,
         estab: f => f.e == null ? -1 : f.e,
         conf: f => f.c == null ? -1 : f.c,
       };
@@ -547,6 +560,7 @@ function seccionResumen() {
       const modos = [
         { id: 'media', label: t('media') },
         ...(P ? [{ id: 'corr', label: t('ejeCorr') }] : []),
+        ...(X ? [{ id: 'texto', label: t('ejeTexto') }] : []),
         ...(V ? [{ id: 'real', label: t('ejeReal') }] : []),
         { id: 'rend', label: t('ejeRend') },
         ...(I ? [{ id: 'inter', label: t('ejeInter') }] : []),
@@ -1106,6 +1120,69 @@ function seccionCorrientes() {
     <div id="corr-muestra">${muestraCorrientes(elegido)}</div>` : ''}` : sinLectores()}`;
 }
 
+// ------------------------------------------------------------------ texto
+
+// Las páginas que falla un lector: un trozo de cada una junto a la respuesta. Van en una sola imagen que monta `_tira` en
+// medir/texto.py: dos por fila (la suya y la correcta), a 8 px.
+let textoElegido = null;
+const quePagina = i => td('textoPaginas', X.que[i], X.que[i]);
+function fallosTexto(l) {
+  const r = X.resultados[l.id], n = r.muestra.length, [w, h] = X.recorte;
+  if (!n) return `<p>${t('textoPleno', X.paginas)}</p>`;
+  const trozo = (k, j, alt) => `<div class="pag" role="img" aria-label="${esc(alt)}" style="aspect-ratio:${w}/${h};background-image:url('${esc(ruta(r.imagen))}');background-size:${(2 * w + 8) / w * 100}% ${(n * (h + 8) - 8) / h * 100}%;background-position:${j * 100}% ${n > 1 ? k / (n - 1) * 100 : 0}%"></div>`;
+  const uno = ([i, bien, tot, por], k) => {
+    const sec = X.secciones.find(s => s.paginas.includes(i));
+    return `<li><div class="par-pag">
+      <figure>${trozo(k, 0, `${l.nombre}: ${quePagina(i)}`)}<figcaption>${esc(l.nombre)}</figcaption></figure>
+      <figure>${trozo(k, 1, `${t('respuestaCorrecta')}: ${quePagina(i)}`)}<figcaption>${t('respuestaCorrecta')}</figcaption></figure>
+    </div><p><strong>${esc(t('textoSecs')[sec.id])}: ${esc(quePagina(i))}</strong><br>${esc(t('textoPor')[por] || por)} · ${t('textoLetras', miles(bien), miles(tot))}</p></li>`;
+  };
+  return `<h3 class="corr-mal">${t('corrFalla', r.mal.length)}</h3>${r.mal.length > n ? `<p class="meta">${t('textoUnas', n)}</p>` : ''}<ul class="pags-mal pags-texto">${r.muestra.map(uno).join('')}</ul>`;
+}
+
+function seccionTexto() {
+  const ls = visibles().filter(a => X.resultados[a.id]).map(a => X.lectores.find(l => l.id === a.id));
+  const letrasDe = l => X.resultados[l.id].letras[0] / X.resultados[l.id].letras[1];
+  const ordenados = ls.slice().sort((a, b) => textoBien(b) - textoBien(a) || letrasDe(b) - letrasDe(a) || ordenTexto(a.nombre, b.nombre));
+  const filas = ordenados.map(l => {
+    const r = X.resultados[l.id];
+    return `<tr>
+      <th scope="row" class="izq lector fija">${conAutor(l)}</th>
+      <td class="bien">${r.bien}/${X.paginas}</td>
+      <td class="centro">${pctFino(letrasDe(l))}</td>
+      ${X.secciones.map(s => {
+        const mal = s.paginas.filter(i => r.mal.includes(i)), m = s.paginas.length, n = m - mal.length;
+        const cls = n === m ? 'it-bien' : n >= m * 0.6 ? 'it-medio' : 'it-mal';
+        return `<td class="centro ${cls}" title="${esc(mal.length ? t('textoCelda', n, m) + ': ' + mal.map(quePagina).join(', ') : t('textoCelda', n, m))}">${n === m ? '✓' : `${n}/${m}`}</td>`;
+      }).join('')}
+    </tr>`;
+  }).join('');
+  // De entrada, el primero de la tabla que falle alguna.
+  const elegido = ordenados.find(l => l.id === textoElegido) || ordenados.find(l => X.resultados[l.id].mal.length) || ordenados[0];
+  return `
+    <h1>${t('navTexto')}</h1>
+    <p class="meta">${esc(X.generado)} · ${esc(X.maquina)}</p>
+    <div class="entrada">
+      <p>${t('textoIntro1', X.paginas, miles(X.letras))}</p>
+      <p>${t('textoIntro2')}</p>
+      <ul>${X.secciones.map(s => `<li><strong>${esc(t('textoSecs')[s.id])}</strong> (${s.paginas.length}): ${t('textoSecsDesc')[s.id]}</li>`).join('')}</ul>
+    </div>
+    ${ls.length ? `<div class="desliza"><table class="resumen estabilidad corrientes">
+      <thead><tr>
+        <th scope="col" class="izq fija">${t('lector')}</th>
+        <th scope="col">${t('ejeTexto')}</th>
+        <th scope="col" class="est-col">${t('textoColLetras')}</th>
+        ${X.secciones.map(s => `<th scope="col" class="est-col">${esc(t('textoSecs')[s.id])}</th>`).join('')}
+      </tr></thead>
+      <tbody>${filas}</tbody>
+    </table></div>
+    <ul class="leyenda"><li>${t('leyTexto')}</li></ul>
+    <h2>${t('textoFallosTitulo')}</h2>
+    <p class="meta">${t('textoFallosIntro')}</p>
+    ${eligeLector('texto-lector', ordenados, elegido, l => `${textoBien(l)}/${X.paginas}`)}
+    <div id="texto-fallos">${fallosTexto(elegido)}</div>` : sinLectores()}`;
+}
+
 // ------------------------------------------------------------------ interactividad
 
 function celdaInteract(ms, nt, estado, dibujo, titulo) {
@@ -1293,20 +1370,20 @@ const anclaSes = s => (A.pruebas.find(p => p.id === s.pdf).sesiones.length > 1 ?
 let PORTADA = null;
 function datosPortada() {
   if (PORTADA) return PORTADA;
-  const RTOT = SESIONES.length, ETOT = E ? E.casos.length : 0, CTOT = C ? C.pruebas.length : 0, PTOT = P ? P.paginas : 0;
+  const RTOT = SESIONES.length, ETOT = E ? E.casos.length : 0, CTOT = C ? C.pruebas.length : 0, PTOT = P ? P.paginas : 0, XTOT = X ? X.paginas : 0;
   const prom = xs => { const p = xs.filter(x => x != null); return p.length ? p.reduce((a, b) => a + b, 0) / p.length : null; };
   const lectores = A.lectores.map(l => {
     const o = { id: l.id, n: l.nombre, d: notaLector(l), a: l.autor, r: REPOS[l.id], w: l.web, e: l.emoji || null, m: null, ax: {}, cu: {} };
     o.s = SESIONES.map(s => res(l.id, s.pdf, s.id) || null);
     if (l.emoji) return o;
-    const rend = rendBien(l), est = estBien(l), conf = confBien(l), mon = l.emoji ? null : monBien(l), iv = interBien(l), real = realBien(l), corr = corrBien(l);
+    const rend = rendBien(l), est = estBien(l), conf = confBien(l), mon = l.emoji ? null : monBien(l), iv = interBien(l), real = realBien(l), corr = corrBien(l), tx = textoBien(l);
     const luce = prom([mon, est == null ? null : est / ETOT, conf == null ? null : conf / CTOT, iv]);
-    const bas = prom([real ? real.media : null, corr == null ? null : corr / PTOT]);
+    const bas = prom([real ? real.media : null, corr == null ? null : corr / PTOT, tx == null ? null : tx / XTOT]);
     Object.assign(o, {
       luce, bas, m: luce == null ? null : luce * (bas == null ? 1 : bas),
-      ax: { rend: mon, inter: iv, corr: corr == null ? null : corr / PTOT,
+      ax: { rend: mon, inter: iv, corr: corr == null ? null : corr / PTOT, texto: tx == null ? null : tx / XTOT,
             real: real ? real.media : null, estab: est == null ? null : est / ETOT, conf: conf == null ? null : conf / CTOT },
-      cu: { rend, est, conf, corr },
+      cu: { rend, est, conf, corr, texto: tx },
       it: I && I.resultados[l.id] ? I.resultados[l.id] : null,
     });
     return o;
@@ -1316,6 +1393,7 @@ function datosPortada() {
   const nFuzz = (E && E.fuzz && Object.values(E.fuzz).map(f => f.normal && f.normal.n).find(Boolean)) || 0;
   const AX = [
     P && { k: 'corr', b: 1, n: t('navCorrientes'), nc: t('ejeCorr'), href: '#corrientes', d: t('ejeDescCorr', PTOT, P.tipos.length), c: l => `${l.cu.corr}/${PTOT}` },
+    X && { k: 'texto', b: 1, n: t('navTexto'), nc: t('ejeTexto'), href: '#texto', d: t('ejeDescTexto', XTOT, miles(X.letras)), c: l => `${l.cu.texto}/${XTOT}` },
     V && { k: 'real', b: 1, n: t('navReales'), nc: t('ejeReal'), href: '#reales', d: t('ejeDescReal', miles(V.juzgadas)), c: l => pctFino(l.ax.real) },
     { k: 'rend', n: t('ejeRend'), nc: t('ejeRend'), href: '#rendimiento', d: t('ejeDescRend', RTOT, A.limite, A.memoria_gb), c: l => pctFino(l.ax.rend) },
     I && { k: 'inter', n: t('ejeInter'), nc: t('ejeInter'), href: '#interactividad', d: t('ejeDescInter'), c: l => pctFino(l.ax.inter) },
@@ -1691,7 +1769,7 @@ function animarContador() {
       const f = Math.min(1, (ahora - t0) / dur);
       n.textContent = coma(hasta * (1 - (1 - f) ** 4), 1);
       if (f < 1) requestAnimationFrame(paso);
-      else $('#contador').classList.add('hecho');
+      else $('#contador')?.classList.add('hecho');      // quien ya ha cambiado de página no lo tiene
     };
     requestAnimationFrame(paso);
   }, { threshold: 0.6 });
@@ -2110,6 +2188,10 @@ function loQueFalla(l) {
     const mal = P.tipos.filter(x => tp[x.id] && tp[x.id][0] < tp[x.id][1]);
     if (mal.length) out.push([`#corrientes`, t('fallaCorr', P.paginas - corrBien(l), P.paginas), lista(mal.map(x => `${x.id} ${tp[x.id][0]}/${tp[x.id][1]}`))]);
   }
+  if (X && X.resultados[l.id]) {
+    const mal = X.resultados[l.id].mal;
+    if (mal.length) out.push([`#texto`, t('fallaTexto', mal.length, X.paginas), lista(mal.map(quePagina))]);
+  }
   if (V && V.resultados[l.id] && V.resultados[l.id].juzgadas) {
     const r = V.resultados[l.id], mal = r.juzgadas - (r.cuenta.bien || 0);
     if (mal) out.push([`#reales`, t('fallaReal', mal, r.juzgadas), lista(Object.keys({ ...r.fallos, ...r.fallos_internet }).map(n => n.replace('|', ':')), 6)]);
@@ -2277,7 +2359,7 @@ const NAV_CORTA = ['clasificacion', 'vs', 'monstruos', 'participa'];
 const NAV_PORTADA = [['clasificacion', 'navClasificacion'], ['vs', 'navVs'], ['nota', 'navNota'], ['ejes', 'navEjes'], ['monstruos', 'navMonstruos'], ['tiempos', 'navTiempos'], ['participa', 'navParticipa']];
 // Las tablas completas, en el orden de los ejes.
 const tablas = () => [
-  ['panorama', t('navPanorama')], ...(P ? [['corrientes', t('navCorrientes')]] : []), ...(V ? [['reales', t('navReales')]] : []),
+  ['panorama', t('navPanorama')], ...(P ? [['corrientes', t('navCorrientes')]] : []), ...(X ? [['texto', t('navTexto')]] : []), ...(V ? [['reales', t('navReales')]] : []),
   ['rendimiento', t('navRendimiento')], ...(I ? [['interactividad', t('navInteractividad')]] : []), ['dibujos', t('navDibujos')],
   ...(E ? [['estabilidad', t('navEstabilidad')]] : []),
   ...(C ? [['conformidad', t('navConformidad')]] : []),
@@ -2365,7 +2447,7 @@ function direccionNueva() {
 
 const TITULOS = {
   dibujos: 'tituloDibujos', metodo: 'navMetodo', estabilidad: 'navEstabilidad', conformidad: 'navConformidad',
-  interactividad: 'navInteractividad', reales: 'navReales', corrientes: 'navCorrientes', rendimiento: 'navRendimiento', panorama: 'navPanorama', arbol: 'arbolTit',
+  interactividad: 'navInteractividad', reales: 'navReales', corrientes: 'navCorrientes', texto: 'navTexto', rendimiento: 'navRendimiento', panorama: 'navPanorama', arbol: 'arbolTit',
 };
 
 // Qué control es, para encontrarlo después de repintar.
@@ -2395,6 +2477,7 @@ function pintar(volverArriba = false) {
       : sec === 'interactividad' ? seccionInteractividad()
       : sec === 'reales' ? seccionReales()
       : sec === 'corrientes' ? seccionCorrientes()
+      : sec === 'texto' ? seccionTexto()
       : sec === 'arbol' ? seccionArbol()
       : sec === 'rendimiento' ? seccionRendimiento()
       : sec === 'panorama' ? seccionResumen()
@@ -2605,6 +2688,11 @@ document.addEventListener('change', ev => {
   if (c.id === 'corr-lector') {
     corrElegido = c.value;
     $('#corr-muestra').innerHTML = muestraCorrientes(P.lectores.find(l => l.id === c.value));
+    return;
+  }
+  if (c.id === 'texto-lector') {
+    textoElegido = c.value;
+    $('#texto-fallos').innerHTML = fallosTexto(X.lectores.find(l => l.id === c.value));
     return;
   }
   if (c.id === 'est-lector') {
