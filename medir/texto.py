@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""Arena de TEXTO: pasa a cada lector las páginas de letras.py (veintitantos alfabetos, todos los estilos, todas las clases de fuente) y juzga
+las letras de una en una, comparando cada casilla con su respuesta, que sale de los contornos de la fuente y no de ningún motor.
+
+De cada letra se mide cuánto se separa su borde del que toca, de media y en píxeles, dejando que se corra uno entero. Está mal si:
+- no está, o su color no es el suyo;
+- le falta o le sobra un trozo que se ve (un acento, un punto, un hueco cegado), o el borde se va demasiado;
+- se parece más a la letra con la que se confunde (la O al 0, el 己 al 已) que a la suya.
+Y está mal el renglón entero si en conjunto sale borroso o engordado, o si se parece más al de otro estilo (la negrita, a la normal).
+
+Las fuentes estándar, que no van en el PDF, no tienen un dibujo exacto: se mira que se reconozca cada letra en su sitio, que la negrita lleve más
+tinta y que la cursiva se incline (`juzga_estandar`).
+
+La página está `bien` si no fallan más de dos letras de cada cien y no falta ninguna. Los cortes dejan pasar lo que hacen los motores maduros (suavizado, pistas,
+encajar la letra en el píxel) y cazan los fallos provocados: ver HISTORIAL.md.
+
+  python3 letras.py [--semilla N]              # el corpus, en out/letras
+  python3 medir/texto.py {medir|tabla} [--lectores ...]
+"""
+import argparse
+import collections
+import datetime
+import json
+import os
+import sys
+import tempfile
+import time
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+
+MEDIR = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(MEDIR)
+sys.path.insert(0, MEDIR)
+sys.path.insert(0, RAIZ)
+import arena  # noqa: E402
+import estabilidad  # noqa: E402
+import letras  # noqa: E402
+
+CORPUS = os.path.join(RAIZ, "out", "letras")
+RESULTADOS = os.path.join(MEDIR, "texto.jsonl")
+LIMITE = 30             # segundos por página: son pequeñas, sobra
+MEMORIA_GB = 6
+BORDE = 0.75            # píxeles que puede irse el borde de una letra, de media...
+SUELTO = 1.5            # ... y lo que se perdona además en total, para las que son un punto
+RENGLON = 0.55          # y el de todo un renglón
+RENGLON_FINA = 0.7      # con astas de medio píxel, hay quien las pinta de uno, como las rayas finas
+HUECO = 0.5             # tinta de más o de menos en un cuadro de 3x3
+PARECIDA = 1.4          # cuántas veces más cerca de su letra parecida que de la suya
+ESTILO = 3.0            # y el renglón, del de otro estilo
+SE_NOTA = 0.35, 0.45, 3.0       # lo que se tiene que distinguir un fallo típico para juzgarlo: borde, cuadro de 3x3 y total
+COLOR = 0.12
+FALTA = 0.25            # con menos de esta parte de su tinta, la letra no está
+PERDON = 0.02           # letras mal que se perdonan en una página; si falta alguna, ninguna
+
+
+def suave3(x):
+    p = np.pad(x, 1)
+    h, w = x.shape
+    return sum(p[i:i + h, j:j + w] for i in range(3) for j in range(3)) / 9
+
+
+def suave(x):
+    """Un suavizado mínimo: así no cuenta en qué parte del píxel cae la letra."""
+    p = np.pad(x, 1)
+    p = p[:-2] + 2 * p[1:-1] + p[2:]
+    return (p[:, :-2] + 2 * p[:, 1:-1] + p[:, 2:]) / 16
+
+
+PASOS = [(0, 0)] + [(y, x) for y in (-1, 0, 1) for x in (-1, 0, 1) if y or x]
+
+
+def _corridas(b, h, w, medias=False):
+    """La casilla `b`, con uno de margen, corrida un píxel a cada lado (y medio, si se pide)."""
+    out = [b[1 + y:1 + y + h, 1 + x:1 + x + w] for y, x in PASOS]
+    return np.stack(out + [(out[0] + o) / 2 for o in out[1:]] if medias else out)
+
+
+class Hoja:
+    """Lo que hay que ver en una página: la respuesta de cada letra y de sus fallos típicos."""
+
+    def __init__(self, ruta):
+        d = np.load(ruta)
+        self.cajas, self.linea, self.fondo, self.tintas = d["cajas"], d["linea"], d["fondo"], d["tintas"]
+        self.corte = [RENGLON_FINA if "fina" in c else RENGLON for c in d["caras"]]
+        tam = [(int(f1 - f0), int(k1 - k0)) for f0, k0, f1, k1 in self.cajas]
+        capas, malas, clases, p, q, n = d["capas"], d["malas"], d["clases"], 0, 0, 0
+        self.letras = []
+        for (h, w), cuantas in zip(tam, d["cuantas"]):
+            a = capas[p:p + h * w].reshape(h, w) / np.float32(255)
+            p += h * w
+            borde = 0.8 * float(np.abs(np.diff(a, axis=0)).sum() + np.abs(np.diff(a, axis=1)).sum())
+            m = []
+            for _ in range(cuantas):
+                b = malas[q:q + h * w].reshape(h, w) / np.float32(255)
+                dif = float(np.abs(a - b).sum())
+                m.append((int(clases[n]), suave(b), dif, float(np.abs(suave3(a - b)).max())))
+                q += h * w
+                n += 1
+            self.letras.append((a, suave(a), borde, m))
+
+    def juzga(self, img):
+        """La clase de cada letra: "" si está bien, o por qué no."""
+        img = img.astype(np.float32) / 255
+        alto, ancho = img.shape[:2]
+        out, renglones = [], {}
+        for (f0, k0, f1, k1), n, (a, a2, borde, malas) in zip(self.cajas, self.linea, self.letras):
+            h, w = a.shape
+            v = self.tintas[n] - self.fondo
+            z = np.tile(self.fondo, (h + 2, w + 2, 1)).astype(np.float32)
+            y0, y1, x0, x1 = max(0, f0 - 1), min(alto, f1 + 1), max(0, k0 - 1), min(ancho, k1 + 1)
+            z[y0 - f0 + 1:y1 - f0 + 1, x0 - k0 + 1:x1 - k0 + 1] = img[y0:y1, x0:x1]
+            b = (z - self.fondo) @ v / float(v @ v)
+            otro = np.abs(z - (self.fondo + b[..., None] * v)).max(2)[1:-1, 1:-1]
+            b = np.clip(b, 0, 1)
+            c = _corridas(b, h, w)
+            e = np.abs(c - a).sum((1, 2))
+            k = int(e.argmin())
+            dif = float(e[k])
+            c2 = _corridas(suave(b), h, w, True)
+            suya = float(np.abs(c2 - a2).sum((1, 2)).min())
+            r = renglones.setdefault(int(n), [0.0, 0.0, {}])
+            r[0] += dif
+            r[1] += borde
+            clase = ""
+            if a.sum() >= 8 and float((c[k] * a).sum()) < FALTA * float((a * a).sum()):
+                clase = "falta"
+            elif float((otro * a).sum() / a.sum()) > COLOR:
+                clase = "color"
+            elif dif > BORDE * borde + SUELTO:
+                clase = "borde"
+            elif float(np.abs(suave3(c[k] - a)).max()) > HUECO:
+                clase = "trozo"
+            cual = 0
+            for t, m2, d, cuadro in malas:
+                de_ella = float(np.abs(c2 - m2).sum((1, 2)).min())
+                if t == letras.PARECIDA:
+                    if (d > SE_NOTA[0] * borde or cuadro > SE_NOTA[1]) and d > SE_NOTA[2] and suya > PARECIDA * de_ella:
+                        clase = clase or "parecida"
+                else:
+                    s = r[2].setdefault((t, cual), [0.0, 0.0, 0.0, 0.0])
+                    for i, x in enumerate((d, suya, de_ella, borde)):
+                        s[i] += x
+                    cual += 1
+            out.append(clase)
+        malos = {}
+        for n, (dif, borde, d) in renglones.items():
+            if dif > self.corte[n] * borde:
+                malos[n] = "borroso"
+            elif any(s[0] > SE_NOTA[0] * s[3] and s[1] > ESTILO * s[2] for s in d.values()):
+                malos[n] = "estilo"
+        return [c or malos.get(int(n), "") for c, n in zip(out, self.linea)]
+
+
+CASILLA = 16            # lado al que se llevan las letras para compararlas
+INCLINA = 6.0           # grados que tiene que inclinarse una cursiva, y que no puede pasar una redonda
+MAS_TINTA = 1.15        # la negrita, frente a la normal
+RECONOCE = 0.6          # letras que hay que reconocer en un renglón: las que tardan en parecerse a una Noto son pocas, y quien no pinta la letra no acierta ninguna
+
+
+def _casilla(t):
+    """Una letra recortada por su tinta y llevada a un cuadro fijo, sin media: (dibujo, alto, arriba) o None."""
+    f, k = np.flatnonzero(t.max(1) > 0.25), np.flatnonzero(t.max(0) > 0.25)
+    if not len(f):
+        return None
+    t = t[f[0]:f[-1] + 1, k[0]:k[-1] + 1]
+    # a la medida, por áreas: cada casilla es la media del trozo que le toca
+    def reduce(t, n):
+        a = np.concatenate([np.zeros((1, t.shape[1])), np.cumsum(t, 0)])
+        x = np.linspace(0, t.shape[0], n + 1)
+        i = np.minimum(x.astype(int), t.shape[0] - 1)
+        return np.diff(a[i] + (x - i)[:, None] * (a[i + 1] - a[i]), axis=0) * n / t.shape[0]
+    m = suave(reduce(reduce(t, CASILLA).T, CASILLA).T)
+    m -= m.mean()
+    return m / (np.sqrt((m * m).sum()) + 1e-6), len(f), f[0], t.shape[1]
+
+
+def _endereza(t, grados, base):
+    """Deshace una inclinación: cada fila se corre lo que le toca, según lo que levante de la línea."""
+    s, w = np.tan(np.radians(grados)), t.shape[1]
+    x = np.arange(w)
+    return np.stack([np.interp(x + s * (base - j - 0.5), x, f, left=0, right=0) for j, f in enumerate(t)])
+
+
+def _plantillas(nombre, juego, px):
+    """Cómo es cada letra en la Noto que más se parece, ya enderezada."""
+    clave = nombre, juego, round(px)
+    if clave not in _HECHAS:
+        c, p, r = letras.cara(nombre), letras.Pagina.__new__(letras.Pagina), {}
+        s, n = round(px) / c.upem, 2 * round(px)
+        for u in juego:
+            polis = [q * (s, -s) + (n / 4, n * 0.7) for q in c.polis(c.letras[u])]
+            f, k, m = p.cobertura(polis, n, n)
+            t = np.zeros((n, n), np.float32)
+            t[f:f + m.shape[0], k:k + m.shape[1]] = m
+            if nombre.endswith("i"):
+                t = _endereza(t, 12, n * 0.7)
+            m, alto, arriba, ancho = _casilla(t)
+            r[u] = m, alto / px, (n * 0.7 - arriba) / px, ancho / px
+        _HECHAS[clave] = r
+    return _HECHAS[clave]
+
+
+_HECHAS = {}
+DETALLE = False
+
+
+def juzga_estandar(img, d):
+    """La clase de cada letra de una página de fuentes sin incrustar."""
+    img, fondo, out, tinta, renglones = img.astype(np.float32) / 255, d["fondo"], [], {}, json.loads(str(d["estandar"]))
+    for l in renglones:
+        v, px, n = np.array(l["tinta"], np.float32) - fondo, l["px"], len(l["txt"])
+        f0, f1 = max(0, round(l["y"] - 1.0 * px)), min(img.shape[0], round(l["y"] + 0.3 * px))
+        z = img[f0:f1] - fondo
+        b = z @ v / float(v @ v)
+        otro = np.abs(z - b[..., None] * v).max(2)
+        b, base = np.clip(b, 0, 1), l["y"] - f0
+        if b.sum() < 1 or float((otro * b).sum() / b.sum()) > COLOR:
+            out += ["color" if b.sum() >= 1 else "falta"] * n
+            continue
+        # la inclinación: la que deja las astas más derechas
+        angulos = np.arange(-6, 27, 1.5)
+        difusa = suave(suave(b))                # si no, gana no moverla, que es lo único que no la emborrona
+        nitidez = [float((_endereza(difusa, g, base).sum(0) ** 2).sum()) for g in angulos]
+        grados = float(angulos[int(np.argmax(nitidez))])
+        recta = _endereza(b, grados, base)
+        cursiva = "Oblique" in l["fuente"] or "Italic" in l["fuente"]
+        juego = letras.LETRAS_EST if l["fuente"] != "Symbol" else "".join(letras.GRIEGAS_EST)
+        # la Courier no se parece a ninguna Noto: tiene remates, como la de libro, y el ancho de la de máquina
+        caras = [l["cara"]] + ([l["cara"].replace("mono", "serif")] if l["cara"].startswith("mono") else [])
+        plantillas = [_plantillas(k, juego, px) for k in caras]
+        aire = letras.AIRE * px * 0.5
+        # al enderezar, la letra se mueve un poco respecto a su casilla: se busca el corrimiento común del renglón
+        mejor = None
+        for corre in np.arange(-0.15, 0.16, 0.05) * px if cursiva else (0.0,):
+            r = []
+            for u, (a, z1) in zip(l["txt"], l["celdas"]):
+                t = _casilla(recta[:, max(0, round(a - aire + corre)):max(1, round(z1 + aire + corre))])
+                if t is None:
+                    r.append("falta")
+                    continue
+                nota = {x: max(float((t[0] * p[x][0]).sum()) - 1.2 * abs(t[1] / px - p[x][1]) - 1.2 * abs((base - t[2]) / px - p[x][2])
+                               - (0.5 * abs(t[3] / px - p[x][3]) if len(plantillas) == 1 else 0) for p in plantillas) for x in juego}
+                orden = sorted(nota, key=nota.get, reverse=True)
+                r.append("" if u in orden[:3] and nota[u] > 0.25 else "otra letra")
+            if mejor is None or r.count("") > mejor.count(""):
+                mejor = r
+        suyas = mejor
+        if suyas.count("") >= RECONOCE * n:
+            suyas = [x if x == "falta" else "" for x in suyas]
+        if (grados < INCLINA) if cursiva else (abs(grados) > INCLINA):
+            suyas = [x or "estilo" for x in suyas]
+        # la negrita, frente a la normal del mismo cuerpo, que va antes
+        densa = float(b.sum()) / px ** 2
+        if "Bold" in l["fuente"]:
+            normal = tinta.get((l["fuente"].split("-")[0], "cursiva" if cursiva else "", l["txt"]))
+            if normal is not None and densa < MAS_TINTA * normal:
+                suyas = [x or "estilo" for x in suyas]
+        else:
+            tinta[l["fuente"].split("-")[0], "cursiva" if cursiva else "", l["txt"]] = densa
+        if DETALLE:
+            print(l["fuente"], round(px), "%.0f grados, %.3f de tinta, %d de %d" % (grados, densa, mejor.count(""), n))
+        out += suyas
+    return out
+
+
+def ruta(corpus, i, fin):
+    return os.path.join(corpus, "p%02d.%s" % (i, fin))
+
+
+def dibujar(lector, i, corpus):
+    """(estado o "", el dibujo o None, segundos)."""
+    with tempfile.TemporaryDirectory(prefix="texto_") as tmp:
+        cmd = arena.comando(lector, ruta(corpus, i, "pdf"), os.path.join(tmp, "c"), [1])
+        estado, _, seg = estabilidad.con_gracia(cmd, LIMITE, MEMORIA_GB)[:3]
+        if estado in ("cierre", "cuelgue", "memoria"):
+            return estado, None, seg
+        try:
+            return "", arena.leer_ppm(os.path.join(tmp, "c_p1.ppm")), seg
+        except Exception:  # no hay dibujo, o está a medias
+            return "error", None, seg
+
+
+def juzgar(img, corpus, i):
+    """(clase de la página, letras bien, letras, {fallo: cuántas})."""
+    ref, d = arena.leer_ppm(ruta(corpus, i, "ppm")), np.load(ruta(corpus, i, "npz"))
+    h = None if "estandar" in d else Hoja(ruta(corpus, i, "npz"))
+    n = len(h.letras) if h else sum(len(l["txt"]) for l in json.loads(str(d["estandar"])))
+    if img is None:
+        return "error", 0, n, {}
+    img, ref = arena.encajar_como(img, ref)
+    if img.shape != ref.shape:
+        return "medidas", 0, n, {}
+    if np.abs(img.astype(int) - img[0, 0]).max() < 8:
+        return "blanco", 0, n, {}
+    c = collections.Counter(h.juzga(img) if h else juzga_estandar(img, d))
+    bien = c.pop("", 0)
+    return "bien" if n - bien <= (max(1, PERDON * n) if h else 0) and "falta" not in c else "mal", bien, n, dict(c)
+
+
+def cargar():
+    if not os.path.exists(RESULTADOS):
+        return {}
+    with open(RESULTADOS) as f:
+        regs = [json.loads(l) for l in f if l.strip()]
+    return {r["lector"]: r for r in sorted(regs, key=lambda r: r["fecha"])}
+
+
+def medir(args):
+    with open(os.path.join(args.corpus, "indice.json")) as f:
+        indice = json.load(f)
+    arena.LADO = indice["lado"]
+    cuales = [p["n"] for p in indice["paginas"]]
+    for l in args.lectores:
+        t0, cmd = time.time(), arena.comando(l, "x.pdf", "x", [1])
+        if cmd is None:
+            print("%-16s no disponible" % l, file=sys.stderr)
+            continue
+        ctx, res = arena.contexto(cmd), []
+        carpeta = arena.carpeta_nueva(l, indice["semilla"], ctx.get("binario"))
+        suya = arena.ruta_medicion(l, carpeta)
+        os.makedirs(suya, exist_ok=True)
+        from PIL import Image
+        with ProcessPoolExecutor(2) as ex:      # se dibuja de una en una; solo se juzga mientras sale la siguiente
+            for i in cuales:
+                estado, img, _ = dibujar(l, i, args.corpus)
+                if img is not None:
+                    Image.fromarray(img).save(os.path.join(suya, "texto_p%02d.webp" % i), lossless=True, method=0)
+                res.append((estado, ex.submit(juzgar, img, args.corpus, i)))
+            res = [(e or r.result()[0], *r.result()[1:]) for e, r in res]
+        reg = {"fecha": datetime.datetime.now().isoformat(timespec="seconds"), "maquina": arena.maquina(), "lector": l, "semilla": indice["semilla"], "lado": arena.LADO,
+               "paginas": len(res), "bien": sum(r[0] == "bien" for r in res), "letras": sum(r[2] for r in res), "letras_bien": sum(r[1] for r in res),
+               "clases": [r[0] for r in res], "por_pagina": [[r[1], r[2]] for r in res], "fallos": [r[3] for r in res], "carpeta": carpeta, **ctx}
+        if args.salida:
+            with open(args.salida, "a") as f:
+                f.write(json.dumps(reg, ensure_ascii=False) + "\n")
+        print("%-16s %2d de %d páginas, %.1f %% de las letras  (%.0f s)" % (l, reg["bien"], len(res), 100 * reg["letras_bien"] / reg["letras"], time.time() - t0), flush=True)
+        if args.detalle:
+            for i, (c, b, n, d) in zip(cuales, res):
+                if c != "bien" or b < n:
+                    print("    %2d %-34s %-8s %d/%d %s" % (i, letras.PLAN[i][1], c, b, n, d))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="orden", required=True)
+    m = sub.add_parser("medir")
+    m.add_argument("--lectores", nargs="+", default=[l for l in arena.LECTORES if l not in arena.SIN_MEDIR])
+    m.add_argument("--corpus", default=CORPUS)
+    m.add_argument("--salida", default=RESULTADOS)
+    m.add_argument("--detalle", action="store_true", help="enseña cada página con algo mal")
+    m.set_defaults(fn=medir)
+    args = ap.parse_args()
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    main()
