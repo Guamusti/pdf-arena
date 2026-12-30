@@ -51,7 +51,7 @@
 
     lector: 'Lettore',
     media: 'Voto',
-    notaTitulo: (a, b) => `${a} di media sugli altri quattro assi × ${b} sulle basi (Comuni, Testo e Reali)`,
+    notaTitulo: (a, b) => `${a} di media sugli altri quattro assi × ${b} sulle basi (Comuni × Testo × Reali)`,
     bien: 'Bene',
     dibujar: 'Disegnare',
     abrir: 'Aprire',
@@ -117,8 +117,8 @@
     resumenIntro: n => `L'arena misura <strong>${n === 7 ? 'sette' : n === 6 ? 'sei' : n === 5 ? 'cinque' : n === 4 ? 'quattro' : n === 3 ? 'tre' : n} cose diverse</strong> di ogni lettore di PDF, e non sono affatto la stessa cosa: un motore può brillare in una e sfracellarsi in un'altra.`,
     resumenBasico: "<strong>Prima, le basi: è davvero un lettore di PDF?</strong> Sono le tre prove che pesano di più, perché moltiplicano tutte le altre.",
     resumenResto: "<strong>E poi il resto: quanto è bravo?</strong> Velocità, resistenza e precisione, dove i bravi si staccano dagli altri.",
-    notaExplica: "<strong>Non tutto vale uguale.</strong> Qui si cercano velocità, resistenza e precisione, ma in lettori veri: programmi che aprono qualsiasi PDF gli si dia e lo disegnano. Un codice che sa solo sbrigare i nostri mostri non è un lettore, per quanto corra. Per questo le basi non si sommano, moltiplicano: chi disegna bene le pagine normali e i PDF reali conserva tutto il voto, chi ne disegna bene metà ne tiene metà, e chi non ne disegna nessuna prende zero, anche se con i mostri è bravissimo.",
-    notaFormula: "Voto = media di Mostri, Interattività, Stabilità e Conformità × media di Comuni, Testo e Reali",
+    notaExplica: "<strong>Non tutto vale uguale.</strong> Qui si cercano velocità, resistenza e precisione, ma in lettori veri: programmi che aprono qualsiasi PDF gli si dia e lo disegnano. Un codice che sa solo sbrigare i nostri mostri non è un lettore, per quanto corra. Per questo le basi non si sommano, moltiplicano: chi disegna bene le pagine normali e i PDF reali conserva tutto il voto, chi ne sbaglia metà in una delle tre prove ne tiene metà, e chi non ne disegna nessuna prende zero, anche se con i mostri è bravissimo. E ognuna moltiplica per conto suo: delle belle foto non coprono delle lettere illeggibili.",
+    notaFormula: "Voto = media di Mostri, Interattività, Stabilità e Conformità × Comuni × Testo × Reali",
     resumenRend: tot => `<a href="#rendimiento"><strong>Mostri</strong></a>: velocità, resistenza e mira contro PDF validi giganteschi, progettati per torturare il visualizzatore. Sono ${tot} prove, e ognuna vale quanto il disegno si avvicina alla risposta calcolata; ciò che arriva tardi, crolla o esce male vale zero.`,
     resumenInter: '<a href="#interactividad"><strong>Interattività</strong></a>: il motivo stesso per cui esiste questo progetto, <em>muoversi con fluidità in un PDF</em>. Misura quanto ci mette a passare pagine, aprire e ingrandire documenti normali presi da internet, rispetto a quello che una persona nota; e, con meno peso, lo scroll e lo zoom nei nostri PDF giganti.',
     resumenCorr: tot => `<a href="#corrientes"><strong>Comuni</strong></a>: pagine <em>normalissime</em>, con quello che c'è in qualsiasi documento (forme, testo, sfumature, immagini, trasparenza), messo a caso. Conta quante su ${tot} escono come devono, per intero. Niente di tutto questo è difficile: basta saper disegnare.`,
@@ -129,7 +129,7 @@
       + (o.I ? `; il più fluido prende un <strong>${o.maxInter}</strong> in interattività` : '')
       + (o.C && o.confPlenos ? `; <strong>${o.confPlenos}</strong> ${o.confPlenos === 1 ? 'lettore disegna' : 'lettori disegnano'} tutte le ${o.CTOT} feature` : '')
       + (o.E && o.estPlenos ? `; <strong>${o.estPlenos}</strong> ${o.estPlenos === 1 ? 'sopravvive' : 'sopravvivono'} a tutti i ${o.ETOT} casi ostili` : '')
-      + `. Ordinato per <strong>Voto</strong>, la media degli altri quattro assi moltiplicata per le basi (Comuni, Testo e Reali); clicca il nome di una colonna per ordinare per essa, o una cifra per saltare alla sua tabella completa.`,
+      + `. Ordinato per <strong>Voto</strong>, la media degli altri quattro assi moltiplicata per le basi (Comuni × Testo × Reali); clicca il nome di una colonna per ordinare per essa, o una cifra per saltare alla sua tabella completa.`,
     radarExplica: ejes => `Ogni contendente è un poligono con un asse per dimensione (${ejes}), ciascuno che va da 0 al centro al 100 % del suo totale alla punta. Più grande è il poligono, migliore è il motore; la sua forma rivela i punti deboli. Clicca un nome nella legenda per nasconderlo, o filtra i lettori in «Lettori», in alto.`,
     radarAria: 'Grafico radar degli assi per lettore',
     radarLeyendaTitulo: 'Clicca per mostrare o nascondere nel grafico',
@@ -143,7 +143,7 @@
     leyResumenMon: '<strong>Mostri</strong>: vicinanza alla risposta corretta, in percentuale; ciò che non disegna, disegna male o arriva tardi vale zero',
     leyResumenInter: '<strong>Interattività</strong>: voto di fluidità nel passare pagine, aprire e ingrandire documenti normali e giganti (più è meglio)',
     leyResumenReal: '<strong>Reali</strong>: percentuale di pagine di PDF altrui che disegna come i lettori maturi',
-    leyResumenMedia: "<strong>Voto</strong>: la media di Mostri, Interattività, Stabilità e Conformità, moltiplicata per le basi (la media di Comuni, Testo e Reali). Correre forte non compensa una pagina normale disegnata male",
+    leyResumenMedia: "<strong>Voto</strong>: la media di Mostri, Interattività, Stabilità e Conformità, moltiplicata per Comuni, per Testo e per Reali. Correre forte non compensa una pagina normale disegnata male",
     desglose: 'Dettaglio per componenti',
     desgloseExplica: 'Come disegna ogni cosa: la media di ciò che azzecca in Conformità, Comuni, Testo e Reali, nelle prove e nelle pagine che la contengono. Una pagina sbagliata conta contro tutto quello che ha dentro, e Documento non si guarda in Reali. <strong>È un’informazione: non cambia il voto</strong>, che conta già quelle prove.',
     comp_texto: 'Testo',
@@ -418,7 +418,7 @@
     limiteCorto: 'limite',
 
     notaTit: 'Correre non serve a niente se non sai disegnare una pagina normale',
-    notaTexto: 'Il voto è la media dei quattro assi difficili moltiplicata per la media delle basi. Un lettore che vola con i mostri ma non sa dipingere bene un triangolo finisce in un nulla di fatto.',
+    notaTexto: 'Il voto è la media dei quattro assi difficili moltiplicata per ognuna delle tre prove di base, e nessuna copre un\'altra. Un lettore che vola con i mostri ma non sa dipingere bene un triangolo finisce in un nulla di fatto.',
     notaEjemplo: (n, luce, bas) => `${n}: ${luce} nel difficile per ${bas} nelle basi.`,
     notaCaida: (n, luce, bas, m) => `Invece ${n} brilla con ${luce} nel difficile, ma nelle basi prende solo ${bas}, e si ferma a ${m}.`,
     loDificil: 'Il difficile',

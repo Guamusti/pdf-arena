@@ -51,7 +51,7 @@
 
     lector: 'Reader',
     media: 'Note',
-    notaTitulo: (a, b) => `${a} im Schnitt der vier anderen Achsen × ${b} bei den Grundlagen (Alltag, Text und Echt)`,
+    notaTitulo: (a, b) => `${a} im Schnitt der vier anderen Achsen × ${b} bei den Grundlagen (Alltag × Text × Echt)`,
     bien: 'Gut',
     dibujar: 'Zeichnen',
     abrir: 'Öffnen',
@@ -117,8 +117,8 @@
     resumenIntro: n => `Die Arena misst <strong>${n === 7 ? 'sieben' : n === 6 ? 'sechs' : n === 5 ? 'fünf' : n === 4 ? 'vier' : n === 3 ? 'drei' : n} verschiedene Dinge</strong> an jedem PDF-Reader, und das sind ganz unterschiedliche Dinge: eine Engine kann in einem glänzen und im anderen auf die Nase fallen.`,
     resumenBasico: "<strong>Zuerst die Grundlagen: Ist das überhaupt ein PDF-Reader?</strong> Diese drei Prüfungen wiegen am schwersten, denn mit ihnen wird alles andere multipliziert.",
     resumenResto: "<strong>Dann der Rest: Wie gut ist er?</strong> Tempo, Ausdauer und Genauigkeit, wo sich die Guten vom Rest absetzen.",
-    notaExplica: "<strong>Nicht alles zählt gleich viel.</strong> Gesucht werden Tempo, Ausdauer und Genauigkeit, aber bei echten Readern: Programmen, die jedes PDF öffnen, das man ihnen vorsetzt, und es zeichnen. Code, der nur unsere Monster erledigen kann, ist kein Reader, egal wie schnell er rennt. Deshalb werden die Grundlagen nicht addiert, sondern multipliziert: Wer normale Seiten und echte PDFs richtig zeichnet, behält seine ganze Note, wer nur die Hälfte richtig zeichnet, behält die Hälfte, und wer keine richtig zeichnet, bekommt eine Null, auch wenn er bei den Monstern glänzt.",
-    notaFormula: "Note = Durchschnitt aus Monster, Interaktivität, Stabilität und Konformität × Durchschnitt aus Alltag, Text und Echt",
+    notaExplica: "<strong>Nicht alles zählt gleich viel.</strong> Gesucht werden Tempo, Ausdauer und Genauigkeit, aber bei echten Readern: Programmen, die jedes PDF öffnen, das man ihnen vorsetzt, und es zeichnen. Code, der nur unsere Monster erledigen kann, ist kein Reader, egal wie schnell er rennt. Deshalb werden die Grundlagen nicht addiert, sondern multipliziert: Wer normale Seiten und echte PDFs richtig zeichnet, behält seine ganze Note, wer in einer der drei Prüfungen die Hälfte verhaut, behält die Hälfte, und wer keine richtig zeichnet, bekommt eine Null, auch wenn er bei den Monstern glänzt. Und jede multipliziert für sich: Schöne Fotos retten keine Buchstaben, die niemand lesen kann.",
+    notaFormula: "Note = Durchschnitt aus Monster, Interaktivität, Stabilität und Konformität × Alltag × Text × Echt",
     resumenRend: tot => `<a href="#rendimiento"><strong>Monster</strong></a>: Tempo, Durchhaltevermögen und Treffsicherheit gegen gigantische gültige PDFs, gebaut um den Viewer zu quälen. Es sind ${tot} Tests, und jeder zählt so viel, wie die Zeichnung der berechneten Antwort nahekommt; was zu spät kommt, abstürzt oder falsch ausfällt, zählt null.`,
     resumenInter: '<a href="#interactividad"><strong>Interaktivität</strong></a>: der eigentliche Daseinsgrund dieses Projekts, <em>sich flüssig durch ein PDF bewegen</em>. Misst, wie lange er zum Umblättern, Öffnen und Vergrößern gewöhnlicher Dokumente aus dem Internet braucht, verglichen mit dem, was ein Mensch bemerkt; und, mit weniger Gewicht, Scrollen und Zoomen in unseren Riesen-PDFs.',
     resumenCorr: tot => `<a href="#corrientes"><strong>Alltag</strong></a>: ganz <em>gewöhnliche</em> Seiten mit dem, was in jedem Dokument steckt (Formen, Text, Verläufe, Bilder, Transparenz), zufällig verteilt. Zählt, wie viele von ${tot} als Ganzes richtig herauskommen. Nichts davon ist schwer: Man muss nur zeichnen können.`,
@@ -129,7 +129,7 @@
       + (o.I ? `; der flüssigste holt <strong>${o.maxInter}</strong> bei der Interaktivität` : '')
       + (o.C && o.confPlenos ? `; <strong>${o.confPlenos}</strong> ${o.confPlenos === 1 ? 'Reader zeichnet' : 'Reader zeichnen'} alle ${o.CTOT} Features` : '')
       + (o.E && o.estPlenos ? `; <strong>${o.estPlenos}</strong> ${o.estPlenos === 1 ? 'übersteht' : 'überstehen'} alle ${o.ETOT} feindseligen Fälle` : '')
-      + `. Sortiert nach der <strong>Note</strong>, dem Durchschnitt der vier anderen Achsen mal den Grundlagen (Alltag, Text und Echt); klick einen Spaltennamen, um danach zu sortieren, oder eine Zahl, um zu ihrer vollständigen Tabelle zu springen.`,
+      + `. Sortiert nach der <strong>Note</strong>, dem Durchschnitt der vier anderen Achsen mal den Grundlagen (Alltag × Text × Echt); klick einen Spaltennamen, um danach zu sortieren, oder eine Zahl, um zu ihrer vollständigen Tabelle zu springen.`,
     radarExplica: ejes => `Jeder Kandidat ist ein Polygon mit einer Achse pro Dimension (${ejes}), jede von 0 in der Mitte bis 100 % ihres Gesamtwerts an der Spitze. Je größer das Polygon, desto besser die Engine; seine Form verrät die Schwachstellen. Klick einen Namen in der Legende, um ihn auszublenden, oder filtere die Reader oben unter „Reader“.`,
     radarAria: 'Radardiagramm der Achsen pro Reader',
     radarLeyendaTitulo: 'Klicken, um im Diagramm ein- oder auszublenden',
@@ -143,7 +143,7 @@
     leyResumenMon: '<strong>Monster</strong>: Nähe zur korrekten Antwort, in Prozent; was nicht, falsch oder zu spät gezeichnet wird, zählt null',
     leyResumenInter: '<strong>Interaktivität</strong>: Flüssigkeitsnote für Umblättern, Öffnen und Vergrößern gewöhnlicher und riesiger Dokumente (mehr ist besser)',
     leyResumenReal: '<strong>Echt</strong>: Anteil der Seiten fremder PDFs, die er so zeichnet wie die reifen Reader',
-    leyResumenMedia: "<strong>Note</strong>: der Durchschnitt aus Monster, Interaktivität, Stabilität und Konformität, multipliziert mit den Grundlagen (dem Durchschnitt aus Alltag, Text und Echt). Tempo macht eine falsch gezeichnete normale Seite nicht wett",
+    leyResumenMedia: "<strong>Note</strong>: der Durchschnitt aus Monster, Interaktivität, Stabilität und Konformität, multipliziert mit Alltag, mit Text und mit Echt. Tempo macht eine falsch gezeichnete normale Seite nicht wett",
     desglose: 'Aufschlüsselung nach Bestandteilen',
     desgloseExplica: 'Wie gut jedes Ding gezeichnet wird: der Durchschnitt der Treffer in Konformität, Alltag, Text und Echt, über die Tests und Seiten, in denen es vorkommt. Eine verpatzte Seite zählt gegen alles, was darauf ist, und Dokument wird bei Echt nicht betrachtet. <strong>Nur zur Information: Die Note ändert sich nicht</strong>, sie zählt diese Tests schon.',
     comp_texto: 'Text',
@@ -417,7 +417,7 @@
     limiteCorto: 'Limit',
 
     notaTit: 'Rennen bringt nichts, wenn du keine normale Seite zeichnen kannst',
-    notaTexto: 'Die Note ist der Durchschnitt der vier schweren Achsen mal dem Durchschnitt der Grundlagen. Ein Reader, der durch die Monster fliegt, aber kein Dreieck richtig malt, landet bei null.',
+    notaTexto: 'Die Note ist der Durchschnitt der vier schweren Achsen, multipliziert mit jeder der drei Grundlagenprüfungen, und keine deckt eine andere. Ein Reader, der durch die Monster fliegt, aber kein Dreieck richtig malt, landet bei null.',
     notaEjemplo: (n, luce, bas) => `${n}: ${luce} beim Schweren mal ${bas} bei den Grundlagen.`,
     notaCaida: (n, luce, bas, m) => `${n} dagegen glänzt mit ${luce} beim Schweren, holt bei den Grundlagen aber nur ${bas} und bleibt bei ${m} hängen.`,
     loDificil: 'Das Schwere',

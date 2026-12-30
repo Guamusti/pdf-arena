@@ -867,3 +867,24 @@ Aquí el color cambia dentro de la misma letra, así que la respuesta es el dibu
 **Tres pruebas más de Conformidad** (239): `guiones_largos` (un patrón de cuarenta números; Xpdf se queda con los veinte primeros), `rayas_en_texto` (SumatraPDF) y `recorte_letra_enorme` (PDFinitivo se queda sin recorte si ningún borde de la letra cae en la página).
 
 **Lo que dijo** (los 54, semilla 980886247; sin contar a los seis últimos, que fallan casi todo): la 106 la fallan 35; los CMaps de Adobe, 19; las CFF con las cuentas sin hacer, 12; el texto escondido, 9; las translúcidas una a una, el estado heredado y los acentos montados de Type 1, 8 cada una; las CFF de tres partes, 7. De las ligaduras, LaminaPDF, Teseo, goPDF y pdfcer no encuentran por su nombre las de tres letras y la «ff», y kret saca cuadraditos en una cursiva. Las letras alternas y la separación variable las hacen bien los 48. Solo TartesoPDF acierta las 46 nuevas. Las notas bajan casi todas entre una y ocho décimas; los cuatro primeros no cambian de puesto y Fiuu-Boom pasa del quinto al séptimo.
+
+### La tercera tanda: Unicode (30-12-2026)
+
+Pedida por el usuario: «todos los edge cases de Unicode, a fuego». Las páginas 144 a 176 (33; el corpus pasa a 177 y 73.444 letras) llevan escrituras antiguas y raras, símbolos, chino de los planos 2 y 3, variantes de un mismo carácter, marcas que se amontonan, tachan o encierran, emojis (de una tinta, juntados, de colores en Type 3, con degradado y transparencia), los caracteres que dan la vuelta al texto y los que no se ven, letras gemelas, textos cuyo `ToUnicode` dice otra cosa que lo que se pinta, códigos UTF-8, UTF-16 y UTF-32, de uno a tres bytes, CMaps que llaman a otros, y Type 3 con otra fuente dentro. Las 144 de antes salen idénticas byte a byte. También preguntó si se probaba la negrita que inventa Word en el chino: sí, y se añadieron dos páginas con los caracteres más cargados (168 y 169).
+
+Los contornos están en `fuentes/unicode.npz` (Noto y Noto Emoji), y los CIDs que usan los CMaps de Adobe, en `fuentes/cids_altos.json` y `cids_raros.json`.
+
+**Lo que hubo que ajustar**:
+
+- Las codificaciones raras estaban al principio repartidas por todas las páginas, y una sola carencia suspendía diez. Cada una tiene ahora la suya (162 a 174), y las demás van con fuentes corrientes.
+- Una TrueType con nombres `uniXXXX` y sin tabla `post` hacía fallar a pdf.js por culpa nuestra: ahora la lleva.
+- Los CIDs delicados (0xFFFF, 0xFEFF…) van siempre, no por sorteo.
+- Los emojis de colores, el mahjong y las letras dentro de letras llevan más margen de color (`tono`): se veían bien y suspendían por el suavizado.
+- Códigos sin letra (172): de los maduros solo la acierta Ghostscript. La norma lo decide (9.7.6.2: si no hay CID, se busca en los rangos `notdef`), así que se queda.
+- Sioyek pierde a ratos emojis de Type 3 (156 y 175). Es suyo: el hilo que extrae el texto reabre el documento, y al acabar lo cierra y deja sin letras a la fuente que está usando el de dibujo. `document.cpp` (v2.0.0) hace los mismos pasos que nuestro adaptador, y sin ese hilo sale bien siempre.
+
+**Lo que dijo** (los 54, semilla 980886247; sin contar a los cuatro que fallan casi todo): 172 la fallan 41; el chino alto con CMaps de Adobe, 26; los CMaps de Adobe raros, 24; los que llaman a otros, 21; la negrita de Word en caracteres cargados, 11. Los símbolos y los emojis los dibujan bien casi todos. Aciertan las 33 reader-core, PelicanoPDF, H1st0ry y Centollo.
+
+### Lo básico multiplica por separado (30-12-2026)
+
+Al ver que esas 33 páginas solo quitaban una o dos décimas, el usuario pidió que el texto pesara más. Una página de Texto valía 0,19 puntos, porque Texto era un tercio de una media. Se le propuso sacar solo Texto de la media y dejar juntos Corrientes y Reales, porque multiplicar los tres castigaba mucho a quien falla en ellos; él preguntó si no era esa la idea del benchmark, y lo era. Desde entonces la nota es la media de los cuatro ejes difíciles × Corrientes × Texto × Reales: una página de Texto cuesta 0,56, y ninguna prueba básica tapa a otra. Los diez primeros no cambian de orden. Suben los que hacen bien lo normal sin brillar en los monstruos (Cove, del 21 al 13; Poppler, del 43 al 36; MuPDF, del 33 al 29) y caen PDFinitivo (del 37 al 47), Anacleto (del 23 al 30) y Parrocha (del 24 al 31). El historial de las fichas se rehízo entero con la fórmula nueva.

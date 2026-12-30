@@ -431,12 +431,13 @@ function seccionResumen() {
   const celdaReal = v => v == null
     ? '<td class="centro lim">—</td>'
     : `<td class="centro media"><a href="#reales" title="${esc(t('realTitulo', v.bien, v.tot))}">${pctFino(v.media)}</a></td>`;
-  // Nota: la media de los ejes de lucimiento, multiplicada por lo básico (la media de páginas corrientes, texto y PDFs reales).
+  // Nota: la media de los ejes de lucimiento, multiplicada por cada eje básico (páginas corrientes, texto y PDFs reales).
   // Dibujar una página normal es la condición para que lo demás cuente, no un mérito más que se compense corriendo.
   const promedio = xs => { const p = xs.filter(x => x != null); return p.length ? p.reduce((a, b) => a + b, 0) / p.length : null; };
+  const producto = xs => { const p = xs.filter(x => x != null); return p.length ? p.reduce((a, b) => a * b, 1) : null; };
   const nota = (mo, e, c, iv, v, co, tx) => {
     const luce = promedio([mo, e == null ? null : e / ETOT, c == null ? null : c / CTOT, iv]);
-    const basico = promedio([v == null ? null : v.media, co == null ? null : co / PTOT, tx == null ? null : tx / XTOT]);
+    const basico = producto([v == null ? null : v.media, co == null ? null : co / PTOT, tx == null ? null : tx / XTOT]);
     return luce == null ? { m: null } : { m: luce * (basico == null ? 1 : basico), luce, basico };
   };
   const filas = ls.map((l, indice) => {
@@ -1372,13 +1373,14 @@ function datosPortada() {
   if (PORTADA) return PORTADA;
   const RTOT = SESIONES.length, ETOT = E ? E.casos.length : 0, CTOT = C ? C.pruebas.length : 0, PTOT = P ? P.paginas : 0, XTOT = X ? X.paginas : 0;
   const prom = xs => { const p = xs.filter(x => x != null); return p.length ? p.reduce((a, b) => a + b, 0) / p.length : null; };
+  const prod = xs => { const p = xs.filter(x => x != null); return p.length ? p.reduce((a, b) => a * b, 1) : null; };
   const lectores = A.lectores.map(l => {
     const o = { id: l.id, n: l.nombre, d: notaLector(l), a: l.autor, r: REPOS[l.id], w: l.web, e: l.emoji || null, m: null, ax: {}, cu: {} };
     o.s = SESIONES.map(s => res(l.id, s.pdf, s.id) || null);
     if (l.emoji) return o;
     const rend = rendBien(l), est = estBien(l), conf = confBien(l), mon = l.emoji ? null : monBien(l), iv = interBien(l), real = realBien(l), corr = corrBien(l), tx = textoBien(l);
     const luce = prom([mon, est == null ? null : est / ETOT, conf == null ? null : conf / CTOT, iv]);
-    const bas = prom([real ? real.media : null, corr == null ? null : corr / PTOT, tx == null ? null : tx / XTOT]);
+    const bas = prod([real ? real.media : null, corr == null ? null : corr / PTOT, tx == null ? null : tx / XTOT]);
     Object.assign(o, {
       luce, bas, m: luce == null ? null : luce * (bas == null ? 1 : bas),
       ax: { rend: mon, inter: iv, corr: corr == null ? null : corr / PTOT, texto: tx == null ? null : tx / XTOT,
@@ -1532,7 +1534,7 @@ function seccionPortada() {
           <span class="nm"><span>${esc(corto(l.n))}</span><span>${t('fichaPuesto', D.pos.get(l.id), D.L.length)}</span></span><i style="--v:${l.m.toFixed(4)};--top:${top.m.toFixed(4)}"></i></a>`).join('')}</div>
         <p class="golpe-t">${t('heroGolpe', `<b>${pc(mejorNav)}</b>`, D.L.filter(l => l.m > mejorNav).length)}</p>
       </div>` : '';
-  const basico = AX.filter(a => a.b).map(a => `<span>${esc(a.n)}</span>`).join('');
+  const basico = AX.filter(a => a.b).map(a => `<span>${esc(a.n)}</span>`).join('<i aria-hidden="true">×</i>');
   return `
 <section class="band hero" id="inicio">
   <div class="wrap">

@@ -51,7 +51,7 @@
 
     lector: 'Lecteur',
     media: 'Note',
-    notaTitulo: (a, b) => `${a} en moyenne sur les quatre autres axes × ${b} sur les bases (Ordinaires, Texte et Réels)`,
+    notaTitulo: (a, b) => `${a} en moyenne sur les quatre autres axes × ${b} sur les bases (Ordinaires × Texte × Réels)`,
     bien: 'Bon',
     dibujar: 'Dessiner',
     abrir: 'Ouvrir',
@@ -117,8 +117,8 @@
     resumenIntro: n => `L'arène mesure <strong>${n === 7 ? 'sept' : n === 6 ? 'six' : n === 5 ? 'cinq' : n === 4 ? 'quatre' : n === 3 ? 'trois' : n} choses différentes</strong> de chaque lecteur de PDF, et ça n'a rien à voir : un moteur peut briller sur l'une et se vautrer sur l'autre.`,
     resumenBasico: "<strong>D'abord, les bases : est-ce bien un lecteur de PDF ?</strong> Ce sont les trois épreuves qui pèsent le plus, car elles multiplient toutes les autres.",
     resumenResto: "<strong>Ensuite, le reste : que vaut-il ?</strong> Vitesse, endurance et précision, là où les bons se détachent des autres.",
-    notaExplica: "<strong>Tout ne compte pas pareil.</strong> On cherche ici la vitesse, l'endurance et la précision, mais chez de vrais lecteurs : des programmes qui ouvrent n'importe quel PDF et le dessinent. Un code qui ne sait qu'expédier nos monstres n'est pas un lecteur, aussi vite qu'il coure. Les bases ne s'ajoutent donc pas, elles multiplient : qui dessine bien les pages normales et les PDF réels garde toute sa note, qui en dessine bien la moitié n'en garde que la moitié, et qui n'en dessine aucune a zéro, même en brillant face aux monstres.",
-    notaFormula: "Note = moyenne de Monstres, Interactivité, Stabilité et Conformité × moyenne d'Ordinaires, de Texte et de Réels",
+    notaExplica: "<strong>Tout ne compte pas pareil.</strong> On cherche ici la vitesse, l'endurance et la précision, mais chez de vrais lecteurs : des programmes qui ouvrent n'importe quel PDF et le dessinent. Un code qui ne sait qu'expédier nos monstres n'est pas un lecteur, aussi vite qu'il coure. Les bases ne s'ajoutent donc pas, elles multiplient : qui dessine bien les pages normales et les PDF réels garde toute sa note, qui rate la moitié d'une seule des trois épreuves n'en garde que la moitié, et qui n'en dessine aucune a zéro, même en brillant face aux monstres. Et chacune multiplie pour son compte : de belles photos ne rachètent pas des lettres illisibles.",
+    notaFormula: "Note = moyenne de Monstres, Interactivité, Stabilité et Conformité × Ordinaires × Texte × Réels",
     resumenRend: tot => `<a href="#rendimiento"><strong>Monstres</strong></a> : vitesse, endurance et précision face à des PDF valides gigantesques, conçus pour torturer le visionneur. Il y a ${tot} épreuves, et chacune vaut ce que le dessin a de proche de la réponse calculée ; ce qui arrive trop tard, plante ou sort faux vaut zéro.`,
     resumenInter: `<a href="#interactividad"><strong>Interactivité</strong></a> : la raison d'être du projet, <em>se déplacer avec fluidité dans un PDF</em>. Mesure le temps qu'il met à tourner les pages, ouvrir et zoomer des documents ordinaires trouvés sur internet, face à ce qu'une personne remarque ; et, avec moins de poids, le défilement et le zoom dans nos PDF géants.`,
     resumenCorr: tot => `<a href="#corrientes"><strong>Ordinaires</strong></a> : des pages <em>tout ce qu'il y a de plus banal</em>, avec ce que contient n'importe quel document (formes, texte, dégradés, images, transparence), placé au hasard. Compte combien, sur ${tot}, sortent comme il faut, en entier. Rien de tout cela n'est difficile : il suffit de savoir dessiner.`,
@@ -129,7 +129,7 @@
       + (o.I ? `; le plus fluide obtient <strong>${o.maxInter}</strong> en interactivité` : '')
       + (o.C && o.confPlenos ? `; <strong>${o.confPlenos}</strong> ${o.confPlenos === 1 ? 'lecteur dessine' : 'lecteurs dessinent'} les ${o.CTOT} fonctionnalités` : '')
       + (o.E && o.estPlenos ? `; <strong>${o.estPlenos}</strong> ${o.estPlenos === 1 ? 'survit' : 'survivent'} aux ${o.ETOT} cas hostiles` : '')
-      + `. Trié par <strong>Note</strong>, la moyenne des quatre autres axes multipliée par les bases (Ordinaires, Texte et Réels) ; cliquez sur le nom d'une colonne pour trier par elle, ou sur un chiffre pour sauter à son tableau complet.`,
+      + `. Trié par <strong>Note</strong>, la moyenne des quatre autres axes multipliée par les bases (Ordinaires × Texte × Réels) ; cliquez sur le nom d'une colonne pour trier par elle, ou sur un chiffre pour sauter à son tableau complet.`,
     radarExplica: ejes => `Chaque concurrent est un polygone avec un axe par dimension (${ejes}), chacun allant de 0 au centre à 100 % de son total à la pointe. Plus le polygone est grand, meilleur est le moteur ; sa forme trahit les points faibles. Cliquez sur un nom de la légende pour le masquer, ou filtrez les lecteurs dans « Lecteurs », en haut.`,
     radarAria: 'Graphique radar des axes par lecteur',
     radarLeyendaTitulo: 'Cliquez pour afficher ou masquer sur le graphique',
@@ -143,7 +143,7 @@
     leyResumenMon: '<strong>Monstres</strong> : proximité avec la bonne réponse, en pourcentage ; ce qui n’est pas dessiné, l’est mal ou arrive trop tard vaut zéro',
     leyResumenInter: `<strong>Interactivité</strong> : note de fluidité pour tourner les pages, ouvrir et zoomer des documents ordinaires et géants (plus il y en a, mieux c'est)`,
     leyResumenReal: '<strong>Réels</strong> : pourcentage de pages de PDF écrits par d\'autres qu\'il dessine comme les lecteurs matures',
-    leyResumenMedia: "<strong>Note</strong> : la moyenne de Monstres, Interactivité, Stabilité et Conformité, multipliée par les bases (la moyenne d'Ordinaires, de Texte et de Réels). Courir vite ne rachète pas une page normale mal dessinée",
+    leyResumenMedia: "<strong>Note</strong> : la moyenne de Monstres, Interactivité, Stabilité et Conformité, multipliée par Ordinaires, par Texte et par Réels. Courir vite ne rachète pas une page normale mal dessinée",
     desglose: 'Détail par composant',
     desgloseExplica: 'Ce que vaut le dessin de chaque chose : la moyenne des réussites en Conformité, Ordinaires, Texte et Réels, sur les épreuves et les pages qui en contiennent. Une page ratée compte contre tout ce qu’elle contient, et Document n’est pas regardé dans Réels. <strong>C’est pour information : la note ne change pas</strong>, elle compte déjà ces épreuves.',
     comp_texto: 'Texte',
@@ -417,7 +417,7 @@
     limiteCorto: 'limite',
 
     notaTit: 'Courir ne sert à rien si on ne sait pas dessiner une page normale',
-    notaTexto: 'La note est la moyenne des quatre axes difficiles multipliée par la moyenne des bases. Un lecteur qui file face aux monstres mais ne sait pas peindre un triangle finit avec des miettes.',
+    notaTexto: 'La note est la moyenne des quatre axes difficiles multipliée par chacune des trois épreuves de base, et aucune n\'en rachète une autre. Un lecteur qui file face aux monstres mais ne sait pas peindre un triangle finit avec des miettes.',
     notaEjemplo: (n, luce, bas) => `${n} : ${luce} sur le difficile × ${bas} sur les bases.`,
     notaCaida: (n, luce, bas, m) => `En revanche, ${n} brille avec ${luce} sur le difficile, mais n'obtient que ${bas} sur les bases, et retombe à ${m}.`,
     loDificil: 'Le difficile',

@@ -76,16 +76,16 @@
     <p class="meta">Ronda de 27 de dezembro de 2026 · 54 leitores · Apple M1 Pro, 32 GB · semente <code>344430630</code></p>
     <div class="entrada">
       <p>A arena mede <strong>sete coisas diferentes</strong> de cada leitor de PDF, e não são nada a mesma coisa: um motor pode brilhar numa e estatelar-se noutra.</p>
-    </div><details class="explica"><summary>Como se mede</summary><p><strong>Nem tudo pontua por igual.</strong> Aqui procura-se velocidade, resistência e precisão, mas em leitores a sério: programas que abrem o PDF que lhes atirarem e o desenham. Um código que só sabe despachar os nossos monstros não é um leitor, por muito que corra. Por isso o básico não soma, multiplica: quem desenha bem as páginas normais e os PDFs reais conserva a nota toda, quem desenha bem metade fica com metade, e quem não desenha nenhuma leva um zero, mesmo que brilhe nos monstros.</p><p class="formula">Nota = média de Monstros, Interatividade, Estabilidade e Conformidade × média de Correntes, Texto e Reais</p><p><strong>Primeiro, o básico: isto é um leitor de PDF?</strong> São as três provas que mais pesam, porque multiplicam todas as outras.</p><ul>
+    </div><details class="explica"><summary>Como se mede</summary><p><strong>Nem tudo pontua por igual.</strong> Aqui procura-se velocidade, resistência e precisão, mas em leitores a sério: programas que abrem o PDF que lhes atirarem e o desenham. Um código que só sabe despachar os nossos monstros não é um leitor, por muito que corra. Por isso o básico não soma, multiplica: quem desenha bem as páginas normais e os PDFs reais conserva a nota toda, quem falha metade numa das três provas fica com metade, e quem não desenha nenhuma leva um zero, mesmo que brilhe nos monstros. E cada uma multiplica por sua conta: umas fotos lindas não tapam umas letras que não se leem.</p><p class="formula">Nota = média de Monstros, Interatividade, Estabilidade e Conformidade × Correntes × Texto × Reais</p><p><strong>Primeiro, o básico: isto é um leitor de PDF?</strong> São as três provas que mais pesam, porque multiplicam todas as outras.</p><ul>
         <li><a href="../../pt/corrientes/"><strong>Correntes</strong></a>: páginas <em>normalíssimas</em>, com o que qualquer documento leva (formas, texto, gradientes, imagens, transparência), colocado ao acaso. Conta quantas de 408 saem como devem, inteiras. Nada disto é difícil: basta saber desenhar.</li>
-        <li><a href="../../pt/texto/"><strong>Texto</strong></a>: se sabe <em>escrever</em>. 144 páginas com 62.223 letras de mais de vinte alfabetos, em negrito, em itálico, em miniatura e em todos os tipos de fonte. Vê-se letra a letra, e conta em quantas páginas saem como devem. Um PDF que não se consegue ler não serve de muito.</li>
+        <li><a href="../../pt/texto/"><strong>Texto</strong></a>: se sabe <em>escrever</em>. 177 páginas com 73.444 letras de mais de vinte alfabetos, em negrito, em itálico, em miniatura e em todos os tipos de fonte. Vê-se letra a letra, e conta em quantas páginas saem como devem. Um PDF que não se consegue ler não serve de muito.</li>
         <li><a href="../../pt/reales/"><strong>Reais</strong></a>: o que faz com PDFs que <em>não fomos nós a escrever</em>. Conta quantas de 2081 páginas, do corpus do pdf.js e de PDFs surpresa da internet, desenha como os leitores maduros. É aqui que se vê quem sabe abrir PDFs e quem só sabe abrir os nossos.</li>
       </ul><p><strong>E depois, o resto: quão bom é?</strong> Velocidade, resistência e precisão, onde os bons se separam dos normais.</p><ul>
         <li><a href="../../pt/rendimiento/"><strong>Monstros</strong></a>: velocidade, resistência e pontaria contra PDFs válidos gigantescos, feitos para torturar o visualizador. São 16 testes, e cada um vale o quão perto fica o desenho da resposta calculada; o que não chega a tempo, cai ou sai mal vale zero.</li>
         <li><a href="../../pt/interactividad/"><strong>Interatividade</strong></a>: toda a razão de ser deste projeto, <em>andar por um PDF com fluidez</em>. Mede quanto demora a passar páginas, abrir e ampliar documentos normais tirados da internet, comparado com o que uma pessoa nota; e, com menos peso, o scroll e o zoom nos nossos PDFs gigantes.</li>
         <li><a href="../../pt/estabilidad/"><strong>Estabilidade</strong></a>: o que acontece com PDFs <em>hostis</em>, estragados de propósito. Conta em quantos de 277 sobrevive sem se despenhar, pendurar nem devorar toda a memória.</li>
         <li><a href="../../pt/conformidad/"><strong>Conformidade</strong></a>: quantas features do ISO 32000 desenha de verdade, com PDFs mínimos e válidos (de 239). Isto é <em>amplitude</em>, o que separa um motor com 20 anos de um escrito num fim de semana.</li>
-      </ul><p class="meta">Em números: o campeão desenha bem <strong>16</strong> dos 16 testes dos monstros, e a melhor nota com eles é <strong>98&nbsp;%</strong>; o mais fluido tira <strong>100&nbsp;%</strong> em interatividade; <strong>7</strong> sobrevivem a todos os 277 casos hostis. Ordenado pela <strong>Nota</strong>, que é a média dos outros quatro eixos multiplicada pelo básico (Correntes, Texto e Reais); clique no nome de uma coluna para ordenar por ela, ou num número para ir à sua tabela completa.</p></details>
+      </ul><p class="meta">Em números: o campeão desenha bem <strong>16</strong> dos 16 testes dos monstros, e a melhor nota com eles é <strong>98&nbsp;%</strong>; o mais fluido tira <strong>100&nbsp;%</strong> em interatividade; <strong>7</strong> sobrevivem a todos os 277 casos hostis. Ordenado pela <strong>Nota</strong>, que é a média dos outros quatro eixos multiplicada pelo básico (Correntes × Texto × Reais); clique no nome de uma coluna para ordenar por ela, ou num número para ir à sua tabela completa.</p></details>
     <div class="selector desglose"><button type="button" data-desglose="tabla" aria-pressed="false">Detalhe por componentes</button></div>
     <div class="desliza"><table class="resumen panorama">
       <thead>
@@ -103,9 +103,9 @@
       </thead>
       <tbody><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/emidevv/emipdf" target="_blank" rel="noopener" title="Repositório do motor">emiPDF 1.2.0</a> <a class="autor" href="https://github.com/emidevv" target="_blank" rel="noopener">(emidevv)</a></th>
-      <td class="centro media" title="99,2&nbsp;% de média nos outros quatro eixos × 99,7&nbsp;% no básico (Correntes, Texto e Reais)">98,9&nbsp;%</td>
+      <td class="centro media" title="99,2&nbsp;% de média nos outros quatro eixos × 98,7&nbsp;% no básico (Correntes × Texto × Reais)">97,9&nbsp;%</td>
       <td class="centro bien"><a href="../../pt/corrientes/">408/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">143/144</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">175/177</a></td>
       <td class="centro media"><a href="../../pt/reales/" title="1979 de 1982 páginas de PDFs reais, como os leitores maduros as desenham">99,8&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,9&nbsp;%</a></td>
@@ -113,9 +113,9 @@
       <td class="centro bien"><a href="../../pt/conformidad/">235/239</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/frank-graimito/GraimitoPDF" target="_blank" rel="noopener" title="Repositório do motor">GraimitoPDF 0.1.6</a> <a class="autor" href="https://github.com/frank-graimito" target="_blank" rel="noopener">(frank-graimito)</a></th>
-      <td class="centro media" title="99,1&nbsp;% de média nos outros quatro eixos × 99,7&nbsp;% no básico (Correntes, Texto e Reais)">98,8&nbsp;%</td>
+      <td class="centro media" title="99,1&nbsp;% de média nos outros quatro eixos × 98,7&nbsp;% no básico (Correntes × Texto × Reais)">97,8&nbsp;%</td>
       <td class="centro bien"><a href="../../pt/corrientes/">408/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">143/144</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">175/177</a></td>
       <td class="centro media"><a href="../../pt/reales/" title="2078 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,9&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,9&nbsp;%</a></td>
@@ -123,29 +123,19 @@
       <td class="centro bien"><a href="../../pt/conformidad/">235/239</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/ect2000/tizona" target="_blank" rel="noopener" title="Repositório do motor">Tizona 0.1.3</a> <a class="autor" href="https://github.com/ect2000" target="_blank" rel="noopener">(ect2000)</a></th>
-      <td class="centro media" title="99,0&nbsp;% de média nos outros quatro eixos × 99,7&nbsp;% no básico (Correntes, Texto e Reais)">98,8&nbsp;%</td>
+      <td class="centro media" title="99,0&nbsp;% de média nos outros quatro eixos × 98,7&nbsp;% no básico (Correntes × Texto × Reais)">97,8&nbsp;%</td>
       <td class="centro bien"><a href="../../pt/corrientes/">408/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">143/144</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">175/177</a></td>
       <td class="centro media"><a href="../../pt/reales/" title="2078 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,9&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,8&nbsp;%</a></td>
       <td class="centro bien"><a href="../../pt/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../pt/conformidad/">235/239</a></td>
     </tr><tr>
-      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/alvarosh15/Nova" target="_blank" rel="noopener" title="Repositório do motor">Nova 0.1.0</a> <a class="autor" href="https://github.com/alvarosh15" target="_blank" rel="noopener">(alvarosh15)</a></th>
-      <td class="centro media" title="98,5&nbsp;% de média nos outros quatro eixos × 99,4&nbsp;% no básico (Correntes, Texto e Reais)">97,9&nbsp;%</td>
-      <td class="centro bien"><a href="../../pt/corrientes/">408/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">142/144</a></td>
-      <td class="centro media"><a href="../../pt/reales/" title="2074 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,7&nbsp;%</a></td>
-      <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">98&nbsp;%</a></td>
-      <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,9&nbsp;%</a></td>
-      <td class="centro bien"><a href="../../pt/estabilidad/">276/277</a></td>
-      <td class="centro bien"><a href="../../pt/conformidad/">230/239</a></td>
-    </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/felipe9962/h1st0ry-pdf" target="_blank" rel="noopener" title="Repositório do motor">H1st0ry 0.1.13</a> <a class="autor" href="https://github.com/felipe9962" target="_blank" rel="noopener">(felipe9962)</a></th>
-      <td class="centro media" title="98,1&nbsp;% de média nos outros quatro eixos × 99,7&nbsp;% no básico (Correntes, Texto e Reais)">97,8&nbsp;%</td>
+      <td class="centro media" title="98,1&nbsp;% de média nos outros quatro eixos × 99,1&nbsp;% no básico (Correntes × Texto × Reais)">97,2&nbsp;%</td>
       <td class="centro bien"><a href="../../pt/corrientes/">408/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">143/144</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">176/177</a></td>
       <td class="centro media"><a href="../../pt/reales/" title="2074 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,7&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,7&nbsp;%</a></td>
@@ -153,74 +143,84 @@
       <td class="centro bien"><a href="../../pt/conformidad/">226/239</a></td>
     </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/byneur/pelicanopdf" target="_blank" rel="noopener" title="Repositório do motor">PelicanoPDF 0.6.1</a> <a class="autor" href="https://github.com/byneur" target="_blank" rel="noopener">(byneur)</a></th>
-      <td class="centro media" title="98,0&nbsp;% de média nos outros quatro eixos × 99,5&nbsp;% no básico (Correntes, Texto e Reais)">97,5&nbsp;%</td>
+      <td class="centro media" title="98,0&nbsp;% de média nos outros quatro eixos × 98,6&nbsp;% no básico (Correntes × Texto × Reais)">96,7&nbsp;%</td>
       <td class="centro bien"><a href="../../pt/corrientes/">406/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">143/144</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">176/177</a></td>
       <td class="centro media"><a href="../../pt/reales/" title="2074 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,7&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,8&nbsp;%</a></td>
       <td class="centro bien"><a href="../../pt/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../pt/conformidad/">225/239</a></td>
     </tr><tr>
-      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/javieratomic/fiuu-boom" target="_blank" rel="noopener" title="Repositório do motor">Fiuu-Boom 0.5.0</a> <a class="autor" href="https://github.com/javieratomic" target="_blank" rel="noopener">(javieratomic)</a></th>
-      <td class="centro media" title="98,3&nbsp;% de média nos outros quatro eixos × 99,2&nbsp;% no básico (Correntes, Texto e Reais)">97,5&nbsp;%</td>
+      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/alvarosh15/Nova" target="_blank" rel="noopener" title="Repositório do motor">Nova 0.1.0</a> <a class="autor" href="https://github.com/alvarosh15" target="_blank" rel="noopener">(alvarosh15)</a></th>
+      <td class="centro media" title="98,5&nbsp;% de média nos outros quatro eixos × 96,8&nbsp;% no básico (Correntes × Texto × Reais)">95,4&nbsp;%</td>
       <td class="centro bien"><a href="../../pt/corrientes/">408/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">141/144</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">172/177</a></td>
+      <td class="centro media"><a href="../../pt/reales/" title="2074 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,7&nbsp;%</a></td>
+      <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">98&nbsp;%</a></td>
+      <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,9&nbsp;%</a></td>
+      <td class="centro bien"><a href="../../pt/estabilidad/">276/277</a></td>
+      <td class="centro bien"><a href="../../pt/conformidad/">230/239</a></td>
+    </tr><tr>
+      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/javieratomic/fiuu-boom" target="_blank" rel="noopener" title="Repositório do motor">Fiuu-Boom 0.5.0</a> <a class="autor" href="https://github.com/javieratomic" target="_blank" rel="noopener">(javieratomic)</a></th>
+      <td class="centro media" title="98,3&nbsp;% de média nos outros quatro eixos × 96,3&nbsp;% no básico (Correntes × Texto × Reais)">94,7&nbsp;%</td>
+      <td class="centro bien"><a href="../../pt/corrientes/">408/408</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">171/177</a></td>
       <td class="centro media"><a href="../../pt/reales/" title="2074 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,7&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,9&nbsp;%</a></td>
       <td class="centro bien"><a href="../../pt/estabilidad/">277/277</a></td>
       <td class="centro bien"><a href="../../pt/conformidad/">228/239</a></td>
     </tr><tr>
-      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/rafadc/sanguina" target="_blank" rel="noopener" title="Repositório do motor">sanguina 0.1.9</a> <a class="autor" href="https://github.com/rafadc" target="_blank" rel="noopener">(rafadc)</a></th>
-      <td class="centro media" title="97,1&nbsp;% de média nos outros quatro eixos × 98,9&nbsp;% no básico (Correntes, Texto e Reais)">96,0&nbsp;%</td>
-      <td class="centro bien"><a href="../../pt/corrientes/">401/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">142/144</a></td>
-      <td class="centro media"><a href="../../pt/reales/" title="2075 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,7&nbsp;%</a></td>
-      <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">97&nbsp;%</a></td>
-      <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,9&nbsp;%</a></td>
-      <td class="centro bien"><a href="../../pt/estabilidad/">268/277</a></td>
-      <td class="centro bien"><a href="../../pt/conformidad/">226/239</a></td>
-    </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/kudedev/centollo-pdf" target="_blank" rel="noopener" title="Repositório do motor">centollo-pdf 2.0.0</a> <a class="autor" href="https://github.com/kudedev" target="_blank" rel="noopener">(kudedev)</a></th>
-      <td class="centro media" title="96,6&nbsp;% de média nos outros quatro eixos × 99,2&nbsp;% no básico (Correntes, Texto e Reais)">95,8&nbsp;%</td>
+      <td class="centro media" title="96,6&nbsp;% de média nos outros quatro eixos × 97,8&nbsp;% no básico (Correntes × Texto × Reais)">94,5&nbsp;%</td>
       <td class="centro bien"><a href="../../pt/corrientes/">408/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">142/144</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">175/177</a></td>
       <td class="centro media"><a href="../../pt/reales/" title="2059 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">97&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99&nbsp;%</a></td>
       <td class="centro bien"><a href="../../pt/estabilidad/">269/277</a></td>
       <td class="centro bien"><a href="../../pt/conformidad/">221/239</a></td>
     </tr><tr>
+      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/rafadc/sanguina" target="_blank" rel="noopener" title="Repositório do motor">sanguina 0.1.9</a> <a class="autor" href="https://github.com/rafadc" target="_blank" rel="noopener">(rafadc)</a></th>
+      <td class="centro media" title="97,1&nbsp;% de média nos outros quatro eixos × 96,3&nbsp;% no básico (Correntes × Texto × Reais)">93,5&nbsp;%</td>
+      <td class="centro bien"><a href="../../pt/corrientes/">401/408</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">174/177</a></td>
+      <td class="centro media"><a href="../../pt/reales/" title="2075 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,7&nbsp;%</a></td>
+      <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">97&nbsp;%</a></td>
+      <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,9&nbsp;%</a></td>
+      <td class="centro bien"><a href="../../pt/estabilidad/">268/277</a></td>
+      <td class="centro bien"><a href="../../pt/conformidad/">226/239</a></td>
+    </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/Guamusti/lince" target="_blank" rel="noopener" title="Repositório do motor">Lince 0.1.0</a> <a class="autor" href="https://github.com/Guamusti" target="_blank" rel="noopener">(Guamusti)</a></th>
-      <td class="centro media" title="96,0&nbsp;% de média nos outros quatro eixos × 99,1&nbsp;% no básico (Correntes, Texto e Reais)">95,2&nbsp;%</td>
+      <td class="centro media" title="96,0&nbsp;% de média nos outros quatro eixos × 96,0&nbsp;% no básico (Correntes × Texto × Reais)">92,1&nbsp;%</td>
       <td class="centro bien"><a href="../../pt/corrientes/">406/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">142/144</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">172/177</a></td>
       <td class="centro media"><a href="../../pt/reales/" title="2065 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">98&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99&nbsp;%</a></td>
       <td class="centro bien"><a href="../../pt/estabilidad/">270/277</a></td>
       <td class="centro bien"><a href="../../pt/conformidad/">214/239</a></td>
     </tr><tr>
+      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/anomalyco/darkline" target="_blank" rel="noopener" title="Repositório do motor">Darkline 1133152</a></th>
+      <td class="centro media" title="93,3&nbsp;% de média nos outros quatro eixos × 95,4&nbsp;% no básico (Correntes × Texto × Reais)">89,1&nbsp;%</td>
+      <td class="centro bien"><a href="../../pt/corrientes/">399/408</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">173/177</a></td>
+      <td class="centro media"><a href="../../pt/reales/" title="2078 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,9&nbsp;%</a></td>
+      <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 14 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">84&nbsp;%</a></td>
+      <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99&nbsp;%</a></td>
+      <td class="centro bien"><a href="../../pt/estabilidad/">265/277</a></td>
+      <td class="centro bien"><a href="../../pt/conformidad/">227/239</a></td>
+    </tr><tr>
       <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/antooro/goPDF" target="_blank" rel="noopener" title="Repositório do motor">goPDF 0.1.8</a> <a class="autor" href="https://github.com/antooro" target="_blank" rel="noopener">(antooro)</a></th>
-      <td class="centro media" title="97,1&nbsp;% de média nos outros quatro eixos × 97,5&nbsp;% no básico (Correntes, Texto e Reais)">94,7&nbsp;%</td>
+      <td class="centro media" title="97,1&nbsp;% de média nos outros quatro eixos × 91,7&nbsp;% no básico (Correntes × Texto × Reais)">89,0&nbsp;%</td>
       <td class="centro bien"><a href="../../pt/corrientes/">392/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">139/144</a></td>
+      <td class="centro bien"><a href="../../pt/texto/">169/177</a></td>
       <td class="centro media"><a href="../../pt/reales/" title="2080 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,9&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">97&nbsp;%</a></td>
       <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99,8&nbsp;%</a></td>
       <td class="centro bien"><a href="../../pt/estabilidad/">271/277</a></td>
       <td class="centro bien"><a href="../../pt/conformidad/">224/239</a></td>
-    </tr><tr>
-      <th scope="row" class="izq lector fija"><a class="motor" href="https://github.com/albumon/colibri-pdf" target="_blank" rel="noopener" title="Repositório do motor">Colibrí 1.3.0</a> <a class="autor" href="https://github.com/albumon" target="_blank" rel="noopener">(albumon)</a></th>
-      <td class="centro media" title="96,3&nbsp;% de média nos outros quatro eixos × 97,8&nbsp;% no básico (Correntes, Texto e Reais)">94,1&nbsp;%</td>
-      <td class="centro bien"><a href="../../pt/corrientes/">388/408</a></td>
-      <td class="centro bien"><a href="../../pt/texto/">142/144</a></td>
-      <td class="centro media"><a href="../../pt/reales/" title="2072 de 2081 páginas de PDFs reais, como os leitores maduros as desenham">99,6&nbsp;%</a></td>
-      <td class="centro media"><a href="../../pt/rendimiento/" title="Desenha bem 16 dos 16 testes; cada um vale o quão perto fica da resposta correta, e os restantes valem zero">94&nbsp;%</a></td>
-      <td class="centro media"><a href="../../pt/interactividad/" title="Fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes">99&nbsp;%</a></td>
-      <td class="centro bien"><a href="../../pt/estabilidad/">277/277</a></td>
-      <td class="centro bien"><a href="../../pt/conformidad/">219/239</a></td>
     </tr></tbody>
     </table></div>
     <p class="meta">Cada concorrente é um polígono com um eixo por dimensão (Correntes · Texto · Reais · Monstros · Interatividade · Estabilidade · Conformidade), cada um do 0 no centro aos 100 % do seu total na ponta. Quanto maior o polígono, melhor o motor; a sua forma denuncia os pontos fracos. Clique num nome da legenda para o ocultar, ou filtre leitores em «Leitores», lá em cima.</p>
@@ -231,13 +231,13 @@
         <button type="button" data-radar="todos" aria-pressed="false">Ver todos</button>
       </div>
     </div>
-    <div class="radar-uno-wrap"><div class="radar-uno"></div><ul class="radar-leg"><li class="radar-leg-it" data-radar-lector="emipdf" title="Clique para mostrar ou ocultar no gráfico"><button type="button" aria-pressed="true"><i></i>emiPDF 1.2.0 <span>98,9&nbsp;%</span></button></li><li class="radar-leg-it" data-radar-lector="graimitopdf" title="Clique para mostrar ou ocultar no gráfico"><button type="button" aria-pressed="true"><i></i>GraimitoPDF 0.1.6 <span>98,8&nbsp;%</span></button></li><li class="radar-leg-it" data-radar-lector="tizona" title="Clique para mostrar ou ocultar no gráfico"><button type="button" aria-pressed="true"><i style="background:#c9a400"></i>Tizona 0.1.3 <span>98,8&nbsp;%</span></button></li><li class="radar-leg-it" data-radar-lector="nova" title="Clique para mostrar ou ocultar no gráfico"><button type="button" aria-pressed="true"><i></i>Nova 0.1.0 <span>97,9&nbsp;%</span></button></li><li class="radar-leg-it" data-radar-lector="h1st0ry" title="Clique para mostrar ou ocultar no gráfico"><button type="button" aria-pressed="true"><i style="background:#8a8a8a"></i>H1st0ry 0.1.13 <span>97,8&nbsp;%</span></button></li></ul></div>
+    <div class="radar-uno-wrap"><div class="radar-uno"></div><ul class="radar-leg"><li class="radar-leg-it" data-radar-lector="emipdf" title="Clique para mostrar ou ocultar no gráfico"><button type="button" aria-pressed="true"><i></i>emiPDF 1.2.0 <span>97,9&nbsp;%</span></button></li><li class="radar-leg-it" data-radar-lector="graimitopdf" title="Clique para mostrar ou ocultar no gráfico"><button type="button" aria-pressed="true"><i></i>GraimitoPDF 0.1.6 <span>97,8&nbsp;%</span></button></li><li class="radar-leg-it" data-radar-lector="tizona" title="Clique para mostrar ou ocultar no gráfico"><button type="button" aria-pressed="true"><i style="background:#c9a400"></i>Tizona 0.1.3 <span>97,8&nbsp;%</span></button></li><li class="radar-leg-it" data-radar-lector="h1st0ry" title="Clique para mostrar ou ocultar no gráfico"><button type="button" aria-pressed="true"><i></i>H1st0ry 0.1.13 <span>97,2&nbsp;%</span></button></li><li class="radar-leg-it" data-radar-lector="pelicanopdf" title="Clique para mostrar ou ocultar no gráfico"><button type="button" aria-pressed="true"><i style="background:#8a8a8a"></i>PelicanoPDF 0.6.1 <span>96,7&nbsp;%</span></button></li></ul></div>
     <ul class="leyenda">
       <li><span class="bien" style="padding:0 .3em">N/M</span> testes superados nesse eixo (mais é melhor) · <span class="lim">—</span> esse eixo não o mede</li>
       <li><strong>Monstros</strong>: proximidade à resposta correta, em percentagem; o que não desenha, desenha mal ou não chega a tempo vale zero</li>
       <li><strong>Interatividade</strong>: nota de fluidez ao passar páginas, abrir e ampliar documentos normais e gigantes (mais é melhor)</li>
       <li><strong>Reais</strong>: percentagem de páginas de PDFs alheios que desenha como os leitores maduros</li>
-      <li><strong>Nota</strong>: a média de Monstros, Interatividade, Estabilidade e Conformidade, multiplicada pelo básico (a média de Correntes, Texto e Reais). Correr muito não compensa desenhar mal uma página normal</li>
+      <li><strong>Nota</strong>: a média de Monstros, Interatividade, Estabilidade e Conformidade, multiplicada por Correntes, por Texto e por Reais. Correr muito não compensa desenhar mal uma página normal</li>
     </ul></div></main>
 <footer id="pie">
   <div class="wrap">

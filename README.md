@@ -44,7 +44,7 @@ Y lo básico no suma, **multiplica**:
 
 ```
 nota = media(Monstruos, Interactividad, Estabilidad, Conformidad)
-       × media(Páginas corrientes, Texto, PDFs reales)
+       × Páginas corrientes × Texto × PDFs reales
 ```
 
 Con un 90 % en lo demás, la nota queda así:
@@ -52,11 +52,13 @@ Con un 90 % en lo demás, la nota queda así:
 | Lo básico | Nota |
 |---|---|
 | lo dibuja todo bien | 90 % |
-| dibuja bien la mitad | 45 % |
+| falla la mitad en una de las tres pruebas | 45 % |
+| falla la mitad en las tres | 11 % |
 | no dibuja bien nada | 0 % |
 
 ¿Por qué? Porque con una media de toda la vida, el que bordaba los monstruos y no sabía pintar un triángulo acababa por
-encima de lectores que llevan veinte años abriendo PDFs. Correr mucho no compensa dibujar mal una página normal. Primero
+encima de lectores que llevan veinte años abriendo PDFs. Y cada prueba básica multiplica por su cuenta, para que ninguna
+tape a otra: de poco sirve bordar las fotos si no se leen las letras. Correr mucho no compensa dibujar mal una página normal. Primero
 aprende a dibujar, y luego hablamos de velocidad.
 
 ## Uso
@@ -246,7 +248,9 @@ Un PDF es, sobre todo, letras, y un lector que no sabe escribir no es un lector.
 
 Hay también letras vestidas (con sombra, con degradado, translúcidas, tachadas o subrayadas una sí y una no), textos con truco (en círculo, en espejo, con el espacio entre letras cambiando de una a otra) y ligaduras en todos los estilos, incluidas las flechas de las fuentes de programar (Fira Code).
 
-La respuesta sale de esos mismos contornos, con numpy y sin ningún motor, y se juzga letra a letra: que esté, que sea la suya y no una parecida (la O y el 0, 己 y 已), que no le falte un acento, que no salga borrosa ni engordada, y que la negrita y la cursiva se noten. El suavizado y un píxel de más o de menos no cuentan. Una página vale si no falta ninguna letra y no están mal más de dos de cada cien. Los lectores maduros las aciertan casi todas. Lo más fallado: fundir las letras translúcidas que se pisan, como manda la norma, las tablas de caracteres asiáticos de Adobe, el ruso y el griego guardados por el nombre de cada letra, la fuente Symbol y la negrita que inventa Word.
+Y Unicode a fuego: jeroglíficos, cuneiforme, runas, chino de los planos 2 y 3, marcas amontonadas o que encierran a otra letra, emojis (juntados, a todo color y con degradado), los caracteres que dan la vuelta al texto y los que no se ven, letras gemelas, y códigos en UTF-8, UTF-16 y UTF-32, de longitud mezclada o con tablas que llaman a otras (`letras_unicode.py`).
+
+La respuesta sale de esos mismos contornos, con numpy y sin ningún motor, y se juzga letra a letra: que esté, que sea la suya y no una parecida (la O y el 0, 己 y 已), que no le falte un acento, que no salga borrosa ni engordada, y que la negrita y la cursiva se noten. El suavizado y un píxel de más o de menos no cuentan. Una página vale si no falta ninguna letra y no están mal más de dos de cada cien. Los lectores maduros las aciertan casi todas. Lo más fallado: los códigos sin letra, que la norma manda pintar con la de repuesto, fundir las letras translúcidas que se pisan, las tablas de caracteres asiáticos de Adobe, el ruso y el griego guardados por el nombre de cada letra, la fuente Symbol y la negrita que inventa Word.
 
 ```sh
 python3 letras.py                             # el corpus y sus respuestas, en ./out/letras (--semilla N)

@@ -216,11 +216,12 @@ nav.sec a:hover, nav.sec a.on { color: var(--ink); background: var(--field); }
 @media (max-width: 860px) { .banda-nota .wrap { grid-template-columns: minmax(0, 1fr); } }
 .banda-nota p { max-width: 56ch; font-size: 17px; }
 .banda-nota p + p { margin-top: 14px; }
-.eq { display: grid; grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; }
+.eq { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.12fr) auto auto; gap: 8px; align-items: center; }
 @media (max-width: 560px) { .eq { grid-template-columns: minmax(0, 1fr); } .eq .op { text-align: center; } }
 .blk { border: 2px solid currentColor; border-radius: 14px; padding: 16px; display: grid; gap: 8px; }
 .blk h3 { font-size: 17px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips i { font-style: normal; align-self: center; }
 .chips span { font-size: 13px; font-weight: 600; border-radius: 6px; padding: 3px 8px; background: color-mix(in srgb, currentColor 12%, transparent); }
 .op { font-family: Archivo, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; }
 .res { white-space: nowrap; font-family: Archivo, sans-serif; font-stretch: 118%; font-weight: 900; font-size: clamp(40px, 5vw, 60px); line-height: 1; }

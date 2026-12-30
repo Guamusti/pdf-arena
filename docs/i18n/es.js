@@ -117,7 +117,7 @@
 
     lector: 'Lector',
     media: 'Nota',
-    notaTitulo: (a, b) => `${a} de media en los otros cuatro ejes × ${b} en lo básico (Corrientes, Texto y Reales)`,
+    notaTitulo: (a, b) => `${a} de media en los otros cuatro ejes × ${b} en lo básico (Corrientes × Texto × Reales)`,
     bien: 'Bien',
     dibujar: 'Dibujar',
     abrir: 'Abrir',
@@ -183,8 +183,8 @@
     resumenIntro: n => `La arena mide <strong>${n === 7 ? 'siete' : n === 6 ? 'seis' : n === 5 ? 'cinco' : n === 4 ? 'cuatro' : n} cosas distintas</strong> de cada lector de PDF, y no son lo mismo: un motor puede destacar en una y flojear en otra.`,
     resumenBasico: "<strong>Primero, lo básico: ¿esto es un lector de PDF?</strong> Son las tres pruebas que más pesan, porque multiplican a todas las demás.",
     resumenResto: "<strong>Y después, lo demás: ¿cómo de bueno es?</strong> Velocidad, aguante y precisión, donde los buenos se separan de los normales.",
-    notaExplica: "<strong>No todo puntúa igual.</strong> Aquí se busca velocidad, aguante y precisión, pero en lectores de verdad: programas que abren el PDF que les eches y lo dibujan. Un código que solo sabe ventilarse nuestros monstruos no es un lector, por mucho que corra. Por eso lo básico no suma, multiplica: quien dibuja bien las páginas normales y los PDFs reales conserva toda su nota, quien dibuja bien la mitad se queda con la mitad, y quien no dibuja ninguna tiene un cero, aunque borde los monstruos.",
-    notaFormula: "Nota = media de Monstruos, Interactividad, Estabilidad y Conformidad × media de Corrientes, Texto y Reales",
+    notaExplica: "<strong>No todo puntúa igual.</strong> Aquí se busca velocidad, aguante y precisión, pero en lectores de verdad: programas que abren el PDF que les eches y lo dibujan. Un código que solo sabe ventilarse nuestros monstruos no es un lector, por mucho que corra. Por eso lo básico no suma, multiplica: quien dibuja bien las páginas normales y los PDFs reales conserva toda su nota, quien falla la mitad en una de las tres pruebas se queda con la mitad, y quien no dibuja ninguna tiene un cero, aunque borde los monstruos. Y cada una multiplica por su cuenta: bordar las fotos no tapa que no se lean las letras.",
+    notaFormula: "Nota = media de Monstruos, Interactividad, Estabilidad y Conformidad × Corrientes × Texto × Reales",
     resumenRend: tot => `<a href="#rendimiento"><strong>Monstruos</strong></a>: velocidad, aguante y puntería con PDFs válidos gigantescos, diseñados para torturar al visor. Son ${tot} pruebas, y cada una vale lo cerca que queda el dibujo de la respuesta calculada; lo que no llega a tiempo, se cae o sale mal vale cero.`,
     resumenInter: '<a href="#interactividad"><strong>Interactividad</strong></a>: la razón de ser del proyecto, <em>ir fluido por un PDF</em>. Mide lo que tarda en pasar páginas, abrir y ampliar documentos normales sacados de internet, comparado con lo que una persona nota; y, con menos peso, el scroll y el zoom en nuestros PDFs gigantes.',
     resumenCorr: tot => `<a href="#corrientes"><strong>Corrientes</strong></a>: páginas <em>normalitas</em>, con lo que lleva cualquier documento (formas, texto, degradados, imágenes, transparencia), colocado al azar. Cuenta cuántas de ${tot} salen como deben, enteras. Nada de esto es difícil: solo hay que saber dibujar.`,
@@ -195,7 +195,7 @@
       + (o.I ? `; el más fluido saca un <strong>${o.maxInter}</strong> de interactividad` : '')
       + (o.C && o.confPlenos ? `; <strong>${o.confPlenos}</strong> ${o.confPlenos === 1 ? 'lector dibuja' : 'lectores dibujan'} las ${o.CTOT} features` : '')
       + (o.E && o.estPlenos ? `; <strong>${o.estPlenos}</strong> aguantan los ${o.ETOT} casos hostiles` : '')
-      + `. Ordenado por la <strong>Nota</strong>, que es la media de los otros cuatro ejes multiplicada por lo básico (Corrientes, Texto y Reales); pulsa el nombre de una columna para ordenar por ella, o una cifra para ir a su tabla completa.`,
+      + `. Ordenado por la <strong>Nota</strong>, que es la media de los otros cuatro ejes multiplicada por Corrientes, por Texto y por Reales; pulsa el nombre de una columna para ordenar por ella, o una cifra para ir a su tabla completa.`,
     radarExplica: ejes => `Cada contrincante es un polígono con un eje por dimensión (${ejes}), cada uno de centro a vértice del 0 al 100 % de su total. Cuanto más grande el polígono, mejor el motor; su forma enseña los puntos flacos. Pulsa un nombre de la leyenda para ocultarlo, o filtra lectores en «Lectores», arriba.`,
     radarAria: 'Radar de los ejes por lector',
     radarLeyendaTitulo: 'Pulsa para mostrar u ocultar en el gráfico',
@@ -209,7 +209,7 @@
     leyResumenMon: '<strong>Monstruos</strong>: porcentaje de cercanía a la respuesta correcta; lo que no dibuja, dibuja mal o no llega a tiempo vale cero',
     leyResumenInter: '<strong>Interactividad</strong>: nota de fluidez al pasar páginas, abrir y ampliar documentos normales y gigantes (más es mejor)',
     leyResumenReal: '<strong>Reales</strong>: porcentaje de páginas de PDFs ajenos que dibuja como los lectores maduros',
-    leyResumenMedia: "<strong>Nota</strong>: la media de Monstruos, Interactividad, Estabilidad y Conformidad, multiplicada por lo básico (la media de Corrientes, Texto y Reales). Correr mucho no compensa dibujar mal una página normal",
+    leyResumenMedia: "<strong>Nota</strong>: la media de Monstruos, Interactividad, Estabilidad y Conformidad, multiplicada por Corrientes, por Texto y por Reales. Correr mucho no compensa dibujar mal una página normal",
     desglose: 'Desglose por componentes',
     desgloseExplica: 'Qué tal dibuja cada cosa: la media de lo que acierta en Conformidad, Corrientes, Texto y Reales con las pruebas y páginas que la llevan. Una página que sale mal cuenta en todo lo que lleva dentro, y Documento no se mira en Reales. <strong>Es información: no cambia la nota</strong>, que ya cuenta esas pruebas.',
     comp_texto: 'Texto',
@@ -483,7 +483,7 @@
     limiteCorto: 'límite',
 
     notaTit: 'Correr no sirve de nada si no sabes dibujar una página normal',
-    notaTexto: 'La nota es la media de los cuatro ejes difíciles multiplicada por la media de lo básico. Un lector que vuela con los monstruos pero no pinta bien un triángulo se queda en nada.',
+    notaTexto: 'La nota es la media de los cuatro ejes difíciles multiplicada por cada una de las tres pruebas básicas, y ninguna tapa a otra. Un lector que vuela con los monstruos pero no pinta bien un triángulo se queda en nada.',
     notaEjemplo: (n, luce, bas) => `${n}: ${luce} en lo difícil por ${bas} en lo básico.`,
     notaCaida: (n, luce, bas, m) => `En cambio, ${n} brilla con un ${luce} en lo difícil, pero solo saca un ${bas} en lo básico, y se queda en un ${m}.`,
     loDificil: 'Lo difícil',

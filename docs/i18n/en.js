@@ -51,7 +51,7 @@
 
     lector: 'Reader',
     media: 'Score',
-    notaTitulo: (a, b) => `${a} on average across the other four axes × ${b} on the basics (Everyday, Text and Real)`,
+    notaTitulo: (a, b) => `${a} on average across the other four axes × ${b} on the basics (Everyday × Text × Real)`,
     bien: 'Good',
     dibujar: 'Render',
     abrir: 'Open',
@@ -117,8 +117,8 @@
     resumenIntro: n => `The arena measures <strong>${n === 7 ? 'seven' : n === 6 ? 'six' : n === 5 ? 'five' : n === 4 ? 'four' : n === 3 ? 'three' : n} different things</strong> about every PDF reader, and they are not the same thing at all: an engine can shine in one and faceplant in another.`,
     resumenBasico: "<strong>First, the basics: is this a PDF reader at all?</strong> These three tests weigh the most, because they multiply all the others.",
     resumenResto: "<strong>Then, everything else: how good is it?</strong> Speed, endurance and precision, where the good ones pull away from the rest.",
-    notaExplica: "<strong>Not everything counts the same.</strong> We're after speed, endurance and precision, but in real readers: programs that open whatever PDF you throw at them and draw it. Code that only knows how to polish off our monsters is not a reader, however fast it runs. That's why the basics don't add, they multiply: draw ordinary pages and real PDFs well and you keep your whole score, draw half of them well and you keep half, draw none and you get a zero, even if you ace the monsters.",
-    notaFormula: "Score = average of Monsters, Interactivity, Stability and Conformance × average of Everyday, Text and Real",
+    notaExplica: "<strong>Not everything counts the same.</strong> We're after speed, endurance and precision, but in real readers: programs that open whatever PDF you throw at them and draw it. Code that only knows how to polish off our monsters is not a reader, however fast it runs. That's why the basics don't add, they multiply: draw ordinary pages and real PDFs well and you keep your whole score, fail half of any one of the three tests and you keep half, draw none and you get a zero, even if you ace the monsters. And each one multiplies on its own: gorgeous photos don't make up for letters nobody can read.",
+    notaFormula: "Score = average of Monsters, Interactivity, Stability and Conformance × Everyday × Text × Real",
     resumenRend: tot => `<a href="#rendimiento"><strong>Monsters</strong></a>: speed, stamina and aim against gigantic valid PDFs designed to torture the viewer. There are ${tot} tests, and each is worth how close the drawing gets to the computed answer; whatever runs late, crashes or comes out wrong is worth zero.`,
     resumenInter: '<a href="#interactividad"><strong>Interactivity</strong></a>: the whole reason this project exists, <em>moving smoothly through a PDF</em>. Measures how long it takes to flip pages, open and zoom ordinary documents found on the internet, against what a person can actually notice; and, with less weight, scrolling and zooming in our own giant PDFs.',
     resumenCorr: tot => `<a href="#corrientes"><strong>Everyday</strong></a>: perfectly <em>ordinary</em> pages, with what any document carries (shapes, text, gradients, images, transparency), placed at random. Counts how many of ${tot} come out right, whole. None of it is hard: you just have to know how to draw.`,
@@ -129,7 +129,7 @@
       + (o.I ? `; the smoothest gets <strong>${o.maxInter}</strong> on interactivity` : '')
       + (o.C && o.confPlenos ? `; <strong>${o.confPlenos}</strong> ${o.confPlenos === 1 ? 'reader draws' : 'readers draw'} all ${o.CTOT} features` : '')
       + (o.E && o.estPlenos ? `; <strong>${o.estPlenos}</strong> ${o.estPlenos === 1 ? 'survives' : 'survive'} all ${o.ETOT} hostile cases` : '')
-      + `. Sorted by <strong>Score</strong>, the average of the other four axes multiplied by the basics (Everyday, Text and Real); click a column name to sort by it, or a number to jump to its full table.`,
+      + `. Sorted by <strong>Score</strong>, the average of the other four axes multiplied by the basics (Everyday × Text × Real); click a column name to sort by it, or a number to jump to its full table.`,
     radarExplica: ejes => `Each contender is a polygon with one axis per dimension (${ejes}), each running from 0 at the center to 100 % of its total at the tip. The bigger the polygon, the better the engine; its shape gives away the weak spots. Click a name in the legend to hide it, or filter readers under “Readers”, at the top.`,
     radarAria: 'Radar chart of the axes per reader',
     radarLeyendaTitulo: 'Click to show or hide on the chart',
@@ -143,7 +143,7 @@
     leyResumenMon: '<strong>Monsters</strong>: closeness to the correct answer, in percent; anything not drawn, drawn wrong or late is worth zero',
     leyResumenInter: '<strong>Interactivity</strong>: smoothness score for flipping pages, opening and zooming ordinary and giant documents (more is better)',
     leyResumenReal: '<strong>Real</strong>: percentage of pages from other people\'s PDFs drawn the way the mature readers do',
-    leyResumenMedia: "<strong>Score</strong>: the average of Monsters, Interactivity, Stability and Conformance, multiplied by the basics (the average of Everyday, Text and Real). Being fast doesn't make up for botching an ordinary page",
+    leyResumenMedia: "<strong>Score</strong>: the average of Monsters, Interactivity, Stability and Conformance, multiplied by Everyday, by Text and by Real. Being fast doesn't make up for botching an ordinary page",
     desglose: 'Breakdown by component',
     desgloseExplica: 'How well each thing gets drawn: the average of what comes out right in Conformance, Everyday, Text and Real, over the tests and pages that contain it. A botched page counts against everything on it, and Document isn’t looked at in Real. <strong>For information only: it doesn’t change the score</strong>, which already counts those tests.',
     comp_texto: 'Text',
@@ -417,7 +417,7 @@
     limiteCorto: 'limit',
 
     notaTit: "Speed is worthless if you can't draw an ordinary page",
-    notaTexto: "The score is the average of the four hard axes multiplied by the average of the basics. A reader that flies through the monsters but can't paint a triangle properly ends up with nothing.",
+    notaTexto: "The score is the average of the four hard axes multiplied by each of the three basic tests, and none of them covers for another. A reader that flies through the monsters but can't paint a triangle properly ends up with nothing.",
     notaEjemplo: (n, luce, bas) => `${n}: ${luce} on the hard stuff times ${bas} on the basics.`,
     notaCaida: (n, luce, bas, m) => `${n}, on the other hand, shines with ${luce} on the hard stuff but only gets ${bas} on the basics, and ends up with ${m}.`,
     loDificil: 'The hard stuff',

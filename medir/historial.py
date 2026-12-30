@@ -4,7 +4,7 @@
     python3 medir/historial.py [--todo]
 
 Recorre los commits de la rama (solo la línea principal) que cambian los datos de la web desde DESDE, el primero con la
-fórmula de hoy (lo básico multiplica la nota), y con cada uno pinta la web en un Chrome sin ventana: los datos de
+fórmula de hoy (lo básico multiplica la nota; desde el 30-12-2026, cada eje por separado), y con cada uno pinta la web en un Chrome sin ventana: los datos de
 entonces con el visor.js de ahora, que calcula la nota (datosPortada), y la Interactividad, que viene calculada en los datos,
 se rehace con los límites de ahora (`rehacer_inter`). Así la nota sale siempre con las reglas de hoy;
 lo que cambia es lo medido entonces (y las pruebas de entonces: más páginas corrientes, monstruos nuevos…).

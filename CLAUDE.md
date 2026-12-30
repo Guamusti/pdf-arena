@@ -4,7 +4,7 @@
 
 El usuario está desarrollando un **lector de PDF** cuyo objetivo es abrir PDFs gigantescos con un desplazamiento y un zoom fluidos. Este proyecto genera la «arena»: PDFs válidos según ISO 32000 diseñados para torturar visores, y mide con ellos a los lectores que mandan sus autores por PR y a los de siempre. Su lema: *quien no pueda renderizarlos no es digno de la competición*. Se publica en `https://pdf-arena.com/`.
 
-Hay **siete ejes**, y no pesan igual (decidido por el usuario el 24-12-2026, y retocado el 29 y el 30-12-2026): **nota = media de Monstruos, Interactividad, Estabilidad y Conformidad × media de lo básico** (Páginas corrientes, Texto y PDFs reales). Buscamos velocidad, pero en lectores de verdad. Monstruos son 16 pruebas de 13 PDFs; hasta el 29-12-2026 contaban dos veces, como Rendimiento y como Fidelidad.
+Hay **siete ejes**, y no pesan igual (decidido por el usuario el 24-12-2026, y retocado el 29 y el 30-12-2026): **nota = media de Monstruos, Interactividad, Estabilidad y Conformidad × Páginas corrientes × Texto × PDFs reales**. Los tres de lo básico multiplican por separado, para que ninguno tape a otro. Buscamos velocidad, pero en lectores de verdad. Monstruos son 16 pruebas de 13 PDFs; hasta el 29-12-2026 contaban dos veces, como Rendimiento y como Fidelidad.
 
 **Dónde está el resto** (no se carga en cada sesión; leerlo cuando haga falta):
 - [`HISTORIAL.md`](HISTORIAL.md): cómo se llegó a cada decisión, con las cifras, las comprobaciones y las rondas de entonces. Antes de cambiar un monstruo, un testigo, una referencia o la Pluma, leer ahí su punto: casi todo lo raro del código está explicado.
@@ -285,6 +285,7 @@ Pedido por el usuario: muchas fuentes, muchos alfabetos y todos los estilos, mir
 - **`medir/texto.py`** juzga letra a letra contra la respuesta calculada; los cortes están arriba del fichero. `rejuzgar` tras tocarlos, sin volver a medir (los dibujos se guardan enteros). Las fuentes sin incrustar no tienen dibujo exacto: solo que se reconozca cada letra en su sitio y se note el estilo.
 - **La letra parecida es la trampa** (`PARECIDAS`), y cada página lleva la respuesta de su fallo típico. Al añadir una página, darle el suyo y comprobarla con los siete maduros y varias semillas.
 - **Las páginas «foto»** (vestidas, con truco y ligaduras: `letras_mas.py`, `letras_ligadas.py`) se comparan con el dibujo entero de cada letra, y cada tira puede decir cuánto se perdona de más (`tolera`). Lo común está en `letras_base.py`.
+- **Las de Unicode** (144-176, `letras_unicode.py`): una sola carencia (UTF-8, un CMap propio…) no debe tumbar muchas páginas, así que cada rareza de códigos va en la suya, y el resto, con fuentes corrientes.
 - **Las páginas nuevas, siempre al final de `PLAN`**, y `medir --nuevas`, que las mide con la semilla y el programa que ya tenía cada lector; si se corrige alguna, `medir --paginas N…` repite solo esas. El nombre de cada una se traduce en `datos.textoPaginas`.
 - Un PR se mide con el corpus de su semilla en `out/letras`; `texto.py web` conserva la imagen de los que son de otra.
 - Para repetir: `python3 letras.py --semilla N`, `python3 medir/texto.py medir` y `web`.
