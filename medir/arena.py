@@ -119,6 +119,8 @@ CORCHETE_COMMIT = '7a7fa37ca45487b4dbbd28a701df79c50c2078ee'
 SOLSTICE_TAG = 'v0.9.0'
 # Commit de Colibrí 1.3.0 que se compila (ver compilar); su binario `colibri-arena` ya es el adaptador.
 COLIBRI_COMMIT = 'ed26b2a2f8f039cbdeac77f7df0fc2092b3d640827a89c1531bb702459e34951'
+# Commit de pedefeitor (v0.1.0-rc.1) que se compila (ver compilar); repositorio git en SHA-256.
+PEDEFEITOR_COMMIT = '2695850144cb18baab0be84e0c6be9d92ed48144df97b41c173f429e573bd179'
 # Etiqueta de Fiuu-Boom que se compila (ver compilar).
 FIUUBOOM_TAG = 'v0.5.0'
 # Etiqueta de H1st0ry PDF que se compila (ver compilar), commit ce33bbb; su binario `h1st0ry` ya es el adaptador.
@@ -591,6 +593,26 @@ def compilar(_args):
              f'CARGO_TARGET_DIR={os.path.join(dir_colibri, "target")}', cargo, 'build', '--release', '--locked',
              '--manifest-path', os.path.join(fuente_colibri, 'engine', 'Cargo.toml'), '--bin', 'colibri-arena'],
             ['cp', os.path.join(dir_colibri, 'target', 'release', 'colibri-arena'), os.path.join(BIN, 'colibri')]])]))
+        # pedefeitor: motor propio en Rust puro (MIT), sin MuPDF ni PDFium. Se clona con git y no con
+        # `cargo install --git` porque su repositorio usa SHA-256; el adaptador se compila como ejemplo
+        # del crate `pedefeitor-transduce` (con su Cargo.lock y .cargo/config.toml, sin backends de GPU).
+        dir_pedefeitor = os.path.join(LECT, 'pedefeitor')
+        fuente_pedefeitor = os.path.join(dir_pedefeitor, 'fuente')
+        trabajos.append(('pedefeitor', ['sh', '-c', ' && '.join(shlex.join(c) for c in [
+            ['rm', '-rf', fuente_pedefeitor],
+            ['git', 'clone', '-q', 'https://github.com/pedefeitor/pedefeitor.git', fuente_pedefeitor],
+            ['git', '-C', fuente_pedefeitor, 'checkout', '-q', PEDEFEITOR_COMMIT],
+            ['mkdir', '-p', os.path.join(fuente_pedefeitor, 'crates', 'pedefeitor-transduce', 'examples')],
+            ['cp', os.path.join(ADAPT, 'pedefeitor', 'arena.rs'),
+             os.path.join(fuente_pedefeitor, 'crates', 'pedefeitor-transduce', 'examples', 'arena.rs')],
+            ['cd', fuente_pedefeitor],
+            ['env', f'CARGO_HOME={os.path.join(LECT, "rust", "cargo")}',
+             f'RUSTC={os.path.join(os.path.dirname(cargo), "rustc")}',
+             f'CARGO_TARGET_DIR={os.path.join(dir_pedefeitor, "target")}',
+             cargo, 'build', '--release', '--locked',
+             '-p', 'pedefeitor-transduce', '--example', 'arena'],
+            ['cp', os.path.join(dir_pedefeitor, 'target', 'release', 'examples', 'arena'),
+             os.path.join(BIN, 'pedefeitor')]])]))
     # Fiuu-Boom: motor propio en RPG IV. No hay RPG para macOS, así que su repositorio trae el compilador (rpgc.py, solo
     # Python): traduce el RPG a C y lo compila el clang de Xcode. Se clona en la etiqueta fijada; su binario ya es el
     # adaptador.
@@ -1336,6 +1358,7 @@ TEXTO_LECTORES = """\
 - **[lectorJavaPhpero](medir/adaptadores/lectorjavaphpero/README.md)**: motor propio, sin MuPDF ni PDFium y sin dependencias, repartido entre PHP y Java, que se necesitan el uno al otro: PHP abre el documento (xref, objetos, cifrado, páginas y fuentes) y Java interpreta los contenidos y dibuja, pidiéndole a PHP por una tubería cada objeto y cada letra. Se mide con los dos procesos: el tiempo incluye arrancar la máquina virtual de Java. Dibuja con todos los núcleos.
 - **[OrwinkPDF](https://github.com/dafmdev/orwinkpdf)** (de [dafmdev](https://github.com/dafmdev)): motor propio en C++23 (MIT), sin MuPDF ni PDFium y sin dependencias externas (solo librería estándar y POSIX): analizador, tabla XRef plana e indexación paralela de árboles de páginas, descompresor Inflate incremental con desfiltrado PNG vectorial, códecs propios (JPEG, CCITT, JBIG2; JPEG 2000, todavía no), cifrado RC4/AES, fuentes (TrueType, CFF, Type 1, Type 3, CID/Type0), funciones PostScript tipo 4 compiladas a registros SSA (el evaluador rápido, solo con AVX2: no en los Mac con chip de Apple), sombreados, transparencia y rasterizador paralelo por área cubierta. CMake lo descarga y compila desde la etiqueta fijada en su adaptador; su binario `orwinkpdf` ya es el adaptador.
 - **[Nova](https://github.com/alvarosh15/Nova)** (de [alvarosh15](https://github.com/alvarosh15)): motor propio en Rust puro (MIT), sin MuPDF ni PDFium, sin dependencias externas (solo `std`) y con `#![forbid(unsafe_code)]` en todos sus crates. Cargo lo descarga en la etiqueta fijada en `medir/arena.py`; su binario `nova` ya es el adaptador. Son propios el analizador perezoso (`pread`), el Deflate (secuencial, en streaming con predictores PNG/TIFF y en paralelo con memoria acotada), los códecs (LZW, RLE, ASCIIHex/85, CCITT G3/G4, JPEG progresivo/CMYK y escalado 1/2–1/8 en IDCT, JBIG2 T.88, JPEG 2000 T.800), el cifrado RC4/AES-128/256, las fuentes (TrueType con VM de bytecode acotada, CFF, Type 1, Type 3 y CMap), el compilador SSA de funciones PostScript tipo 4 con detección de ciclos de Brent, el color (perfiles ICC y los 16 modos de fusión), las sombras 1–7, la transparencia y el rasterizador de área cubierta por bandas con todos los núcleos (sin GPU ni JIT). Las rutas rápidas comprueban sus precondiciones y, si no se cumplen, siguen el camino general; para trazos con guiones o acumulaciones de figuras muy por debajo del píxel aplica cobertura acotada de fase/unión o supermuestreo determinista según umbrales geométricos (nunca por reloj). Entre páginas de una misma sesión reutiliza fuentes, imágenes y formularios (`RenderSession`). Lleva las tablas públicas BSD-3 de Adobe (AGL, `zapfdingbats.txt`, `cmap-resources` y `mapping-resources-pdf`, documentadas en `NOTICE`), resuelve las fuentes no incrustadas con las instaladas en el sistema operativo (con silueta geométrica de reserva) y convierte el `DeviceCMYK` sin perfil con los objetivos CIELAB FOGRA39L (ISO 12647-2) y compensación de punto negro ISO 18619. Si una página pide más trabajo o memoria de lo permitido, da un error en vez de entregarla a medias.
+- **[pedefeitor](https://github.com/pedefeitor/pedefeitor)** (de [DamiaPoquet](https://github.com/DamiaPoquet)): motor propio en Rust puro (MIT), sin MuPDF ni PDFium ni dependencias C/C++ (`-sys`). Se clona con `git` en el commit SHA-256 fijado en `medir/arena.py` y el adaptador [`medir/adaptadores/pedefeitor/arena.rs`](medir/adaptadores/pedefeitor/arena.rs) se compila como ejemplo del crate `pedefeitor-transduce` con su `Cargo.lock` y `.cargo/config.toml` (sin compilar los backends de GPU ni `pedefeitor-cli`). Usa un pipeline *Zero-IR* en flujo (`mmap`, `L1InflateStream`, Deflate paralelo especulativo, funciones PostScript tipo 4 compiladas a registros y SIMD) y el rasterizador analítico paralelo en CPU por baldosas de 16 × 16 píxeles (`render_transduced_page_cpu`, curvas cuadráticas Slug en FP16, SDF, `SparseTileCov`, pila exacta de recortes de 8 × 8 subpíxeles y los 16 modos de fusión). Reutiliza entre páginas `ObjStmCache`, `DocumentMediaCache` y `BandCurveAtlas`, usa crates puros de Rust para códecs, fuentes y color (`flate2`/`zlib-rs`, `brotli`, `zune-jpeg`, `hayro-jbig2`, `hayro-jpeg2000`, `skrifa`/`read-fonts`, `moxcms`, `kurbo`, `rayon`), busca las fuentes no incrustadas en el sistema operativo y acota memoria, recursión y pasos con `RenderLimits`.
 """
 
 TEXTO_DIBUJOS = (
