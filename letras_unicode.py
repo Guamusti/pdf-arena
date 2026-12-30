@@ -10,7 +10,7 @@ import numpy as np
 
 import tipos_letra
 from corrientes import nums, red
-from letras_base import Fuente, L, MARGEN, cadena, cids_altos, cmap_unicode, letra
+from letras_base import Fuente, L, MARGEN, cadena, cids_altos, cids_raros, cmap_unicode, letra
 from letras_ligadas import cambios, polis_de
 from letras_mas import N, Renglon, _bt, caja_, pagina_
 from tipos_letra import cara
@@ -87,17 +87,17 @@ def _filas(*filas, **kw):
     return f
 
 
-antiguas = _filas(("u_jeroglifico", 40, "cid2_mapa", "utf-16-be"), ("u_cuneiforme", 34, "cid0", "utf-16-be"), ("u_lineal", 32, "tipo1c", None), ("u_gotico", 30, "cid2_mapa", "utf-16-be"),
-                  ("u_fenicio", 28, "tipo1", None), ("u_italico", 26, "cid0", "utf-16-be"), ("u_deseret", 26, "tipo3", None), ("u_runas", 24, "tt_simbolica", None), ("u_ogam", 24, "cid2_mapa", "utf-16-be"),
-                  ("u_anatolio", 36, "cid0", "utf-16-be"))
-vivas = _filas(("u_adlam", 32, "cid2_mapa", "utf-16-be"), ("u_tibetano", 32, "cid0", "utf-16-be"), ("u_mongol", 30, "cid2_mapa", None), ("u_javanes", 26, "cid0", None), ("u_balines", 24, "otf", None),
-               ("u_birmano", 26, "cid2_mapa", "utf-16-be"), ("u_siriaco", 26, "tipo1c", None), ("u_thaana", 26, "cid2_mapa", "utf-16-be"), ("u_nko", 26, "tipo1", None))
-mas_vivas = _filas(("u_cheroqui", 32, "cid2_mapa", "utf-16-be"), ("u_lanna", 28, "cid0", None), ("u_vai", 28, "cid0", "utf-16-be"), ("u_yi", 30, "tipo1c", None), ("u_nushu", 32, "cid2_mapa", "utf-16-be"),
-                   ("u_silabico", 26, "tt_simbolica", None), ("u_osage", 26, "cid0", "utf-16-be"), ("u_cheroqui", 20, "tipo1", None), ("u_vai", 20, "tipo3", None), ("u_osage", 18, "cid2_mapa", "utf-16-be"))
-signos = _filas(("u_mates", 34, "cid2_mapa", "utf-16-be"), ("u_musica", 30, "cid0", "utf-16-be"), ("u_signos", 34, "cid0", "utf-16-be"), ("u_signos2", 38, "cid2_mapa", "utf-16-be"), ("u_puntuacion", 30, "cid2_mapa", "utf-16-be"),
-                ("u_mates", 26, "tipo1c", None), ("u_signos", 26, "tipo3", None), ("u_signos2", 28, "tipo1", None), ("u_puntuacion", 20, "cid0", "utf-16-be"), tolera=1.5)
-chino = _filas(("u_chino", 40, "cid0", "utf-16-be"), ("u_japones", 34, "cid2_mapa", "utf-16-be"), ("u_compat", 32, "cid0", "utf-16-be"), ("u_enormes", 34, "cid2_mapa", "utf-16-be"), ("u_vertical", 28, "tipo1c", None),
-               ("u_chino", 30, "cid2_mapa", "utf-16-be"), ("u_japones", 26, "tipo1c", None), ("u_compat", 24, "cid0", None), ("u_enormes", 26, "tipo1", None), ("u_chino", 24, "cid0", None))
+antiguas = _filas(("u_jeroglifico", 40, "cid2_mapa", None), ("u_cuneiforme", 34, "cid0", None), ("u_lineal", 32, "tipo1c", None), ("u_gotico", 30, "cid2_mapa", None),
+                  ("u_fenicio", 28, "tipo1", None), ("u_italico", 26, "cid0", None), ("u_deseret", 26, "tipo3", None), ("u_runas", 24, "tt_simbolica", None), ("u_ogam", 24, "cid2_mapa", None),
+                  ("u_anatolio", 36, "cid0", None))
+vivas = _filas(("u_adlam", 32, "cid2_mapa", None), ("u_tibetano", 32, "cid0", None), ("u_mongol", 30, "cid2_mapa", None), ("u_javanes", 26, "cid0", None), ("u_balines", 24, "otf", None),
+               ("u_birmano", 26, "cid2_mapa", None), ("u_siriaco", 26, "tipo1c", None), ("u_thaana", 26, "cid2_mapa", None), ("u_nko", 26, "tipo1", None))
+mas_vivas = _filas(("u_cheroqui", 32, "cid2_mapa", None), ("u_lanna", 28, "cid0", None), ("u_vai", 28, "cid0", None), ("u_yi", 30, "tipo1c", None), ("u_nushu", 32, "cid2_mapa", None),
+                   ("u_silabico", 26, "tt_simbolica", None), ("u_osage", 26, "cid0", None), ("u_cheroqui", 20, "tipo1", None), ("u_vai", 20, "tipo3", None), ("u_osage", 18, "cid2_mapa", None))
+signos = _filas(("u_mates", 34, "cid2_mapa", None), ("u_musica", 30, "cid0", None), ("u_signos", 34, "cid0", None), ("u_signos2", 38, "cid2_mapa", None), ("u_puntuacion", 30, "cid2_mapa", None),
+                ("u_mates", 26, "tipo1c", None), ("u_signos", 26, "tipo3", None), ("u_signos2", 28, "tipo1", None), ("u_puntuacion", 20, "cid0", None), tolera=1.5)
+chino = _filas(("u_chino", 40, "cid0", None), ("u_japones", 34, "cid2_mapa", None), ("u_compat", 32, "cid0", None), ("u_enormes", 34, "cid2_mapa", None), ("u_vertical", 28, "tipo1c", None),
+               ("u_chino", 30, "cid2_mapa", None), ("u_japones", 26, "tipo1c", None), ("u_compat", 24, "cid0", None), ("u_enormes", 26, "tipo1", None), ("u_chino", 24, "cid0", None))
 
 
 # --- lo que se junta -----------------------------------------------------------------------------------------------------
@@ -112,13 +112,13 @@ def _juntas(*filas, mal="sin juntar", **kw):
     return f
 
 
-marcas = _juntas(("u_zalgo", 30, "cid2_mapa", "utf-16-be"), ("u_zalgo_serif", 28, "cid0", "utf-16-be"), ("u_zalgo_hebreo", 32, "cid2_mapa", None), ("u_zalgo_arabe", 30, "cid0", "utf-16-be"), ("u_zalgo", 24, "tipo1c", None),
+marcas = _juntas(("u_zalgo", 30, "cid2_mapa", None), ("u_zalgo_serif", 28, "cid0", None), ("u_zalgo_hebreo", 32, "cid2_mapa", None), ("u_zalgo_arabe", 30, "cid0", None), ("u_zalgo", 24, "tipo1c", None),
                  ("u_zalgo_serif", 22, "tipo1", None), ("u_zalgo_hebreo", 26, "tipo1c", None), ("u_zalgo", 20, "tipo3", None), mal="cada marca por su lado")
-dobles = _juntas(("u_dobles", 36, "cid2_mapa", "utf-16-be"), ("u_encierra", 32, "cid0", "utf-16-be"), ("u_dobles", 32, "tipo1c", None), ("u_encierra", 30, "tipo1", None), ("u_dobles", 28, "cid0", "utf-16-be"),
-                 ("u_encierra", 26, "cid2_mapa", None), ("u_dobles", 24, "tipo3", None), ("u_encierra", 22, "tt_simbolica", None), ("u_dobles", 20, "cid2_mapa", "utf-16-be"), mal="cada marca por su lado")
-emoji = _filas(("u_emoji", 46, "cid2_mapa", "utf-16-be"), ("u_emoji_b", 42, "cid0", "utf-16-be"), ("u_emoji", 38, "tipo1c", None), ("u_emoji_b", 36, "cid2_mapa", "utf-16-be"), ("u_emoji", 34, "tipo3", None),
+dobles = _juntas(("u_dobles", 36, "cid2_mapa", None), ("u_encierra", 32, "cid0", None), ("u_dobles", 32, "tipo1c", None), ("u_encierra", 30, "tipo1", None), ("u_dobles", 28, "cid0", None),
+                 ("u_encierra", 26, "cid2_mapa", None), ("u_dobles", 24, "tipo3", None), ("u_encierra", 22, "tt_simbolica", None), ("u_dobles", 20, "cid2_mapa", None), mal="cada marca por su lado")
+emoji = _filas(("u_emoji", 46, "cid2_mapa", None), ("u_emoji_b", 42, "cid0", None), ("u_emoji", 38, "tipo1c", None), ("u_emoji_b", 36, "cid2_mapa", None), ("u_emoji", 34, "tipo3", None),
                ("u_emoji_b", 32, "tipo1", None), ("u_emoji", 30, "cid0", None), ("u_emoji_b", 26, "tt_simbolica", None), tolera=1.6, tono=1.5)
-emoji_juntos = _juntas(("u_emoji_zwj", 46, "cid2_mapa", "utf-16-be"), ("u_emoji_mas", 42, "cid0", "utf-16-be"), ("u_emoji_zwj", 40, "tipo1c", None), ("u_emoji_mas", 36, "cid2_mapa", "utf-16-be"), ("u_emoji_zwj", 36, "cid0", None),
+emoji_juntos = _juntas(("u_emoji_zwj", 46, "cid2_mapa", None), ("u_emoji_mas", 42, "cid0", None), ("u_emoji_zwj", 40, "tipo1c", None), ("u_emoji_mas", 36, "cid2_mapa", None), ("u_emoji_zwj", 36, "cid0", None),
                        ("u_emoji_mas", 32, "tipo1", None), ("u_emoji_zwj", 32, "tipo3", None), ("u_emoji_mas", 28, "tt_simbolica", None), tolera=1.6, tono=1.5)
 
 
@@ -179,13 +179,13 @@ def _camino(c, g):
     return " ".join(N(*a) + " m " + " ".join(N(*(v for z in s[1:] for v in z)) + (" l" if s[0] == "l" else " c") for s in segs) + " h" for a, segs in c.cubicas(g))
 
 
-def _tipo3(p, procs, avs, recursos=""):
+def _tipo3(p, procs, avs, recursos="", matriz="0.001 0 0 0.001 0 0"):
     """Una Type 3 con esos procedimientos: (recurso, código de cada uno)."""
     cods = p.r.sample(range(35, 250), len(procs))
     por_cod = dict(zip(cods, avs))
     ini, fin = min(cods), max(cods)
     lista = " ".join(f"/e{k} {p.e.flujo('', o)} 0 R" for k, o in zip(cods, procs))
-    res = p.e.recurso("/Font", f"<< /Type /Font /Subtype /Type3 /FontBBox [-200 -400 1600 1200] /FontMatrix [0.001 0 0 0.001 0 0] /CharProcs << {lista} >> /Encoding << /Type /Encoding /Differences ["
+    res = p.e.recurso("/Font", f"<< /Type /Font /Subtype /Type3 /FontBBox [-200 -400 1600 1200] /FontMatrix [{matriz}] /CharProcs << {lista} >> /Encoding << /Type /Encoding /Differences ["
                       + " ".join(f"{v} /e{v}" for v in sorted(cods)) + f"] >> /FirstChar {ini} /LastChar {fin} /Widths [{' '.join(str(por_cod.get(v, 0)) for v in range(ini, fin + 1))}] /Resources << {recursos} >> >>")
     return res, cods
 
@@ -544,7 +544,223 @@ def mezclado(p, k):
         p.tira(alto, cel, pinta, lambda B, o=o: o, ["sin sus colores"], tolera=1.6)
 
 
+# --- CMaps con mala leche -----------------------------------------------------------------------------------------------------
+
+def _cmap(e, nombre, tramos, cuerpo, base=None, base_n=None, wmode=0):
+    """Un CMap del fichero. `base`: el objeto del CMap al que llama; `base_n`, su nombre."""
+    t = (f"/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n" + (f"/{base_n} usecmap\n" if base_n else "") + "/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> def\n"
+         f"/CMapName /{nombre} def\n/CMapType 1 def\n/WMode {wmode} def\n" + (f"{len(tramos)} begincodespacerange\n" + "\n".join(tramos) + "\nendcodespacerange\n" if tramos else "") + cuerpo
+         + "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n")
+    llama = f" /UseCMap {base}" if base else ""
+    return e.flujo(f"/Type /CMap /CMapName /{nombre} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /WMode {wmode}{llama}", t)
+
+
+def _bloques(que, filas):
+    return "".join(f"{len(t)} begin{que}\n" + "\n".join(t) + f"\nend{que}\n" for t in (filas[k:k + 90] for k in range(0, len(filas), 90)))
+
+
+DE_TODO = (("sans", 34, "latin", "cid2_mapa"), ("serif_b", 31, "cirilico", "cid0"), ("u_adlam", 30, "con", "cid2_mapa"), ("sans_i", 28, "griego", "cid0"), ("u_emoji", 32, "con", "cid2_mapa"), ("u_japones", 27, "con", "cid0"), ("serif", 23, "latin", "cid2_mapa"),
+           ("u_runas", 22, "con", "cid0"), ("sans_b", 19, "cirilico", "cid2_mapa"))
+
+
+@pagina_
+def encadenados(p, k):
+    """Un CMap que llama a otro del fichero (/UseCMap), y ese a un tercero: cada uno trae una parte de las letras."""
+    r = p.r
+    for n, (nombre, px, alf, clase) in enumerate(DE_TODO):
+        R, pisos, suyo = p.compone(nombre, px, alfabeto=alf, parte=0.96), 2 + n % 2, {}
+
+        def cmap(e, base, glifos, cids):
+            cods = dict(zip(glifos[1:], r.sample(range(0x2121, 0x7E7E), len(glifos) - 1)))
+            orden = [g for g in sorted({l.g for l in R.ls if l.g >= 0})] + [g for g in glifos[1:] if g not in {l.g for l in R.ls if l.g >= 0}]
+            suyo.update({g: i % pisos for i, g in enumerate(orden)})        # de cada una, en qué piso está
+            num, abajo, nombre_ = {g: i for i, g in enumerate(glifos)}, None, None
+            for q in range(pisos):
+                filas = [f"<{cods[g]:04x}> {cids[num[g]]}" for g in glifos[1:] if suyo[g] == q]
+                este = base + ("-H" if q == pisos - 1 else "-Piso%d" % q)
+                o = _cmap(e, este, ["<0000> <FFFF>"] if not q else [], _bloques("cidchar", filas), f"{abajo} 0 R" if q else None, nombre_)
+                abajo, nombre_ = o, este
+            return f"{abajo} 0 R", {g: cods[g].to_bytes(2, "big") for g in cods}
+        f = Fuente(p.e, nombre, R.ls, clase, cmap_suyo=cmap)
+        pon(p, R, f, {"solo el de arriba": {j: [(l.g, *R.pos[j])] if suyo[l.g] == pisos - 1 else [] for j, l in enumerate(R.ls) if l.g >= 0}})
+
+
+@pagina_
+def a_rangos(p, k):
+    """Códigos de uno, dos y tres bytes en la misma cadena, y los CID por tramos (begincidrange)."""
+    r = p.r
+    for nombre, px, alf, clase in DE_TODO:
+        R = p.compone(nombre, px, alfabeto=alf, parte=0.96)
+
+        def cmap(e, base, glifos, cids):
+            n = len(glifos) - 1
+            a, b = n // 3, 2 * n // 3           # los glifos van por orden de CID, y los tramos son de los de seguido
+            u1, u2, u3 = r.randrange(0x21, 0x30), 0x8100 + (r.randrange(0x20) << 8) + 0x41, 0xE0A141 + (r.randrange(0x10) << 16)
+            cods = [(u1 + i).to_bytes(1, "big") if i < a else (u2 + i - a).to_bytes(2, "big") if i < b else (u3 + i - b).to_bytes(3, "big") for i in range(n)]
+            filas, i = [], 0
+            while i < n:
+                j = i
+                while j + 1 < n and j + 1 not in (a, b) and cids[j + 2] == cids[j + 1] + 1 and j - i < 6:
+                    j += 1
+                filas.append(f"<{cods[i].hex()}> <{cods[j].hex()}> {cids[i + 1]}")
+                i = j + 1
+            return "%d 0 R" % _cmap(e, base + "-H", ["<20> <7E>", "<8140> <A0FE>", "<E0A140> <EFFEFE>"], _bloques("cidrange", filas)), {g: cods[i] for i, g in enumerate(glifos[1:])}
+        pon(p, R, Fuente(p.e, nombre, R.ls, {"cid2_mapa": "cid2", "cid0": "cid0_nombres"}[clase], cmap_suyo=cmap))
+
+
+@pagina_
+def sin_cid(p, k):
+    """Códigos que están en el CMap, pero sin CID: la norma (ISO 32000-1, 9.7.6.2) manda buscarlos en su /notdefrange, que aquí da una letra que se ve."""
+    r = p.r
+    for nombre, px, alf, clase in DE_TODO:
+        R = p.compone(nombre, px, alfabeto=alf, parte=0.72)
+        c, vistas = R.c, sorted({l.g for l in R.ls if l.g >= 0 and R.c.av[l.g] > 250})
+        comodin, ls, hay = r.choice(vistas), [], []
+        for l in R.ls:
+            ls.append(L(l.g, l.av, l.dx, l.dy, l.de))
+            if l.g < 0:                         # tras cada espacio, el comodín, con un código sin CID
+                hay.append(len(ls))
+                ls += [L(comodin, c.av[comodin], de="sin"), L(l.g, -l.g)]
+        R = corta(monta(c, R.px, ls), p.ancho - 2 * MARGEN - 4)
+        libres = []
+
+        def cmap(e, base, glifos, cids):
+            cods = dict(zip(glifos[1:], r.sample(range(0x2121, 0x7E7E), len(glifos) - 1)))
+            libres.extend(r.sample(range(0x8000, 0x8FFF), 40))
+            filas = [f"<{cods[g]:04x}> {cids[i + 1]}" for i, g in enumerate(glifos[1:])]
+            return "%d 0 R" % _cmap(e, base + "-H", ["<0000> <FFFF>"], _bloques("cidchar", filas) + f"1 beginnotdefrange\n<8000> <8fff> {cids[glifos.index(comodin)]}\nendnotdefrange\n"), {g: v.to_bytes(2, "big") for g, v in cods.items()}
+        f = Fuente(p.e, nombre, R.ls, clase, cmap_suyo=cmap)
+        cods = {j: libres[q % 40].to_bytes(2, "big") if l.de == "sin" else f.cod(l.g) for q, (j, l) in enumerate(enumerate(R.ls))}
+
+        def ops(M, f=f, R=R, cods=cods):
+            o = [f"BT {f.res} {N(R.px)} Tf"]    # cada palabra por su lado, que las hay con sus marcas
+            for j, l in enumerate(R.ls):
+                if l.g >= 0:
+                    o.append(f"{N(1, 0, 0, 1, M[4] + R.pos[j][0], M[5] + R.pos[j][1])} Tm {cadena(cods[j], False)} Tj")
+            return " ".join(o) + " ET"
+        pon(p, R, f, {"sin el comodín": {j: [] if l.de == "sin" else [(l.g, *R.pos[j])] for j, l in enumerate(R.ls) if l.g >= 0}}, ops=ops)
+
+
+@pagina_
+def raros(p, k):
+    """Los CMaps de Adobe que casi nadie prueba, cada uno con sus códigos: los de Mac, los del Shift JIS alargado, el JIS de siete bits, el EUC de Taiwán (de cuatro bytes), el de Hong Kong..."""
+    for nombre, px, cmap in (("japones", 32, "90msp-RKSJ-H"), ("chino_s", 30, "GBK2K-H"), ("chino_t", 29, "CNS-EUC-H"), ("coreano", 28, "KSC-EUC-H"), ("japones", 26, "H"), ("chino_t", 25, "HKscs-B5-H"), ("coreano", 24, "UniKS-UCS2-H"),
+                             ("japones", 23, "UniJIS-UCS2-HW-H"), ("chino_s", 22, "GBpc-EUC-H"), ("japones", 21, "83pv-RKSJ-H"), ("coreano", 20, "KSCpc-EUC-H"), ("chino_t", 20, "B5pc-H"), ("japones", 18, "Ext-RKSJ-H"), ("chino_s", 18, "GB-EUC-H")):
+        c, px = cara(nombre), red(px * p.r.uniform(0.95, 1.05))
+        us = sorted(cids_raros()[cmap]["letras"][nombre])
+        ls = [L(c.letras[u], c.av[c.letras[u]], de=("letra", u)) for u in p.r.sample(us, 60)]
+        R = corta(monta(c, px, ls), p.ancho - 2 * MARGEN - 4)
+        pon(p, R, Fuente(p.e, nombre, R.ls, "raro:" + cmap), aire=3)
+
+
+@pagina_
+def en_vertical(p, k):
+    """Texto de arriba abajo con un CMap del fichero: lo dice su /WMode, y los códigos son de UTF-16, con las parejas de los planos altos."""
+    r, e = p.r, p.e
+    for nombre, px, alto in (("u_japones", 34, 270), ("u_chino", 27, 220), ("u_emoji", 25, 180)):
+        c, de = cara(nombre), None
+        de = de_quien(c)
+        s, us, cols, x = px / c.upem, sorted(c.letras.values()), [], p.ancho - MARGEN - px * 0.7
+        while x > MARGEN + px * 0.6:
+            col = [r.choice(us) for _ in range(int((alto - 6) / px))]
+            cols.append([(g, x - c.av[g] * s / 2, alto - 3 - i * px - 880 * s) for i, g in enumerate(col)])
+            x -= px * 1.4
+        gs = sorted({q[0] for col in cols for q in col})
+
+        def cmap(e, base, glifos, cids, de=de):
+            cods = {g: de.get(g, chr(0xF0000 + g)).encode("utf-16-be") for g in glifos[1:]}
+            return "%d 0 R" % _cmap(e, base + "-V", ["<0000> <D7FF>", "<D800DC00> <DBFFDFFF>", "<E000> <FFFF>"], _bloques("cidchar", [f"<{cods[g].hex()}> {cids[i + 1]}" for i, g in enumerate(glifos[1:])]), wmode=1), cods
+        f = Fuente(e, nombre, [L(g, c.av[g]) for g in gs], "cid0" if nombre != "u_chino" else "cid2_mapa", cmap_suyo=cmap)
+        tinta = p.tinta()
+        o = f"{e.pon_color(tinta)} BT {f.res} {N(px)} Tf " + " ".join(f"{N(1, 0, 0, 1, col[0][1] + c.av[col[0][0]] * s / 2, alto - 3)} Tm {cadena(b''.join(f.cod(q[0]) for q in col), r.random() < 0.5)} Tj" for col in cols) + " ET"
+        bien = [[z * s + (x_, y_) for z in c.polis(g)] for col in cols for g, x_, y_ in col]
+        mal_ = []
+        for col in cols:                        # tumbado: una detrás de otra, desde el mismo sitio
+            x_ = col[0][1] + c.av[col[0][0]] * s / 2
+            for g, *_ in col:
+                mal_.append([z * s + (x_, alto - 3) for z in c.polis(g)])
+                x_ += c.av[g] * s
+
+        def pinta(q, mal, bien=bien, mal_=mal_, tinta=tinta):
+            for z in mal_ if mal else bien:
+                q.letra(z, tinta)
+        p.tira(alto, bien, pinta, lambda B, o=o: o, ["en horizontal"], tolera=1.4)
+
+
+# --- dibujos dentro de letras ----------------------------------------------------------------------------------------------------
+
+@pagina_
+def color_fundido(p, k):
+    """Los emojis de colores como los guardan ahora los navegadores: una Type 3 en la que cada uno se recorta, se rellena con un degradado y lleva encima otro translúcido."""
+    r, e = p.r, p.e
+    c = cara("u_emoji_b")
+    for px in (56, 50, 44, 40, 36, 32, 28):
+        px = red(px * r.uniform(0.95, 1.05))
+        s, x, gs = px / c.upem, 0.0, []
+        while x + 1300 * s < p.ancho - 2 * MARGEN - 4:
+            g = r.choice(sorted(c.letras.values()))
+            gs.append((g, r.choice(sorted(c.letras.values())), x))
+            x += 1360 * s
+        procs, colores, sh, y0, y1 = [], [], [], -150, 900
+        for n, (g, h, _) in enumerate(gs):
+            a, b, z = p.tinta(), p.tinta(), p.tinta()
+            while sum(abs(u - v) for u, v in zip(a, b)) < 0.8:
+                b = p.tinta()
+            colores.append((np.array(a), np.array(b), z))
+            sh.append(f"/D{n} << /ShadingType 2 /ColorSpace /DeviceRGB /Coords [0 {y0} 0 {y1}] /Extend [true true] /Function << /FunctionType 2 /Domain [0 1] /C0 [{nums(*a)}] /C1 [{nums(*b)}] /N 1 >> >>")
+            procs.append(f"1360 0 d0 q {_camino(c, g)} W n /D{n} sh Q /T gs {nums(*z)} rg {_camino(c, h)} f")
+        res, cods = _tipo3(p, procs, [1360] * len(gs), f"/Shading << {' '.join(sh)} >> /ExtGState << /T << /ca 0.4 >> >>")
+        alto, x0, y = 1.24 * px + 6, MARGEN + r.random(), 0.27 * px + 3
+        o = f"{e.pon_color(p.tinta())} BT {res} {N(px)} Tf {N(1, 0, 0, 1, x0, y)} Tm {cadena(bytes(cods), r.random() < 0.5)} Tj ET"      # de una vez: el translúcido no puede pasar a la siguiente
+
+        def pinta(q, mal, gs=gs, colores=colores, s=s, x0=x0, y=y):
+            for (g, h, x), (a, b, z) in zip(gs, colores):
+                pos = lambda g_: [w * s + (x0 + x, y) for w in c.polis(g_)]
+                t = lambda X, Y: np.clip(((Y - y) / s - y0) / (y1 - y0), 0, 1)
+                q.letra(pos(g), tuple((a + b) / 2) if mal == "sin degradado" else lambda X, Y: a + (b - a) * t(X, Y)[..., None])
+                q.letra(pos(h), z, 1.0 if mal == "opaco" else 0.4)
+        p.tira(alto, [[w * s + (x0 + x, y) for v in (g, h) for w in c.polis(v)] for g, h, x in gs], pinta, lambda B, o=o: o, ["sin degradado", "opaco"], tolera=3.5, tono=1.5)
+
+
+@pagina_
+def letras_en_letras(p, k):
+    """Teclas y carteles: cada letra de la Type 3 es una caja que lleva dentro letras de otra fuente (y esa, a veces, otra Type 3). La matriz de la fuente, torcida."""
+    r, e = p.r, p.e
+    for n, (nombre, px, clase) in enumerate((("sans_b", 52, "cid2_mapa"), ("japones_b", 48, "cid0"), ("serif_b", 44, "tipo1c"), ("coreano_b", 40, "cid0"), ("sans_b", 38, "tipo3"), ("hebreo_b", 36, "tipo1"), ("chino_s_b", 34, "cid2"), ("sans_b", 30, "tt_simbolica"))):
+        c, px = cara(nombre), red(px * r.uniform(0.95, 1.05))
+        us = [u for u in c.letras if not u.isspace() and 450 < c.av[c.letras[u]] <= 1000 and ord(u) > 47 and (z := np.concatenate(c.polis(c.letras[u])))[:, 1].max() < 900 and z[:, 1].min() > -200]
+        ancho, sesgo = 1300, r.choice([-0.2, -0.12, 0.12, 0.2])
+        cuantas = int((p.ancho - 2 * MARGEN - 0.4 * px) / (1.4 * px))
+        cual = [c.letras[u] for u in (r.sample(us, cuantas) if len(us) >= cuantas else r.choices(us, k=cuantas))]
+        f = Fuente(e, nombre, [L(g, c.av[g]) for g in cual], clase)
+        dentro = e.rec["/Font"][f.res]
+        caja, tinta = p.oscura(0.35), (1.0, 1.0, 1.0)
+        marco = [(60, -170), (1240, -170), (1240, 880), (60, 880)]
+        procs = [f"1400 0 d0 {nums(*caja)} rg " + " ".join(f"{a} {b} {'l' if i else 'm'}" for i, (a, b) in enumerate(marco)) + f" h f {nums(*tinta)} rg BT {f.res} {900000 // c.upem} Tf 1 0 0 1 {num_(650 - 0.45 * c.av[g] * 1000 / c.upem)} 30 Tm {cadena(f.cod(g), r.random() < 0.5)} Tj ET" for g in cual]
+        res, cods = _tipo3(p, procs, [1400] * len(cual), f"/Font << {f.res} {dentro} >>", f"0.001 0 {sesgo * 0.001:.5f} 0.001 0 0")
+        alto, x0, y = 1.16 * px + 6, MARGEN + 0.2 * px + r.random(), 0.19 * px + 3
+        o = f"{e.pon_color(p.tinta())} BT {res} {N(px)} Tf {N(1, 0, 0, 1, x0, y)} Tm {cadena(bytes(cods), False)} Tj ET"
+        s = px / 1000
+        lleva = lambda z, i: np.stack([(z[:, 0] + sesgo * z[:, 1]) * s + x0 + 1400 * s * i, z[:, 1] * s + y], 1)
+        k_ = 900 // 1 / c.upem
+        cajas = [[lleva(np.array(marco, float), i)] for i in range(len(cual))]
+        letras_ = [[lleva(z * k_ + (650 - 0.45 * c.av[g] * 1000 / c.upem, 30), i) for z in c.polis(g)] for i, g in enumerate(cual)]
+
+        def pinta(q, mal, cajas=cajas, letras_=letras_, caja=caja, tinta=tinta):
+            for a, b in zip(cajas, letras_):
+                q.letra(a, caja)
+                if not mal:
+                    q.letra(b, tinta)
+        p.tira(alto, cajas, pinta, lambda B, o=o: o, ["la caja vacía"], tolera=2.4)
+
+
+def num_(v):
+    return N(red(v))
+
+
 PAGINAS = [("escrituras antiguas", antiguas), ("escrituras de hoy que nadie prueba", vivas), ("sílabas y signos de medio mundo", mas_vivas), ("matemáticas, música, naipes y alquimia", signos),
            ("chino de los planos 2 y 3", chino), ("la otra forma del mismo carácter", variantes), ("marcas amontonadas", marcas), ("marcas que unen, tachan y encierran", dobles), ("emojis", emoji), ("emojis juntados", emoji_juntos),
            ("emojis de colores", color_tipo3), ("emojis de colores, por capas", color_capas), ("emojis de colores, en foto", color_imagen), ("mezclado todo", mezclado), ("caracteres que dan la vuelta al texto", del_reves),
            ("caracteres que no se ven", invisibles), ("caracteres gemelos", gemelos), ("lo que dice y lo que pone", mentiras), ("UTF-8", codificacion("utf-8")), ("UTF-16", codificacion("utf-16-be")), ("UTF-32", codificacion("utf-32-be")), ("chino de los planos 2 y 3, con los CMaps de Adobe", altos), ("códigos malditos", malditos), ("cuadros de consola", cuadros)]
+MAS = [("CMaps que llaman a otros", encadenados), ("códigos de uno, dos y tres bytes", a_rangos), ("códigos sin letra", sin_cid), ("los CMaps de Adobe que nadie prueba", raros), ("vertical con su propio CMap", en_vertical),
+       ("emojis con degradado y transparencia", color_fundido), ("letras dentro de letras", letras_en_letras)]

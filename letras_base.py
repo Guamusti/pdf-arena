@@ -95,6 +95,13 @@ def cids_altos():
         return json.load(f)
 
 
+@functools.lru_cache(1)
+def cids_raros():
+    """Y para los CMap de Adobe menos vistos: {CMap: {orden, letras: {cara: {letra: [CID, código]}}}}."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fuentes", "cids_raros.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
 TRAMOS = {      # los códigos que hay en cada codificación, byte a byte
     "utf-8": ("<00> <7F>", "<C280> <DFBF>", "<E08080> <EFBFBF>", "<F0808080> <F4BFBFBF>"),
     "utf-16-be": ("<0000> <D7FF>", "<D800DC00> <DBFFDFFF>", "<E000> <FFFF>"),
@@ -122,9 +129,9 @@ class Fuente:
     Las raras: `base`, el nombre que lleve; `tabla`, lo que dice su tabla cmap, {glifo: letra}; `avances`, los anchos que da el PDF, {glifo: milésimas},
     si no son los de la fuente; `mas`, lo que se añade al diccionario; `metrica`, las medidas en vertical, de los CID; `tramos`, el /MissingWidth."""
 
-    def __init__(self, e, nombre, ls, clase, vertical=False, base=None, tabla=None, avances=None, mas="", metrica=None, tramos=None, nombra=None, liga=None, unicode=None, los_cid=None):
+    def __init__(self, e, nombre, ls, clase, vertical=False, base=None, tabla=None, avances=None, mas="", metrica=None, tramos=None, nombra=None, liga=None, unicode=None, los_cid=None, cmap_suyo=None):
         """`nombra`: el nombre de algunos glifos. `liga`: las ligaduras que la fuente dice que hay que hacer, {(glifo, glifo...): ligadura}.
-        `unicode`: (codificación, {glifo: carácter}), para escribir con sus códigos a través de un CMap propio. `los_cid`: (los CID que tienen que ir, los que se pueden usar)."""
+        `unicode`: (codificación, {glifo: carácter}), para escribir con sus códigos a través de un CMap propio. `los_cid`: (los CID que tienen que ir, los que se pueden usar). `cmap_suyo(e, nombre, glifos, cids)`: da el /Encoding y los códigos."""
         r, c = e.r, cara(nombre)
         self.r = r
         adobe = None
@@ -135,6 +142,9 @@ class Fuente:
         elif clase.startswith("alto:"):         # y los que se escriben con dos códigos, de los planos 2 y 3
             clase, cmap, col = "adobe", clase[5:], 0
             orden, adobe = cids_altos()[cmap]["orden"], cids_altos()[cmap]["letras"][nombre]
+        elif clase.startswith("raro:"):         # y los menos vistos
+            clase, cmap, col = "adobe", clase[5:], 1
+            orden, adobe = cids_raros()[cmap]["orden"], cids_raros()[cmap]["letras"][nombre]
         usados = sorted({l.g for l in ls if l.g >= 0})
         otros = [g for g in range(1, len(c.av)) if g not in usados]
         usados += sorted(set((liga or {}).values()) - set(usados))
@@ -220,6 +230,8 @@ class Fuente:
                 enc = "%d 0 R" % e.flujo(f"/Type /CMap /CMapName /{base[7:]}-H /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /WMode 0",
                                          cmap_unicode(forma, f"/{base[7:]}-H", {cod[g]: cids[num[g]] for g in glifos[1:]}))
                 self._cod = cod
+            elif cmap_suyo:
+                enc, self._cod = cmap_suyo(e, base[7:], glifos, cids)
             elif clase == "cmap":               # las treinta primeras, con un byte; las demás, con dos
                 cod = {}
                 for k, g in enumerate(glifos[1:]):

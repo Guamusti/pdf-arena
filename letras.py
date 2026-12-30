@@ -418,6 +418,7 @@ PLAN = [
     ("menuda", "chino en negrita, y muy cargado", _operador(*[(c, x, dict(clase=v, que=q)) for c, x, v, q in (
         ("chino_s_b", 20, "cid0", DENSAS_S), ("chino_t_b", 18, "cid2", DENSAS_T), ("japones_b", 17, "cid0", DENSAS_J), ("chino_t_serif_b", 16, "cid0", DENSAS_T), ("chino_s_b", 15, "tipo1c", DENSAS_S), ("japones_b", 14, "cid2", DENSAS_J),
         ("chino_t_b", 13, "cid0", DENSAS_T), ("chino_s_serif_b", 13, "cid0", DENSAS_S), ("japones_serif_b", 12, "cid0", DENSAS_J), ("chino_s_b", 12, "cid2", DENSAS_S))])),
+    *(("unicode", que, hace) for que, hace in letras_unicode.MAS),
 ]
 PAGINAS = len(PLAN)
 # Las de letra clara sobre fondo oscuro. Siempre las mismas, y sin caracteres de muchos trazos: hay motores maduros que ahí engordan la letra.

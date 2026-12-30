@@ -518,7 +518,9 @@ def rejuzgar(args):
                 raise SystemExit("%s se midió con la semilla %s, y el corpus es de la %s" % (l, r["semilla"], semilla))
             antes = r["bien"]
             r["dibujos"] = {str(i): arena.huella(f) for i in range(r["paginas"]) if os.path.exists(f := os.path.join(arena.ruta_medicion(l, r["carpeta"]), "texto_p%02d.webp" % i))}
-            r.update(cuentas(list(ex.map(_rejuzga, [(l, r["carpeta"], i, c, args.corpus) for i, c in enumerate(r["clases"])]))))
+            cuales = args.paginas or range(r["paginas"])
+            nuevas = dict(zip(cuales, ex.map(_rejuzga, [(l, r["carpeta"], i, r["clases"][i], args.corpus) for i in cuales])))
+            r.update(cuentas([nuevas.get(i) or (c, *n, f) for i, (c, n, f) in enumerate(zip(r["clases"], r["por_pagina"], r["fallos"]))]))
             print("%-16s %d -> %d" % (l, antes, r["bien"]), flush=True)
     with open(RESULTADOS, "w") as f:
         for l in sorted(datos):
@@ -643,6 +645,7 @@ def main():
     m.add_argument("--paginas", nargs="+", type=int, help="repite solo esas, que han cambiado")
     m.set_defaults(fn=medir)
     m = sub.add_parser("rejuzgar")
+    m.add_argument("--paginas", nargs="+", type=int, help="solo esas")
     m.add_argument("--corpus", default=CORPUS)
     m.set_defaults(fn=rejuzgar)
     sub.add_parser("tabla").set_defaults(fn=tabla)
