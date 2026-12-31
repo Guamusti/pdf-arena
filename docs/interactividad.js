@@ -393,7 +393,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "pdf-common",
-   "nombre": "pdf-common 0.1.1",
+   "nombre": "pdf-common 0.2.0",
    "nota": "motor propio en Rust, sin dependencias externas",
    "autor": "megabyte0x",
    "emoji": null
@@ -2796,20 +2796,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "pdf-common": {
-   "inter": 0.9536,
+   "inter": 0.9997,
    "ms": {
-    "pasar": 1.1,
-    "abrir": 2.3,
-    "ampliar": 4.92,
-    "scroll": 1.1,
-    "salto": 1.67,
-    "zoom": 5.31,
-    "gigante": 375.03
+    "pasar": 1.08,
+    "abrir": 2.81,
+    "ampliar": 5.45,
+    "scroll": 1.09,
+    "salto": 2.68,
+    "zoom": 5.4,
+    "gigante": 363.89
    },
    "p90": {
-    "pasar": 3.15,
-    "abrir": 5.77,
-    "ampliar": 10.44
+    "pasar": 3.1,
+    "abrir": 5.96,
+    "ampliar": 10.17
    },
    "malas": {
     "pasar": [
@@ -2817,7 +2817,7 @@ window.ARENA_INTERACTIVIDAD = {
      575
     ],
     "abrir": [
-     2,
+     0,
      57
     ],
     "ampliar": [
@@ -2827,15 +2827,15 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "notas": {
     "pasar": 0.9987,
-    "abrir": 0.8158,
+    "abrir": 1.0,
     "ampliar": 1.0,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
     "gigante": 1.0
    },
-   "abrir": 10.88,
-   "zoom1000": 1.67,
+   "abrir": 7.72,
+   "zoom1000": 2.68,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
