@@ -456,7 +456,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "vitela",
-   "nombre": "Vitela 0.4.0",
+   "nombre": "Vitela 0.5.0",
    "nota": "motor propio en Go puro, sin dependencias",
    "autor": "edeb-dev",
    "emoji": null
@@ -3239,20 +3239,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "vitela": {
-   "inter": 0.9013,
+   "inter": 0.9001,
    "ms": {
-    "pasar": 2.74,
-    "abrir": 6.7,
-    "ampliar": 14.45,
-    "scroll": 3.61,
-    "salto": 4.96,
-    "zoom": 14.37,
-    "gigante": 11323.16
+    "pasar": 2.81,
+    "abrir": 6.76,
+    "ampliar": 14.23,
+    "scroll": 3.32,
+    "salto": 4.5,
+    "zoom": 11.99,
+    "gigante": 11084.36
    },
    "p90": {
     "pasar": 10.05,
-    "abrir": 27.3,
-    "ampliar": 46.44
+    "abrir": 28.25,
+    "ampliar": 44.42
    },
    "malas": {
     "pasar": [
@@ -3269,16 +3269,16 @@ window.ARENA_INTERACTIVIDAD = {
     ]
    },
    "notas": {
-    "pasar": 0.9518,
+    "pasar": 0.9349,
     "abrir": 1.0,
-    "ampliar": 0.856,
+    "ampliar": 0.8661,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.1899
+    "gigante": 0.197
    },
-   "abrir": 9.42,
-   "zoom1000": 4.96,
+   "abrir": 13.69,
+   "zoom1000": 4.5,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
