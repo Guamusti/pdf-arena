@@ -1636,20 +1636,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "teseo": {
-   "inter": 0.9939,
+   "inter": 0.9937,
    "ms": {
-    "pasar": 2.44,
-    "abrir": 4.02,
-    "ampliar": 7.27,
-    "scroll": 1.61,
-    "salto": 2.43,
-    "zoom": 4.76,
-    "gigante": 270.28
+    "pasar": 2.43,
+    "abrir": 4.11,
+    "ampliar": 7.33,
+    "scroll": 1.4,
+    "salto": 2.39,
+    "zoom": 4.58,
+    "gigante": 258.79
    },
    "p90": {
-    "pasar": 5.39,
-    "abrir": 13.76,
-    "ampliar": 19.76
+    "pasar": 5.5,
+    "abrir": 13.68,
+    "ampliar": 19.93
    },
    "malas": {
     "pasar": [
@@ -1668,13 +1668,13 @@ window.ARENA_INTERACTIVIDAD = {
    "notas": {
     "pasar": 0.989,
     "abrir": 1.0,
-    "ampliar": 0.9866,
+    "ampliar": 0.9856,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
     "gigante": 1.0
    },
-   "abrir": 6.27,
+   "abrir": 10.93,
    "zoom1000": 2.32,
    "estados": {
     "scroll": "ok",
