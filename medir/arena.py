@@ -142,8 +142,8 @@ AZAHAR_COMMIT = '76a098649c01a19367d576289952ec4931621015'
 NOVA_TAG = 'v0.6.0'
 # Etiqueta de COBOL PDF que se compila (ver compilar); su binario `cobolpdf` ya es el adaptador.
 COBOLPDF_TAG = 'v0.6.2'
-# Etiqueta de emiPDF que se compila (ver compilar), commit 452bacd; su binario `emipdf` ya es el adaptador.
-EMIPDF_TAG = 'v1.2.0'
+# Etiqueta de emiPDF que se compila (ver compilar), commit 79f0993; su binario `emipdf` ya es el adaptador.
+EMIPDF_TAG = 'v1.5.0'
 # Etiqueta de Sangría que se compila y el Blood oficial con el que se compila (ver compilar).
 SANGRIA_TAG = 'v0.1.1'
 BLOOD_VERSION = '0.0.21'
