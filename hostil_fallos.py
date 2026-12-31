@@ -592,8 +592,8 @@ def jpeg_cortado():
     return H._con_jpeg(t + m + b[:len(b) // 2], 1024, 1024)
 
 
-@caso("imagen", "JBIG2 con treinta tablas de símbolos, cada una dos veces la anterior (2^30 símbolos; Lince).", n=entre(28, 34))
-def jbig2_dobles(n):
+@caso("imagen", "JBIG2 con treinta tablas de símbolos, cada una dos veces la anterior (2^30 símbolos; Lince).", n=entre(28, 31))
+def jbig2_dobles(n):  # hasta 31: el número de símbolos va en 32 bits
     lado = 512
     b1 = lambda v: "0" + format(v, "04b") if v < 16 else "10" + format(v - 16, "08b") if v < 272 else \
         "110" + format(v - 272, "016b") if v < 65808 else "111" + format(v - 65808, "032b")
