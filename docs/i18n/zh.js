@@ -624,6 +624,8 @@
       'kriptapdf:graimitopdf': "macOS 上输出内存的预备处理",
       'pedefeitor:hayro': "JBIG2 和 JPEG 2000 解码器",
       'fangpdf:sangria': "几乎整个引擎，取自 0.1.1 版",
+      'pugarte7pdf:gopdf': "几乎整个引擎，取自 0.1.10 版",
+      'pugarte7pdf:nova': "把底纹的两个矩阵依次还原的那段计算",
     },
     nombres: {
       fractal: '分形',
@@ -722,6 +724,7 @@
       'pdf-common': "Rust 自研引擎，无外部依赖",
       pedefeitor: "纯 Rust 自研引擎（MIT），Zero-IR 流水线和 CPU 解析光栅化器",
       fangpdf: "衍生自 Sangría，用 Blood 编写",
+      pugarte7pdf: "纯 Go 引擎，衍生自 goPDF",
     },
 
     metodo: {
@@ -767,6 +770,7 @@
         '- **[Teseo](https://github.com/aintoniodev/teseo-blood)**（作者 [@aintonio_dev](https://x.com/aintonio_dev)）：用 [Blood](https://blood-lang.org/) 写的自研引擎，代码公开（MITNC-1.0 许可证：除 Anthropic 及其子公司外，人人享有 MIT 的全部许可），不用 MuPDF 也不用 PDFium，零依赖，用官方 Blood（二进制经 SHA-256 校验）从它的仓库编译 `medir/arena.py` 里锁定的 commit；它的二进制 `teseo` 本身就是适配器。多核渲染，在 macOS 上还会把 Type 4 函数的模运算轮次分给 CPU 和 GPU（Metal，系统自带的那个）；没有 GPU 就全在 CPU 上算，画面一模一样。',
         '- **[goPDF](https://github.com/antooro/goPDF)**：纯 Go 自研引擎，不用 cgo，不用 MuPDF 也不用 PDFium，解析器、Deflate 和按覆盖面积的光栅器都是自己的（唯一的依赖是 Go 作者们出品的 `golang.org/x/image`，用来读字体）。按 `medir/arena.py` 里锁定的标签克隆，用 `go build` 编译；它的 `gopdf` 命令本身就是适配器。大的 Deflate 流多核解压，按条带多核渲染，还把逐像素求值的 PostScript 函数（Type 4）编译成 ARM64 机器码。',
         '- **[Vitela](https://github.com/edeb-dev/vitela)**（作者 [edeb-dev](https://github.com/edeb-dev)）：纯 Go 自研引擎（MIT），在 Debian 上从零写起，没有任何依赖：只用 Go 标准库，不用 cgo、MuPDF 或 PDFium。解析器、解释器、光栅化器、字体、加密，以及 Flate、JPEG、JPEG 2000、JBIG2 和传真解码器都是自己写的；标准库只用了密码算法（AES、RC4、MD5 和 SHA），外加它的 Deflate，而且只用来量内联图像的长度。按 `medir/arena.py` 里锁定的标签克隆，用 `go build` 编译；它的 `arena` 命令本身就是适配器。用所有核心分条绘制。内存放不下的内容就一点一点地读；由其他图案拼成的图案，先不做抗锯齿放大四倍画好，再缩小。如果 PDF 没带常用字体，就用 Liberation 的字宽和 Foxit 字体的字形，也就是 PDFium 自带的那套（BSD-3）。',
+        '- **[pugarte7PDF](https://github.com/pugarte7/pugarte7PDF)** （作者 [@pugarte7](https://x.com/pugarte7)）：纯 Go 引擎（MIT），不用 cgo、MuPDF 或 PDFium，源自 antooro 的 [goPDF](https://github.com/antooro/goPDF) 0.1.10 版，并保留了它的全部历史。按 `medir/arena.py` 里锁定的标签克隆，用 `go build` 编译；它的命令 `pugarte7pdf` 本身就是适配器。在 goPDF 的基础上，它把更多工作分给各个核心：单个巨型流的 Deflate、成千上万条边互相交叉的填充、JPEG 2000 的图块，以及长内容的读取。它还修正了三百多个绘制错误，几乎都在竞技场的测试之外，主要涉及字体、颜色、组和损坏的文件，并且逐点绘制由其他图案构成的图案。借用他人的部分写在它的 `NOTICE` 里。',
         '- **[ZigZagPdf](https://github.com/Somaliadreams/ZigZagPdf)**（AGPL-3.0）：用 Zig 0.15.2 按规范从零编写的自研引擎，不用 MuPDF、PDFium，也没有任何依赖：解析器、Deflate（超大流并行解压）、解释器、按面积覆盖的光栅化器、字体、图像、着色和透明度。CMake 按其[适配器](medir/adaptadores/zigzagpdf/README.md)中固定的标签从仓库下载，用 Zig 0.15.2 编译（系统自带的，或 ziglang.org 的官方二进制，SHA-256 已固定）。多核渲染。把 PostScript 函数（Type 4）编译成向量内核，并用自带的 JIT 编译成 ARM64（NEON）机器码；形如 `(x, y) -> (y, (x + a·y² + c·y + k) mod d)` （`a` 为 0 或 1）的模运算链按代数形式识别，用整数运算求值，并在编译时检验（否则使用通用内核）。',
         '- **[reader-core](https://github.com/caviri/reader-core)**（[网页演示](https://caviri.github.io/reader-core/)）：纯 Rust 引擎（AGPL-3.0，`#![forbid(unsafe_code)]`），构建在 Hayro 和多线程 Vello CPU 之上，不用 MuPDF 也不用 PDFium。Cargo 按 `medir/arena.py` 里钉死的标签从它的仓库下载并编译；它的 `reader-core` 二进制本身就是适配器。大的 Flate 流和图像按条带解压，递归图案和着色用上所有核心。它为每个元素（而不是整页）选择绘制方式，并在当前裁剪内把它画在已有内容之上。它内含 DejaVu 字体（附许可证），用来补上文档字体里缺少的字符，还有 Adobe-KR 的 CMap（BSD）。如果 PDF 提到了一个没有嵌入的字体，就使用系统中同名的字体。',
         '- **[Cota PDF](https://github.com/robexe7/cotapdf)**（作者 [@Robexe_](https://x.com/Robexe_)）：PDF 阅读器兼编辑器，Rust 自研引擎（MIT），不用 MuPDF 也不用 PDFium（只在编解码和加密上用了纯 Rust 的 crate）。Cargo 从 `medir/arena.py` 里钉死的标签编译它的 `cota_arena` 示例。所有核心一起画，大 Deflate 流并行解压，PostScript 4 型函数编译成 SIMD 虚拟机。',
@@ -1168,6 +1172,7 @@
     },
 
     notasEst: {
+      pugarte7pdf: "首次亮相（PR #210）就扛住了全部 288 个案例和全部模糊测试（150/150）：一次就拿满分。审查时从代码里看到：如果一页里重复的活太多，20 秒后它就不再画重复的部分，照样交卷，一声不吭；到 38 秒则报错认输。",
       fangpdf: "首次亮相（PR #207）就扛住了全部 288 个案例和全部模糊测试（150/150）：一次满分。审查时在代码里读到：一页要是拖得太久，读 15 秒或画 35 秒后它就停手，画成什么样就交什么样，也不吭声；这是从 Sangría 继承来的。",
       pedefeitor: "首次登场（PR #201）就扛住了全部 277 个案例和全部模糊测试（150/150）。遇到一页两万个彩色矩形时，它时不时会崩溃，四十次里有六次，因为两个线程同时碰了同一样东西；现在有了为它量身定做的案例 colores_a_la_vez，不用再看日子了。2026-12-31 的 288 个案例中扛住 287 个。新案例中没扛住的:colores_a_la_vez。",
       'pdf-common': "v0.2.0（PR #206）扛住了全部 288 个案例和全部模糊测试（150/150）：满分。初版咽不下去的那五个（两个败在内存，三个败在想太久）如今都过了。一页若要花上 36 秒以上，它还是有多少交多少，不过现在会老实承认。",
