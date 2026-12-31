@@ -392,6 +392,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "pdf-common",
+   "nombre": "pdf-common 0.1.1",
+   "nota": "motor propio en Rust, sin dependencias externas",
+   "autor": "megabyte0x",
+   "emoji": null
+  },
+  {
    "id": "pdfcer",
    "nombre": "pdfcer 0.208.0",
    "nota": "motor propio en Rust (MIT), sin MuPDF ni PDFium",
@@ -2774,6 +2781,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 1.55,
    "zoom1000": 10.02,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "pdf-common": {
+   "inter": 0.9536,
+   "ms": {
+    "pasar": 1.1,
+    "abrir": 2.3,
+    "ampliar": 4.92,
+    "scroll": 1.1,
+    "salto": 1.67,
+    "zoom": 5.31,
+    "gigante": 375.03
+   },
+   "p90": {
+    "pasar": 3.15,
+    "abrir": 5.77,
+    "ampliar": 10.44
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     2,
+     57
+    ],
+    "ampliar": [
+     0,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9987,
+    "abrir": 0.8158,
+    "ampliar": 1.0,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 1.0
+   },
+   "abrir": 10.88,
+   "zoom1000": 1.67,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
