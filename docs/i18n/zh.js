@@ -623,6 +623,7 @@
       'cove:mupdf': "MuPDF 1.27.2，带 Cove 的修改",
       'kriptapdf:graimitopdf': "macOS 上输出内存的预备处理",
       'pedefeitor:hayro': "JBIG2 和 JPEG 2000 解码器",
+      'fangpdf:sangria': "几乎整个引擎，取自 0.1.1 版",
     },
     nombres: {
       fractal: '分形',
@@ -720,6 +721,7 @@
       haydee: "纯 Odin 自研引擎，无外部依赖（只用 Odin 的 core:）",
       'pdf-common': "Rust 自研引擎，无外部依赖",
       pedefeitor: "纯 Rust 自研引擎（MIT），Zero-IR 流水线和 CPU 解析光栅化器",
+      fangpdf: "衍生自 Sangría，用 Blood 编写",
     },
 
     metodo: {
@@ -780,6 +782,7 @@
         '- **[PelicanoPDF](https://github.com/byneur/pelicanopdf)**（Apache-2.0）：Rust 引擎，没有依赖，**衍生自 felipe9962 的 [H1st0ry PDF](https://github.com/felipe9962/h1st0ry-pdf) 0.1.8**：解析器、解释器、字体、编解码器和光栅化器都是人家的，函数渐变（每个像素的点按同样的顺序计算）和副本组来自它的 0.1.10 和 0.1.11。改动在绘制方式：每个字母只算一次，然后像盖章一样重复；图形、描边和单词分给所有核心计算；不与别的东西重叠的直接画到页面上；页与页之间重复的表单算好后保留；JPEG 的读取分给多个核心；不透明的部分不经混合直接复制；共用一条边的图形之间不留缝。由其他副本组成的组（无限和分形）特意按照 `medir/referencia.py`（截至 2026 年 12 月 28 日） 的纹理分辨率来合成：边长为 2 的幂、每像素四个采样、副本经过插值，代码是自己写的。Cargo 按 `medir/arena.py` 固定的提交下载；它的 `pelicanopdf` 二进制本身就是适配器。',
         "- **[COBOL PDF](https://github.com/ddmr2811/cobol-pdf)** （作者 ddmr2811）：COBOL 自研引擎（AGPL-3.0），不用 MuPDF、PDFium，也不用任何压缩、图像、字体或加密库。按 `medir/arena.py` 里固定的标签克隆；它的 `terceros/gnucobol.sh` 下载 GnuCOBOL 3.2 和 GMP 6.3.0，核对 SHA-256，并在自己的文件夹里编译。它的二进制 `cobolpdf` 本身就是适配器。重的页面用多个进程分给各个核心；很多兆字节的内容流也由几个进程一起解压和读取。重复间隔只有几个像素以下的图案用平均颜色填充，旋转过的图案取自放大的单元，重复很多次的小组只画一次，再缩小粘贴。连续裁剪而填充又盖满一切时，只画每次裁剪留在外面的部分。如果连续几页以同一个 Form 和同样的状态开头，就从上一页复制这个开头。自带自由字体（Liberation、URW、DejaVu 和 Droid Sans Fallback）以及 Adobe 的 CMap。\n",
         "- **[Sangría](https://github.com/Nsttt/sangria)**（作者 [Nsttt](https://github.com/Nsttt)）：用 [Blood](https://blood-lang.org) 写的自研引擎（MIT），不用 MuPDF 也不用 PDFium，零依赖。按 `medir/arena.py` 里锁定的标签克隆，用官方 Blood（SHA-256 锁定）编译；它的程序 `sangria` 本身就是适配器。解析器、并行 Deflate、字体、编解码器、精确覆盖率光栅化器和透明度都是自己写的。页面只解释一遍，再用所有核心分条绘制。较长的 PostScript（4 型）函数会编译成 ARM64 代码；如果整数轮数特别多，就把各点分给 GPU（Metal）和 CPU 核心；GPU 失败或太慢时，全由核心完成。它的快速路径（连续的点和多边形、连环裁剪、看不见的虚线带、平铺单元、嵌套的组、边解压边读取的巨大内容和图像）会检查数据的某个性质，不满足就走通用路径；`AUDIT.md` 说明了每条路径检查什么、近似到什么程度。没有嵌入字体的文字用 Mac 上同名的字体绘制，没有的话就用 PDFium 附带的 Foxit 字体（BSD），这些字体就内置在程序里；CMYK 则用一张从 PDFium 输出测得的颜色表。\n",
+        "- **[FangPDF](https://github.com/JorgeAV-ai/FangPDF)** （作者 [JorgeAV-ai](https://github.com/JorgeAV-ai)）：用 [Blood](https://blood-lang.org) 写的引擎（MIT），**衍生自 Nsttt 的 [Sangría](https://github.com/Nsttt/sangria) 0.1.1**，在 Claude 的帮助下完成：解析器、解释器、字体、编解码器、颜色、光栅化器、长 PostScript 函数使用 GPU，以及几乎所有快速路径都来自 Sangría。不用 MuPDF 也不用 PDFium。变的是绘制方式：简单的条带直接画到页面的字节上，照片和字体并行解压，大照片边解压边按行交付，缩小的图像保存平均值而不是副本，巨大路径里重复的边只算一条，成群的三角形按位串成段地画。它还加上了 Brotli，以及执行那些离不开指令的 TrueType 字体的指令。`engine/UPSTREAM.md` 记录了改动，`engine/AUDIT.md` 说明每条继承来的快速路径检查什么性质。按 `medir/arena.py` 里锁定的标签克隆，用官方 Blood（SHA-256 锁定）编译；它的程序 `fangpdf` 本身就是适配器。没有嵌入字体的文字和 CMYK 与 Sangría 相同。\n",
         "- **[TartesoPDF](https://github.com/raloonsoc/TartesoPDF)**（作者 [raloonsoc](https://github.com/raloonsoc), [@RushWTF_](https://x.com/RushWTF_)，以及 [angelmsz](https://github.com/angelmsz), [@quiereselchupo](https://x.com/quiereselchupo)）：用 TypeScript 写的自研引擎，跑在 [Bun](https://bun.sh) 上（MIT 或 Apache-2.0），逐像素、逐采样、逐位的循环用 Rust 写，不用 MuPDF、PDFium 或 pdf.js，也没有任何 npm 包或第三方 crate。按 `medir/arena.py` 里锁定的标签克隆，用官方 Bun（SHA-256 锁定）提前编译（`--aot`）；Rust 部分在仓库里已经编译成 WebAssembly。它的程序 `tartesopdf` 本身就是适配器，运行环境也打包在里面。解析器、字体、图像编解码器（JPEG、JPEG 2000、JBIG2、CCITT）、颜色、透明度，还有按覆盖面积计算的光栅化器都是自己写的；Deflate 用的是 Bun 自带的。平时用一个核心绘制，页面超过 3 秒就分条交给最多 8 个核心。PostScript（4 型）函数由一个 Rust 计算器执行，一次算好几个点，昂贵运算的重复参数会记下来。超过 4 MB 的文件只读需要的部分。巨大的内容、网格和图像边解压边读取，连续的裁剪就地收窄，远小于一个像素的图形按覆盖面积上色，但前提是能证明它们的轮廓互不相交。每条快速路径都会检查数据的某个性质，不满足就走通用路径。适配器在每页 84 秒、整个进程 86 秒时截断，画到哪儿就交到哪儿：这个期限是按本竞技场每次会话 90 秒选的，对任何 PDF 都一样。没有嵌入字体的文字用内置的 Liberation、XITS 和 Noto（OFL）绘制；没有配置文件的 CMYK 用一个多项式换算，按 MuPDF、PDFium、Poppler 和 PDFKit 画出的颜色拟合而成。\n",
         "- **[sanguina](https://github.com/rafadc/sanguina)** （作者 [rafadc](https://github.com/rafadc), [@rafadc](https://x.com/rafadc)，Twitter）：用 [Blood](https://blood-lang.org) 自研的引擎（MIT），不含 MuPDF 或 PDFium，没有依赖，与 Claude 一起完成。按 `medir/arena.py` 中固定的标签克隆，用官方 Blood 编译（固定 SHA-256）；它的可执行文件 `sanguina` 本身就是适配器。解析器、Deflate、字体、图像编解码器、颜色、透明度和按覆盖面积计算的光栅化器都是自己写的。一个线程解释页面并记进一张列表，再用所有核心分带绘制；页面或表单中 4 MB 以上的内容切成约 1 MB 的小块，由所有核心解释，再按顺序拼回。在这些小块里（最多两百万像素时），连续超过 1,024 个、边长不超过 2 像素的纯色图形不进列表：每个线程逐像素记下它们覆盖的部分，绘制条带时再合并。压缩后 200 KB 以上的 Deflate 流、JPEG 2000 的瓦片、顺序式 JPEG 和一页里的多张图像都由多个线程解压。同一页里重复的字母和图像会复用，内存有上限。不用 GPU，也不用 JIT：PostScript（类型 4）函数一次算 256 个点，做不到的就逐点算；在逐轮展开写出的循环里，某个点的状态逐位重现时，就跳过剩下的轮次。它的快速路径会检查数据的某个性质，不满足就走通用路径。其中几条是近似：大量重复的孤立组，副本来自它的一张图，每个点保存颜色和不透明度的均值与离散度，用来计算混合；格子很多、格子旋转或接缝落在像素内部的平铺图案用一个画好的格子拼成，小于一像素的用平均色；远小于一像素的虚线和字母按墨水比例绘制；渐变是一张 1,024 色的表。边缘堆积很多的地方，整条带在最多细 4 倍的网格上画再取平均。超过 20,000 页的文档，它相信 `/Count`。30 秒一到就按现状交出页面并注明（`parcial`）；超出内存、列表大小或嵌套层数的上限，缺少某个资源，或没有东西可用来画某个字母时也一样。只有用 TrueType 指令来拼出字形的字体，它才执行这些指令。它带着别人的数据，但不带代码：PDFium 附带的 Foxit 替代字体、Adobe Glyph List 和 Adobe 的亚洲编码，全部是 BSD，还有 Brotli 字典（MIT）。它从 macOS 读取 Arial Unicode；文档点名却没有嵌入时，还会读取 Arial、Times New Roman 和另外八个字族。\n",
         "- **[emiPDF](https://github.com/emidevv/emipdf)**（AGPL-3.0）：C11 自研引擎，MuPDF 1.28.7 作后备。读取文件、解压（包括 JPEG、JPEG 2000、JBIG2 和 G4 传真）、读取嵌入字体、解释和绘制都用自己的代码；从 MuPDF 借用标准字体、字形名称表、其余的传真格式、自己的代码拒收的字体和图像、CMYK 到 RGB 的转换、加密用的表，以及自己画不了的页面，在这些页面上它替换了 MuPDF 的 28 个函数。按 `medir/arena.py` 里固定的标签克隆，用 `make` 链接 `lectores/` 里已有的 MuPDF 编译；它的程序 `emipdf` 本身就是适配器。巨大的 Deflate 流从中间开始并行解压，边出边读；用全部核心（最多 32 个线程）按覆盖面积绘制。快速路径会检查数据的某个性质，不满足就回到普通路径，或者把页面交给 MuPDF。页面之间保留文档的字体、图像、表单和背景。一页超过 28 秒（机器繁忙时 40 秒）或 1.75 GB 就报错放弃。不用 GPU，也不生成机器码。PDF 没带的字体，它会到系统字体里去找；凡是由 MuPDF 画的页面，它都会在输出里说明（`mupdf`: `true`）。\n",
@@ -1165,6 +1168,7 @@
     },
 
     notasEst: {
+      fangpdf: "首次亮相（PR #207）就扛住了全部 288 个案例和全部模糊测试（150/150）：一次满分。审查时在代码里读到：一页要是拖得太久，读 15 秒或画 35 秒后它就停手，画成什么样就交什么样，也不吭声；这是从 Sangría 继承来的。",
       pedefeitor: "首次登场（PR #201）就扛住了全部 277 个案例和全部模糊测试（150/150）。遇到一页两万个彩色矩形时，它时不时会崩溃，四十次里有六次，因为两个线程同时碰了同一样东西；现在有了为它量身定做的案例 colores_a_la_vez，不用再看日子了。2026-12-31 的 288 个案例中扛住 287 个。新案例中没扛住的:colores_a_la_vez。",
       'pdf-common': "v0.2.0（PR #206）扛住了全部 288 个案例和全部模糊测试（150/150）：满分。初版咽不下去的那五个（两个败在内存，三个败在想太久）如今都过了。一页若要花上 36 秒以上，它还是有多少交多少，不过现在会老实承认。",
       haydee: "v0.2.0（PR #192）第一次上场就扛住了全部 277 个案例和全部模糊测试（150/150）。功劳有一部分要归于几道不吭声的上限：表单超过 512 个、一个组里的填充超过 2,048 次，或者路径超过四百万个点，它就停笔，而且哪儿都不说。2026-12-31 的 288 个案例中扛住 287 个。新案例中没扛住的:type3_capas。",
