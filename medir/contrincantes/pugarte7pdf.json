@@ -1,0 +1,13 @@
+{
+  "id": "pugarte7pdf",
+  "orden": 99,
+  "nota": "motor en Go puro, derivado de goPDF",
+  "autor": "pugarte7",
+  "repo": "https://github.com/pugarte7/pugarte7PDF",
+  "comando": "estandar",
+  "parientes": [
+    {"de": "gopdf", "tipo": "deriva", "que": "casi todo el motor, el de la versión 0.1.10", "prueba": "https://github.com/pugarte7/pugarte7PDF/blob/v1.0.0/NOTICE"},
+    {"de": "graimitopdf", "tipo": "piezas", "que": "la idea de completar el cuadrado en las rondas de Feistel", "prueba": "https://github.com/pugarte7/pugarte7PDF/blob/v1.0.0/NOTICE"},
+    {"de": "nova", "tipo": "piezas", "que": "la idea de deshacer por separado las dos matrices de un sombreado, con menos redondeos", "prueba": "https://github.com/pugarte7/pugarte7PDF/blob/v1.0.0/NOTICE"}
+  ]
+}
