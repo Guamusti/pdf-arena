@@ -108,7 +108,7 @@ TINTA_TAG = 'v0.5.0'
 # Etiqueta de goPDF que se compila (ver compilar), commit 279e21a.
 GOPDF_TAG = 'v0.1.12'
 # Etiqueta de Vitela que se compila (ver compilar); su orden cmd/arena ya es el adaptador.
-VITELA_TAG = 'v0.4.0'
+VITELA_TAG = 'v0.5.0'
 # Etiqueta de Legio que se compila (ver compilar), commit ea4e3f5; su binario `legio` ya es el adaptador.
 LEGIO_TAG = 'v0.2.1'
 # Etiqueta de reader-core que se compila (ver compilar), commit 53d4a89.
