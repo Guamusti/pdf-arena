@@ -166,7 +166,19 @@ window.ARENA_PARIENTES = {
     "de": "blood-pdf",
     "tipo": "piezas",
     "que": "el analizador del PDF",
-    "prueba": "https://github.com/ikurotime/blood-pdf/blob/8062fdb0929d217e2cb8e64684f9dde87f600bfd/README.md"
+    "prueba": "https://github.com/ikurotime/blood-pdf/blob/9d3a08c93944e149a41fbf1019f8d4eb0635f2c2/TERCEROS.md"
+   },
+   {
+    "de": "pdfjs",
+    "tipo": "piezas",
+    "que": "el decodificador de JPEG 2000 y gran parte del de JBIG2, reescritos en Blood",
+    "prueba": "https://github.com/ikurotime/blood-pdf/blob/9d3a08c93944e149a41fbf1019f8d4eb0635f2c2/TERCEROS.md"
+   },
+   {
+    "de": "anacleto",
+    "tipo": "piezas",
+    "que": "el decodificador CCITT y los parches Coons y tensor, reescritos en Blood",
+    "prueba": "https://github.com/ikurotime/blood-pdf/blob/9d3a08c93944e149a41fbf1019f8d4eb0635f2c2/TERCEROS.md"
    }
   ],
   "cove": [
