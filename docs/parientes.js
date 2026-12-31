@@ -203,6 +203,14 @@ window.ARENA_PARIENTES = {
     "prueba": "https://github.com/emidevv/emipdf/blob/v1.0.0/NOTICE"
    }
   ],
+  "pedefeitor": [
+   {
+    "de": "hayro",
+    "tipo": "piezas",
+    "que": "los decodificadores de JBIG2 y JPEG 2000",
+    "prueba": "https://github.com/pedefeitor/pedefeitor/blob/2695850144cb18baab0be84e0c6be9d92ed48144df97b41c173f429e573bd179/crates/pedefeitor-codec/Cargo.toml"
+   }
+  ],
   "pelicanopdf": [
    {
     "de": "h1st0ry",

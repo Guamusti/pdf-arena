@@ -406,6 +406,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "pedefeitor",
+   "nombre": "pedefeitor 0.1.0-rc.1",
+   "nota": "motor propio en Rust puro (MIT), pipeline Zero-IR y rasterizador analítico en CPU",
+   "autor": "DamiaPoquet",
+   "emoji": null
+  },
+  {
    "id": "pelicanopdf",
    "nombre": "PelicanoPDF 0.6.1",
    "nota": "deriva de H1st0ry, en Rust; cada letra una vez, y todo repartido entre núcleos",
@@ -2887,6 +2894,54 @@ window.ARENA_INTERACTIVIDAD = {
      "motivo": "La letra diminuta del cuadro testigo de texto sale demasiado clara o no sale (densidad de tinta 0.00 de la correcta): no dibuja el texto pequeño"
     }
    }
+  },
+  "pedefeitor": {
+   "inter": 0.9203,
+   "ms": {
+    "pasar": 2.07,
+    "abrir": 6.12,
+    "ampliar": 8.8,
+    "scroll": 2.39,
+    "salto": 3.23,
+    "zoom": 8.33,
+    "gigante": 6049.92
+   },
+   "p90": {
+    "pasar": 6.46,
+    "abrir": 12.64,
+    "ampliar": 20.28
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     1,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9856,
+    "abrir": 1.0,
+    "ampliar": 0.846,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 0.3991
+   },
+   "abrir": 1.81,
+   "zoom1000": 3.23,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
   },
   "pelicanopdf": {
    "inter": 0.9981,
