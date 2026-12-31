@@ -439,6 +439,13 @@ window.ARENA_INTERACTIVIDAD = {
    "nota": "motor propio en Go puro, sin dependencias",
    "autor": "edeb-dev",
    "emoji": null
+  },
+  {
+   "id": "haydee",
+   "nombre": "Haydee 0.2.0",
+   "nota": "motor propio en Odin puro, sin dependencias externas (solo core: de Odin)",
+   "autor": "yabirgb",
+   "emoji": null
   }
  ],
  "resultados": {
@@ -3113,6 +3120,58 @@ window.ARENA_INTERACTIVIDAD = {
     "gigante": "ok"
    },
    "dibujo": {}
+  },
+  "haydee": {
+   "inter": 0.4479,
+   "ms": {
+    "pasar": 9.69,
+    "abrir": 9.35,
+    "ampliar": 29.68,
+    "scroll": 5.59,
+    "salto": 6.34,
+    "zoom": 43.62,
+    "gigante": 6237.26
+   },
+   "p90": {
+    "pasar": 145.02,
+    "abrir": 64.13,
+    "ampliar": 190.33
+   },
+   "malas": {
+    "pasar": [
+     159,
+     575
+    ],
+    "abrir": [
+     15,
+     57
+    ],
+    "ampliar": [
+     10,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.2958,
+    "abrir": 0.3675,
+    "ampliar": 0.3782,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 0.0
+   },
+   "abrir": 1.4,
+   "zoom1000": 6.29,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {
+    "gigante": {
+     "motivo": "La manzana más grande no sale con sus guiones en su sitio (bien en 0 de 56 tramos): no hace caso del patrón de guiones o deforma los lados"
+    }
+   }
   }
  }
 };
