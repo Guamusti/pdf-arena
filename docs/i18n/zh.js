@@ -715,6 +715,7 @@
       tartesopdf: "用 TypeScript 写的自研引擎，关键循环用 Rust，零依赖；作者 raloonsoc 和 angelmsz",
       nova: "纯 Rust 自研引擎（只用 std，零依赖，无 unsafe）",
       vitela: "纯 Go 自研引擎，零依赖",
+      haydee: "纯 Odin 自研引擎，无外部依赖（只用 Odin 的 core:）",
     },
 
     metodo: {
@@ -786,6 +787,7 @@
         '- **[lectorJavaPhpero](medir/adaptadores/lectorjavaphpero/README.md)**：自研引擎，不依赖 MuPDF 或 PDFium，也没有任何依赖，由 PHP 和 Java 分工，谁也离不开谁：PHP 打开文档（xref、对象、加密、页面和字体），Java 解释内容并绘制，每个对象、每个字母都通过管道向 PHP 要。测量时两个进程一起算：时间包含启动 Java 虚拟机。绘制时用上所有核心。',
         '- **[OrwinkPDF](https://github.com/dafmdev/orwinkpdf)** （作者 [dafmdev](https://github.com/dafmdev)）：C++23 自研引擎（MIT），不用 MuPDF 或 PDFium，也没有外部依赖（只用标准库和 POSIX），纯 CPU（x86-64 上用 AVX2，苹果芯片和其他 ARM64 上用 NEON）：能修复损坏的 XRef 和对象流的解析器、扁平 XRef 表和页面树并行索引、增量式 Inflate（也能并行推测解压）加向量化 PNG 反滤波、自研编解码器（JPEG、CCITT、JBIG2 和 JPEG 2000）、RC4/AES 加密、色彩管理（矩阵式或查表式的 ICC v2 和 v4 配置文件，DeviceCMYK 用感知式 SWOP v2 转换）、字体（内嵌的 TrueType、CFF、Type 1、Type 3 和 CID/Type0；没有内嵌的，在 macOS 和 Linux 上按需打开系统字体；14 种标准字体的度量和合成的变音符号）、编译成 SSA 寄存器并在 AVX2 和 ARM64 上按列求值的 PostScript 4 型函数、1–7 型渐变、透明度、表单和注释，以及按覆盖面积并行光栅化。CMake 按适配器里锁定的标签下载并编译（`-O3` 加 LTO）；它的 `orwinkpdf` 程序本身就是适配器。',
         '- **[Nova](https://github.com/alvarosh15/Nova)**（作者 [alvarosh15](https://github.com/alvarosh15)）：纯 Rust 自研引擎（MIT），不用 MuPDF 或 PDFium，没有外部依赖（只用 `std`），所有 crate 都写了 `#![forbid(unsafe_code)]`。Cargo 按 `medir/arena.py` 里锁定的标签下载；它的程序 `nova` 本身就是适配器。自己写的有：惰性解析器（`pread`）、Deflate（顺序、带 PNG/TIFF 预测器的流式，以及限制内存的并行版）、编解码器（LZW、RLE、ASCIIHex/85、CCITT G3/G4、渐进式和 CMYK 的 JPEG（IDCT 内缩放 1/2–1/8）、JBIG2、JPEG 2000）、RC4/AES-128/256 加密、字体（带受限字节码虚拟机的 TrueType、CFF、Type 1、Type 3 和 CMap）、带 Brent 循环检测的 PostScript（4 型）函数 SSA 编译器、颜色（ICC 配置文件和 16 种混合模式）、1–7 型渐变、透明度，以及用上所有核心、按条带计算覆盖面积的光栅化器（不用 GPU，也没有 JIT）。快速路径都会检查自己的条件，不满足就走通用路径；远小于一个像素的虚线或成堆的图形，用受限的覆盖率或确定性的超采样来画，由几何尺寸决定，从不看时钟。同一次会话的页面之间会重复使用字体、图像和表单。它带有 Adobe 的公开表格（BSD-3，见其 `NOTICE`），没有嵌入的字体从系统已安装的字体里找，没有配置文件的 `DeviceCMYK` 按 FOGRA39L 目标值换算。如果某一页需要的工作量或内存超出上限，它会报错，而不是交上画了一半的页面。',
+        '- **[Haydee](https://github.com/yabirgb/haydee)** （作者 [yabirgb](https://github.com/yabirgb)）：纯 Odin 自研引擎（MIT），不用 MuPDF 或 PDFium，没有外部依赖（只用 Odin 的标准库 `core:`）。按 `medir/arena.py` 中固定的 commit 克隆，把 `src/main_arena.odin` 直接编译成 `lectores/bin/haydee`，参数为 `-o:speed -microarch:native`。自己写的有：带受限内存区（arena）并迭代索引页面树的惰性解析器、带 SIMD PNG 反过滤的并行 Deflate、编解码器（LZW、RLE、ASCIIHex/85、CCITT、JPEG、JBIG2 和 JPEG 2000）、RC4/AES-128/256 加密、字体（TrueType、CFF、Type 1、Type 3 和迭代式 CMap，备用 CJK 字体记录在 `NOTICE` 中）、编译成 SSA/SIMD 虚拟机/AArch64 JIT 并按瓦片用缩减仿射算术（RAA）剪枝的 PostScript（4 型）函数、ICC v2/v4 配置文件、渐变和透明度，以及用上所有核心的 SoA 条带光栅化器，带 Shortcut Tree BVH 和 Sparse Strips（对递归、表单和内存设有硬上限）。',
         '',
       ].join('\n'),
     },
@@ -1146,6 +1148,7 @@
     },
 
     notasEst: {
+      haydee: "v0.2.0（PR #192）第一次上场就扛住了全部 277 个案例和全部模糊测试（150/150）。功劳有一部分要归于几道不吭声的上限：表单超过 512 个、一个组里的填充超过 2,048 次，或者路径超过四百万个点，它就停笔，而且哪儿都不说。审查中已验证：一个有五十多万条边的裁剪路径会让它想上一分多钟。",
       vitela: "0.4.0 版（PR #187）第一次上场就扛住了全部 277 个案例和全部模糊测试（150/150）。遇到它觉得太过分的东西，就干脆不画，只在标准错误里提一句（“aviso: …”）；到 80 秒则报错认输。审查时用合法 PDF 发现：一百多万条边的裁剪、连续 80 个网格，以及函数里有 2,500 个运算的渐变，都会让它想上一分多钟。",
       nova: "v0.6.0（PR #177）扛住了全部 277 个案例和全部模糊测试（150/150）。唯一难倒过 v0.1.0 的那个案例，一个有几百万条边、把内存吃光的裁剪，现在以干净的报错收场。超出它上限的东西会让整页作废，但它会说出来。",
       tartesopdf: "v0.2.0（PR #180）扛住了 277 个案例中的 271 个和全部模糊测试（150/150）；0.1.0 扛住 266 个。遇到五个让工作量成倍增长的案例（forms_diez_veces, forms_cuartos, devicen_muestras, trazos_anchos, recorte_millones）会卡死，在 objstm_doce 上 11 秒就耗尽内存。五个里的最后一个和 objstm_doce 是新出的问题：0.1.0 扛得住。重复的 `endstream`、满是空白的内容和 mosaico_estirado 都不再卡住它。审查时发现的上限，它只在错误输出里提一句：嵌套超过 32 层的组、30 层嵌套的 knockout 组、比步长大一百倍的平铺单元，或同时超过 70 个软蒙版。",
