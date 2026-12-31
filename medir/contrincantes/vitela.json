@@ -1,0 +1,8 @@
+{
+  "id": "vitela",
+  "orden": 99,
+  "nota": "motor propio en Go puro, sin dependencias",
+  "autor": "edeb-dev",
+  "repo": "https://github.com/edeb-dev/vitela",
+  "comando": "estandar"
+}

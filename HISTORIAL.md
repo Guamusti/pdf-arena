@@ -885,6 +885,10 @@ Los contornos están en `fuentes/unicode.npz` (Noto y Noto Emoji), y los CIDs qu
 
 **Lo que dijo** (los 54, semilla 980886247; sin contar a los cuatro que fallan casi todo): 172 la fallan 41; el chino alto con CMaps de Adobe, 26; los CMaps de Adobe raros, 24; los que llaman a otros, 21; la negrita de Word en caracteres cargados, 11. Los símbolos y los emojis los dibujan bien casi todos. Aciertan las 33 reader-core, PelicanoPDF, H1st0ry y Centollo.
 
+### La Ö de la Times negrita (31-12-2026)
+
+ZigZagPdf 0.2.6, goPDF 0.1.12 y emiPDF 1.5.0 fallaban la misma letra de la misma página, la 133 («Helvetica y Times con acentos»), y la dibujaban bien. En `ANCHOS` (`letras.py`) la «Ö» de Times-Bold medía 722 milésimas, y mide 778: las casillas de lo que venía detrás se corrían 1,4 px por cada «Ö», y con la semilla 647351059, que pone tres antes de la última «é», su acento se quedaba fuera. El resto de la tabla, cotejado con las medidas de pdf.js, está bien. El PDF no cambia (la anchura no se escribe), solo la respuesta: se volvió a juzgar la página de todos los lectores con los dibujos guardados, y solo aprueban de más esos tres.
+
 ### Lo básico multiplica por separado (30-12-2026)
 
 Al ver que esas 33 páginas solo quitaban una o dos décimas, el usuario pidió que el texto pesara más. Una página de Texto valía 0,19 puntos, porque Texto era un tercio de una media. Se le propuso sacar solo Texto de la media y dejar juntos Corrientes y Reales, porque multiplicar los tres castigaba mucho a quien falla en ellos; él preguntó si no era esa la idea del benchmark, y lo era. Desde entonces la nota es la media de los cuatro ejes difíciles × Corrientes × Texto × Reales: una página de Texto cuesta 0,56, y ninguna prueba básica tapa a otra. Los diez primeros no cambian de orden. Suben los que hacen bien lo normal sin brillar en los monstruos (Cove, del 21 al 13; Poppler, del 43 al 36; MuPDF, del 33 al 29) y caen PDFinitivo (del 37 al 47), Anacleto (del 23 al 30) y Parrocha (del 24 al 31). El historial de las fichas se rehízo entero con la fórmula nueva.
