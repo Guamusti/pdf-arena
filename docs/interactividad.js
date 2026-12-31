@@ -141,7 +141,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "boquitapdf",
-   "nombre": "BoquitaPDF 3.2.1",
+   "nombre": "BoquitaPDF 3.3.0",
    "nota": "",
    "autor": "AlekJulM",
    "emoji": null
@@ -1056,24 +1056,24 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "boquitapdf": {
-   "inter": 0.6658,
+   "inter": 0.9935,
    "ms": {
-    "pasar": 22.43,
-    "abrir": 16.18,
-    "ampliar": 46.9,
-    "scroll": 2.07,
-    "salto": 3.69,
-    "zoom": 11.87,
-    "gigante": 1223.25
+    "pasar": 1.78,
+    "abrir": 4.32,
+    "ampliar": 7.05,
+    "scroll": 2.28,
+    "salto": 3.8,
+    "zoom": 6.79,
+    "gigante": 494.46
    },
    "p90": {
-    "pasar": 144.94,
-    "abrir": 81.65,
-    "ampliar": 566.95
+    "pasar": 7.25,
+    "abrir": 12.34,
+    "ampliar": 24.88
    },
    "malas": {
     "pasar": [
-     28,
+     0,
      575
     ],
     "abrir": [
@@ -1081,21 +1081,21 @@ window.ARENA_INTERACTIVIDAD = {
      57
     ],
     "ampliar": [
-     2,
+     0,
      60
     ]
    },
    "notas": {
-    "pasar": 0.3643,
-    "abrir": 0.9307,
-    "ampliar": 0.3851,
+    "pasar": 0.9739,
+    "abrir": 1.0,
+    "ampliar": 1.0,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
-    "gigante": 0.9327
+    "gigante": 1.0
    },
-   "abrir": 0.53,
-   "zoom1000": 3.69,
+   "abrir": 1.46,
+   "zoom1000": 3.8,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
