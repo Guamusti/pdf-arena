@@ -427,6 +427,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "pugarte7pdf",
+   "nombre": "pugarte7PDF 1.0.2",
+   "nota": "motor en Go puro, derivado de goPDF",
+   "autor": "pugarte7",
+   "emoji": null
+  },
+  {
    "id": "sangria",
    "nombre": "Sangría 0.1.1",
    "nota": "motor propio en Blood, sin dependencias",
@@ -3039,6 +3046,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 0.64,
    "zoom1000": 2.27,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "pugarte7pdf": {
+   "inter": 0.9894,
+   "ms": {
+    "pasar": 1.99,
+    "abrir": 3.58,
+    "ampliar": 6.54,
+    "scroll": 2.18,
+    "salto": 3.25,
+    "zoom": 13.45,
+    "gigante": 463.08
+   },
+   "p90": {
+    "pasar": 5.17,
+    "abrir": 9.11,
+    "ampliar": 22.11
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     0,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9963,
+    "abrir": 1.0,
+    "ampliar": 0.9613,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 1.0
+   },
+   "abrir": 1.47,
+   "zoom1000": 3.25,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
