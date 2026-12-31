@@ -148,7 +148,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "kriptapdf",
-   "nombre": "KriptaPDF The Two Towers 235fad5",
+   "nombre": "KriptaPDF The Return of the King",
    "nota": "derivado de kret-pdf-engine",
    "autor": "Kripta-Studios",
    "emoji": null
@@ -1097,20 +1097,20 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "kriptapdf": {
-   "inter": 0.8499,
+   "inter": 0.9989,
    "ms": {
-    "pasar": 7.49,
-    "abrir": 8.67,
-    "ampliar": 40.76,
-    "scroll": 1.26,
-    "salto": 5.34,
-    "zoom": 6.99,
-    "gigante": 219.03
+    "pasar": 1.6,
+    "abrir": 2.71,
+    "ampliar": 5.0,
+    "scroll": 1.15,
+    "salto": 3.54,
+    "zoom": 5.55,
+    "gigante": 159.39
    },
    "p90": {
-    "pasar": 20.82,
-    "abrir": 32.95,
-    "ampliar": 143.58
+    "pasar": 4.65,
+    "abrir": 9.66,
+    "ampliar": 17.88
    },
    "malas": {
     "pasar": [
@@ -1118,25 +1118,25 @@ window.ARENA_INTERACTIVIDAD = {
      575
     ],
     "abrir": [
-     1,
+     0,
      57
     ],
     "ampliar": [
-     2,
+     0,
      60
     ]
    },
    "notas": {
-    "pasar": 0.8789,
-    "abrir": 0.9079,
-    "ampliar": 0.6127,
+    "pasar": 0.9956,
+    "abrir": 1.0,
+    "ampliar": 1.0,
     "scroll": 1.0,
     "salto": 1.0,
     "zoom": 1.0,
     "gigante": 1.0
    },
-   "abrir": 0.58,
-   "zoom1000": 5.06,
+   "abrir": 1.86,
+   "zoom1000": 3.0,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
