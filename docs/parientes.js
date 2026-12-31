@@ -203,6 +203,14 @@ window.ARENA_PARIENTES = {
     "prueba": "https://github.com/emidevv/emipdf/blob/v1.0.0/NOTICE"
    }
   ],
+  "fangpdf": [
+   {
+    "de": "sangria",
+    "tipo": "deriva",
+    "que": "casi todo el motor, el de la versión 0.1.1",
+    "prueba": "https://github.com/JorgeAV-ai/FangPDF/blob/v0.1.1/engine/UPSTREAM.md"
+   }
+  ],
   "pedefeitor": [
    {
     "de": "hayro",

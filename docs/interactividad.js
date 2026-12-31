@@ -343,6 +343,13 @@ window.ARENA_INTERACTIVIDAD = {
    "emoji": null
   },
   {
+   "id": "fangpdf",
+   "nombre": "FangPDF 0.1.1",
+   "nota": "derivado de Sangría, en Blood",
+   "autor": "JorgeAV-ai",
+   "emoji": null
+  },
+  {
    "id": "fiuuboom",
    "nombre": "Fiuu-Boom 0.8.0",
    "nota": "BobMaxxing y gracias Claude por hacer que RPG funcione en Mac",
@@ -2452,6 +2459,54 @@ window.ARENA_INTERACTIVIDAD = {
    },
    "abrir": 0.86,
    "zoom1000": 1.68,
+   "estados": {
+    "scroll": "ok",
+    "zoom": "ok",
+    "gigante": "ok"
+   },
+   "dibujo": {}
+  },
+  "fangpdf": {
+   "inter": 0.9999,
+   "ms": {
+    "pasar": 1.46,
+    "abrir": 2.67,
+    "ampliar": 4.53,
+    "scroll": 1.19,
+    "salto": 2.05,
+    "zoom": 4.2,
+    "gigante": 323.5
+   },
+   "p90": {
+    "pasar": 3.9,
+    "abrir": 6.31,
+    "ampliar": 11.79
+   },
+   "malas": {
+    "pasar": [
+     0,
+     575
+    ],
+    "abrir": [
+     0,
+     57
+    ],
+    "ampliar": [
+     0,
+     60
+    ]
+   },
+   "notas": {
+    "pasar": 0.9994,
+    "abrir": 1.0,
+    "ampliar": 1.0,
+    "scroll": 1.0,
+    "salto": 1.0,
+    "zoom": 1.0,
+    "gigante": 1.0
+   },
+   "abrir": 1.38,
+   "zoom1000": 2.05,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
