@@ -1476,7 +1476,7 @@ def valor_paso(r, veredictos, paso, n=None, con_versiones=True):
     if v:
         return 'na', ev['s'], v
     if ev.get('parcial'):  # lo dice el propio lector: H1st0ry 0.1.6 y PelicanoPDF se dan 15 s para leer la página y otros 15 para pintarla
-        return 'na', ev['s'], 'Página a medias: el lector avisa de que se le acabó el tiempo'
+        return 'na', ev['s'], 'Página a medias: el propio lector avisa de que no la ha terminado'
     if ev.get('uniforme'):
         aviso = next((l for l in reversed(r['stderr']) if l and 'RUST_BACKTRACE' not in l), '')
         return 'na', ev['s'], 'Página en blanco' + (f'. Avisa: {aviso}' if aviso else '')
