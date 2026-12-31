@@ -1771,7 +1771,7 @@ window.ARENA_ESTABILIDAD = {
   },
   {
    "id": "orwinkpdf",
-   "nombre": "OrwinkPDF 0.1.1",
+   "nombre": "OrwinkPDF 0.2.0",
    "nota": "motor propio en C++23, sin dependencias",
    "autor": "dafmdev",
    "emoji": null,
@@ -116335,7 +116335,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.004,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116348,7 +116348,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.171,
+    "real": 0.049,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116361,7 +116361,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.018,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116374,7 +116374,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116387,7 +116387,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
+    "real": 0.009,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116400,7 +116400,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116413,7 +116413,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.012,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116426,7 +116426,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116439,7 +116439,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.167,
+    "real": 1.528,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116452,7 +116452,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116465,7 +116465,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.017,
+    "real": 0.015,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116478,7 +116478,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.42,
+    "real": 0.035,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116491,7 +116491,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116517,7 +116517,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116543,7 +116543,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.012,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116553,16 +116553,16 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "funcion_enorme": {
-    "estado": "cierre",
-    "senal": "SIGBUS",
+    "estado": "aguanta",
+    "senal": null,
     "sanitizer": false,
-    "real": 0.04,
+    "real": 0.028,
     "stderr": "",
     "asan": {
-     "estado": "cierre",
-     "senal": "SIGABRT",
-     "sanitizer": true,
-     "stderr": "==34725==ABORTING"
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
     }
    },
    "ccitt_gigante": {
@@ -116582,7 +116582,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.02,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116595,7 +116595,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116608,7 +116608,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.036,
+    "real": 0.362,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116621,7 +116621,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116634,7 +116634,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116647,7 +116647,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.032,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116660,7 +116660,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.994,
+    "real": 0.653,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116673,7 +116673,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116686,7 +116686,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.154,
+    "real": 0.172,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116699,7 +116699,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.162,
+    "real": 0.159,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116712,7 +116712,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116725,7 +116725,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.021,
+    "real": 0.028,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116738,7 +116738,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116751,7 +116751,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
+    "real": 0.015,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116764,7 +116764,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.107,
+    "real": 0.019,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116777,7 +116777,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116790,7 +116790,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.223,
+    "real": 0.213,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116803,7 +116803,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.016,
+    "real": 0.017,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116816,7 +116816,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.132,
+    "real": 0.494,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116829,7 +116829,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.201,
+    "real": 0.212,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116842,7 +116842,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.076,
+    "real": 0.072,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116855,7 +116855,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.151,
+    "real": 0.152,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116868,7 +116868,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116881,7 +116881,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116894,7 +116894,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116907,7 +116907,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.022,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116920,7 +116920,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116933,7 +116933,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116946,7 +116946,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.161,
+    "real": 0.024,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116985,7 +116985,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -116998,7 +116998,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117011,7 +117011,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.04,
+    "real": 0.016,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117024,7 +117024,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117037,7 +117037,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.051,
+    "real": 0.044,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117050,7 +117050,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.021,
+    "real": 0.012,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117076,7 +117076,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.065,
+    "real": 0.053,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117089,7 +117089,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117102,7 +117102,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117115,7 +117115,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
+    "real": 0.02,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117141,7 +117141,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.003,
+    "real": 0.002,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117180,7 +117180,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117193,7 +117193,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.024,
+    "real": 0.01,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117219,7 +117219,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.227,
+    "real": 0.21,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117232,7 +117232,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.027,
+    "real": 0.024,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117245,7 +117245,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117258,7 +117258,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.372,
+    "real": 0.653,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117271,7 +117271,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.151,
+    "real": 0.515,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117284,7 +117284,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.02,
+    "real": 0.016,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117297,7 +117297,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117310,7 +117310,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.07,
+    "real": 0.078,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117336,7 +117336,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117349,7 +117349,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117375,7 +117375,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
+    "real": 0.017,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117388,7 +117388,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117401,7 +117401,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.002,
+    "real": 0.003,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117414,7 +117414,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117427,7 +117427,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.009,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117466,7 +117466,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.009,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117479,7 +117479,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.335,
+    "real": 0.362,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117492,7 +117492,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
+    "real": 0.012,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117505,7 +117505,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117518,7 +117518,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.078,
+    "real": 0.057,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117531,7 +117531,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.045,
+    "real": 0.062,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117544,7 +117544,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.074,
+    "real": 0.07,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117557,7 +117557,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117570,7 +117570,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117583,7 +117583,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117609,7 +117609,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.037,
+    "real": 1.964,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117622,7 +117622,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
+    "real": 0.011,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117635,7 +117635,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.015,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117648,7 +117648,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.032,
+    "real": 0.025,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117661,7 +117661,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.034,
+    "real": 0.092,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117674,7 +117674,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117687,7 +117687,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.064,
+    "real": 0.047,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117700,7 +117700,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.027,
+    "real": 0.03,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117713,7 +117713,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117726,7 +117726,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.397,
+    "real": 0.385,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117739,7 +117739,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117752,7 +117752,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117765,7 +117765,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117778,7 +117778,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117791,7 +117791,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.022,
+    "real": 0.009,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117804,7 +117804,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.053,
+    "real": 0.045,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117817,7 +117817,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117830,7 +117830,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.009,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117843,7 +117843,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.037,
+    "real": 0.01,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117856,7 +117856,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117869,7 +117869,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.032,
+    "real": 0.076,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117882,7 +117882,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 3.256,
+    "real": 0.993,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117895,7 +117895,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.03,
+    "real": 0.018,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117908,7 +117908,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.012,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117921,7 +117921,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.154,
+    "real": 0.145,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117947,7 +117947,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
+    "real": 0.013,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117960,7 +117960,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.063,
+    "real": 0.046,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117973,7 +117973,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.266,
+    "real": 0.262,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117986,7 +117986,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.024,
+    "real": 0.281,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -117999,7 +117999,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.148,
+    "real": 0.135,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118025,7 +118025,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.026,
+    "real": 0.024,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118038,7 +118038,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.018,
+    "real": 0.017,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118064,7 +118064,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.177,
+    "real": 0.169,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118090,7 +118090,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118103,7 +118103,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.014,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118129,7 +118129,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.009,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118142,7 +118142,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.071,
+    "real": 0.159,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118155,7 +118155,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.036,
+    "real": 0.01,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118168,7 +118168,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118181,7 +118181,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.031,
+    "real": 0.014,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118194,7 +118194,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.021,
+    "real": 0.017,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118207,7 +118207,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.075,
+    "real": 0.027,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118220,7 +118220,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118233,7 +118233,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.057,
+    "real": 0.053,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118246,7 +118246,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118259,7 +118259,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118272,7 +118272,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.066,
+    "real": 0.053,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118285,7 +118285,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.021,
+    "real": 0.016,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118298,7 +118298,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.242,
+    "real": 0.217,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118311,7 +118311,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.025,
+    "real": 0.024,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118324,7 +118324,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.047,
+    "real": 0.379,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118337,7 +118337,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
+    "real": 0.009,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118350,7 +118350,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 6.919,
+    "real": 14.242,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118363,7 +118363,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.022,
+    "real": 0.012,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118376,20 +118376,20 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.006,
     "stderr": "",
     "asan": {
-     "estado": "cierre",
-     "senal": "SIGABRT",
-     "sanitizer": true,
-     "stderr": "SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ./lectores-asan/orwinkpdf/_deps/orwinkpdf-src/src/font.cpp:1095:33"
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
     }
    },
    "tt_tabla_lejos": {
-    "estado": "cierre",
-    "senal": "SIGBUS",
+    "estado": "aguanta",
+    "senal": null,
     "sanitizer": false,
-    "real": 0.017,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118399,23 +118399,23 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "cmap12_vuelta": {
-    "estado": "memoria",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 11.277,
+    "real": 0.011,
     "stderr": "",
     "asan": {
-     "estado": "memoria",
+     "estado": "aguanta",
      "senal": null,
      "sanitizer": false,
      "stderr": ""
     }
    },
    "cmap_lejos": {
-    "estado": "cierre",
-    "senal": "SIGBUS",
+    "estado": "aguanta",
+    "senal": null,
     "sanitizer": false,
-    "real": 0.017,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118425,36 +118425,36 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "jpeg_huffman_muchos": {
-    "estado": "cierre",
-    "senal": "SIGSEGV",
+    "estado": "aguanta",
+    "senal": null,
     "sanitizer": false,
-    "real": 0.016,
+    "real": 0.007,
     "stderr": "",
     "asan": {
-     "estado": "cierre",
-     "senal": "SIGABRT",
-     "sanitizer": true,
-     "stderr": "==37587==ABORTING"
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
     }
    },
    "jpeg_tabla_quince": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
+    "real": 0.007,
     "stderr": "",
     "asan": {
-     "estado": "cierre",
-     "senal": "SIGABRT",
-     "sanitizer": true,
-     "stderr": "SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ./lectores-asan/orwinkpdf/_deps/orwinkpdf-src/src/codec_jpeg.cpp:355:44"
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
     }
    },
    "jpeg_espectro": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118467,7 +118467,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 9.686,
+    "real": 0.687,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118477,16 +118477,16 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "icc_lejos": {
-    "estado": "cierre",
-    "senal": "SIGBUS",
+    "estado": "aguanta",
+    "senal": null,
     "sanitizer": false,
-    "real": 0.015,
+    "real": 0.006,
     "stderr": "",
     "asan": {
-     "estado": "cierre",
-     "senal": "SIGABRT",
-     "sanitizer": true,
-     "stderr": "==38450==ABORTING"
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
     }
    },
    "icc_alternativa": {
@@ -118509,17 +118509,17 @@ window.ARENA_ESTABILIDAD = {
     "real": 0.009,
     "stderr": "",
     "asan": {
-     "estado": "cierre",
-     "senal": "SIGABRT",
-     "sanitizer": true,
-     "stderr": "SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ./lectores-asan/orwinkpdf/_deps/orwinkpdf-src/src/font.cpp:1672:63"
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
     }
    },
    "codigos_rangos": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.1,
+    "real": 0.065,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118532,7 +118532,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.145,
+    "real": 0.061,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118545,7 +118545,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 3.771,
+    "real": 4.092,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118558,7 +118558,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.011,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118571,7 +118571,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118584,7 +118584,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.013,
+    "real": 0.009,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118597,7 +118597,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.172,
+    "real": 3.57,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118610,7 +118610,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.031,
+    "real": 0.032,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118623,7 +118623,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 18.755,
+    "real": 3.067,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118636,7 +118636,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.584,
+    "real": 1.134,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118649,7 +118649,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.119,
+    "real": 0.086,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118662,7 +118662,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.044,
+    "real": 0.049,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118675,7 +118675,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.106,
+    "real": 0.107,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118688,7 +118688,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 3.714,
+    "real": 4.061,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118698,13 +118698,13 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "bi_repetido": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45,
+    "real": 0.014,
     "stderr": "",
     "asan": {
-     "estado": "cuelgue",
+     "estado": "aguanta",
      "senal": null,
      "sanitizer": false,
      "stderr": ""
@@ -118714,7 +118714,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.026,
+    "real": 0.03,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118727,7 +118727,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.029,
+    "real": 0.009,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118740,7 +118740,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.104,
+    "real": 0.103,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118753,7 +118753,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118766,7 +118766,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.897,
+    "real": 1.703,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118779,7 +118779,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.017,
+    "real": 17.287,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118792,7 +118792,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118805,7 +118805,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118818,7 +118818,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 3.416,
+    "real": 3.428,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118831,7 +118831,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118857,7 +118857,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118870,7 +118870,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118883,7 +118883,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118909,7 +118909,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.003,
+    "real": 0.077,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118922,7 +118922,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.897,
+    "real": 0.016,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118935,7 +118935,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.195,
+    "real": 0.019,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118948,7 +118948,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.064,
+    "real": 0.027,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118961,7 +118961,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 3.586,
+    "real": 3.247,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118974,7 +118974,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.013,
+    "real": 0.02,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -118987,7 +118987,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.007,
+    "real": 0.006,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119013,7 +119013,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.019,
+    "real": 0.018,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119026,7 +119026,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.03,
+    "real": 0.031,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119052,7 +119052,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.03,
+    "real": 0.022,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119065,7 +119065,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 24.085,
+    "real": 0.032,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119078,7 +119078,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.542,
+    "real": 0.237,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119091,7 +119091,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.209,
+    "real": 0.241,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119104,7 +119104,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.108,
+    "real": 0.082,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119130,7 +119130,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.151,
+    "real": 0.201,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119143,7 +119143,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.344,
+    "real": 0.215,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119169,7 +119169,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 43.872,
+    "real": 18.099,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119179,13 +119179,13 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "mosaico_solapado": {
-    "estado": "aguanta",
+    "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
-    "real": 11.096,
+    "real": 45,
     "stderr": "",
     "asan": {
-     "estado": "aguanta",
+     "estado": "cuelgue",
      "senal": null,
      "sanitizer": false,
      "stderr": ""
@@ -119195,7 +119195,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 12.622,
+    "real": 8.629,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119208,7 +119208,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 20.079,
+    "real": 10.627,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119221,7 +119221,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.02,
+    "real": 0.4,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119234,7 +119234,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.319,
+    "real": 0.392,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119247,7 +119247,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.13,
+    "real": 0.019,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119260,7 +119260,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.345,
+    "real": 0.521,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119273,7 +119273,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 8.649,
+    "real": 0.282,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119286,7 +119286,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 11.555,
+    "real": 6.364,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119299,7 +119299,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 34.73,
+    "real": 0.026,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119351,7 +119351,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.063,
+    "real": 0.044,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119361,13 +119361,13 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "do_millon": {
-    "estado": "cuelgue",
+    "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 45,
+    "real": 1.91,
     "stderr": "",
     "asan": {
-     "estado": "cuelgue",
+     "estado": "aguanta",
      "senal": null,
      "sanitizer": false,
      "stderr": ""
@@ -119377,7 +119377,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.335,
+    "real": 0.253,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119390,7 +119390,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.324,
+    "real": 0.941,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119403,7 +119403,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.017,
+    "real": 11.329,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119416,7 +119416,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.01,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119442,7 +119442,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.035,
+    "real": 0.025,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119455,7 +119455,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119468,7 +119468,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.082,
+    "real": 0.015,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119481,7 +119481,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "memoria",
     "senal": null,
     "sanitizer": false,
-    "real": 9.1,
+    "real": 8.899,
     "stderr": "",
     "asan": {
      "estado": "memoria",
@@ -119494,7 +119494,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.015,
+    "real": 0.011,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119507,7 +119507,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 1.189,
+    "real": 1.169,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119520,7 +119520,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.11,
+    "real": 0.092,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119546,7 +119546,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.742,
+    "real": 0.083,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119559,7 +119559,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.013,
+    "real": 0.016,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119569,6 +119569,19 @@ window.ARENA_ESTABILIDAD = {
     }
    },
    "recorte_millones": {
+    "estado": "aguanta",
+    "senal": null,
+    "sanitizer": false,
+    "real": 34.601,
+    "stderr": "",
+    "asan": {
+     "estado": "aguanta",
+     "senal": null,
+     "sanitizer": false,
+     "stderr": ""
+    }
+   },
+   "tinta_repetida": {
     "estado": "cuelgue",
     "senal": null,
     "sanitizer": false,
@@ -119581,24 +119594,11 @@ window.ARENA_ESTABILIDAD = {
      "stderr": ""
     }
    },
-   "tinta_repetida": {
-    "estado": "aguanta",
-    "senal": null,
-    "sanitizer": false,
-    "real": 0.01,
-    "stderr": "",
-    "asan": {
-     "estado": "aguanta",
-     "senal": null,
-     "sanitizer": false,
-     "stderr": ""
-    }
-   },
    "tinta_guiones": {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.011,
+    "real": 0.017,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119611,7 +119611,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.029,
+    "real": 0.028,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119624,7 +119624,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.101,
+    "real": 0.088,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119637,7 +119637,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.006,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119650,7 +119650,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.009,
+    "real": 0.014,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119663,7 +119663,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 2.383,
+    "real": 0.782,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119676,7 +119676,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.684,
+    "real": 0.613,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119689,7 +119689,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119702,7 +119702,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.898,
+    "real": 0.98,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119715,7 +119715,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119728,7 +119728,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.006,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119741,7 +119741,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.008,
+    "real": 0.009,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119754,7 +119754,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.501,
+    "real": 0.539,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119767,7 +119767,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.215,
+    "real": 0.115,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119780,7 +119780,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.099,
+    "real": 0.036,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119793,7 +119793,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.029,
+    "real": 0.012,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119806,7 +119806,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "memoria",
     "senal": null,
     "sanitizer": false,
-    "real": 6.313,
+    "real": 11.032,
     "stderr": "",
     "asan": {
      "estado": "memoria",
@@ -119819,7 +119819,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.027,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119832,7 +119832,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.012,
+    "real": 0.008,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119845,7 +119845,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 42.782,
+    "real": 23.16,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119871,7 +119871,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.029,
+    "real": 0.271,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119884,7 +119884,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.005,
+    "real": 0.007,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119897,7 +119897,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 5.884,
+    "real": 3.132,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119910,7 +119910,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.106,
+    "real": 0.735,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -119923,7 +119923,7 @@ window.ARENA_ESTABILIDAD = {
     "estado": "aguanta",
     "senal": null,
     "sanitizer": false,
-    "real": 0.03,
+    "real": 0.025,
     "stderr": "",
     "asan": {
      "estado": "aguanta",
@@ -134474,7 +134474,7 @@ window.ARENA_ESTABILIDAD = {
   "lectorjavaphpero": "Aguanta 138 de los 142 casos y el fuzzing (150/150). De la revisión: se cuelga con una imagen CCITT de 2^28 filas sin datos (también Xpdf), con un diccionario JBIG2 que no exporta ningún símbolo (también PDFium y Poppler) y con un objeto que son treinta millones de «<<» (también Poppler y Xpdf), y agota la memoria con un object stream de cuatro RunLength encadenados o con un predictor de 2^24 columnas. En los dos últimos, los maduros se plantan enseguida. Se cuelga en ccitt_filas y jbig2_exporta_nada. Se queda sin memoria en runlength_cuatro y objstm_predictor. De los 199 casos del 27-12-2026 aguanta 194. De los nuevos se le resisten: smask_ramas. De los 211 casos del 28-12-2026 aguanta 206. De los 277 casos del 29-12-2026 aguanta 262. De los nuevos se le resisten: patrones_dobles, forms_diez_veces, forms_curva, forms_fusion, forms_cuartos, ocmd_miles, recorte_millones, objstm_doce, cid_glifos_vacios, flate_dos_veces.",
   "lince": "30f7ffb (PR n.º 151) aguanta 198 de los 199 casos y el fuzzing (150/150). Se le resiste `jpx_cajas`: un JPEG 2000 minúsculo con miles de cajas unas dentro de otras le desborda la pila. De la revisión, comprobado: con un mosaico cuyas celdas se pisan pintado 120 veces, o con la misma máscara suave usada 7.000, sigue pidiendo más de 5 GB en unos segundos. De los 211 casos del 28-12-2026 aguanta 210. De los 277 casos del 29-12-2026 aguanta 270. De los nuevos se le resisten: patrones_dobles, forms_curva, recorte_millones, tinta_repetida, objstm_doce, cid_glifos_vacios.",
   "nova": "La v0.6.0 (PR n.º 177) aguanta los 277 casos y el fuzzing entero (150/150). El único que se le resistía a la v0.1.0, un recorte de millones de aristas que se comía la memoria, ahora acaba en un error limpio. Lo que pasa de sus límites tira la página entera, pero lo dice.",
-  "orwinkpdf": "La v0.1.1 (PR n.º 144) aguanta los 152 casos y el fuzzing (150/150); con ASan y UBSan, los 152 y 149 de 150 (un infinito convertido a entero, render.cpp:720). De la revisión, comprobado con PDFs hostiles aparte: fuentes con tablas o CMaps fuera del fichero, JPEG con demasiados códigos Huffman o tablas de más, perfiles ICC recortados y Type 1 con índices desmedidos le hacen salirse de su memoria. Además, de vez en cuando muere con un PDF sano: el reparto entre hilos avisa con un mutex que ya puede no existir (base.hpp). De los 199 casos del 27-12-2026 aguanta 190. De los nuevos se le resisten: tt_tabla_lejos, cmap12_vuelta, cmap_lejos, jpeg_huffman_muchos, bi_repetido. Con ASan y UBSan cae además en: t1_othersubr, jpeg_tabla_quince, icc_lejos, w2_tope. De los 211 casos del 28-12-2026 aguanta 201. De los 277 casos del 29-12-2026 aguanta 255. De los nuevos se le resisten: patrones_dobles, grupos_diminutos, forms_diez_veces, forms_curva, forms_fusion, do_millon, fuentes_miles, funciones_cien, trazos_anchos, recorte_millones, jbig2_dobles, letras_en_su_sitio.",
+  "orwinkpdf": "La v0.2.0 (PR n.º 193) aguanta 265 de los 277 casos y el fuzzing entero (150/150); la 0.1.1, 255. Ya no se sale de su memoria con fuentes, JPEG o perfiles ICC mal hechos, ni se muere de vez en cuando con PDFs sanos. Se le resisten: patrones_dobles, grupos_diminutos, mosaico_solapado, forms_diez_veces, forms_curva, forms_fusion, fuentes_miles, trazos_anchos, tinta_repetida y letras_en_su_sitio, que lo dejan pensando sin fin; y funciones_cien y jbig2_dobles, que le comen más de 12 gigas. De la revisión: cuando una página pasa de su tope de operaciones, la entrega a medias sin decirlo.",
   "pdfcer": "La v0.208.0 (PR n.º 191) aguanta 272 de los 277 casos y el fuzzing entero (150/150); la 0.206.0, 268. Ya no se cuelga con sin_endstream, objeto_sin_cerrar, xref_al_mismo ni objetos_en_contenido, ni se atraganta con recursos_heredados. Se le resisten grupos_diminutos, que lo cuelga, y recorte_millones, tinta_repetida, objstm_doce y jbig2_dobles, que le comen más de 10 gigas en unos segundos; el último antes lo aguantaba. Cuando una página pasa de sus topes, la entrega a medias y casi siempre lo dice por la salida de errores.",
   "pelicanopdf": "La v0.6.1 (PR n.º 157) aguanta los 199 casos y el fuzzing (150/150). De la revisión, comprobado: un grupo que coloca quince formularios distintos del tamaño de la página, dos veces cada uno, le pide casi 6 GB y sale en blanco a los 24 s; la 0.5.0 lo dibujaba en una décima. Los 211 casos del 28-12-2026 los aguanta todos. Los 277 casos del 29-12-2026 los aguanta todos.",
   "sangria": "La v0.1.1 (PR n.º 76) aguanta los 74 casos de entonces y el fuzzing (150/150). De la revisión, sin caso propio todavía: una cadena de funciones de tipo 3 con muchos trozos que son la siguiente se carga entera cada vez y crece sin tope (res.blood), y un JPEG 2000 o un JPEG progresivo que dicen medir 32.000 píxeles de lado reservan muchos gigas sin mirar cuántos datos traen. De los 199 casos del 27-12-2026 aguanta 198. De los nuevos se le resisten: funciones_cosidas. De los 211 casos del 28-12-2026 aguanta 210. De los 277 casos del 29-12-2026 aguanta 275. De los nuevos se le resisten: funciones_cien.",

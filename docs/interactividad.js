@@ -386,7 +386,7 @@ window.ARENA_INTERACTIVIDAD = {
   },
   {
    "id": "orwinkpdf",
-   "nombre": "OrwinkPDF 0.1.1",
+   "nombre": "OrwinkPDF 0.2.0",
    "nota": "motor propio en C++23, sin dependencias",
    "autor": "dafmdev",
    "emoji": null
@@ -2727,46 +2727,46 @@ window.ARENA_INTERACTIVIDAD = {
    "dibujo": {}
   },
   "orwinkpdf": {
-   "inter": 0.4323,
+   "inter": 0.5908,
    "ms": {
-    "pasar": 43.8,
-    "abrir": 20.36,
-    "ampliar": 155.6,
-    "scroll": 6.63,
-    "salto": 7.56,
-    "zoom": 96.68,
-    "gigante": 7915.07
+    "pasar": 19.1,
+    "abrir": 21.37,
+    "ampliar": 94.83,
+    "scroll": 2.36,
+    "salto": 10.13,
+    "zoom": 36.27,
+    "gigante": 2259.29
    },
    "p90": {
-    "pasar": 543.2,
-    "abrir": 190.17,
-    "ampliar": 2348.75
+    "pasar": 433.46,
+    "abrir": 110.26,
+    "ampliar": 2019.87
    },
    "malas": {
     "pasar": [
-     52,
+     11,
      575
     ],
     "abrir": [
-     9,
+     1,
      57
     ],
     "ampliar": [
-     6,
+     2,
      60
     ]
    },
    "notas": {
-    "pasar": 0.2919,
-    "abrir": 0.4011,
-    "ampliar": 0.2639,
+    "pasar": 0.3614,
+    "abrir": 0.7375,
+    "ampliar": 0.3322,
     "scroll": 1.0,
     "salto": 1.0,
-    "zoom": 0.7799,
-    "gigante": 0.3094
+    "zoom": 1.0,
+    "gigante": 0.7279
    },
-   "abrir": 1.92,
-   "zoom1000": 7.56,
+   "abrir": 1.55,
+   "zoom1000": 10.02,
    "estados": {
     "scroll": "ok",
     "zoom": "ok",
