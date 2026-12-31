@@ -136,8 +136,8 @@ GRAIMITO_TAG = 'v0.1.6'
 TIZONA_TAG = 'v0.1.3'
 # Commit de PelicanoPDF que se compila (ver compilar), la 0.6.1; su binario `pelicanopdf` ya es el adaptador.
 PELICANOPDF_COMMIT = '3e537c40ce96a9783191c5be0d73cfdb896c4967'
-# Commit de Azahar que se compila (ver compilar), la 0.3.0.
-AZAHAR_COMMIT = '76a098649c01a19367d576289952ec4931621015'
+# Commit de Azahar que se compila (ver compilar), la 0.4.2.
+AZAHAR_COMMIT = 'bb19ecade268b6b06016ff7cc84ce31a229b4597'
 # Etiqueta de Nova que se compila (ver compilar), commit d45056d; su binario `nova` ya es el adaptador.
 NOVA_TAG = 'v0.6.0'
 # pdf-common: cargo install descarga el adaptador (crates/pdfc-arena) y el motor de la misma revisión.
